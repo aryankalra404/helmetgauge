@@ -1,0 +1,98 @@
+{
+ "count": {
+  "labelled": 772,
+  "counted": 749.2,
+  "never": 64,
+  "again": 53,
+  "unlabelled": 51.0
+ },
+ "single": {
+  "bare": 0.73,
+  "helmet": 0.9148936170212766,
+  "balanced": 0.8224468085106382,
+  "n": 435
+ },
+ "everyone": {
+  "labelled": 46.254355400696866,
+  "computer": 54.439481514510106,
+  "people": 1148
+ },
+ "drivers": {
+  "labelled": 53.23834196891192,
+  "computer": 59.25613325160539,
+  "people": 772
+ },
+ "passengers": {
+  "labelled": 31.914893617021278,
+  "computer": 43.37492649162072,
+  "people": 376
+ },
+ "places": {
+  "Bago_highway": {
+   "labelled": 53.90070921985816,
+   "computer": 57.499770320809105,
+   "motorbikes": 100,
+   "counted": 112.7,
+   "error_checked": 2.2174000462091668,
+   "holds": 1.0
+  },
+  "Bago_rural": {
+   "labelled": 35.55555555555556,
+   "computer": 42.591684932214186,
+   "motorbikes": 33,
+   "counted": 33.8,
+   "error_checked": 1.9444444444444542,
+   "holds": 1.0
+  },
+  "Bago_urban": {
+   "labelled": 62.5615763546798,
+   "computer": 66.01730696505503,
+   "motorbikes": 138,
+   "counted": 159.3,
+   "error_checked": 2.582931992253379,
+   "holds": 0.98
+  },
+  "Naypyitaw_1": {
+   "labelled": 61.1764705882353,
+   "computer": 63.62050387434292,
+   "motorbikes": 55,
+   "counted": 54.5,
+   "error_checked": 0.8924949290060713,
+   "holds": 1.0
+  },
+  "Naypyitaw_2": {
+   "labelled": 62.60869565217392,
+   "computer": 69.02831202712267,
+   "motorbikes": 80,
+   "counted": 78.5,
+   "error_checked": 1.5579710144927539,
+   "holds": 1.0
+  },
+  "Pakokku_urban": {
+   "labelled": 30.124223602484477,
+   "computer": 39.73272575749313,
+   "motorbikes": 222,
+   "counted": 163.3,
+   "error_checked": 3.9403418627762257,
+   "holds": 1.0
+  },
+  "Pathein_rural": {
+   "labelled": 63.725490196078425,
+   "computer": 68.62894472769263,
+   "motorbikes": 66,
+   "counted": 63.9,
+   "error_checked": 1.225490196078427,
+   "holds": 1.0
+  },
+  "Yangon_II": {
+   "labelled": 19.259259259259252,
+   "computer": 32.929163731893084,
+   "motorbikes": 78,
+   "counted": 83.2,
+   "error_checked": 2.362362362362369,
+   "holds": 1.0
+  }
+ },
+ "middle_place_error": 5.6615354532814735,
+ "order": 0.9761904761904763
+}
