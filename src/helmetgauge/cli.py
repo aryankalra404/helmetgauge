@@ -1,4 +1,4 @@
-"""Command line: helmetgauge demo | open | count | look | tally | need"""
+"""Command line: helmetgauge demo | open | count | live | look | tally | need"""
 from __future__ import annotations
 
 import argparse
@@ -14,12 +14,10 @@ from .project import ROLES, Project, need
 DEMO = Path(__file__).with_name("demo")
 
 
-def serve(folder: Path, port: int, quiet: bool) -> None:
+def serve(app, port: int, quiet: bool) -> None:
     import socket
 
     import uvicorn
-
-    from .server import make_app
 
     while port < 65000:  # take the next free port if this one is busy
         with socket.socket() as s:
@@ -30,7 +28,13 @@ def serve(folder: Path, port: int, quiet: bool) -> None:
     print(f"HelmetGauge is open at {url}  (stop with Ctrl+C)", flush=True)
     if not quiet:
         threading.Timer(1, webbrowser.open, [url]).start()
-    uvicorn.run(make_app(Project(folder)), host="127.0.0.1", port=port, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+
+
+def serve_project(folder: Path, port: int, quiet: bool) -> None:
+    from .server import make_app
+
+    serve(make_app(Project(folder)), port, quiet)
 
 
 def need_camera_part() -> None:
@@ -57,6 +61,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--place", required=True)
     p.add_argument("--flow", type=float, default=100, help="your guess of riders passing in an hour, used until a video or hand count has measured it")
     p.add_argument("--date", default=date.today().isoformat())
+    p = s.add_parser("live", help="watch a camera or a video and count as it goes")
+    p.add_argument("source", help="a video file, a camera number (0 is the built-in one) or a camera address (rtsp://...)")
+    p.add_argument("--port", type=int, default=8018)
+    p.add_argument("--no-browser", action="store_true")
     p = s.add_parser("look", help="draw what the computer sees on one picture")
     p.add_argument("picture", type=Path)
     p.add_argument("--out", type=Path, default=Path("look.jpg"))
@@ -77,9 +85,9 @@ def main(argv: list[str] | None = None) -> None:
             shutil.rmtree(folder)
         if not (folder / "project.json").exists():
             shutil.copytree(DEMO, folder, dirs_exist_ok=True)
-        serve(folder, o.port, o.no_browser)
+        serve_project(folder, o.port, o.no_browser)
     elif o.do == "open":
-        serve(o.folder, o.port, o.no_browser)
+        serve_project(o.folder, o.port, o.no_browser)
     elif o.do == "count":
         from .count import count, find_files
 
@@ -93,6 +101,15 @@ def main(argv: list[str] | None = None) -> None:
         if not c.units:
             sys.exit("No two-wheelers were found.")
         show(j, j.add_survey(p["id"], o.date, "camera", c.units, c.minutes), o.project)
+    elif o.do == "live":
+        need_camera_part()
+        from .live import Live, make_app
+
+        live = Live(o.source).start()
+        try:
+            serve(make_app(live), o.port, o.no_browser)
+        finally:
+            live.stop.set()
     elif o.do == "look":
         need_camera_part()
         from PIL import Image

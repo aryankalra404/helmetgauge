@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HelmetGauge live</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden] { display: none !important; }
+main { max-width: 1500px; padding-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.screen { background: var(--ink); border-radius: 10px; aspect-ratio: 16 / 9; display: grid; place-items: center; color: #c9d2da; overflow: hidden; }
+.screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 15px; color: var(--soft); }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.big { font-size: 68px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.side > * + * { margin-top: 22px; }
+.span { height: 14px; border-radius: 4px; background: var(--no-wash); position: relative; margin-top: 14px; }
+.span b { position: absolute; top: 0; bottom: 0; background: var(--yes-wash); }
+.span i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+dt { color: var(--soft); } dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.last { grid-column: 1 / -1; }
+.riders { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; margin-top: 12px; min-height: 150px; }
+.riders figure { margin: 0; } .riders img { width: 100%; height: 130px; object-fit: contain; object-position: center bottom; background: var(--wash); border-radius: 6px; display: block; }
+.riders figcaption { font-size: 14px; line-height: 1.3; margin-top: 5px; } .no { color: var(--no); font-weight: 700; } .yes { color: var(--yes); font-weight: 700; } .un { color: var(--soft); }
+#status { margin-left: auto; color: #c9d2da; font-size: 15px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } .riders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="top"><span class="mark"><i></i>HelmetGauge live</span><span id="status" role="status">Getting ready</span></header>
+<main>
+  <section>
+    <div class="screen" id="screen"><p>Loading the helmet model. This takes a few seconds.</p></div>
+    <p class="key"><span><i style="background:var(--yes)"></i>helmet</span><span><i style="background:var(--no)"></i>no helmet</span><span><i style="background:#6b7780"></i>can't tell</span></p>
+  </section>
+  <section class="side">
+    <div><p class="soft">Wearing a helmet</p><p class="big" id="rate">–</p><div class="span" id="bar" hidden><b></b><i></i></div><p class="small soft" id="range">Shown after 5 people have passed.</p></div>
+    <dl><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl>
+    <p class="small soft">The computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. Nothing is saved.</p>
+  </section>
+  <section class="last"><h2>Last riders counted</h2><div class="riders" id="riders"></div></section>
+</main>
+<script>
+const $ = i => document.getElementById(i), pc = x => x == null ? "–" : Math.round(100 * x) + "%";
+let shown = "", on = false;
+async function look() {
+  let s; try { s = await (await fetch("api/live")).json(); } catch { $("status").textContent = "Lost contact with the app"; return setTimeout(look, 2000); }
+  $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
+  if (!on && s.seconds > 0) { on = true; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = "view"; $("screen").replaceChildren(i); }
+  if (s.error && !on) $("screen").textContent = s.error;
+  const e = s.everyone; $("rate").textContent = pc(e.rate); $("bar").hidden = e.rate == null;
+  if (e.rate != null) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
+  $("n").textContent = s.two_wheelers; $("d").textContent = pc(s.drivers.rate); $("p").textContent = pc(s.passengers.rate); $("h").textContent = s.per_hour ?? "after 1 minute";
+  $("t").textContent = `${Math.floor(s.seconds / 60)}:${String(Math.floor(s.seconds % 60)).padStart(2, "0")}`;
+  const ids = s.recent.map(r => r.id).join();
+  if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + ": ", b); c.append(l); } f.append(i, c); return f; })); }
+  setTimeout(look, 500);
+}
+look();
+</script>
+</body>
+</html>

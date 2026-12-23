@@ -74,7 +74,7 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
         _hide(im, (x + .1 * w, y + .6 * h, x + .9 * w, y + h))
     for v in sorted(vehicles, key=lambda v: v.box[1] + v.box[3]):
         p, (x, y, w, h) = v.says, v.box
-        if p["ridden"] < .5:
+        if not p or p["ridden"] < .5:  # not judged yet, or nobody on it
             continue
         two, tags = p["two"] >= .5, []
         for who, a in (("driver", "driver"), ("passenger", "behind"))[:2 if two else 1]:
