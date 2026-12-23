@@ -200,9 +200,11 @@ On used-up photos I1 came out near 73%, so it will probably be missed. The mark 
 It is run once. A missed mark is reported as missed. The rise is made on the computer: these photos carry no place or time, so this
 is not a real before and after. Night, rain and villages are still not tested.
 
-## Round 6a: Indian video (TrafficCAM), locked 23 Dec before anybody looked at the pictures
+---
 
-**What:** short clips (about 2 seconds) from fixed cameras in several Indian cities. [TrafficCAM](https://doi.org/10.6084/m9.figshare.25399681), CC BY 4.0. It has no helmet labels, so they are made by eye before any model runs on the clips.
+# Indian video (round 6a): Indian video (TrafficCAM), locked 23 Dec before anybody looked at the pictures
+
+**What:** short clips (about 2 seconds) from fixed cameras in several Indian cities. [TrafficCAM](https://doi.org/10.6084/m9.figshare.25399681), CC BY 4.0. It has no helmet labels, so they are made by eye, by an AI assistant from enlarged crops, before any model runs on the clips.
 
 **Who is in it:** every motorbike at least 140 pixels high in the first picture of a clip, by the sizes in the dataset's own labels. Clips of one camera start at least 8 seconds apart. Two clips seen while searching for data are left out. That gives 188 two-wheelers on 13 cameras (`research/50_india_video_riders.py`). Repeats of a waiting bike, parked bikes and heads nobody can read are marked by eye and left out.
 
@@ -210,8 +212,8 @@ is not a real before and after. Night, rain and villages are still not tested.
 
 | | Pass mark |
 |---|---|
-| V1 | Of the riders we can read by eye, the app finds at least 85 in 100 |
-| V2 | Single answers: average of "bare heads found" and "helmets right" at least 85% |
-| V3 | Wearing rate from the computer alone within 7 points of the rate by eye |
+| C1 | Of the riders we can read by eye, the app finds at least 85 in 100 |
+| C2 | Single answers: average of "bare heads found" and "helmets right" at least 85% |
+| C3 | Wearing rate from the computer alone within 7 points of the rate by eye |
 
 **Limits known now:** few riders, so each number has a wide range and it will be shown. Some clips are dark or grainy. Clips of 2 seconds cannot test counting over a long video. No clip may be used for training or tuning before this test has run.
