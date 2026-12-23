@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Helmet check: 50 pictures</title>
+<meta name="claude:search" content="A phone page that shows 50 pictures of two-wheelers, one at a time. A second reader taps helmet, no helmet or cannot tell for the driver and passenger, then copies the answers. Plain white page with large buttons. Also: label check, second reader, helmet labelling.">
+<style>
+:root{color-scheme:light;--ink:#14202b;--soft:#52606d;--line:#dfe4e8;--sign:#f2b705}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.45 system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
+h1{font-size:22px;margin:0;line-height:1.2}p{margin:0}.soft{color:var(--soft);font-size:15px}
+.bar{height:6px;border-radius:3px;background:#e9edf0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.shot{background:#0e161d;border-radius:12px;height:min(46vh,420px);display:grid;place-items:center;overflow:hidden}.shot img{width:100%;height:100%;object-fit:contain}
+button{font:inherit;font-weight:650;min-height:52px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;padding:6px 10px}
+button.main{background:var(--ink);color:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;font-size:15px;min-height:46px;padding:4px}
+.seg button+button{border-left:1.5px solid var(--ink)}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sign);outline-offset:2px}.link{border:0;min-height:44px;text-decoration:underline;justify-self:start;padding:0;font-weight:500}
+textarea{width:100%;height:110px;font:14px ui-monospace,monospace;border:1.5px solid #8593a0;border-radius:10px;padding:10px;color:var(--ink);background:#fff}b{font-variant-numeric:tabular-nums}
+</style></head><body><main id="m"></main>
+<p class="soft" style="max-width:560px;margin:0 auto;padding:0 16px 32px;font-size:13px">Pictures: UVH-26, IISc AIM, CC BY 4.0, cropped.</p>
+<script>
+const P = /*PICTURES*/[], KEY = "hg-second-reader-1";
+let A = {}, pas = ""; try { A = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} }, m = document.getElementById("m");
+function draw() {
+  const n = P.findIndex(p => !(p.i in A)), done = Object.keys(A).length;
+  if (n < 0) { m.innerHTML = `<h1>Done, thank you</h1><p>Copy this and paste it into the chat with Claude.</p><textarea readonly id="t">${P.map(p => p.i + ":" + A[p.i]).join(" ")}</textarea><button class="main" id="copy">Copy my answers</button><button class="link" id="undo">Change the last one</button>`; return; }
+  m.innerHTML = `<div><h1>Who wears a helmet?</h1><p class="soft">Judge only the two-wheeler in the middle. A cap, scarf or bare head is "no helmet".</p></div>
+  <div class="bar"><i style="width:${done / P.length * 100}%"></i></div>
+  <div class="shot"><img alt="Two-wheeler ${done + 1}" src="${P[n].s}"></div>
+  <p><b>${done + 1}</b> of ${P.length}. Is there a passenger?</p>
+  <div class="seg">${[["", "None"], ["H", "Helmet"], ["N", "No helmet"], ["U", "Can't tell"]].map(([v, t]) => `<button data-p="${v}" aria-pressed="${v === pas}">${t}</button>`).join("")}</div>
+  <p>And the driver? <span class="soft">This moves to the next picture.</span></p>
+  <div class="two"><button data-d="H">Helmet</button><button data-d="N">No helmet</button><button data-d="U">Can't tell</button><button data-d="-">Nobody riding</button></div>
+  ${done ? `<button class="link" id="undo">Go back one</button>` : ""}`;
+  m.dataset.i = P[n].i;
+}
+m.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.p !== undefined) pas = b.dataset.p;
+  if (b.dataset.d) { A[m.dataset.i] = b.dataset.d === "-" ? "-" : b.dataset.d + pas; pas = ""; save(); }
+  if (b.id === "undo") { const last = [...P].reverse().find(p => p.i in A); if (last) delete A[last.i]; pas = ""; save(); }
+  if (b.id === "copy") { const t = document.getElementById("t"); t.select(); try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand("copy"); } b.textContent = "Copied"; return; }
+  draw();
+});
+draw();
+</script></body></html>
