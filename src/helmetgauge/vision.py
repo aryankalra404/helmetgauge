@@ -223,13 +223,34 @@ class HeadModel:
     def __init__(self, path: Path | str):
         self.z = dict(np.load(path))
 
-    def score(self, f: dict[str, np.ndarray], what: str) -> np.ndarray:
+    def line(self, f: dict[str, np.ndarray], what: str) -> np.ndarray:
         s = 0
         for tag in ("dino", "clip"):
+            if f"{what}_{tag}_w" not in self.z:
+                continue
             w, b, mu, sd, unit = (self.z[f"{what}_{tag}_{k}"] for k in ("w", "b", "mu", "sd", "unit"))
             s = s + sum(((f[tag + x] - mu) / sd) @ w + b for x in ("", "_flip")) / 2 / unit
-        a, c = self.z[f"{what}_platt"]
-        return 1 / (1 + np.exp(-(a * s + c)))
+        return s
+
+    def forest(self, X: np.ndarray) -> np.ndarray:
+        """Average of many small decision trees, stored as plain lists of yes/no questions."""
+        z, X = self.z, np.asarray(X, np.float32)
+        at = np.repeat(z["forest_root"][None], len(X), 0)
+        row = np.arange(len(X))[:, None]
+        while (inner := z["forest_left"][at] >= 0).any():
+            yes = X[row, np.maximum(z["forest_feature"][at], 0)] <= z["forest_cut"][at]
+            at = np.where(inner, np.where(yes, z["forest_left"][at], z["forest_right"][at]), at)
+        return z["forest_value"][at].mean(1)
+
+    def score(self, f: dict[str, np.ndarray], what: str, *extra: np.ndarray) -> np.ndarray:
+        *k, c = self.z[f"{what}_platt"]
+        return 1 / (1 + np.exp(-(sum(a * s for a, s in zip(k, (self.line(f, what), *extra))) + c)))
+
+    def riders(self, veh: dict[str, np.ndarray], clues: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Chance each vehicle is ridden, and chance of a second rider if it is."""
+        f = {"dino": veh["veh"], "dino_flip": veh["veh_flip"]}
+        q = np.clip(self.forest(clues), .02, .98)
+        return self.score(f, "ridden"), self.score(f, "two", np.log(q / (1 - q)))
 
 
 class Analyser:
@@ -247,6 +268,9 @@ class Analyser:
             f = self.describe([head_crops(im, p) for p in people])
             for p, a, b in zip(people, self.model.score(f, "no"), self.model.score(f, "read")):
                 p.p_no, p.p_read = float(a), float(b)
+            r, two = self.model.riders(self.describe.vehicles([vehicle_crop(im, v) for v in vs]), np.array([v.clues for v in vs]))
+            for v, a, b in zip(vs, r, two):
+                v.p_ridden, v.p_two = float(a), float(b) if len(v.people) > 1 else 0.0
         return vs
 
 

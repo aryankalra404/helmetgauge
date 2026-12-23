@@ -63,6 +63,8 @@ def main(argv: list[str] | None = None) -> None:
     if o.do == "demo":
         folder = Path("helmetgauge-demo")
         if o.fresh and (folder / "project.json").exists():
+            if not Project(folder).d.get("example"):
+                sys.exit(f"{folder} is not the example project, so it was left alone.")
             shutil.rmtree(folder)
         if not (folder / "project.json").exists():
             shutil.copytree(DEMO, folder, dirs_exist_ok=True)
