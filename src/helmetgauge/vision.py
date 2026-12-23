@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-MIN_HEIGHT = 150  # two-wheelers smaller than this (pixels) are too far away to read
+MIN_HEIGHT = 140  # two-wheelers smaller than this (pixels) are too far away to read
 TWO_WHEELER_URL = "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt"
 MODEL_DIR = Path(os.environ.get("HELMETGAUGE_MODELS", Path.home() / ".cache" / "helmetgauge"))
 
@@ -94,8 +94,8 @@ class Finder:
         self.pose = YOLO(_weights("yolo11m-pose.pt"))
         self.bike_class = [k for k, v in self.bikes.names.items() if v == "Two-wheeler"]
 
-    def vehicles(self, im: Image.Image, conf=0.3) -> list[Vehicle]:
-        r = self.bikes.predict(im, imgsz=1280, conf=conf, classes=self.bike_class, device=self.dev, verbose=False)[0]
+    def vehicles(self, im: Image.Image, conf=0.1) -> list[Vehicle]:
+        r = self.bikes.predict(im, imgsz=640, conf=conf, classes=self.bike_class, device=self.dev, verbose=False)[0]
         out: list[Vehicle] = []
         for (x1, y1, x2, y2), c in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()):
             b = (float(x1), float(y1), float(x2 - x1), float(y2 - y1))
