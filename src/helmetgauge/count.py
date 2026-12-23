@@ -55,6 +55,8 @@ def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
 
 def mark(im: Image.Image, vehicles) -> Image.Image:
     """Draw what the computer saw: a ring on each head. Blue = helmet, orange = no helmet, grey = cannot tell."""
+    from .vision import NO_HELMET_LINE
+
     im, k = im.copy(), max(im.width / 1920, .5)
     d, font = ImageDraw.Draw(im), ImageFont.load_default(size=22 * k)
     for v in vehicles:  # no number plate is ever shown
@@ -86,7 +88,7 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
 
 
 def count(files: list[Path], pictures: Path, prefix: str, every: float = 4.0, say=print, eye=None) -> list[dict]:
-    from .vision import NO_HELMET_LINE, Analyser, ai_count, to_json
+    from .vision import Analyser, ai_count, to_json
 
     eye = eye or Analyser()
     pictures.mkdir(parents=True, exist_ok=True)

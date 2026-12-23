@@ -54,7 +54,7 @@ async function openCheck(id) {
   view.survey = id; C = await api("check/" + id); view.start[id] ??= C.survey.rates.all; view.last = null;
 }
 function check() {
-  if (!C) return `<h1>Nothing to check yet</h1><p class="lead">When you add pictures, a random part of the riders shows up here. Your answers correct the computer.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
+  if (!C) return `<h1>Nothing to check yet</h1><p class="lead">When you add pictures, some of the riders show up here, picked by chance, the unsure ones more often. Your answers correct the computer.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
   const s = C.survey, r = s.rates.all, st = view.start[s.id], all = S.places.flatMap(p => p.surveys).filter(x => x.kind === "camera");
   const wide = Math.round((r.high - r.low) * 50), was = Math.round((st.high - st.low) * 50);
   const left = Math.max(0, 10 - s.checked);
