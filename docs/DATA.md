@@ -6,13 +6,13 @@
 | HELMET: 910 fixed-camera clips, 10 s each, 12 places in Myanmar, 2016. Every motorbike followed and labelled by its makers | Lin, Deng, Albers and Siebert (IEEE Access 2020), osf.io/4pwj8 | CC BY 4.0 | No, clips fetched as needed |
 | IDS-JODHA: 4K video from a car in Jodhpur, dry and in rain | Pal, Tripathi and Mohan (2025), zenodo.org/records/17258045 | CC BY 4.0 | No, clips fetched as needed |
 | Two-wheeler finder, YOLOv11-S trained on UVH-26 | huggingface.co/iisc-aim/UVH-26 | Apache 2.0 on its page (made with Ultralytics, AGPL-3.0) | No, downloaded |
-| Person finder, YOLO11x-pose (round 1 used the smaller YOLO11m-pose) | Ultralytics | AGPL-3.0 | No, downloaded |
-| DINOv2-base | Meta, huggingface.co/facebook/dinov2-base | Apache 2.0 | No, downloaded |
-| CLIP ViT-B/16 | OpenAI, huggingface.co/openai/clip-vit-base-patch16 | MIT | No, downloaded |
+| Ultralytics, runs the finder | github.com/ultralytics/ultralytics | AGPL-3.0 | No, installed |
+| DINOv2-small, the starting point of the rider model | Meta, huggingface.co/facebook/dinov2-small | Apache 2.0 | Yes, trained further, as `riders.safetensors` |
+| Rounds 1 and 2 only: YOLO11 pose, DINOv2-base, CLIP ViT-B/16 | Ultralytics, Meta, OpenAI | AGPL-3.0, Apache 2.0, MIT | No, not used any more |
 | Overpass font | Red Hat, github.com/RedHatOfficial/Overpass | SIL Open Font Licence 1.1 | Yes, with its licence |
 | Helmet labels | Made for this project | CC BY 4.0 | Yes |
 
-Because the person finder is AGPL-3.0, this whole project is AGPL-3.0-or-later.
+Because Ultralytics is AGPL-3.0, this whole project is AGPL-3.0-or-later.
 UVH-26 faces and number plates were already blurred by IISc.
 
 ## Which pictures were used for what
@@ -22,7 +22,8 @@ UVH-26 faces and number plates were already blurred by IISc.
 | First study | 100 train, 100 test | Training. The 100 test pictures are never scored again |
 | `train2` | 700 | Training |
 | Round 1 test | 160 | Tested once on 23 Dec 2026. After that, used for training |
-| Round 2 test | 240 | Tested once. The example project is made from these |
+| Round 2 test | 240 | Tested once on 23 Dec 2026. The example project is made from these. After that, used for training |
+| Round 3 test | 120 | Tested once |
 
 All were drawn at random from the validation part of UVH-26, among pictures with three or more two-wheelers at least
 150 pixels high. No picture is in two sets. UVH-26 says nothing about which camera took a picture, so two pictures from

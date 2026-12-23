@@ -27,23 +27,25 @@ fines.**
 ## 3. How it works
 
 ```
-camera pictures -> two-wheelers -> driver and passenger -> chance of "no helmet" -> count
+video or pictures -> two-wheelers, each followed and counted once -> driver and passenger -> chance of "no helmet" -> count
                                                                                     |
               a person labels a small sample, without seeing the answer  -> correction -> rate and range
                                                                                                   |
                                                                        plan the drive  <-  rank  -+-> before and after
 ```
 
-1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic) and a pose model find riders.
-2. Two image models describe each head and each vehicle. Small models trained for this project turn that into chances: is
-   it ridden, is there a second rider, can the head be read, is there no helmet.
+1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic) looks 8 times a second. Each two-wheeler is followed
+   through the video, also behind a bus for a moment, so it is counted once. That also gives riders per hour.
+2. One small model, trained for this project, takes up to five good looks at each two-wheeler and gives chances: is it
+   ridden, by how many, who has no helmet.
 3. A person labels a sample picked by chance, with unsure riders picked more often. The sums allow for that. The tool
    finds the computer's average mistake there and takes it out of the full count. Statisticians call this double sampling, or prediction-powered inference.
 4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
 5. Places are ranked by riders without helmets per hour, with the doubt included. Before and after are compared with a
    place that had no drive.
 
-The sums are in [`stats.py`](src/helmetgauge/stats.py), the camera part in [`vision.py`](src/helmetgauge/vision.py).
+The sums are in [`stats.py`](src/helmetgauge/stats.py), following in [`track.py`](src/helmetgauge/track.py), the rider
+model in [`riders.py`](src/helmetgauge/riders.py).
 
 ## 4. Setup and run
 
@@ -71,7 +73,7 @@ uv run helmetgauge open my-town
 uv run helmetgauge look one_picture.jpg      # draws what the computer sees, saved as look.jpg
 ```
 
-The first count downloads about 1.7 GB of public models. `--flow` is your guess of riders per hour. You can also add
+The rider model (45 MB) is in this folder. The first count downloads the two-wheeler finder (57 MB). `--flow` is your guess of riders per hour. You can also add
 pictures inside the app. In a video from a fixed camera it follows each
 two-wheeler, counts it once, and measures the riders per hour itself.
 
@@ -95,8 +97,9 @@ is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIR
 |---|---|
 | [UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) traffic pictures, Bengaluru, daytime, IISc | CC BY 4.0 |
 | Two-wheeler finder, YOLOv11-S trained on UVH-26 | Apache 2.0 on its page |
-| YOLO11x-pose, Ultralytics | AGPL-3.0 |
-| DINOv2-base, Meta. CLIP ViT-B/16, OpenAI | Apache 2.0. MIT |
+| [HELMET](https://osf.io/4pwj8) labelled traffic video, Myanmar, Lin and others 2020 | CC BY 4.0 |
+| DINOv2-small, Meta: the starting point of the rider model | Apache 2.0 |
+| Ultralytics, runs the finder | AGPL-3.0 |
 | Helmet labels in `data/`, made for this project | CC BY 4.0 |
 
 Details in [`docs/DATA.md`](docs/DATA.md). The code is AGPL-3.0-or-later. The example project uses real pictures, but its

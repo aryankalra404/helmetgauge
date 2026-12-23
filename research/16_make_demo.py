@@ -1,24 +1,26 @@
 """Build the example project that ships with the tool: real pictures and real tool output, made-up places and dates.
-Pictures are sorted into the places on purpose so that the places differ. Usage: 16_make_demo.py LABELS PREDICTIONS OUT"""
+Pictures are sorted into the places on purpose so that the places differ. Usage: 16_make_demo.py LABELS PREDICTIONS OUT
+Now: data/test3_labels.json, local/demo_predictions.json (made by 34_demo_predictions.py) and src/helmetgauge/demo"""
 import json, random, shutil, sys
 from pathlib import Path
 from PIL import Image
 from helmetgauge.count import vehicle_picture
 from helmetgauge.project import Project
-from helmetgauge.vision import Vehicle, ai_count
+from helmetgauge.riders import count_of as ai_count
+from helmetgauge.vision import Vehicle
 
 labels, pred, out = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), Path(sys.argv[3])
 P = [("market-circle", "Market Circle", 1450), ("college-gate", "College Gate", 760), ("station-road", "Station Road", 1180),
      ("temple-street", "Temple Street", 820), ("ring-road-junction", "Ring Road Junction", 1900), ("hospital-cross", "Hospital Cross", 540)]
 #     place, day, share wearing we aim for, how many are already checked
-S = [("market-circle", "2026-10-05", .52, 80), ("market-circle", "2026-11-02", .84, 80), ("temple-street", "2026-10-05", .72, 60), ("temple-street", "2026-11-02", .74, 60),
+S = [("market-circle", "2026-10-05", .52, 120), ("market-circle", "2026-11-02", .84, 120), ("temple-street", "2026-10-05", .72, 80), ("temple-street", "2026-11-02", .74, 80),
      ("college-gate", "2026-10-06", .66, 60), ("college-gate", "2026-11-03", .72, 60), ("station-road", "2026-11-04", .60, 0),
      ("ring-road-junction", "2026-11-05", .86, 50), ("hospital-cross", "2026-11-06", .78, 50)]
 def iou(a, b):
     x = max(0, min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0])); y = max(0, min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1]))
     return x*y / (a[2]*a[3] + b[2]*b[3] - x*y)
 frames = sorted(pred); random.Random(5).shuffle(frames); eye = {f: [r for r in labels if r["frame"] == f] for f in frames}
-got = [[0, 0, []] for _ in S]; share = [2.2 if s[0] == "station-road" else 1 for s in S]; quota = [len(frames) * a / sum(share) for a in share]  # more pictures where the live check happens
+got = [[0, 0, []] for _ in S]; share = [{"station-road": 1.8, "market-circle": 1.7, "temple-street": 1.2}.get(s[0], 1) for s in S]; quota = [len(frames) * a / sum(share) for a in share]  # more pictures where the live check happens and where before and after are compared
 for f in frames:
     t = "".join(r["label"] for r in eye[f]); h, n = t.count("H"), t.count("N")
     def cost(k):
