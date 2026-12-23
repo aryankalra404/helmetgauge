@@ -85,6 +85,20 @@ def test_plan_prefers_many_unhelmeted_riders_and_admits_doubt():
     assert o[0]["compare_with"] == "B"
 
 
+def test_plan_with_deaths_balances_the_record_against_the_traffic():
+    R = lambda p: Rate(p, 0, 1, .02, 500, 400, 100, 80, "checked")
+    P = lambda *d: [dict(name=n, rate=R(.6), flow=f, deaths=x) for n, f, x in zip("ABC", (1000, 1000, 1000), d)]
+    o = {x["name"]: x["need"] for x in plan(P(9, 3, 0), 1)}
+    assert o["A"] > o["B"] > o["C"] > 0  # no deaths yet does not mean no danger
+    saved = 9 / 3 * 10 * .42 * .4 / (1 - .42 * .6)
+    assert o["A"] < saved  # nine deaths are partly bad luck, so a little is taken off
+    unknown = {x["name"]: x for x in plan(P(9, None, 0), 1)}
+    assert o["C"] < unknown["B"]["need"] < o["A"]  # nobody looked it up: go by the traffic
+    helmets = [dict(name="low", rate=R(.4), flow=900, deaths=4), dict(name="high", rate=R(.9), flow=900, deaths=5)]
+    assert plan(helmets, 1)[0]["name"] == "low"  # helmets can save few where nearly all wear one
+    assert plan(P(0, 0, 0), 1)[0]["need"] == pytest.approx(400)  # no deaths on record anywhere: riders without a helmet each hour
+
+
 def test_a_short_hand_count_is_never_too_sure():
     r = wearing_rate([1, 2], None, [(13, 4), (11, 4)])  # two minutes that happen to look alike
     assert r.low < .5 and r.high > .8

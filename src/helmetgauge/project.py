@@ -130,21 +130,21 @@ class Project:
 
     # ---- changing
 
-    def add_place(self, name: str, flow: float, weight: float = 1.0) -> dict:
+    def add_place(self, name: str, flow: float, deaths: int | None = None) -> dict:
         with self.lock:
             p = dict(id=_slug(name, {p["id"] for p in self.d["places"]}), name=name.strip()[:80],
-                     flow=max(float(flow), 1), weight=max(float(weight), 0.01))
+                     flow=max(float(flow), 1), deaths=_deaths(deaths))
             self.d["places"].append(p)
             self.save()
             return p
 
-    def change_place(self, pid: str, name: str, flow: float) -> None:
+    def change_place(self, pid: str, name: str, flow: float, deaths: int | None = None) -> None:
         if not name.strip():
             raise ValueError("Give the place a name.")
         if not flow >= 1:
             raise ValueError("Riders in an hour must be 1 or more.")
         with self.lock:
-            self.place(pid).update(name=name.strip()[:80], flow=float(flow))
+            self.place(pid).update(name=name.strip()[:80], flow=float(flow), deaths=_deaths(deaths))
             self.save()
 
     def remove_place(self, pid: str) -> None:
@@ -270,7 +270,7 @@ class Project:
             places.append(p | self.flow(p) | dict(surveys=[self._brief(s) for s in S]))
             s = self.newest(S)
             if s and self.rate(s).people:
-                ready.append(dict(name=p["id"], rate=self.rate(s), flow=self.flow(p)["flow"], weight=p["weight"]))
+                ready.append(dict(name=p["id"], rate=self.rate(s), flow=self.flow(p)["flow"], deaths=p.get("deaths")))
         steps = plan(ready, drives) if ready else []
         for o in steps:
             s = self.newest(self.surveys(o["name"]))
@@ -282,7 +282,7 @@ class Project:
             if d.people and q.people and abs(d.rate - q.rate) > 1.96 * (d.se**2 + q.se**2) ** .5:
                 o["focus"] = "passengers" if q.rate < d.rate else "drivers"
         return dict(name=self.d["name"], note=self.d.get("note", ""), example=bool(self.d.get("example")),
-                    credit=self.d.get("credit", ""), on_map=self.streets_fit(), places=places, plan=steps,
+                    credit=self.d.get("credit", ""), on_map=self.streets_fit(), places=places, plan=steps, by_deaths=any(p["deaths"] for p in ready),
                     drives=[self.prove(d) for d in self.d["drives"]])
 
     def around(self, pid: str, day: str) -> tuple[dict | None, dict | None]:
@@ -306,6 +306,15 @@ class Project:
                 out["other_rates"].append(dict(name=self.place(o)["name"], before=pairs[-1][0].dict(), after=pairs[-1][1].dict()))
         out["result"] = compare(self.rate(b, role), self.rate(a, role), pairs)
         return out
+
+
+def _deaths(n) -> int | None:
+    """Riders killed at a place in the last three years. None = nobody has looked it up, which is not the same as 0."""
+    if n is None:
+        return None
+    if not 0 <= n <= 1000:
+        raise ValueError("Riders killed must be a number from 0 to 1000.")
+    return int(n)
 
 
 AGREES = .72  # how closely the computer's count for one vehicle follows a person's (0.72 to 0.83 on used-up data, see data/picking_rule.json)

@@ -122,7 +122,11 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Saved {o.out}")
     elif o.do == "tally":
         j = Project(o.project)
-        for t in j.import_tally(o.csv.read_text(), o.date):
+        try:
+            new = j.import_tally(o.csv.read_text(), o.date)
+        except (OSError, ValueError) as e:
+            sys.exit(f"This file could not be used. {e}")
+        for t in new:
             show(j, t, o.project)
     else:
         for c, text in ((False, "without a comparison place"), (True, "with one comparison place")):

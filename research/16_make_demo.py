@@ -29,8 +29,8 @@ for f in frames:
 if out.exists(): shutil.rmtree(out)
 ALL = {}
 j = Project(out); (out / "pictures").mkdir(parents=True)
-j.d.update(name="Example city", example=True, places=[dict(id=a, name=b, flow=c, weight=1.0) for a, b, c in P],
-           note="Example. The places, dates and traffic are made up, and pictures were sorted into them to show how the tool works. The pictures are real.",
+j.d.update(name="Example city", example=True, places=[dict(id=a, name=b, flow=c, deaths=n) for (a, b, c), n in zip(P, (4, 1, 5, 2, 7, 1))],
+           note="Example. The places, dates, traffic and deaths are made up, and pictures were sorted into them to show how the tool works. The pictures are real.",
            credit="Traffic pictures: UVH-26, IISc Bengaluru, CC BY 4.0, cropped.")
 for (pid, d, _, checks), (h, n, fs) in zip(S, got):
     units, truth = [], {}

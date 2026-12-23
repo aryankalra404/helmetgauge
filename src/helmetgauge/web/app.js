@@ -122,12 +122,14 @@ function mapStage(ranks) {
   return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length} places</b><br>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
     <div class="float legend">${mapKey(ranks)}</div></section>`;
 }
-const mapKey = ranks => { const top = topBare(); return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>Size: riders without a helmet, each hour</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span></div>`; };
+const needs = n => n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : num(n), needText = o => S.by_deaths ? `${needs(o.need)} in 10 years` : `${num(o.need)} an hour`;
+const topNeed = ranks => ranks && S.by_deaths ? roundUp(Math.max(...S.plan.map(o => o.need), .1) * 10) / 10 : topBare();
+const mapKey = ranks => { const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span></div>`; };
 function placeMap() {
   const stage = $("#stage"); if (!stage || !STREETS) return;
-  const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topBare();
-  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), r = size(n, top), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id);
-    const value = ranks ? `${num(n)} an hour` : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
+  const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topNeed(ranks);
+  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), r = size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
+    const value = ranks && o ? needText(o) : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
     return { r, html: `<g class="spot ${ranks ? "" : level(q.rate)} ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
       <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/><circle class="dot" r="${r}"/><g class="to-right"><text x="${r + 5}" y="-1">${esc(name)}</text><text class="val" x="${r + 5}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 5}" y="-1">${esc(name)}</text><text class="val" x="${-r - 5}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("");
   stage.prepend(mapBox); look(); words(true);
@@ -207,11 +209,11 @@ const WORDS = { "drive here next": ["go", "Drive here next"], "check first": ["m
 /* what a drive could be worth. Sums on this place's own numbers, not a forecast. */
 function gain(o) {
   const p = S.places.find(p => p.id === o.name), r = latest(p).rates.all.rate, up = Math.min(.1, 1 - r); if (up < .03) return "";
-  return `<div class="box"><h3>If helmet use at ${esc(p.name)} rises by ${pts(up)}</h3><dl class="facts"><dt>More riders in helmets, each hour</dt><dd>${num(p.flow * up)}</dd><dt>Rider deaths to expect on this road</dt><dd>−${pc(.42 * up / (1 - .42 * r))}</dd></dl><p class="note">An example, not a promise. A helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008).</p></div>`;
+  return `<div class="box"><h3>If helmet use at ${esc(p.name)} rises by ${pts(up)}</h3><dl class="facts"><dt>More riders in helmets, each hour</dt><dd>${num(p.flow * up)}</dd><dt>Rider deaths to expect on this road</dt><dd>−${pc(.42 * up / (1 - .42 * r))}</dd>${S.by_deaths ? `<dt>Which is, in 10 years, about</dt><dd>${needs(o.need * up / (1 - r))} fewer</dd>` : ""}</dl><p class="note">An example, not a promise. A helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008).</p></div>`;
 }
 function act() {
   const L = S.plan; if (!L.length) return blank("No places to compare yet", "Add a count for two or more places, and this page suggests where the next drive should go.", `<button class="main" data-do="add">Add a count</button>`);
-  const go = L.filter(o => o.advice === "drive here next"), W = S.places.some(p => p.weight !== 1), first = L[0].advice === "check first", top = roundUp(Math.max(...L.map(o => o.high)));
+  const go = L.filter(o => o.advice === "drive here next"), first = L[0].advice === "check first", top = roundUp(Math.max(...L.map(o => o.high)));
   const sure = o => o.chance > .995 ? "&gt;99%" : o.chance < .01 ? "&lt;1%" : Math.round(o.chance * 100) + "%";
   return mapStage(true) + `<section class="panel"><h1>Where to go next</h1>
     <div class="box grey"><h3>Drives I can run</h3><div class="noprint">${pick("drives", view.drives, [[1, "1"], [2, "2"], [3, "3"]])}</div><p class="printonly">${view.drives}</p></div>
@@ -219,7 +221,7 @@ function act() {
       ${go.map(o => o.focus ? `<p>${esc(named(o.name))}: speak to ${o.focus} first.</p>` : "").join("")}
       ${first || go.length ? `<div class="acts noprint">${first ? `<button class="main" data-check="${esc(L[0].survey)}">Check ${esc(named(L[0].name))}</button>` : ""}${go.map(o => `<button class="${first ? "" : "main"}" data-plan="${esc(o.name)}" data-with="${esc(o.compare_with ?? "")}">${S.drives.some(d => d.place === o.name && !d.after) ? "Drive planned: " : "Plan "}${esc(named(o.name))}</button>`).join("")}</div>` : ""}</div>
     ${gain(L.find(o => o.name === view.open) ?? L[0])}
-    <div class="box"><h3>Riders without a helmet, each hour${W ? ", times crash weight" : ""}</h3>${chart(L.map(o => ({ name: `${o.rank}. ${named(o.name)}`, value: o.need, low: o.low, high: o.high, id: o.name, on: view.open === o.name, cls: "bare " + (o.advice === "wait" ? "rest " : "") + (raw(latest(S.places.find(p => p.id === o.name))) ? "raw" : ""), tip: `About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}` })), { max: top, fmt: num })}<p class="note">Black line: likely range. Striped bar: not checked by a person yet.</p></div>
+    <div class="box"><h3>${S.by_deaths ? "Rider deaths that helmets could prevent in 10 years" : "Riders without a helmet, each hour"}</h3>${chart(L.map(o => ({ name: `${o.rank}. ${named(o.name)}`, value: o.need, low: o.low, high: o.high, id: o.name, on: view.open === o.name, cls: "bare " + (o.advice === "wait" ? "rest " : "") + (raw(latest(S.places.find(p => p.id === o.name))) ? "raw" : ""), tip: S.by_deaths ? `About ${needs(o.need)} deaths in 10 years would not happen if every rider here wore a helmet\nLikely between ${needs(o.low)} and ${needs(o.high)}` : `About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}` })), { max: top, fmt: S.by_deaths ? needs : num })}<p class="note">Black line: likely range. Striped bar: not checked by a person yet.${S.by_deaths ? " Uses riders killed at each place, its traffic and its helmet rate. A few deaths can be chance, so each record is balanced against what its traffic suggests." : ` Know how many riders were killed at these places? Add it under <b>Edit</b> on the Find page, and this list ranks by deaths helmets could prevent.`}</p></div>
     <div class="box"><h3>What to do</h3><table><thead><tr><th>Place</th><th class="r">In top ${view.drives}</th><th>Advice</th></tr></thead><tbody>${L.map(o => `<tr><td>${esc(named(o.name))}</td><td class="r">${sure(o)}</td><td>${{ "check first": "Check first" }[o.advice] || WORDS[o.advice][1]}</td></tr>`).join("")}</tbody></table><p class="note">“In top ${view.drives}” is the chance that the place really belongs there. Traffic is ${S.places.every(p => p.measured) ? "measured from video or hand counts" : "your own guess until a video or hand count has measured it"}.</p></div>
     ${STREETS ? `<div class="box phoneonly">${mapKey(true)}</div>` : ""}${foot()}</section>`;
 }
@@ -271,6 +273,7 @@ async function needed() {
 }
 
 /* ---------------- adding things */
+const killed = d => d.get("deaths") === "" ? null : +d.get("deaths");
 const box = $("#dialog"), close = () => box.close();
 const say = html => { box.innerHTML = html; if (!box.open) box.showModal(); };
 function addCount() {
@@ -278,6 +281,7 @@ function addCount() {
   say(`<h2>Add a count</h2><div class="seg" style="margin-top:14px"><button data-tab="cam" aria-pressed="true">Pictures or video</button><button data-tab="hand" aria-pressed="false">Hand count</button></div>
   <form id="cam"><label>Place<select name="place">${places}<option value="+">A new place</option></select></label>
     <div class="split" data-new hidden><label>Name<input name="name" maxlength="80"></label><label>Riders in an hour<input name="flow" type="number" min="1" placeholder="Your best guess"></label></div>
+    <label data-new hidden>Riders killed here in the last 3 years, if you know<input name="deaths" type="number" min="0" max="1000" data-free placeholder="From police records"></label>
     <p class="soft small" data-new hidden>A guess is fine. A video of 5 minutes or more, or a hand count, replaces it with a real number.</p>
     <label>Day of the pictures<input type="date" name="day" value="${S.today}" required></label>
     <label>Pictures or video<input type="file" name="files" accept="image/*,video/*" multiple required></label>
@@ -286,12 +290,13 @@ function addCount() {
   <form id="hand" hidden><p>Count at the roadside with the <a href="/tally.html" target="_blank">tally page</a>, then add its file here.</p>
     <label>Day of the count<input type="date" name="day" value="${S.today}" required></label><label>Tally file (CSV)<input type="file" name="file" accept=".csv,text/csv" required></label>
     <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Add hand count</button></div></form>`);
-  const sel = $("select[name=place]", box), flip = () => { const on = sel.value === "+"; $$("[data-new]", box).forEach(e => e.hidden = !on); $$("[data-new] input", box).forEach(e => e.required = on); }; sel.onchange = flip; flip();
+  const sel = $("select[name=place]", box), flip = () => { const on = sel.value === "+"; $$("[data-new]", box).forEach(e => e.hidden = !on); $$("[data-new] input", box).forEach(e => e.required = on && !("free" in e.dataset)); }; sel.onchange = flip; flip();
 }
 function editPlace(id) {
   const p = S.places.find(p => p.id === id);
   say(`<h2>Edit ${esc(p.name)}</h2><form id="edit" data-id="${esc(id)}"><label>Name<input name="name" maxlength="80" value="${esc(p.name)}" required></label>
   <label>Riders in an hour<input name="flow" type="number" min="1" value="${Math.round(p.flow)}" ${p.measured ? "readonly" : ""} required></label>${p.measured ? `<p class="soft small">Measured from your longest recent count, so it cannot be typed.</p>` : ""}
+  <label>Riders killed here in the last 3 years, if you know<input name="deaths" type="number" min="0" max="1000" value="${p.deaths ?? ""}" placeholder="From police records"></label><p class="soft small">Drivers and passengers of two-wheelers. Leave it empty if nobody has looked it up. 0 means none.</p>
   ${p.surveys.length ? `<fieldset class="counts"><legend>Counts</legend>${p.surveys.map(x => `<div><span>${day(x.date)}, ${num(x.vehicles)} two-wheelers${x.kind === "hand" ? ", by hand" : ""}</span><button type="button" class="link" data-gone="${esc(x.id)}" data-checked="${x.checked}">Remove</button></div>`).join("")}</fieldset>` : ""}
   <p class="error" hidden></p><div class="actions"><button type="button" class="link danger" data-goneplace="${esc(id)}">Remove place</button><button type="button" data-do="spots">Change map</button><button type="button" data-do="close">Cancel</button><button class="main">Save</button></div></form>`);
 }
@@ -323,11 +328,11 @@ box.addEventListener("submit", async e => {
       try { await api("map", { spots: Object.fromEntries(d) }); } finally { b.disabled = false; b.textContent = "Show the map"; }
       STREETS = null; await load(); close(); draw();
     }
-    if (f.id === "edit") { const p = S.places.find(p => p.id === f.dataset.id); await api("places/" + p.id, { name: d.get("name"), flow: +d.get("flow") }); await load(); close(); draw(); }
+    if (f.id === "edit") { const p = S.places.find(p => p.id === f.dataset.id); await api("places/" + p.id, { name: d.get("name"), flow: +d.get("flow"), deaths: killed(d) }); await load(); close(); draw(); }
     if (f.id === "drive") { await api("drives", { place: d.get("place"), date: d.get("date"), others: d.getAll("others") }); await load(); view.drive = S.drives.length - 1; close(); go("prove"); }
     if (f.id === "cam") {
-      if (d.get("place") === "+") d.set("place", (await api("places", { name: d.get("name"), flow: +d.get("flow") })).id);
-      d.delete("name"); d.delete("flow"); await api("count", d); watch();
+      if (d.get("place") === "+") d.set("place", (await api("places", { name: d.get("name"), flow: +d.get("flow"), deaths: killed(d) })).id);
+      d.delete("name"); d.delete("flow"); d.delete("deaths"); await api("count", d); watch();
     }
   } catch (x) { err.textContent = x.message; err.hidden = false; }
 });

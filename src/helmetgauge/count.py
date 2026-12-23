@@ -101,7 +101,7 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
     """Pictures: every two-wheeler in each one. Videos: every two-wheeler is followed and counted once."""
     from .vision import Analyser, ai_count, to_json
 
-    eye, out, n = eye or Analyser(), Counted(), 0
+    eye, out, n, broken = eye or Analyser(), Counted(), 0, 0
     pictures.mkdir(parents=True, exist_ok=True)
 
     def add(group, picture, ai, **more):
@@ -113,7 +113,12 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
     for f in files:
         if f.suffix.lower() not in PICTURES:
             continue
-        im = Image.open(f).convert("RGB")
+        try:
+            im = Image.open(f).convert("RGB")
+        except (OSError, Image.DecompressionBombError):  # one broken picture must not lose the rest of the count
+            broken += 1
+            say(f"{broken} {'picture' if broken == 1 else 'pictures'} could not be opened, left out")
+            continue
         n += 1
         vs = eye(im)
         for v in vs:

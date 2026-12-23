@@ -32,6 +32,19 @@ def project(tmp_path):
     return p
 
 
+def test_one_broken_picture_does_not_lose_the_count(tmp_path):
+    pytest.importorskip("ultralytics")
+    from PIL import Image
+
+    from helmetgauge.count import count
+
+    (tmp_path / "a.jpg").write_text("not a picture")
+    Image.new("RGB", (640, 360)).save(tmp_path / "b.jpg")
+    said, seen = [], []
+    c = count([tmp_path / "a.jpg", tmp_path / "b.jpg"], tmp_path / "out", "x", say=said.append, eye=lambda im: seen.append(im.size) or [])
+    assert c.units == [] and seen == [(640, 360)] and "could not be opened" in said[0]
+
+
 def test_labels_count_drivers_and_passengers():
     assert label_counts("HNU", "all") == (2, 1)
     assert label_counts("HNU", "driver") == (1, 0)

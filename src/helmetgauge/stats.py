@@ -11,6 +11,7 @@ This is a double-sampling regression estimator (also called prediction-powered i
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from math import lgamma, log
 from statistics import NormalDist
 
 import numpy as np
@@ -212,12 +213,33 @@ def riders_needed(rate: float, change: float, power: float = .8, level: float = 
 
 # ---------------------------------------------------------------- Act
 
+DEATH_YEARS = 3  # deaths are asked for the last three years, as India does for accident black spots
+
+
+def deaths_a_year(places: list[dict], share: np.ndarray, rng) -> np.ndarray:
+    """Likely rider deaths a year at each place (rows are draws), from its own record and its traffic.
+
+    A few deaths at one place are partly luck. So each record is pulled towards what its traffic would suggest: more traffic and
+    fewer helmets mean more deaths. How far depends on how much the places really differ (empirical Bayes, the usual way to rank
+    accident spots). A place with no record gets what its traffic suggests, with a wide range.
+    """
+    seen = np.array([p.get("deaths") is not None for p in places])
+    d = np.array([p.get("deaths") or 0 for p in places], float)
+    risk = np.array([p["flow"] for p in places]) * (1 - RISK_CUT * np.array([p["rate"].rate for p in places]))
+    usual = np.maximum(risk * (d.sum() + .5) / risk[seen].sum(), 1e-9)  # deaths in the whole period, if only traffic and helmets mattered
+    ks = np.array([.5, 1, 2, 4, 8])  # small: places differ a lot. large: hardly
+    fit = np.array([sum(lgamma(k + n) - lgamma(k) + k * log(k / (k + m)) + n * log(m / (k + m)) for n, m in zip(d[seen], usual[seen])) for k in ks])
+    k = rng.choice(ks, size=(len(share), 1), p=np.exp(fit - fit.max()) / np.exp(fit - fit.max()).sum())
+    return rng.gamma(k + d * seen) / (k / usual + seen) / DEATH_YEARS
+
+
 def plan(places: list[dict], drives: int = 2, draws: int = 4000, seed: int = 0) -> list[dict]:
     """Rank places for the next drive.
 
-    Each place: name, rate (Rate), flow (riders an hour), optional weight (e.g. crashes on record; 1 if unknown).
-    Need = riders without a helmet passing each hour x weight. The error range of every rate is carried through,
-    so each place gets the chance that it truly belongs in the top `drives`.
+    Each place: name, rate (Rate), flow (riders an hour), optional deaths (riders killed there in the last three years).
+    Need = riders without a helmet passing each hour. If deaths are known for any place, need = rider deaths in ten years
+    that would not happen if everyone there wore a helmet. The error range of every rate is carried through, so each place
+    gets the chance that it truly belongs in the top `drives`.
     """
     rng = np.random.default_rng(seed)
     n = len(places)
@@ -228,10 +250,15 @@ def plan(places: list[dict], drives: int = 2, draws: int = 4000, seed: int = 0) 
         q = min(max(r.rate, .005), .995)
         se = min(r.se, .5) / (q * (1 - q))
         x = np.log(q / (1 - q)) + se * rng.standard_normal(draws)
-        S[:, j] = (1 - 1 / (1 + np.exp(-x))) * p["flow"] * p.get("weight", 1)
+        S[:, j] = 1 - 1 / (1 + np.exp(-x))
+    if any(p.get("deaths") for p in places):
+        S = 10 * deaths_a_year(places, S, rng) * RISK_CUT * S / (1 - RISK_CUT * (1 - S))
+        need = S.mean(0)
+    else:
+        S = S * np.array([p["flow"] for p in places])
+        need = np.array([(1 - p["rate"].rate) * p["flow"] for p in places])
     top = np.argsort(-S, axis=1)[:, :drives]
     chance = np.array([(top == j).any(1).mean() for j in range(n)])
-    need = np.array([(1 - p["rate"].rate) * p["flow"] * p.get("weight", 1) for p in places])
     order = np.argsort(-need)
     out = []
     for rank, j in enumerate(order):

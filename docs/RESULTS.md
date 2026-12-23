@@ -89,6 +89,9 @@ The new way was tested on Myanmar clips (round 4, 4 of 5 marks met) and Indian p
 - **Computer alone in India: missed, 7.6 points too low, mark 5.** It got 91% of single riders right, so most of the gap is elsewhere: in
   one two-wheeler out of four or so the reader could not see the heads well, and there the computer guesses "57% wear one". Nobody knows the
   truth for those. After 100 checks the middle error was 2.2 points.
+- **Ranking places by deaths (a sum on made-up districts, not real ones).** 400 made-up districts of 20 places, where the truth is known. Picking
+  the best 3 places from the death record alone finds 73% to 86% of the lives that could be saved, from riders without helmets alone 66% to 94%,
+  and with the app's mix of both 90% to 94%, depending on how much places differ (`data/deaths_rule.json`).
 - **Why India reads low, found after the test (practice, not a new score).** Two causes. First, the model took cycles and walkers for riders:
   on 134 pictures it had never seen, of things that are not motorbike riders, it said "rider" for 43%, among them 43 of 92 cycles. They mostly
   count as "no helmet". After learning from pictures of cycles, walkers and carts checked by eye, a newer model said it for 4%. Second, the

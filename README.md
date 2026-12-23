@@ -18,7 +18,8 @@ people wear helmets at each place, so they cannot tell where a drive is needed o
 For a district road safety committee or traffic police, on one laptop:
 
 - **Find** the helmet-wearing rate at each place, for drivers and passengers, with an error range.
-- **Act:** see where the next drive should go, and which similar place to leave alone for comparison.
+- **Act:** see where the next drive should go, and which similar place to leave alone for comparison. Add how many riders
+  were killed at each place in three years, and it ranks by **the deaths that helmets could prevent**.
 - **Prove:** count again. The answer is *rose*, *fell* or *too small to tell*.
 
 It reads no number plates, names nobody and fines nobody. **It misses some riders without helmets, so never use it for
@@ -41,7 +42,8 @@ video or pictures -> two-wheelers, each followed and counted once -> driver and 
 3. A person labels a sample picked by chance, with riders and unsure cases picked more often. The sums allow for that. The tool
    finds the computer's average mistake there and takes it out of the full count. Statisticians call this double sampling, or prediction-powered inference.
 4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
-5. Places are ranked by riders without helmets per hour, with the doubt included. Before and after are compared with a
+5. Places are ranked by riders without helmets per hour, or by deaths helmets could prevent (riders killed there, traffic,
+   helmet rate, and the 42% lower risk of dying with a helmet). The doubt is included. Before and after are compared with a
    place that had no drive.
 
 The sums are in [`stats.py`](src/helmetgauge/stats.py), following in [`track.py`](src/helmetgauge/track.py), the rider
@@ -113,7 +115,7 @@ is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIR
 | Helmet labels in `data/`, made for this project | CC BY 4.0 |
 
 Details in [`docs/DATA.md`](docs/DATA.md). The code is AGPL-3.0-or-later. The example project uses real pictures, but its
-places, dates and traffic are made up.
+places, dates, traffic and deaths are made up.
 
 ## 6. Results
 

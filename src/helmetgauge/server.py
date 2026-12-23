@@ -22,12 +22,13 @@ CAN_SEE = all(importlib.util.find_spec(m) for m in ("torch", "ultralytics", "tra
 class Place(BaseModel):
     name: str
     flow: float
-    weight: float = 1.0
+    deaths: int | None = None
 
 
 class Change(BaseModel):
     name: str
     flow: float
+    deaths: int | None = None
 
 
 class Spots(BaseModel):
@@ -93,11 +94,11 @@ def make_app(project: Project) -> FastAPI:
     def add_place(p: Place):
         if not p.name.strip():
             raise ValueError("Give the place a name.")
-        return project.add_place(p.name, p.flow, p.weight)
+        return project.add_place(p.name, p.flow, p.deaths)
 
     @app.post("/api/places/{pid}")
     def change_place(pid: str, p: Change):
-        find(project.change_place, pid, p.name, p.flow)
+        find(project.change_place, pid, p.name, p.flow, p.deaths)
         return dict(ok=True)
 
     @app.delete("/api/places/{pid}")

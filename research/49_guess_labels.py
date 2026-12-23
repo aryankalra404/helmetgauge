@@ -10,7 +10,7 @@ def one(a):
     f, B = a; p = "local/img_more/" + f; out = []
     if not os.path.exists(p): return out
     im = Image.open(p).convert("RGB")
-    for n, b in enumerate(B): c, box = M26.cut(im, b); q = f"{f[:-4]}_{n}.jpg"; c.save("local/crops/more/" + q, quality=90); out.append(dict(file=q, src="more", group=f, who=f"more/{f}/{n}", box=box, h=round(b[3])))
+    for n, b in enumerate(B): c, box = M26.cut(im, b); q = f"{f[:-4]}_{n}.jpg"; os.path.exists("local/crops/more/" + q) or c.save("local/crops/more/" + q, quality=90); out.append(dict(file=q, src="more", group=f, who=f"more/{f}/{n}", box=box, h=round(b[3])))
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "cut":

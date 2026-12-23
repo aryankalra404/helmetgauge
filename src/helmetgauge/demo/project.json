@@ -1,66 +1,66 @@
 {
  "name": "Example city",
- "note": "Example data. The places, dates and traffic are made up. The pictures are real, but from elsewhere.",
+ "note": "Example data. The places, dates, traffic and deaths are made up. The pictures are real, but from elsewhere.",
  "places": [
   {
    "id": "market-circle",
    "name": "Market Circle",
    "flow": 1450,
-   "weight": 1.0,
    "spot": [
     12.94607,
     77.60256
-   ]
+   ],
+   "deaths": 4
   },
   {
    "id": "college-gate",
    "name": "College Gate",
    "flow": 760,
-   "weight": 1.0,
    "spot": [
     12.93612,
     77.5927
-   ]
+   ],
+   "deaths": 1
   },
   {
    "id": "station-road",
    "name": "Station Road",
    "flow": 1180,
-   "weight": 1.0,
    "spot": [
     12.92862,
     77.58599
-   ]
+   ],
+   "deaths": 5
   },
   {
    "id": "temple-street",
    "name": "Temple Street",
    "flow": 820,
-   "weight": 1.0,
    "spot": [
     12.94061,
     77.57532
-   ]
+   ],
+   "deaths": 2
   },
   {
    "id": "ring-road-junction",
    "name": "Ring Road Junction",
    "flow": 1900,
-   "weight": 1.0,
    "spot": [
     12.93106,
     77.6104
-   ]
+   ],
+   "deaths": 7
   },
   {
    "id": "hospital-cross",
    "name": "Hospital Cross",
    "flow": 540,
-   "weight": 1.0,
    "spot": [
     12.92158,
     77.59704
-   ]
+   ],
+   "deaths": 1
   }
  ],
  "surveys": [

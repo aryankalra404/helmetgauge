@@ -1,0 +1,19 @@
+{
+ "what": "share of the lives that the best 3 of 20 places could save, by how the 3 were picked; made-up districts",
+ "districts": 400,
+ "places are alike": {
+  "record": 73.3,
+  "traffic": 94.4,
+  "app": 93.9
+ },
+ "places differ": {
+  "record": 79.9,
+  "traffic": 81.4,
+  "app": 89.7
+ },
+ "places differ a lot": {
+  "record": 86.4,
+  "traffic": 66.1,
+  "app": 89.9
+ }
+}
