@@ -1,0 +1,200 @@
+"""The sums behind Find, Act and Prove. Plain NumPy, no models.
+
+A survey is a list of units (one unit = one two-wheeler). Each unit has:
+  frame   the picture it came from (riders in one picture are alike, so pictures are the independent pieces)
+  ai      (people counted, people without a helmet) from the computer
+  human   the same pair from a person, or None if nobody checked that unit
+
+The estimate uses every computer count, then shifts it by the average computer mistake seen in the checked units.
+This is a double-sampling regression estimator (also called prediction-powered inference).
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from statistics import NormalDist
+
+import numpy as np
+
+Z = NormalDist()
+RISK_CUT = 0.42  # a helmet lowers a rider's risk of dying in a crash by about 42% (Cochrane review, Liu 2008)
+
+
+@dataclass
+class Rate:
+    rate: float  # share wearing a helmet, 0 to 1
+    low: float
+    high: float
+    se: float
+    people: int  # people counted
+    vehicles: int
+    frames: int
+    checked: int  # vehicles a person checked
+    method: str  # "checked", "computer only" or "hand count"
+
+    def dict(self):
+        return asdict(self)
+
+
+def _t(df: float, level: float) -> float:
+    """Student t cut-off (Cornish-Fisher expansion; close enough for df >= 4)."""
+    z = Z.inv_cdf(.5 + level / 2)
+    if not np.isfinite(df) or df > 200:
+        return z
+    df = max(df, 4)
+    g = (z**3 + z) / 4, (5 * z**5 + 16 * z**3 + 3 * z) / 96, (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / 384
+    return z + g[0] / df + g[1] / df**2 + g[2] / df**3
+
+
+def _range(p: float, se: float, df: float, level: float) -> tuple[float, float]:
+    """Error range on the logit scale, so it never leaves 0 to 1."""
+    q = min(max(p, .005), .995)
+    h = _t(df, level) * se / (q * (1 - q))
+    a = np.log(q / (1 - q))
+    f = lambda v: float(1 / (1 + np.exp(-np.clip(v, -30, 30))))
+    return min(f(a - h), p), max(f(a + h), p)
+
+
+def _cluster_var(psi: np.ndarray, frame: np.ndarray) -> tuple[float, int]:
+    _, idx = np.unique(frame, return_inverse=True)
+    s = np.bincount(idx, weights=psi)
+    G = len(s)
+    return (float((s**2).sum() * G / (G - 1)) if G > 1 else float("inf")), G
+
+
+def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = .05) -> Rate:
+    """Helmet-wearing rate with an error range.
+
+    frame: one label per unit. ai: n x 2 array or None for a pure hand count. human: list of pairs or None.
+    computer_error: extra margin (one standard error) added when nobody has checked the computer.
+    """
+    frame = np.asarray(frame)
+    n = len(frame)
+    human = [None] * n if human is None else list(human)
+    seen = np.array([h is not None for h in human], bool)
+    H = np.array([h if h is not None else (0, 0) for h in human], float).reshape(n, 2)
+    f = np.zeros((n, 2)) if ai is None else np.asarray(ai, float).reshape(n, 2)
+    m = int(seen.sum())
+
+    def out(p_no, se, df, people, method):
+        p = float(np.clip(1 - p_no, 0, 1))
+        lo, hi = _range(p, se, df, level)
+        return Rate(p, lo, hi, float(se), int(round(people)), n, len(np.unique(frame)), m, method)
+
+    if ai is None:  # pure hand count: only units somebody counted
+        T = H[seen, 0].sum()
+        if T == 0:
+            return Rate(float("nan"), 0, 1, float("inf"), 0, n, len(np.unique(frame)), m, "hand count")
+        R = H[seen, 1].sum() / T
+        v, G = _cluster_var((H[seen, 1] - R * H[seen, 0]) / T, frame[seen])
+        se = max(v, .25 / (T + 4) / T) ** .5 if R in (0, 1) else v**.5
+        return out(R, se, G - 1, T, "hand count")
+
+    T = f[:, 0].sum()
+    if T == 0:
+        return Rate(float("nan"), 0, 1, float("inf"), 0, n, len(np.unique(frame)), m, "computer only")
+    if m < 10 or H[seen, 0].sum() == 0 or len(np.unique(frame[seen])) < 5:  # too few checks to correct anything
+        R = f[:, 1].sum() / T
+        v, G = _cluster_var((f[:, 1] - R * f[:, 0]) / T, frame)
+        return out(R, (v + computer_error**2) ** .5, G - 1, T, "computer only")
+
+    # start from the hand-checked part, then let the computer's counts sharpen it
+    R = H[seen, 1].sum() / H[seen, 0].sum()
+    for _ in range(3):
+        u = H[:, 1] - R * H[:, 0]
+        g = f[:, 1] - R * f[:, 0]
+        c = np.cov(u[seen], g[seen]) if m > 1 else np.zeros((2, 2))
+        lam = float(np.clip(c[0, 1] / c[1, 1], 0, 1)) if c[1, 1] > 1e-9 else 0.0
+        no = lam * f[:, 1].mean() + (H[seen, 1] - lam * f[seen, 1]).mean()
+        al = lam * f[:, 0].mean() + (H[seen, 0] - lam * f[seen, 0]).mean()
+        R = float(np.clip(no / max(al, 1e-9), 0, 1))
+    u, g = H[:, 1] - R * H[:, 0], f[:, 1] - R * f[:, 0]
+    psi = lam * (g - g.mean()) / n
+    e = u[seen] - lam * g[seen]
+    psi[seen] += (e - e.mean()) / m
+    v, _ = _cluster_var(psi / al, frame)
+    if R <= 0 or R >= 1 or v == 0:
+        v = max(v, .25 / (m + 4) / m)
+    return out(R, v**.5, len(np.unique(frame[seen])) - 1, T, "checked")
+
+
+# ---------------------------------------------------------------- Prove
+
+def compare(before: Rate, after: Rate, others: list[tuple[Rate, Rate]] = (), level: float = .95) -> dict:
+    """Did helmet use really change? `others` are places with no drive, counted at the same two times."""
+    d, v = after.rate - before.rate, before.se**2 + after.se**2
+    drift = drift_v = 0.0
+    if others:
+        ds = np.array([b.rate - a.rate for a, b in others])
+        drift = float(ds.mean())
+        drift_v = sum(a.se**2 + b.se**2 for a, b in others) / len(others) ** 2
+    net, se = d - drift, (v + drift_v) ** .5
+    z = Z.inv_cdf(.5 + level / 2)
+    lo, hi = net - z * se, net + z * se
+    word = "rose" if lo > 0 else "fell" if hi < 0 else "too small to tell"
+    unsure = before.method == "computer only" or after.method == "computer only"
+    risk = lambda p: 1 - RISK_CUT * p
+    lower = lambda c: 1 - risk(min(max(before.rate + c, 0), 1)) / risk(before.rate)
+    return dict(change=d, drift=drift, net=net, low=lo, high=hi, se=se, verdict=word, others=len(others),
+                needs_check=unsure, smallest_seen=(z + Z.inv_cdf(.8)) * se,
+                deaths_cut=lower(net), deaths_cut_low=lower(lo), deaths_cut_high=lower(hi))
+
+
+def riders_needed(rate: float, change: float, power: float = .8, level: float = .95, alike: float = 1.4,
+                  comparison: bool = False, skill: float = 0.0, counted: int = 0) -> dict:
+    """How many riders to check in each round (before, and again after) to notice a given change.
+
+    alike: how much riders in one picture resemble each other (1 = not at all).
+    skill: how closely the computer agrees with people, 0 to 1 (a correlation). counted: riders the computer counts.
+    """
+    p2 = min(max(rate + change, .01), .99)
+    v = (rate * (1 - rate) + p2 * (1 - p2)) * (2 if comparison else 1) * alike
+    want = (change / (Z.inv_cdf(.5 + level / 2) + Z.inv_cdf(power))) ** 2
+    alone = v / want
+    left = want - v * skill**2 / max(counted, 1) if counted else 0
+    helped = v * (1 - skill**2) / left if counted and left > 0 else alone
+    return dict(by_hand=int(np.ceil(alone)), with_computer=int(np.ceil(min(alone, helped))))
+
+
+# ---------------------------------------------------------------- Act
+
+def plan(places: list[dict], drives: int = 2, draws: int = 4000, seed: int = 0) -> list[dict]:
+    """Rank places for the next drive.
+
+    Each place: name, rate (Rate), flow (riders an hour), optional weight (e.g. crashes on record; 1 if unknown).
+    Need = riders without a helmet passing each hour x weight. The error range of every rate is carried through,
+    so each place gets the chance that it truly belongs in the top `drives`.
+    """
+    rng = np.random.default_rng(seed)
+    n = len(places)
+    drives = min(drives, n)
+    S = np.zeros((draws, n))
+    for j, p in enumerate(places):
+        r = p["rate"]
+        q = min(max(r.rate, .005), .995)
+        se = min(r.se, .5) / (q * (1 - q))
+        x = np.log(q / (1 - q)) + se * rng.standard_normal(draws)
+        S[:, j] = (1 - 1 / (1 + np.exp(-x))) * p["flow"] * p.get("weight", 1)
+    top = np.argsort(-S, axis=1)[:, :drives]
+    chance = np.array([(top == j).any(1).mean() for j in range(n)])
+    need = np.array([(1 - p["rate"].rate) * p["flow"] * p.get("weight", 1) for p in places])
+    order = np.argsort(-need)
+    out = []
+    for rank, j in enumerate(order):
+        p, c = places[j], float(chance[j])
+        if rank < drives:
+            advice = "drive here next" if c >= .6 else "count more first"
+        else:
+            advice = "count more first" if c >= .4 else "wait"
+        out.append(dict(name=p["name"], rank=rank + 1, no_helmet_per_hour=(1 - p["rate"].rate) * p["flow"],
+                        need=float(need[j]), low=float(np.percentile(S[:, j], 2.5)),
+                        high=float(np.percentile(S[:, j], 97.5)), chance=c, advice=advice, compare_with=None))
+    # a comparison place: no drive there, most similar wearing rate and traffic
+    by = {p["name"]: p for p in places}
+    free = [o for o in out if o["advice"] == "wait"]
+    for o in out:
+        if o["advice"] == "drive here next" and free:
+            a = by[o["name"]]
+            best = min(free, key=lambda q: abs(by[q["name"]]["rate"].rate - a["rate"].rate)
+                       + .2 * abs(np.log(by[q["name"]]["flow"] / a["flow"])))
+            o["compare_with"] = best["name"]
+    return out

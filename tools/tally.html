@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Helmet tally counter</title>
+<meta name="claude:search" content="A tap counter for a roadside helmet count. Tap one of four large buttons for each person on a two-wheeler: driver or passenger, helmet or no helmet. It has a 30 minute timer, undo, a live wearing rate and a copy button for the results.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191b);--ink:light-dark(#14181a,#f2f4f3);--soft:light-dark(#eef1f0,#22282b);--yes:#1f5fa8;--no:#c2410c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:12px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font-size:20px;margin:0}#clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid #8a9396;border-radius:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;touch-action:manipulation}
+.pad button{color:#fff;height:min(22vh,170px);display:grid;place-content:center;gap:2px;font-size:17px;font-weight:600}
+.pad b{font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.y{background:var(--yes)}.n{background:var(--no)}.pad button:active{filter:brightness(1.25)}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.row{display:flex;gap:10px;margin:12px 0}.row button{flex:1;background:var(--soft);color:var(--ink);font-weight:600}
+#rate{font-size:17px;margin:12px 0}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+textarea{width:100%;height:90px;font:14px/1.4 ui-monospace,monospace;background:var(--soft);color:var(--ink);border:0;border-radius:8px;padding:10px}
+h2{font-size:17px;margin:22px 0 4px}
+</style></head><body><main>
+<header><h1>Helmet tally</h1><span id="clock">30:00</span></header>
+<input id="place" placeholder="Place name, e.g. Gate 2 junction" aria-label="Place name">
+<div class="pad" id="pad"></div>
+<p id="rate">The timer starts with your first tap.</p>
+<div class="row"><button id="undo">Undo last tap</button><button id="copy">Copy results</button><button id="wipe">New count</button></div>
+<textarea id="out" readonly aria-label="Results"></textarea>
+<h2>Rules</h2>
+<ul>
+<li>Stand on a footpath or behind a railing, well away from traffic. Stop if it feels unsafe.</li>
+<li>Do not film or photograph anyone.</li>
+<li>Pick one direction. Count every two-wheeler that passes a fixed point, like a lamp post.</li>
+<li>If it gets too busy, count every second one. Do not pick the easy ones.</li>
+<li>One tap per person. Everyone behind the driver is a passenger, children too.</li>
+<li>Helmet on the arm, tank or seat means no helmet. A cap means no helmet.</li>
+<li>Skip people you cannot see clearly, and Sikh riders wearing turbans (the law exempts them).</li>
+<li>Go for 30 minutes. Then copy the results and send them to Claude.</li>
+</ul></main>
+<script>{
+const K='helmet-tally-v1',$=i=>document.getElementById(i),B=[['DH','Driver','helmet','y'],['DN','Driver','no helmet','n'],['PH','Passenger','helmet','y'],['PN','Passenger','no helmet','n']];
+let s={place:'',t:[]};try{s=JSON.parse(localStorage.getItem(K))||s}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+$('pad').innerHTML=B.map(b=>`<button class="${b[3]}" id="${b[0]}"><b>0</b>${b[1]}<br>${b[2]}</button>`).join('');
+const n=k=>s.t.filter(x=>x[0]===k).length;
+const two=v=>String(v).padStart(2,'0'),stamp=t=>{const d=new Date(t);return `${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`};
+function text(){const m={};for(const[k,t]of s.t){const a=stamp(t);(m[a]??={DH:0,DN:0,PH:0,PN:0})[k]++}
+return 'place,minute,driver_helmet,driver_none,passenger_helmet,passenger_none\n'+Object.entries(m).map(([a,c])=>[JSON.stringify(s.place||'unnamed'),a,c.DH,c.DN,c.PH,c.PN].join()).join('\n')}
+function tick(){let l=1800;if(s.t.length)l=Math.max(0,1800-Math.floor((Date.now()-s.t[0][1])/1000));$('clock').textContent=l?`${two(l/60|0)}:${two(l%60)}`:'Done'}
+function draw(){for(const b of B)$(b[0]).firstChild.textContent=n(b[0]);const h=n('DH')+n('PH'),a=s.t.length;
+$('rate').textContent=a?`${h} of ${a} people wore a helmet: ${Math.round(100*h/a)}%`:'The timer starts with your first tap.';$('out').value=text();tick()}
+for(const b of B)$(b[0]).onclick=()=>{s.t.push([b[0],Date.now()]);save();navigator.vibrate?.(15);draw()};
+$('place').value=s.place;$('place').oninput=e=>{s.place=e.target.value;save();draw()};
+$('undo').onclick=()=>{s.t.pop();save();draw()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('copy').textContent='Copied'}catch{$('out').select();$('copy').textContent='Select and copy below'}setTimeout(()=>$('copy').textContent='Copy results',2500)};
+let armed=0;$('wipe').onclick=()=>{if(Date.now()-armed<4000){s={place:'',t:[]};$('place').value='';save();draw();armed=0;$('wipe').textContent='New count'}else{armed=Date.now();$('wipe').textContent='Tap again to erase';setTimeout(()=>{$('wipe').textContent='New count'},4000)}};
+draw();setInterval(tick,1000)}
+</script></body></html>
