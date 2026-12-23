@@ -44,9 +44,13 @@ people. Two new small models judge "is it ridden" and "is there a second rider".
 round 1 labels added.
 
 **New test set.** 240 frames drawn at random (seed 20261224) from UVH-26-Val with the same rule, none used before. They hold
-1,084 two-wheelers, 749 of them ridden. Labels were read by eye by an AI assistant from enlarged crops, before any model
-ran, and locked in `data/test3_labels.json` (sha256 starts `f179fe63`). By eye, 68.1% of 645 readable people wore helmets:
-71.9% of 537 drivers, 49.1% of 108 passengers.
+1,084 two-wheelers, 753 of them ridden. Labels were read by eye by an AI assistant from enlarged crops, before any model
+ran, and locked in `data/test3_labels.json` (sha256 starts `88cced27`). By eye, 67.9% of 639 readable people wore helmets:
+72.1% of 530 drivers, 47.7% of 109 passengers.
+
+*Correction, 23 Dec, before any model ran on these frames:* the first locked file (sha256 `f179fe63`, still in the git
+history) had 22 vehicles between 700 and 909 typed in differently from the notes made while looking at the pictures. They
+were put back to the notes and the file was locked again. The rate by eye moved from 68.1% to 67.9%.
 
 **Marks.** T1 to T5 are the same tests with the same marks. One more, because passengers were the weak spot:
 
