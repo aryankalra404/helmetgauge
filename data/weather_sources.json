@@ -1,1171 +1,3440 @@
 [
-{
-"id": "pexels_26236991",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Ranjeet Chauhan",
-"page": "https://www.pexels.com/video/a-black-and-white-photo-of-people-riding-motorcycles-on-a-highway-26236991/"
-},
-{
-"id": "pexels_30213783",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "aksinfo7 universe",
-"page": "https://www.pexels.com/video/busy-night-traffic-in-urban-city-intersection-30213783/"
-},
-{
-"id": "pexels_34580723",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Hemant Singh Bisht",
-"page": "https://www.pexels.com/video/night-festival-street-scene-in-jaipur-34580723/"
-},
-{
-"id": "pexels_34759745",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Raaj Ugar",
-"page": "https://www.pexels.com/video/night-traffic-in-urban-indian-city-34759745/"
-},
-{
-"id": "pexels_34793479",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Raaj Ugar",
-"page": "https://www.pexels.com/video/vibrant-nightlife-on-bustling-urban-street-34793479/"
-},
-{
-"id": "pexels_34793522",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Raaj Ugar",
-"page": "https://www.pexels.com/video/vibrant-city-night-scene-with-traffic-34793522/"
-},
-{
-"id": "pexels_34779296",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Raaj Ugar",
-"page": "https://www.pexels.com/video/bustling-night-traffic-with-auto-rickshaws-34779296/"
-},
-{
-"id": "pexels_35577599",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Raaj Ugar",
-"page": "https://www.pexels.com/video/bustling-nightlife-on-indian-city-street-35577599/"
-},
-{
-"id": "pexels_34924175",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Natalie Birdy",
-"page": "https://www.pexels.com/video/dynamic-night-traffic-in-urban-vietnam-34924175/"
-},
-{
-"id": "pexels_34940618",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Umar Khan",
-"page": "https://www.pexels.com/video/nighttime-city-traffic-in-lahore-pakistan-34940618/"
-},
-{
-"id": "pexels_35019824",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Tanay kundu",
-"page": "https://www.pexels.com/video/vibrant-night-street-festival-with-crowd-35019824/"
-},
-{
-"id": "pexels_35315315",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "md Jahangir alam",
-"page": "https://www.pexels.com/video/nighttime-city-intersection-with-motorcyclists-35315315/"
-},
-{
-"id": "pexels_34766752",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Anshu Kumar",
-"page": "https://www.pexels.com/video/vibrant-night-market-street-scene-with-people-34766752/"
-},
-{
-"id": "pexels_34766756",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Anshu Kumar",
-"page": "https://www.pexels.com/video/bustling-night-street-in-urban-setting-34766756/"
-},
-{
-"id": "pexels_26424460",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Swapnil Shiwalay",
-"page": "https://www.pexels.com/video/kolkata-city-26424460/"
-},
-{
-"id": "pexels_10853328",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Prasanjeet Shyam",
-"page": "https://www.pexels.com/video/traffic-on-decorated-street-at-night-10853328/"
-},
-{
-"id": "pexels_39222078",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "The Capturist",
-"page": "https://www.pexels.com/video/twilight-street-scene-with-passing-vehicles-39222078/"
-},
-{
-"id": "pexels_6184258",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Pew Nguyen",
-"page": "https://www.pexels.com/video/cars-and-motorcycle-on-road-6184258/"
-},
-{
-"id": "pexels_10000203",
-"kind": [
-"night",
-"rain"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Pew Nguyen",
-"page": "https://www.pexels.com/video/busy-street-in-city-during-rain-10000203/"
-},
-{
-"id": "pexels_29185406",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Media Dung",
-"page": "https://www.pexels.com/video/vibrant-night-traffic-in-urban-cityscape-29185406/"
-},
-{
-"id": "pexels_29185480",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Media Dung",
-"page": "https://www.pexels.com/video/bustling-night-traffic-at-ben-thanh-market-29185480/"
-},
-{
-"id": "pexels_29185597",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Media Dung",
-"page": "https://www.pexels.com/video/bustling-night-traffic-in-modern-cityscape-29185597/"
-},
-{
-"id": "pexels_29185623",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Media Dung",
-"page": "https://www.pexels.com/video/bustling-night-in-urban-city-with-motorbikes-29185623/"
-},
-{
-"id": "pexels_33486917",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "R Georges",
-"page": "https://www.pexels.com/video/busy-night-intersection-in-ho-chi-minh-city-33486917/"
-},
-{
-"id": "pexels_36077819",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "J-Steve Pham",
-"page": "https://www.pexels.com/video/vibrant-nighttime-motorbike-ride-in-urban-asia-36077819/"
-},
-{
-"id": "pexels_36077831",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "J-Steve Pham",
-"page": "https://www.pexels.com/video/nighttime-motorcycle-ride-through-vibrant-city-streets-36077831/"
-},
-{
-"id": "pexels_36077849",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "J-Steve Pham",
-"page": "https://www.pexels.com/video/vibrant-night-scene-in-bustling-city-street-36077849/"
-},
-{
-"id": "pexels_36135625",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "J-Steve Pham",
-"page": "https://www.pexels.com/video/busy-city-intersection-with-motorbikes-at-night-36135625/"
-},
-{
-"id": "pexels_36135626",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "J-Steve Pham",
-"page": "https://www.pexels.com/video/bustling-night-traffic-in-busy-asian-city-36135626/"
-},
-{
-"id": "pexels_39593029",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Sergei Starostin",
-"page": "https://www.pexels.com/video/night-street-traffic-with-motorbikes-and-cars-39593029/"
-},
-{
-"id": "pexels_39613070",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Sergei Starostin",
-"page": "https://www.pexels.com/video/nighttime-city-street-with-motorbikes-and-cars-39613070/"
-},
-{
-"id": "pexels_41305501",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Tom Shutkin",
-"page": "https://www.pexels.com/video/vibrant-nightlife-on-busy-urban-street-41305501/"
-},
-{
-"id": "pexels_10597765",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "DUG DIH",
-"page": "https://www.pexels.com/video/a-person-riding-a-motorbike-in-a-city-at-night-10597765/"
-},
-{
-"id": "pexels_18837240",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "indra projects",
-"page": "https://www.pexels.com/video/a-group-of-people-riding-motorcycles-at-night-18837240/"
-},
-{
-"id": "pexels_19095336",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Fernando F. Rojero",
-"page": "https://www.pexels.com/video/a-busy-city-street-with-many-motorcyclists-on-the-road-19095336/"
-},
-{
-"id": "pexels_29522626",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Cambodia or Thailand",
-"licence": "Pexels License",
-"author": "LayG Traveller",
-"page": "https://www.pexels.com/video/vibrant-night-market-street-scene-in-asia-29522626/"
-},
-{
-"id": "pexels_36684877",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Tuyet Tran Thi",
-"page": "https://www.pexels.com/video/night-scooter-ride-through-bustling-city-streets-36684877/"
-},
-{
-"id": "pexels_35769540",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Muhammad Hidayah Akbar",
-"page": "https://www.pexels.com/video/nighttime-urban-street-view-with-motorbikes-35769540/"
-},
-{
-"id": "pexels_38984200",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Ph\u00e1t Tr\u01b0\u01a1ng",
-"page": "https://www.pexels.com/video/vibrant-night-traffic-at-busy-city-intersection-38984200/"
-},
-{
-"id": "pexels_13177124",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "B\u00f9i Ho\u00e0ng Long",
-"page": "https://www.pexels.com/video/motorcycles-and-scooters-on-street-13177124/"
-},
-{
-"id": "pexels_34619059",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Natalie Birdy",
-"page": "https://www.pexels.com/video/bustling-vietnamese-night-street-with-motorcycles-34619059/"
-},
-{
-"id": "pexels_34953106",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Thailand",
-"licence": "Pexels License",
-"author": "Peter Kiss",
-"page": "https://www.pexels.com/video/bustling-night-scene-at-city-intersection-34953106/"
-},
-{
-"id": "pexels_40318756",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Muhammad Khawar Nazir",
-"page": "https://www.pexels.com/video/nighttime-urban-traffic-scene-with-billboards-40318756/"
-},
-{
-"id": "pexels_30027327",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "Sri Lanka",
-"licence": "Pexels License",
-"author": "Kushan Shamika",
-"page": "https://www.pexels.com/video/vibrant-city-night-traffic-at-bustling-junction-30027327/"
-},
-{
-"id": "pexels_28299295",
-"kind": [
-"night"
-],
-"split": "train",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Mohsin Ali",
-"page": "https://www.pexels.com/video/highway-road-gt-road-rawalpindi-28299295/"
-},
-{
-"id": "pexels_29773426",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Shutter Break",
-"page": "https://www.pexels.com/video/urban-monsoon-traffic-in-city-streets-29773426/"
-},
-{
-"id": "pexels_33589540",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "aksinfo7 universe",
-"page": "https://www.pexels.com/video/rainy-urban-street-with-busy-traffic-in-city-33589540/"
-},
-{
-"id": "pexels_38871629",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "md Jahangir alam",
-"page": "https://www.pexels.com/video/rainy-urban-street-with-auto-rickshaws-and-motorcycles-38871629/"
-},
-{
-"id": "pexels_39347052",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Quang Anh Nguy\u1ec5n",
-"page": "https://www.pexels.com/video/traffic-on-a-rainy-day-in-urban-setting-39347052/"
-},
-{
-"id": "pexels_39347051",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Quang Anh Nguy\u1ec5n",
-"page": "https://www.pexels.com/video/rainy-day-traffic-in-hanoi-s-iconic-streets-39347051/"
-},
-{
-"id": "pexels_38260837",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Vikas Kukna",
-"page": "https://www.pexels.com/video/urban-roadway-with-flowered-median-and-traffic-38260837/"
-},
-{
-"id": "pexels_18733703",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/monsoon-view-of-city-roads-18733703/"
-},
-{
-"id": "pexels_18733705",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/city-street-in-rain-18733705/"
-},
-{
-"id": "pexels_18733707",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/wet-streets-in-city-18733707/"
-},
-{
-"id": "pexels_34430107",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/monsoon-traffic-in-indian-city-street-34430107/"
-},
-{
-"id": "pexels_34394424",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/busy-indian-street-with-traffic-and-motorbikes-34394424/"
-},
-{
-"id": "pexels_34394878",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/bustling-indian-street-with-auto-rickshaw-traffic-34394878/"
-},
-{
-"id": "pexels_34394881",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Aamir Somewhere",
-"page": "https://www.pexels.com/video/bustling-traffic-on-indian-city-street-34394881/"
-},
-{
-"id": "pexels_20635403",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Ruly Nurul Ihsan",
-"page": "https://www.pexels.com/video/a-group-of-people-riding-motorcycles-on-a-rainy-day-20635403/"
-},
-{
-"id": "pexels_37846707",
-"kind": [
-"rain",
-"rural"
-],
-"split": "test",
-"country": "Philippines",
-"licence": "Pexels License",
-"author": "MNRD JON",
-"page": "https://www.pexels.com/video/bustling-filipino-street-with-motorbike-traffic-37846707/"
-},
-{
-"id": "pexels_39811952",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Tuyet Tran Thi",
-"page": "https://www.pexels.com/video/bustling-street-scene-in-rainy-saigon-39811952/"
-},
-{
-"id": "pexels_27535160",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Thanh-Thang Phan",
-"page": "https://www.pexels.com/video/vending-carts-on-the-street-when-it-rains-27535160/"
-},
-{
-"id": "pexels_35058020",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Philippines",
-"licence": "Pexels License",
-"author": "Ronie Aristosa",
-"page": "https://www.pexels.com/video/rainy-urban-street-scene-with-motorbikes-35058020/"
-},
-{
-"id": "pexels_36771505",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Thailand",
-"licence": "Pexels License",
-"author": "kevser",
-"page": "https://www.pexels.com/video/traffic-scene-in-bangkok-with-motorbikes-and-cars-36771505/"
-},
-{
-"id": "pexels_17929884",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Shutterbug Aminul",
-"page": "https://www.pexels.com/video/flooding-dhaka-17929884/"
-},
-{
-"id": "pexels_13253320",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Arshan Ali",
-"page": "https://www.pexels.com/video/traffic-on-intersection-during-rain-13253320/"
-},
-{
-"id": "pexels_28116653",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Chris John",
-"page": "https://www.pexels.com/video/a-plant-with-green-leaves-and-green-leaves-28116653/"
-},
-{
-"id": "pexels_37556608",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Nepal",
-"licence": "Pexels License",
-"author": "Anil Prasad Shrestha",
-"page": "https://www.pexels.com/video/rainy-day-traffic-in-kathmandu-city-37556608/"
-},
-{
-"id": "pexels_32921695",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Nomad Rabbi",
-"page": "https://www.pexels.com/video/busy-street-scene-in-dhaka-s-urban-landscape-32921695/"
-},
-{
-"id": "pexels_34197448",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Akshat Srivastava",
-"page": "https://www.pexels.com/video/urban-street-scene-with-pink-tuk-tuk-in-india-34197448/"
-},
-{
-"id": "pexels_28479247",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Zanuar Didik Bintoro",
-"page": "https://www.pexels.com/video/a-rainy-day-in-india-28479247/"
-},
-{
-"id": "pexels_38481282",
-"kind": [
-"rain",
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Rahul Gupta",
-"page": "https://www.pexels.com/video/rainy-highway-with-thunderstorm-clouds-38481282/"
-},
-{
-"id": "pexels_12943719",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Zero51 \u2764 \ud83c\uddf5\ud83c\uddf0",
-"page": "https://www.pexels.com/video/heavy-traffic-on-a-rainy-day-in-islamabad-pakistan-12943719/"
-},
-{
-"id": "pexels_19901576",
-"kind": [
-"rain"
-],
-"split": "test",
-"country": "Philippines",
-"licence": "Pexels License",
-"author": "Cos Walks",
-"page": "https://www.pexels.com/video/riding-in-bislig-city-19901576/"
-},
-{
-"id": "pexels_36700079",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "Pakistan",
-"licence": "Pexels License",
-"author": "Muneeb Malhotra",
-"page": "https://www.pexels.com/video/rainy-day-traffic-on-a-lahore-road-36700079/"
-},
-{
-"id": "pexels_4440811",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "cottonbro studio",
-"page": "https://www.pexels.com/video/back-view-of-a-couple-riding-a-motorcycle-4440811/"
-},
-{
-"id": "pexels_4443699",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "cottonbro studio",
-"page": "https://www.pexels.com/video/a-woman-riding-a-motorcycle-down-a-dirt-road-4443699/"
-},
-{
-"id": "pexels_30850336",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "aksinfo7 universe",
-"page": "https://www.pexels.com/video/highway-motorbike-and-car-traffic-in-rural-setting-30850336/"
-},
-{
-"id": "pexels_40767606",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Somogro Bangladesh",
-"page": "https://www.pexels.com/video/rural-motorcycle-ride-in-countryside-setting-40767606/"
-},
-{
-"id": "pexels_17080949",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Manoo Media",
-"page": "https://www.pexels.com/video/a-street-with-motorcycles-and-people-walking-on-it-17080949/"
-},
-{
-"id": "pexels_17274752",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Manoo Media",
-"page": "https://www.pexels.com/video/a-person-riding-a-motorcycle-on-a-bridge-17274752/"
-},
-{
-"id": "pexels_4057854",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Mohamed Riyasudeen",
-"page": "https://www.pexels.com/video/bike-rider-riding-pulsar-4057854/"
-},
-{
-"id": "pexels_8720486",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "khanhhoangminh",
-"page": "https://www.pexels.com/video/man-transporting-plants-on-scooter-8720486/"
-},
-{
-"id": "pexels_16973206",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Greencycle Bangladesh",
-"page": "https://www.pexels.com/video/road-tea-garden-16973206/"
-},
-{
-"id": "pexels_17647200",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Manish Kr Sharma",
-"page": "https://www.pexels.com/video/road-for-silence-tension-17647200/"
-},
-{
-"id": "pexels_20665789",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Nepal",
-"licence": "Pexels License",
-"author": "Peter Smit",
-"page": "https://www.pexels.com/video/bikeb-20665789/"
-},
-{
-"id": "pexels_28684171",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Ano Ara",
-"page": "https://www.pexels.com/video/bustling-bali-roadside-with-fruit-stand-and-traffic-28684171/"
-},
-{
-"id": "pexels_34474440",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Samar Layek",
-"page": "https://www.pexels.com/video/motorcycle-and-car-journey-through-forest-road-34474440/"
-},
-{
-"id": "pexels_34987036",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Nepal",
-"licence": "Pexels License",
-"author": "Kishan Sharma",
-"page": "https://www.pexels.com/video/scenic-drive-on-a-nepal-highway-34987036/"
-},
-{
-"id": "pexels_35644820",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Subham Das",
-"page": "https://www.pexels.com/video/foggy-village-road-with-motorcyclist-in-india-35644820/"
-},
-{
-"id": "pexels_37463870",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Philippines",
-"licence": "Pexels License",
-"author": "MNRD JON",
-"page": "https://www.pexels.com/video/rural-street-with-tricycles-and-commuters-37463870/"
-},
-{
-"id": "pexels_17127395",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "shalender kumar",
-"page": "https://www.pexels.com/video/a-person-riding-a-motorcycle-down-a-dirt-road-17127395/"
-},
-{
-"id": "pexels_39840378",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "md Jahangir alam",
-"page": "https://www.pexels.com/video/busy-street-with-motorcyclists-and-vendors-39840378/"
-},
-{
-"id": "pexels_26812335",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Thangaraj Nagercoil Best Editor in The World",
-"page": "https://www.pexels.com/video/motorcycle-riders-on-the-road-in-india-26812335/"
-},
-{
-"id": "pexels_31174649",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "Suhas Hanjar",
-"page": "https://www.pexels.com/video/scenic-countryside-road-with-moving-vehicles-31174649/"
-},
-{
-"id": "pexels_11078212",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "India",
-"licence": "Pexels License",
-"author": "tejinder ladi photography",
-"page": "https://www.pexels.com/video/a-bearded-man-riding-a-scooter-on-a-dirt-road-11078212/"
-},
-{
-"id": "pexels_10859282",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "khanhhoangminh",
-"page": "https://www.pexels.com/video/people-driving-scooters-on-tiny-bridge-10859282/"
-},
-{
-"id": "pexels_15540582",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "khanhhoangminh",
-"page": "https://www.pexels.com/video/back-view-of-people-riding-motorbikes-and-walking-on-a-dirt-road-15540582/"
-},
-{
-"id": "pexels_37459936",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Patusi 19",
-"page": "https://www.pexels.com/video/tropical-pathway-with-travelers-and-motorbikes-37459936/"
-},
-{
-"id": "pexels_37814792",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Kowsar Ahmed",
-"page": "https://www.pexels.com/video/rural-road-journey-with-motorbike-and-cyclist-37814792/"
-},
-{
-"id": "pexels_39391169",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Bangladesh",
-"licence": "Pexels License",
-"author": "Kowsar Ahmed",
-"page": "https://www.pexels.com/video/cyclists-and-motorcyclist-on-rural-winding-road-39391169/"
-},
-{
-"id": "pexels_38617296",
-"kind": [
-"rural"
-],
-"split": "train",
-"country": "Vietnam",
-"licence": "Pexels License",
-"author": "Ch\u00f3 V\u00e0 M\u00e8o",
-"page": "https://www.pexels.com/video/rural-motorbike-ride-through-lush-fields-38617296/"
-},
-{
-"id": "pexels_39547686",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "Indonesia",
-"licence": "Pexels License",
-"author": "Sergei Starostin",
-"page": "https://www.pexels.com/video/motorbikes-riding-through-a-balinese-village-street-39547686/"
-},
-{
-"id": "pexels_19482957",
-"kind": [
-"rural"
-],
-"split": "test",
-"country": "India",
-"licence": "Pexels License",
-"author": "Richard T",
-"page": "https://www.pexels.com/video/middle-of-a-highway-in-kerala-19482957/"
-},
-{
-"id": "kozhikode_cameras",
-"kind": [
-"night"
-],
-"split": "test",
-"country": "India",
-"licence": "CC BY 4.0",
-"author": "Arun Natarajan and others, NIT Calicut",
-"page": "https://figshare.com/articles/dataset/Motorcycle_Safety_Violation_Dataset_in_Heterogeneous_Traffic/32310867"
-},
-{
-"id": "jodhpur_drive",
-"kind": [
-"rain"
-],
-"split": "train",
-"country": "India",
-"licence": "CC BY 4.0",
-"author": "Sreejib Pal, Shashvat Tripathi, Ranju Mohan",
-"page": "https://zenodo.org/records/17258045"
-}
+ {
+  "id": "pexels_26236991",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Ranjeet Chauhan",
+  "page": "https://www.pexels.com/video/a-black-and-white-photo-of-people-riding-motorcycles-on-a-highway-26236991/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_30213783",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "aksinfo7 universe",
+  "page": "https://www.pexels.com/video/busy-night-traffic-in-urban-city-intersection-30213783/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34580723",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Hemant Singh Bisht",
+  "page": "https://www.pexels.com/video/night-festival-street-scene-in-jaipur-34580723/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34759745",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/night-traffic-in-urban-indian-city-34759745/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34793479",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/vibrant-nightlife-on-bustling-urban-street-34793479/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34793522",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/vibrant-city-night-scene-with-traffic-34793522/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34779296",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/bustling-night-traffic-with-auto-rickshaws-34779296/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35577599",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/bustling-nightlife-on-indian-city-street-35577599/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34924175",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Natalie Birdy",
+  "page": "https://www.pexels.com/video/dynamic-night-traffic-in-urban-vietnam-34924175/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34940618",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Umar Khan",
+  "page": "https://www.pexels.com/video/nighttime-city-traffic-in-lahore-pakistan-34940618/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35019824",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Tanay kundu",
+  "page": "https://www.pexels.com/video/vibrant-night-street-festival-with-crowd-35019824/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35315315",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "md Jahangir alam",
+  "page": "https://www.pexels.com/video/nighttime-city-intersection-with-motorcyclists-35315315/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34766752",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Anshu Kumar",
+  "page": "https://www.pexels.com/video/vibrant-night-market-street-scene-with-people-34766752/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34766756",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Anshu Kumar",
+  "page": "https://www.pexels.com/video/bustling-night-street-in-urban-setting-34766756/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_26424460",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Swapnil Shiwalay",
+  "page": "https://www.pexels.com/video/kolkata-city-26424460/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_10853328",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Prasanjeet Shyam",
+  "page": "https://www.pexels.com/video/traffic-on-decorated-street-at-night-10853328/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39222078",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "The Capturist",
+  "page": "https://www.pexels.com/video/twilight-street-scene-with-passing-vehicles-39222078/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_6184258",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/video/cars-and-motorcycle-on-road-6184258/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_10000203",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/video/busy-street-in-city-during-rain-10000203/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185406",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/vibrant-night-traffic-in-urban-cityscape-29185406/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185480",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/bustling-night-traffic-at-ben-thanh-market-29185480/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185597",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/bustling-night-traffic-in-modern-cityscape-29185597/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185623",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/bustling-night-in-urban-city-with-motorbikes-29185623/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_33486917",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "R Georges",
+  "page": "https://www.pexels.com/video/busy-night-intersection-in-ho-chi-minh-city-33486917/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36077819",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/vibrant-nighttime-motorbike-ride-in-urban-asia-36077819/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36077831",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/nighttime-motorcycle-ride-through-vibrant-city-streets-36077831/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36077849",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/vibrant-night-scene-in-bustling-city-street-36077849/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36135625",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/busy-city-intersection-with-motorbikes-at-night-36135625/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36135626",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/bustling-night-traffic-in-busy-asian-city-36135626/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39593029",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sergei Starostin",
+  "page": "https://www.pexels.com/video/night-street-traffic-with-motorbikes-and-cars-39593029/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39613070",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sergei Starostin",
+  "page": "https://www.pexels.com/video/nighttime-city-street-with-motorbikes-and-cars-39613070/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_41305501",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Tom Shutkin",
+  "page": "https://www.pexels.com/video/vibrant-nightlife-on-busy-urban-street-41305501/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_10597765",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "DUG DIH",
+  "page": "https://www.pexels.com/video/a-person-riding-a-motorbike-in-a-city-at-night-10597765/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_18837240",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "indra projects",
+  "page": "https://www.pexels.com/video/a-group-of-people-riding-motorcycles-at-night-18837240/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_19095336",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Fernando F. Rojero",
+  "page": "https://www.pexels.com/video/a-busy-city-street-with-many-motorcyclists-on-the-road-19095336/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29522626",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Cambodia or Thailand",
+  "licence": "Pexels License",
+  "author": "LayG Traveller",
+  "page": "https://www.pexels.com/video/vibrant-night-market-street-scene-in-asia-29522626/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36684877",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Tuyet Tran Thi",
+  "page": "https://www.pexels.com/video/night-scooter-ride-through-bustling-city-streets-36684877/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35769540",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Muhammad Hidayah Akbar",
+  "page": "https://www.pexels.com/video/nighttime-urban-street-view-with-motorbikes-35769540/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_38984200",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Phát Trương",
+  "page": "https://www.pexels.com/video/vibrant-night-traffic-at-busy-city-intersection-38984200/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_13177124",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Bùi Hoàng Long",
+  "page": "https://www.pexels.com/video/motorcycles-and-scooters-on-street-13177124/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34619059",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Natalie Birdy",
+  "page": "https://www.pexels.com/video/bustling-vietnamese-night-street-with-motorcycles-34619059/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34953106",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Thailand",
+  "licence": "Pexels License",
+  "author": "Peter Kiss",
+  "page": "https://www.pexels.com/video/bustling-night-scene-at-city-intersection-34953106/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_40318756",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Muhammad Khawar Nazir",
+  "page": "https://www.pexels.com/video/nighttime-urban-traffic-scene-with-billboards-40318756/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_30027327",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Sri Lanka",
+  "licence": "Pexels License",
+  "author": "Kushan Shamika",
+  "page": "https://www.pexels.com/video/vibrant-city-night-traffic-at-bustling-junction-30027327/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_28299295",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Mohsin Ali",
+  "page": "https://www.pexels.com/video/highway-road-gt-road-rawalpindi-28299295/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_29773426",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shutter Break",
+  "page": "https://www.pexels.com/video/urban-monsoon-traffic-in-city-streets-29773426/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_33589540",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "aksinfo7 universe",
+  "page": "https://www.pexels.com/video/rainy-urban-street-with-busy-traffic-in-city-33589540/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_38871629",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "md Jahangir alam",
+  "page": "https://www.pexels.com/video/rainy-urban-street-with-auto-rickshaws-and-motorcycles-38871629/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39347052",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Quang Anh Nguyễn",
+  "page": "https://www.pexels.com/video/traffic-on-a-rainy-day-in-urban-setting-39347052/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39347051",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Quang Anh Nguyễn",
+  "page": "https://www.pexels.com/video/rainy-day-traffic-in-hanoi-s-iconic-streets-39347051/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_38260837",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Vikas Kukna",
+  "page": "https://www.pexels.com/video/urban-roadway-with-flowered-median-and-traffic-38260837/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_18733703",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/monsoon-view-of-city-roads-18733703/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_18733705",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/city-street-in-rain-18733705/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_18733707",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/wet-streets-in-city-18733707/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34430107",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/monsoon-traffic-in-indian-city-street-34430107/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34394424",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/busy-indian-street-with-traffic-and-motorbikes-34394424/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34394878",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/bustling-indian-street-with-auto-rickshaw-traffic-34394878/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34394881",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aamir Somewhere",
+  "page": "https://www.pexels.com/video/bustling-traffic-on-indian-city-street-34394881/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_20635403",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Ruly Nurul Ihsan",
+  "page": "https://www.pexels.com/video/a-group-of-people-riding-motorcycles-on-a-rainy-day-20635403/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_37846707",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "test",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "MNRD JON",
+  "page": "https://www.pexels.com/video/bustling-filipino-street-with-motorbike-traffic-37846707/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39811952",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Tuyet Tran Thi",
+  "page": "https://www.pexels.com/video/bustling-street-scene-in-rainy-saigon-39811952/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_27535160",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thanh-Thang Phan",
+  "page": "https://www.pexels.com/video/vending-carts-on-the-street-when-it-rains-27535160/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35058020",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Ronie Aristosa",
+  "page": "https://www.pexels.com/video/rainy-urban-street-scene-with-motorbikes-35058020/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36771505",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Thailand",
+  "licence": "Pexels License",
+  "author": "kevser",
+  "page": "https://www.pexels.com/video/traffic-scene-in-bangkok-with-motorbikes-and-cars-36771505/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_17929884",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Shutterbug Aminul",
+  "page": "https://www.pexels.com/video/flooding-dhaka-17929884/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_13253320",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Arshan Ali",
+  "page": "https://www.pexels.com/video/traffic-on-intersection-during-rain-13253320/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_28116653",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Chris John",
+  "page": "https://www.pexels.com/video/a-plant-with-green-leaves-and-green-leaves-28116653/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_37556608",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Nepal",
+  "licence": "Pexels License",
+  "author": "Anil Prasad Shrestha",
+  "page": "https://www.pexels.com/video/rainy-day-traffic-in-kathmandu-city-37556608/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_32921695",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Nomad Rabbi",
+  "page": "https://www.pexels.com/video/busy-street-scene-in-dhaka-s-urban-landscape-32921695/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34197448",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Akshat Srivastava",
+  "page": "https://www.pexels.com/video/urban-street-scene-with-pink-tuk-tuk-in-india-34197448/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_28479247",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Zanuar Didik Bintoro",
+  "page": "https://www.pexels.com/video/a-rainy-day-in-india-28479247/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_38481282",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Rahul Gupta",
+  "page": "https://www.pexels.com/video/rainy-highway-with-thunderstorm-clouds-38481282/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_12943719",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Zero51 ❤ 🇵🇰",
+  "page": "https://www.pexels.com/video/heavy-traffic-on-a-rainy-day-in-islamabad-pakistan-12943719/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_19901576",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Cos Walks",
+  "page": "https://www.pexels.com/video/riding-in-bislig-city-19901576/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_36700079",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Muneeb Malhotra",
+  "page": "https://www.pexels.com/video/rainy-day-traffic-on-a-lahore-road-36700079/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_4440811",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "cottonbro studio",
+  "page": "https://www.pexels.com/video/back-view-of-a-couple-riding-a-motorcycle-4440811/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_4443699",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "cottonbro studio",
+  "page": "https://www.pexels.com/video/a-woman-riding-a-motorcycle-down-a-dirt-road-4443699/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_30850336",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "aksinfo7 universe",
+  "page": "https://www.pexels.com/video/highway-motorbike-and-car-traffic-in-rural-setting-30850336/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_40767606",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Somogro Bangladesh",
+  "page": "https://www.pexels.com/video/rural-motorcycle-ride-in-countryside-setting-40767606/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_17080949",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Manoo Media",
+  "page": "https://www.pexels.com/video/a-street-with-motorcycles-and-people-walking-on-it-17080949/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_17274752",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Manoo Media",
+  "page": "https://www.pexels.com/video/a-person-riding-a-motorcycle-on-a-bridge-17274752/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_4057854",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Mohamed Riyasudeen",
+  "page": "https://www.pexels.com/video/bike-rider-riding-pulsar-4057854/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_8720486",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "khanhhoangminh",
+  "page": "https://www.pexels.com/video/man-transporting-plants-on-scooter-8720486/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_16973206",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Greencycle Bangladesh",
+  "page": "https://www.pexels.com/video/road-tea-garden-16973206/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_17647200",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Manish Kr Sharma",
+  "page": "https://www.pexels.com/video/road-for-silence-tension-17647200/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_20665789",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Nepal",
+  "licence": "Pexels License",
+  "author": "Peter Smit",
+  "page": "https://www.pexels.com/video/bikeb-20665789/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_28684171",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Ano Ara",
+  "page": "https://www.pexels.com/video/bustling-bali-roadside-with-fruit-stand-and-traffic-28684171/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34474440",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Samar Layek",
+  "page": "https://www.pexels.com/video/motorcycle-and-car-journey-through-forest-road-34474440/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_34987036",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Nepal",
+  "licence": "Pexels License",
+  "author": "Kishan Sharma",
+  "page": "https://www.pexels.com/video/scenic-drive-on-a-nepal-highway-34987036/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_35644820",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Subham Das",
+  "page": "https://www.pexels.com/video/foggy-village-road-with-motorcyclist-in-india-35644820/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_37463870",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "MNRD JON",
+  "page": "https://www.pexels.com/video/rural-street-with-tricycles-and-commuters-37463870/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_17127395",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "shalender kumar",
+  "page": "https://www.pexels.com/video/a-person-riding-a-motorcycle-down-a-dirt-road-17127395/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39840378",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "md Jahangir alam",
+  "page": "https://www.pexels.com/video/busy-street-with-motorcyclists-and-vendors-39840378/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_26812335",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Thangaraj Nagercoil Best Editor in The World",
+  "page": "https://www.pexels.com/video/motorcycle-riders-on-the-road-in-india-26812335/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_31174649",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Suhas Hanjar",
+  "page": "https://www.pexels.com/video/scenic-countryside-road-with-moving-vehicles-31174649/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_11078212",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "tejinder ladi photography",
+  "page": "https://www.pexels.com/video/a-bearded-man-riding-a-scooter-on-a-dirt-road-11078212/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_10859282",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "khanhhoangminh",
+  "page": "https://www.pexels.com/video/people-driving-scooters-on-tiny-bridge-10859282/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_15540582",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "khanhhoangminh",
+  "page": "https://www.pexels.com/video/back-view-of-people-riding-motorbikes-and-walking-on-a-dirt-road-15540582/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_37459936",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Patusi 19",
+  "page": "https://www.pexels.com/video/tropical-pathway-with-travelers-and-motorbikes-37459936/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_37814792",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Kowsar Ahmed",
+  "page": "https://www.pexels.com/video/rural-road-journey-with-motorbike-and-cyclist-37814792/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39391169",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Kowsar Ahmed",
+  "page": "https://www.pexels.com/video/cyclists-and-motorcyclist-on-rural-winding-road-39391169/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_38617296",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Chó Và Mèo",
+  "page": "https://www.pexels.com/video/rural-motorbike-ride-through-lush-fields-38617296/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_39547686",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sergei Starostin",
+  "page": "https://www.pexels.com/video/motorbikes-riding-through-a-balinese-village-street-39547686/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "pexels_19482957",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Richard T",
+  "page": "https://www.pexels.com/video/middle-of-a-highway-in-kerala-19482957/",
+  "round": 1,
+  "photos": null
+ },
+ {
+  "id": "kozhikode_cameras",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "CC BY 4.0",
+  "author": "Arun Natarajan and others, NIT Calicut",
+  "page": "https://figshare.com/articles/dataset/Motorcycle_Safety_Violation_Dataset_in_Heterogeneous_Traffic/32310867",
+  "round": 1,
+  "photos": 1105
+ },
+ {
+  "id": "jodhpur_drive",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "CC BY 4.0",
+  "author": "Sreejib Pal, Shashvat Tripathi, Ranju Mohan",
+  "page": "https://zenodo.org/records/17258045",
+  "round": 1,
+  "photos": 72
+ },
+ {
+  "id": "pexels_13177125",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Bùi Hoàng Long",
+  "page": "https://www.pexels.com/video/cars-scooters-and-motorcycles-on-street-13177125/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_20661942",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Serg Alesenko",
+  "page": "https://www.pexels.com/video/a-group-of-people-riding-motorcycles-at-night-20661942/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_27650563",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "HONG SON",
+  "page": "https://www.pexels.com/video/a-busy-street-with-many-people-and-motorcycles-27650563/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_27922175",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "tan hong thai 薪 鴻 泰",
+  "page": "https://www.pexels.com/video/a-street-at-night-with-motorcycles-and-cars-parked-on-the-side-27922175/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_28115367",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nam Phong Bùi",
+  "page": "https://www.pexels.com/video/bu-i-t-i-tren-giao-l-t-i-thanh-ph-h-chi-minh-28115367/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185449",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/bustling-night-traffic-at-busy-city-intersection-29185449/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_29185622",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/video/bustling-nightlife-on-city-street-with-motorbikes-29185622/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_29235950",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Ajmal Mohib",
+  "page": "https://www.pexels.com/video/bustling-nightlife-in-ho-chi-minh-city-29235950/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_34793515",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Raaj Ugar",
+  "page": "https://www.pexels.com/video/vibrant-nightlife-in-urban-market-street-34793515/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_34793603",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Anshu Kumar",
+  "page": "https://www.pexels.com/video/busy-urban-night-market-with-traffic-34793603/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_36077820",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/vibrant-nightlife-on-bustling-city-street-36077820/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_36077828",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "J-Steve Pham",
+  "page": "https://www.pexels.com/video/vibrant-nightlife-in-ho-chi-minh-city-36077828/",
+  "round": 2,
+  "photos": null
+ },
+ {
+  "id": "pexels_photo_826809",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Nur Andi Ravsanjani Gusma",
+  "page": "https://www.pexels.com/photo/people-riding-motorcycles-on-road-during-night-time-826809/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_5977571",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shivam ‎",
+  "page": "https://www.pexels.com/photo/person-riding-a-motorcycle-during-night-time-5977571/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_7436190",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Te Ta",
+  "page": "https://www.pexels.com/photo/people-riding-in-a-motor-scooter-7436190/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_9999917",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/a-person-riding-a-motorcycle-during-rainy-night-9999917/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_9999925",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/people-riding-motorcycles-on-road-during-night-time-9999925/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_10082660",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/person-riding-a-motorcycle-10082660/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_11010523",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "fajri nugroho",
+  "page": "https://www.pexels.com/photo/a-back-view-of-a-man-in-orange-jacket-riding-a-motorcycle-on-the-street-at-night-11010523/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_11010525",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "fajri nugroho",
+  "page": "https://www.pexels.com/photo/a-person-riding-a-motorcycle-at-night-11010525/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_11295500",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Peter Kambey",
+  "page": "https://www.pexels.com/photo/a-man-in-black-and-green-jacket-holding-a-smartphone-11295500/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_11488643",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Duc Nguyen",
+  "page": "https://www.pexels.com/photo/man-in-green-long-sleeve-shirt-sitting-on-black-motorcycle-11488643/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_12935948",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Duy Ngô",
+  "page": "https://www.pexels.com/photo/a-man-riding-a-motorcycle-at-night-12935948/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_13855127",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sahrul Ramdani",
+  "page": "https://www.pexels.com/photo/city-street-with-people-on-bikes-and-motorbikes-at-night-13855127/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_13855130",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sahrul Ramdani",
+  "page": "https://www.pexels.com/photo/traffic-in-the-city-street-at-night-13855130/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_15125018",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Taiwan",
+  "licence": "Pexels License",
+  "author": "Jimmy Liao",
+  "page": "https://www.pexels.com/photo/people-on-scooters-at-night-15125018/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_16775181",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Peter Kambey",
+  "page": "https://www.pexels.com/photo/traffic-in-a-city-16775181/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_17226330",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Trieu Kim Tran",
+  "page": "https://www.pexels.com/photo/people-riding-motor-scooters-in-front-of-a-seafood-restaurant-17226330/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_17450699",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Labskiii",
+  "page": "https://www.pexels.com/photo/person-on-motor-scooter-at-night-17450699/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_17689577",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "AEN Studio",
+  "page": "https://www.pexels.com/photo/traffic-on-a-city-street-at-dusk-17689577/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18259042",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "just a Saigonese ...",
+  "page": "https://www.pexels.com/photo/delivery-courier-on-scooter-18259042/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18541724",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Anil Donoji",
+  "page": "https://www.pexels.com/photo/man-on-a-motorcycle-in-city-at-night-18541724/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18660119",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/person-on-motorbike-driving-through-rainy-street-illuminated-18660119/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18660123",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/riding-motor-scooter-on-street-in-rain-at-night-18660123/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18660124",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/man-with-a-bike-in-rain-18660124/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_18660125",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/man-riding-motor-scooter-in-rain-18660125/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_19103175",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyen Khuong",
+  "page": "https://www.pexels.com/photo/couple-sitting-on-a-motor-scooter-at-night-19103175/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_19177360",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Alina Degli",
+  "page": "https://www.pexels.com/photo/motorcycle-traffic-jam-at-night-in-city-19177360/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_19488231",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/night-city-street-19488231/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_19488232",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/city-traffic-with-motorbikes-at-night-19488232/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_19663293",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/man-on-motorcycle-talking-to-pedestrians-under-street-lamp-at-night-19663293/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_20009110",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/man-on-motor-scooter-on-street-20009110/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_20608984",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thể Phạm",
+  "page": "https://www.pexels.com/photo/scooter-drivers-at-night-20608984/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_20813554",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thái Nguyễn",
+  "page": "https://www.pexels.com/photo/people-on-motor-scooters-on-street-20813554/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_24729155",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Hoài Vy",
+  "page": "https://www.pexels.com/photo/back-view-of-people-on-scooters-standing-in-front-of-lantern-24729155/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_25810543",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Akash samanta",
+  "page": "https://www.pexels.com/photo/delivery-courier-on-motorcycle-at-night-25810543/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_26725648",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Malaysia",
+  "licence": "Pexels License",
+  "author": "Theodore Nguyen",
+  "page": "https://www.pexels.com/photo/men-riding-on-motorbikes-at-night-26725648/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_26725653",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Malaysia",
+  "licence": "Pexels License",
+  "author": "Theodore Nguyen",
+  "page": "https://www.pexels.com/photo/man-sitting-on-motorbike-at-night-26725653/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_27088161",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Malaysia",
+  "licence": "Pexels License",
+  "author": "Theodore Nguyen",
+  "page": "https://www.pexels.com/photo/men-riding-motor-scooters-on-street-at-night-27088161/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_27207869",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "maxed. RAW",
+  "page": "https://www.pexels.com/photo/saigon-shoes-27207869/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_28211425",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Theodore Nguyen",
+  "page": "https://www.pexels.com/photo/a-man-in-a-red-jacket-riding-a-motorcycle-28211425/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_29057912",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Mehrajul Karim",
+  "page": "https://www.pexels.com/photo/night-scooter-ride-in-the-rain-with-red-tarp-cover-29057912/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_29130175",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Mehrajul Karim",
+  "page": "https://www.pexels.com/photo/motorcyclist-riding-through-rainy-night-city-streets-29130175/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_30012213",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Sonu Krishna",
+  "page": "https://www.pexels.com/photo/night-ride-on-a-motorcycle-under-city-lights-30012213/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_32331813",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyên Đoàn",
+  "page": "https://www.pexels.com/photo/vibrant-night-traffic-in-saigon-tunnel-32331813/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_32361057",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Sri Lanka",
+  "licence": "Pexels License",
+  "author": "Eslam Mohammed Abdelmaksoud",
+  "page": "https://www.pexels.com/photo/evening-fruit-market-in-sri-lanka-32361057/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_32361067",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Sri Lanka",
+  "licence": "Pexels License",
+  "author": "Eslam Mohammed Abdelmaksoud",
+  "page": "https://www.pexels.com/photo/nighttime-street-market-in-sri-lanka-32361067/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_32482938",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Sharon Manuel joy",
+  "page": "https://www.pexels.com/photo/motorcycle-delivery-driver-at-night-32482938/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33657737",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "el jusuf",
+  "page": "https://www.pexels.com/photo/night-traffic-in-jakarta-motorbikes-in-the-rain-33657737/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_34307038",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Muhammad Furqan",
+  "page": "https://www.pexels.com/photo/nighttime-motorcycle-ride-captured-in-motion-34307038/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_34469015",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thái Trường Giang",
+  "page": "https://www.pexels.com/photo/nighttime-street-scene-with-family-on-scooter-in-vietnam-34469015/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_34543116",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Pragyan Bezbaruah",
+  "page": "https://www.pexels.com/photo/nighttime-motorbike-ride-through-city-streets-34543116/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_34610675",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Denniz Futalan",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-on-city-street-at-night-34610675/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_35803222",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Thailand",
+  "licence": "Pexels License",
+  "author": "Optical Chemist",
+  "page": "https://www.pexels.com/photo/urban-night-delivery-service-on-motorbike-in-city-35803222/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36037379",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "NILU'Z FrameScape",
+  "page": "https://www.pexels.com/photo/motorcyclist-at-nighttime-gas-station-scene-36037379/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36072047",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Thailand",
+  "licence": "Pexels License",
+  "author": "Optical Chemist",
+  "page": "https://www.pexels.com/photo/evening-traffic-in-bangkok-featuring-motorcyclist-36072047/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36072048",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Thailand",
+  "licence": "Pexels License",
+  "author": "Optical Chemist",
+  "page": "https://www.pexels.com/photo/food-delivery-rider-at-night-in-bangkok-36072048/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36406388",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Tejash Mishra",
+  "page": "https://www.pexels.com/photo/dynamic-night-motorcycle-ride-in-dl-india-36406388/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660886",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/person-wearing-helmet-in-urban-traffic-scene-36660886/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660887",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/urban-traffic-scene-with-motorcyclists-at-red-light-36660887/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660888",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/city-commuters-on-motorbikes-with-helmets-36660888/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660890",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/evening-traffic-scene-in-hanoi-with-motorcyclists-36660890/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660892",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/urban-commuter-on-scooter-in-busy-city-36660892/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660893",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/night-traffic-jam-with-motorbikes-and-cars-36660893/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660896",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/busy-night-traffic-with-motorbikes-and-cars-36660896/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36660898",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/nighttime-scooter-traffic-in-urban-setting-36660898/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36824775",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Mayank",
+  "page": "https://www.pexels.com/photo/vietnamese-night-market-scene-with-vendor-on-motorbike-36824775/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36873817",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Flint Huynh",
+  "page": "https://www.pexels.com/photo/bustling-night-scene-in-ho-chi-minh-city-36873817/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36931044",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Thang Nguyen",
+  "page": "https://www.pexels.com/photo/nighttime-motorbike-traffic-on-a-city-street-36931044/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_37091422",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Hugo Guillemard",
+  "page": "https://www.pexels.com/photo/man-on-scooter-in-vibrant-ho-chi-minh-city-streets-37091422/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_37094673",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "zimochen",
+  "page": "https://www.pexels.com/photo/motorcyclist-in-vibrant-night-street-scene-37094673/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_37689169",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Mehedi Hasan",
+  "page": "https://www.pexels.com/photo/man-wearing-motorbike-helmet-at-night-in-dhaka-37689169/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_37689176",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Mehedi Hasan",
+  "page": "https://www.pexels.com/photo/motorcyclist-with-helmet-at-night-in-dhaka-37689176/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38951789",
+  "kind": [
+   "night",
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Khang Nguyễn Đặng Trí",
+  "page": "https://www.pexels.com/photo/moody-night-street-scene-with-motorcycle-and-rain-38951789/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39970580",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Soumalya Halder",
+  "page": "https://www.pexels.com/photo/man-with-helmet-under-night-street-lights-39970580/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_40068360",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Brijesh H",
+  "page": "https://www.pexels.com/photo/motorcyclist-profile-in-bengaluru-night-scene-40068360/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41267291",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Sandi Yudha",
+  "page": "https://www.pexels.com/photo/bustling-asian-street-market-with-scooter-rider-41267291/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41480421",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "ON ON",
+  "page": "https://www.pexels.com/photo/nighttime-delivery-rider-on-urban-street-41480421/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41610108",
+  "kind": [
+   "night"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Uday Veeru",
+  "page": "https://www.pexels.com/photo/nighttime-motorcycle-ride-in-urban-setting-41610108/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41705091",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/photo/urban-evening-traffic-jam-with-motorcycles-41705091/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41705093",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/photo/busy-urban-traffic-with-motorcyclists-at-dusk-41705093/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_41705094",
+  "kind": [
+   "night"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Media Dung",
+  "page": "https://www.pexels.com/photo/busy-urban-evening-with-motorbike-commuters-41705094/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_9999921",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/people-wearing-raincoats-riding-a-motorcycle-9999921/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_9999923",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/a-person-wearing-black-raincoat-driving-a-motorcycle-9999923/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_12851483",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/men-in-yellow-raincoat-riding-motorcycle-on-road-12851483/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_28899349",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/urban-commuters-riding-scooters-on-rainy-street-28899349/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_28899351",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Pew Nguyen",
+  "page": "https://www.pexels.com/photo/motorbikers-riding-on-rainy-city-street-28899351/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_10178869",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Ajin K S",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-in-city-10178869/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_12644127",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "David Photograpphhy",
+  "page": "https://www.pexels.com/photo/man-in-red-jacket-riding-a-scooter-on-a-street-under-rain-12644127/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_13328575",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Deepak Bhandari",
+  "page": "https://www.pexels.com/photo/people-on-scooters-on-street-in-rain-13328575/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_16171379",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Next image Capture",
+  "page": "https://www.pexels.com/photo/motor-scooters-in-street-in-rain-16171379/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_17260100",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Vung Nguyen",
+  "page": "https://www.pexels.com/photo/high-angle-view-of-a-person-riding-on-a-motor-scooter-in-heavy-rain-17260100/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21617975",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/men-riding-on-a-flooded-street-in-a-city-21617975/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21617980",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/men-riding-motorbike-and-rickshaw-on-street-during-downpour-21617980/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21617985",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/people-riding-motorbikes-and-rickshaws-on-street-during-flood-21617985/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21960690",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/man-driving-on-a-motorcycle-through-the-flooding-21960690/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_23939154",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/men-riding-motorcycles-on-a-flooded-street-23939154/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_25048304",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/man-on-a-scooter-driving-during-severe-rainfall-25048304/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_26146693",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/a-person-on-a-motorcycle-26146693/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_27567485",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/struggling-life-27567485/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_30309547",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Dibakar Roy",
+  "page": "https://www.pexels.com/photo/motorbike-rides-through-flooded-kolkata-street-30309547/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_27167637",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Vincent Nguyen",
+  "page": "https://www.pexels.com/photo/a-person-riding-a-motorcycle-down-a-wet-street-27167637/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_28994780",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Mehrajul Karim",
+  "page": "https://www.pexels.com/photo/person-riding-scooter-on-busy-urban-road-28994780/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_31088249",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Tiwi Riders",
+  "page": "https://www.pexels.com/photo/motorcyclist-in-rain-gear-riding-on-highway-31088249/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_31408908",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Tiwi Riders",
+  "page": "https://www.pexels.com/photo/rainy-day-ride-on-a-pink-scooter-31408908/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33059131",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shraddha Sarkar",
+  "page": "https://www.pexels.com/photo/motorcyclist-on-rainy-urban-road-at-dusk-33059131/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33136687",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shraddha Sarkar",
+  "page": "https://www.pexels.com/photo/man-riding-scooter-through-rainy-street-33136687/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33136699",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shraddha Sarkar",
+  "page": "https://www.pexels.com/photo/motorcyclist-in-rain-with-bright-helmet-33136699/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33136700",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Shraddha Sarkar",
+  "page": "https://www.pexels.com/photo/motorcyclist-in-rainy-urban-street-scene-33136700/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33169495",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Felix Schickel",
+  "page": "https://www.pexels.com/photo/vietnamese-motorbike-rider-in-rainy-saigon-33169495/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33359127",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Avisekh Samanta",
+  "page": "https://www.pexels.com/photo/delivery-person-on-motorbike-in-urban-setting-33359127/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_34297977",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Nguyễn Hoàng Văn",
+  "page": "https://www.pexels.com/photo/motorcyclists-riding-in-heavy-rain-on-city-street-34297977/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36547549",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Daniel Lee",
+  "page": "https://www.pexels.com/photo/motorcyclist-riding-through-rainy-street-36547549/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36547550",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Daniel Lee",
+  "page": "https://www.pexels.com/photo/man-riding-a-red-scooter-through-water-on-a-rainy-day-36547550/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36920053",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Philippines",
+  "licence": "Pexels License",
+  "author": "Wildfire 1775",
+  "page": "https://www.pexels.com/photo/motorcyclist-riding-in-rain-in-mandaluyong-city-36920053/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_37876897",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Elijah _photo",
+  "page": "https://www.pexels.com/photo/motorcyclists-braving-a-ho-chi-minh-city-downpour-37876897/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38488524",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Tuấn Vũ",
+  "page": "https://www.pexels.com/photo/motorbike-navigating-flooded-street-in-haiphong-38488524/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38557142",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Tanvirul Islam",
+  "page": "https://www.pexels.com/photo/urban-flooding-in-dhaka-with-rider-on-scooter-38557142/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38557872",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Uday Ahir",
+  "page": "https://www.pexels.com/photo/motorcyclists-riding-through-rainy-street-38557872/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38583137",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "ON ON",
+  "page": "https://www.pexels.com/photo/boys-riding-scooter-in-heavy-rain-splash-38583137/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39002156",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Sayeed Chowdhury",
+  "page": "https://www.pexels.com/photo/motorcyclists-riding-on-wet-urban-road-39002156/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39049219",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Not known",
+  "licence": "Pexels License",
+  "author": "Ehaan Dewa",
+  "page": "https://www.pexels.com/photo/urban-scooter-rider-on-rainy-day-street-39049219/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39064820",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Nepal",
+  "licence": "Pexels License",
+  "author": "Dinesh lens",
+  "page": "https://www.pexels.com/photo/bustling-kathmandu-street-during-monsoon-rain-39064820/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39332347",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Beyond India stories || ˢʰᵘᵇʰᵃᵐ ᵗʰᵃᵏᵘʳ",
+  "page": "https://www.pexels.com/photo/rainy-day-in-raipur-market-street-scene-39332347/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39385264",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Filmy Kashif",
+  "page": "https://www.pexels.com/photo/bustling-city-street-after-rain-in-south-asia-39385264/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_40551014",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "Indonesia",
+  "licence": "Pexels License",
+  "author": "Andreas Suwardy",
+  "page": "https://www.pexels.com/photo/riding-scooter-in-rainy-west-java-street-40551014/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_3716667",
+  "kind": [
+   "rain"
+  ],
+  "split": "train",
+  "country": "Vietnam",
+  "licence": "Pexels License",
+  "author": "Markus Winkler",
+  "page": "https://www.pexels.com/photo/people-riding-motorcycle-on-road-3716667/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_6570614",
+  "kind": [
+   "rain"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Sheikh Abrar Ul Haq",
+  "page": "https://www.pexels.com/photo/men-riding-a-motorcycle-6570614/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_31744159",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Nivin viji",
+  "page": "https://www.pexels.com/photo/motorcyclists-on-misty-highway-in-kerala-31744159/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38041491",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Sourav P V",
+  "page": "https://www.pexels.com/photo/motorcyclists-riding-in-foggy-mountain-road-38041491/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33526518",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "musafirdost08",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-on-scenic-rainy-road-33526518/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_33168001",
+  "kind": [
+   "rain",
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Beyond India stories || ˢʰᵘᵇʰᵃᵐ ᵗʰᵃᵏᵘʳ",
+  "page": "https://www.pexels.com/photo/monsoon-drive-through-verdant-jhiriya-kalan-forest-33168001/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_38540190",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Alan george",
+  "page": "https://www.pexels.com/photo/motorcyclist-navigating-foggy-kerala-road-38540190/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_10471816",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Tamhasip Khan",
+  "page": "https://www.pexels.com/photo/photograph-of-people-riding-motorcycles-10471816/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_5816670",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Bangladesh",
+  "licence": "Pexels License",
+  "author": "Sahadat Razib",
+  "page": "https://www.pexels.com/photo/a-man-in-white-traditional-clothes-riding-a-red-motorcycle-5816670/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36251685",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Dr Photographer",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-on-rural-dirt-road-36251685/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39956746",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Pakistan",
+  "licence": "Pexels License",
+  "author": "Dr Photographer",
+  "page": "https://www.pexels.com/photo/motorcyclist-on-rural-dirt-road-at-sunset-39956746/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_36021226",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Cambodia",
+  "licence": "Pexels License",
+  "author": "Pon Thhao",
+  "page": "https://www.pexels.com/photo/scooter-rider-on-cambodian-road-36021226/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_39015367",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "Cambodia",
+  "licence": "Pexels License",
+  "author": "Mahmut Yılmaz",
+  "page": "https://www.pexels.com/photo/teenagers-riding-scooters-in-siem-reap-39015367/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_1324504",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "Cambodia",
+  "licence": "Pexels License",
+  "author": "Humphrey Muleba",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-in-the-road-1324504/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_20553735",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Thangaraj Editor",
+  "page": "https://www.pexels.com/photo/elderly-man-on-a-motorbike-on-an-asphalt-street-20553735/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21923090",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "SRIPADA STUDIOS",
+  "page": "https://www.pexels.com/photo/man-riding-motorbike-with-buckets-on-dirt-road-in-countrysid-21923090/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_21923095",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "SRIPADA STUDIOS",
+  "page": "https://www.pexels.com/photo/man-riding-motorbike-with-bags-in-village-21923095/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_31467223",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Subhojit Paul",
+  "page": "https://www.pexels.com/photo/man-riding-motorcycle-on-rural-road-in-india-31467223/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_11583057",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Swastik Arora",
+  "page": "https://www.pexels.com/photo/a-man-in-a-thobe-riding-a-motorcycle-11583057/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_2174656",
+  "kind": [
+   "rural"
+  ],
+  "split": "train",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Ajay Donga",
+  "page": "https://www.pexels.com/photo/woman-and-man-riding-on-motorcycle-2174656/",
+  "round": 2,
+  "photos": 1
+ },
+ {
+  "id": "pexels_photo_26871422",
+  "kind": [
+   "rural"
+  ],
+  "split": "test",
+  "country": "India",
+  "licence": "Pexels License",
+  "author": "Aditya Jena",
+  "page": "https://www.pexels.com/photo/man-on-a-motorcycle-26871422/",
+  "round": 2,
+  "photos": 1
+ }
 ]
