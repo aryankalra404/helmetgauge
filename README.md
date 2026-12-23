@@ -77,6 +77,15 @@ The rider model (45 MB) is in this folder. The first count downloads the two-whe
 pictures inside the app. In a video from a fixed camera it follows each
 two-wheeler, counts it once, and measures the riders per hour itself.
 
+**Watch a road live:**
+
+```bash
+uv run helmetgauge live road.mp4       # or 0 for the built-in camera, or rtsp://... for a street camera
+```
+
+It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred and nothing is saved.
+On a laptop (Apple M4) it kept up with a busy street at normal speed. A street camera address has not been tried yet.
+
 **No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:
 
 ```bash

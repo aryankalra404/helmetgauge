@@ -15,6 +15,14 @@ Everything heavy goes to `local/`, which is not in the repo. Run from the repo f
 
 **To check round 5 without any models or pictures:** `PYTHONPATH=research uv run python research/42_score_india_rise.py`
 
+## After round 5: a better rider model
+
+| Step | Scripts |
+|---|---|
+| Cut training pictures from the used-up clips and photos | `45_more_training.py` |
+| Get unlabelled Bengaluru photos and let the model label them | `48_unlabelled_photos.py`, `49_guess_labels.py` |
+| Train further, with some towns kept out to compare | `46_train_further.py`, `47_compare_models.py` |
+
 ## Round 3: video, and the new rider model
 
 | Step | Scripts |
