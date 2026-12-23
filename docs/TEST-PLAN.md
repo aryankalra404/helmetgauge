@@ -219,3 +219,24 @@ is not a real before and after. Night, rain and villages are still not tested.
 **Limits known now:** few riders, so each number has a wide range and it will be shown. Some clips are dark or grainy. Clips of 2 seconds cannot test counting over a long video. No clip may be used for training or tuning before this test has run.
 
 **Labels locked 23 Dec** in `data/test6_labels.json` (sha256 starts `31c9d1b0`): 182 two-wheelers, 193 people who can be read, 57.5% with a helmet. 48 people cannot be read and are left out. Caps, turbans, scarves and a helmet on the arm count as no helmet. (Sikh riders who wear a turban are exempt by law; the count does not judge that.) C1 counts two-wheelers with at least one readable person. C2 and C3 use the readable people on the two-wheelers that were found. Scoring: `research/52_run_india_video.py final`, which refuses to run twice.
+
+---
+
+# Night, rain and village roads (round 7), locked 24 Dec before any helmet model saw these clips
+
+**What:** 51 short openly licensed street clips by many different people: 23 at night, 15 in rain, 14 on village and country roads (one is both), mostly India and Vietnam, also Indonesia, the Philippines, Thailand, Nepal, Bangladesh, Pakistan and Sri Lanka. Authors and licences: `data/weather_sources.json`. Clips by the same person or of the same place are all in the test or all in training, never both.
+
+**Who is in it:** at up to three moments of a clip, every two-wheeler that any of three finders proposed with a low bar (`research/65_weather_riders.py`), so that riders the app misses are in it too. A rider that all three miss is not in it, so finding is a little flattered. Helmets were read by eye by an AI assistant, unclear heads a second time enlarged, with no model answers in view. Parked bikes, bicycles, repeats and mistakes were taken out.
+
+**Labels:** `data/test7_labels.json` (sha256 starts `f464cb9f`). The marks count two-wheelers at least 140 pixels high with a head that can be read: 109 at night, 43 in rain, 22 on village roads. Smaller ones are shown next to them.
+
+**How:** the final model and finder run once on the 3 seconds around each moment, following riders as the app does.
+
+| | Pass mark |
+|---|---|
+| W1 Finding | At least 75 in 100 at night, 80 in rain, 85 on village roads |
+| W2 Single answers | All three together: average of "bare heads found" and "helmets right" at least 85% |
+| W3 Computer alone | All three together: wearing rate within 7 points of the rate by eye |
+
+**Limits known now:** only 15 readable bare heads at night, so that number alone will have a very wide range. These clips were made to look good and are sharper than many road cameras. They say nothing about the wearing rate of any place.
+Scoring: `research/66_run_weather.py final`, which refuses to run twice.
