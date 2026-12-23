@@ -240,3 +240,22 @@ is not a real before and after. Night, rain and villages are still not tested.
 
 **Limits known now:** only 15 readable bare heads at night, so that number alone will have a very wide range. These clips were made to look good and are sharper than many road cameras. They say nothing about the wearing rate of any place.
 Scoring: `research/66_run_weather.py final`, which refuses to run twice.
+
+---
+
+# Real police cameras at night (round 8), locked 24 Dec before any model saw these photos
+
+**What:** night photos from fixed police cameras at several junctions in Kozhikode district, Kerala, most of them in grey night mode. [Motorcycle Safety Violation Dataset](https://doi.org/10.6084/m9.figshare.32310867), Arun Natarajan and others, NIT Calicut, with permission of the Kozhikode District Police, CC BY 4.0. The helmet labels were made by its authors, not by us.
+
+**Split by camera** (`data/police_cameras.json`, sha256 starts `3a394867`, made by `research/69_police_cameras.py split` from the empty road in each photo): camera A and seven roads of cut-outs, 544 photos, may be used for practice and training. The test has every other camera and three roads of cut-outs: 341 photos, 369 heads with a helmet and 121 without. 220 cut-outs that could not be told apart are left out. Any other photo of a test road is kept out of training too.
+
+**How:** the final model and finder run once on each photo. A head counts as found if it sits on a two-wheeler that the app counts.
+
+| | Pass mark |
+|---|---|
+| P1 | At least 85 in 100 labelled heads are found |
+| P2 | Average of "bare heads found" and "helmets right" at least 85% |
+| P3 | Wearing rate from the computer alone within 7 points of the labels |
+
+**Limits known now:** the cut-outs are riders the police picked out for riding without a helmet, so the share of bare heads here says nothing about Kozhikode. A few training cut-outs may come from one test camera (D), with other riders. When one of two people on a two-wheeler is bare, the score does not check which one. The same rider can be in two photos.
+Scoring: `research/69_police_cameras.py final`, which refuses to run twice.
