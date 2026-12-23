@@ -1,0 +1,4 @@
+@font-face{font-family:Overpass;src:url(../../src/helmetgauge/web/overpass.woff2);font-weight:100 900}
+:root{--ink:#14202b;--soft:#52606d;--line:#dfe4e8;--sign:#f2b705;--yes:#1f5fa8;--no:#c2410c;--pale:#f3f5f7}
+*{box-sizing:border-box;margin:0}body{font:400 10.6pt/1.46 Overpass,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,strong{font-weight:700}a{color:inherit;text-decoration:underline;text-decoration-color:#9aa7b2;text-underline-offset:2px}
