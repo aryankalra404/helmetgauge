@@ -15,6 +15,7 @@ from .riders import RiderModel, count_of, together
 
 MIN_HEIGHT = 140  # two-wheelers smaller than this (pixels) are too far away to read
 TWO_WHEELER_URL = "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt"
+CLOSE = .25  # taller than this part of the picture = close to the camera, worth a second look
 MODEL_DIR = Path(os.environ.get("HELMETGAUGE_MODELS", Path.home() / ".cache" / "helmetgauge"))
 
 
@@ -66,14 +67,29 @@ class Finder:
         self.bikes = YOLO(_weights("UVH-26-MV-YOLOv11-S.pt", TWO_WHEELER_URL))
         self.bike_class = [k for k, v in self.bikes.names.items() if v == "Two-wheeler"]
 
+    def _boxes(self, im: Image.Image, size: int, conf: float) -> list[Vehicle]:
+        r = self.bikes.predict(im, imgsz=size, conf=conf, classes=self.bike_class, device=self.dev, verbose=False)[0]
+        return [Vehicle((float(x1), float(y1), float(x2 - x1), float(y2 - y1)), float(c))
+                for (x1, y1, x2, y2), c in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy())]
+
     def vehicles(self, im: Image.Image, conf=0.1, min_height=MIN_HEIGHT) -> list[Vehicle]:
-        r = self.bikes.predict(im, imgsz=640, conf=conf, classes=self.bike_class, device=self.dev, verbose=False)[0]
+        near = [v for v in self._boxes(im, 320, .35) if v.box[3] >= CLOSE * im.height]
         out: list[Vehicle] = []
-        for (x1, y1, x2, y2), c in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()):
-            b = (float(x1), float(y1), float(x2 - x1), float(y2 - y1))
-            if b[3] >= min_height and all(_iou(b, v.box) < 0.6 for v in out):
-                out.append(Vehicle(b, float(c)))
+        for v in with_close(self._boxes(im, 640, conf), near):
+            if v.box[3] >= min_height and all(_iou(v.box, o.box) < 0.6 for o in out):
+                out.append(v)
         return out
+
+
+def with_close(found: list[Vehicle], near: list[Vehicle]) -> list[Vehicle]:
+    """The usual look misses riders right in front of the camera, or boxes the bike without the head. A look at a smaller
+    picture sees them whole: add those it alone found, and take its box where that is clearly taller."""
+    out = list(found)
+    for v in near:
+        same = [o for o in out if _iou(o.box, v.box) > .4]
+        if not same or max(o.box[3] for o in same) * 1.12 < v.box[3]:
+            out = [o for o in out if all(o is not s for s in same)] + [v]
+    return sorted(out, key=lambda v: -v.conf)
 
 
 class Analyser:

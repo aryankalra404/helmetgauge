@@ -108,3 +108,13 @@ def test_one_leaves_and_another_comes_in_at_the_same_edge():
 def test_two_who_cross_keep_their_own_way():
     k = run([lambda t: (100 + 700 * t, 400, 120, 200), lambda t: (1700 - 700 * t, 410, 120, 200)], 2.2)
     assert len(k) == 2 and sorted(np.sign(q.boxes[-1][0] - q.boxes[0][0]) for q in k) == [-1, 1]
+
+
+def test_a_rider_close_to_the_camera_gets_the_whole_box():
+    from helmetgauge.vision import Vehicle, with_close
+
+    far, bike_only = Vehicle((50, 50, 40, 90), .8), Vehicle((400, 300, 200, 200), .9)
+    whole, alone = Vehicle((400, 200, 200, 300), .7), Vehicle((800, 100, 250, 400), .6)
+    got = with_close([bike_only, far], [whole, alone])
+    assert [v.box for v in got] == [far.box, whole.box, alone.box]
+    assert with_close([whole], [Vehicle((402, 205, 196, 290), .9)]) == [whole]  # as good as the same: keep the usual box
