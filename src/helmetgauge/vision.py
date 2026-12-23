@@ -251,15 +251,29 @@ class Analyser:
 
 
 def ai_count(v: Vehicle | dict, role: str | None = None) -> tuple[float, float]:
-    """(people, people without a helmet) on one vehicle. Heads count by how readable they are."""
-    people = v["people"] if isinstance(v, dict) else [p.__dict__ for p in v.people]
-    people = [p for p in people if role in (None, p["role"])]
-    return sum(p["p_read"] for p in people), sum(p["p_read"] * p["p_no"] for p in people)
+    """(people, people without a helmet) on one vehicle, as expected numbers.
+
+    With chance p_two there are two riders: driver and passenger as ordered. Otherwise the clearest person is
+    the driver, alone. Each head counts by how readable it is, and "nobody riding" removes the vehicle.
+    """
+    g = v.get if isinstance(v, dict) else lambda k, d=None: getattr(v, k, d)
+    people = [p if isinstance(p, dict) else p.__dict__ for p in g("people")]
+    if not people:
+        return 0.0, 0.0
+    ridden, two = g("p_ridden", 1.0), g("p_two", 1.0) if len(people) > 1 else 0.0
+    seen = lambda p: np.array([p["p_read"], p["p_read"] * p["p_no"]])
+    alone = next((p for p in people if p.get("main", True)), people[0])
+    out = np.zeros(2)
+    if role in (None, "driver"):
+        out += (1 - two) * seen(alone) + (two * seen(people[0]) if two else 0)
+    if role in (None, "passenger") and two:
+        out += two * seen(people[1])
+    return float(ridden * out[0]), float(ridden * out[1])
 
 
 def to_json(vs: list[Vehicle]) -> list[dict]:
     r = lambda t: [round(float(x), 1) for x in t]
-    return [dict(box=r(v.box), conf=round(v.conf, 3), people=[
-        dict(role=p.role, head=r(p.head), conf=round(p.conf, 3),
+    return [dict(box=r(v.box), conf=round(v.conf, 3), p_ridden=round(v.p_ridden, 4), p_two=round(v.p_two, 4), people=[
+        dict(role=p.role, main=p.main, head=r(p.head), conf=round(p.conf, 3),
              p_no=None if p.p_no is None else round(float(p.p_no), 4),
              p_read=None if p.p_read is None else round(float(p.p_read), 4)) for p in v.people]) for v in vs]

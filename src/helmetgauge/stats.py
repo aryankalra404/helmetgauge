@@ -31,8 +31,8 @@ class Rate:
     checked: int  # vehicles a person checked
     method: str  # "checked", "computer only" or "hand count"
 
-    def dict(self):
-        return asdict(self)
+    def dict(self):  # "nobody counted" gives no number, not a broken one
+        return {k: None if isinstance(v, float) and not np.isfinite(v) else v for k, v in asdict(self).items()}
 
 
 def _t(df: float, level: float) -> float:

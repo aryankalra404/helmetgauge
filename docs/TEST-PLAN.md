@@ -28,3 +28,30 @@ the tool and then quoted again. T1 failing means recommending the backup idea.
 
 **What T3 to T5 do not show.** The pretend surveys reuse real riders from real frames, but the change is made by us. They
 test the sums, not a real helmet drive.
+
+---
+
+# Round 2, also written before its run
+
+Written 23 Dec 2026, after round 1 and before any model saw the new frames.
+
+**What round 1 showed.** T1, T3 and T4 passed. T2 and T5 failed (`docs/RESULTS.md`). The tool missed 1 in 6 riders,
+missed about half of all passengers, and sometimes took a neighbour for a passenger. The round 1 frames are now used up:
+they were used to fix this, and no score on them will be quoted for the new version.
+
+**What was changed.** The two-wheeler finder now runs at the picture size it was trained at. A stronger pose model finds the
+people. Two new small models judge "is it ridden" and "is there a second rider". The helmet model was retrained with the
+round 1 labels added.
+
+**New test set.** 240 frames drawn at random (seed 20261224) from UVH-26-Val with the same rule, none used before. They hold
+1,084 two-wheelers, 749 of them ridden. Labels were read by eye by an AI assistant from enlarged crops, before any model
+ran, and locked in `data/test3_labels.json` (sha256 starts `f179fe63`). By eye, 68.1% of 645 readable people wore helmets:
+71.9% of 537 drivers, 49.1% of 108 passengers.
+
+**Marks.** T1 to T5 are the same tests with the same marks. One more, because passengers were the weak spot:
+
+| Test | What | Pass mark |
+|---|---|---|
+| **T6 Passengers** | Passenger wearing rate from the computer alone, against the eye labels | Within 10 points |
+
+The test runs once. Round 1 and round 2 are both reported.

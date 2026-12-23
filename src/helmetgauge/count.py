@@ -1,10 +1,9 @@
 """Turn pictures or a video into survey units (needs the "vision" extra)."""
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".m4v"}
@@ -36,10 +35,14 @@ def find_files(path: Path) -> list[Path]:
 
 
 def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
-    """The vehicle with its number plate area left as is but shrunk, for the human check."""
+    """The vehicle for the human check. The part below the riders is blurred so that number plates cannot be read."""
     x, y, w, h = v.box
     c = im.crop((int(max(0, x - .08 * w)), int(max(0, y - .12 * h)), int(min(im.width, x + 1.08 * w)), int(min(im.height, y + 1.04 * h))))
     c.thumbnail((size, size), Image.LANCZOS)
+    top = int(c.height * .56)
+    low = c.crop((0, top, c.width, c.height))
+    small = low.resize((max(1, low.width // 14), max(1, low.height // 14)), Image.BOX)
+    c.paste(small.resize(low.size, Image.BICUBIC), (0, top))
     return c
 
 
