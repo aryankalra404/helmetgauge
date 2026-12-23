@@ -17,6 +17,7 @@ RATE = 8.0  # looks for two-wheelers this many times a second
 LOOKS = 5  # judged looks for each two-wheeler
 LOST = 1.5  # seconds a two-wheeler may be hidden before its track ends
 BIN = .5  # at most one stored look for each half second
+SAME = .8  # how alike the colours must be to join two finds after a gap
 MIN_SEEN = 3  # found fewer times than this = a false find
 
 
@@ -36,8 +37,11 @@ class Track:
     confs: list[float] = field(default_factory=list)
     looks: dict[int, Look] = field(default_factory=dict)  # best look in each half second
     camera: list[tuple] = field(default_factory=list)  # how far the whole picture had shifted at that moment
+    colours: np.ndarray | None = None  # what it looks like, a slow average
 
-    def add(self, t, box, conf, camera=(0.0, 0.0)):
+    def add(self, t, box, conf, camera=(0.0, 0.0), colours=None):
+        if colours is not None:
+            self.colours = colours if self.colours is None else .8 * self.colours + .2 * colours
         self.camera.append(tuple(camera))
         self.times.append(t)
         self.boxes.append(tuple(float(x) for x in box))
@@ -60,16 +64,39 @@ class Track:
 
     @property
     def moved(self) -> float:
-        """How far it went along the road, in its own heights. A shaking or turning camera does not count."""
+        """How far it went along the road, in its own heights. 0 if the camera itself moved a lot: then we cannot tell."""
+        h = np.median([b[3] for b in self.boxes])
+        if np.ptp(np.array(self.camera), axis=0).max() > .5 * h:
+            return 0.0
         c = np.array([(x + w / 2, y + h / 2) for x, y, w, h in self.boxes]) - np.array(self.camera)
-        return float(np.linalg.norm(c - c[0], axis=1).max() / np.median([b[3] for b in self.boxes]))
+        return float(np.linalg.norm(c - c[0], axis=1).max() / h)
 
     @property
     def height(self) -> float:
         return float(max(b[3] for b in self.boxes))
 
 
-def _match(tracks, boxes, t, camera):
+def colours_of(im: np.ndarray, box) -> np.ndarray:
+    """How much of each colour is in the upper and in the lower half of the box, without its outer edges."""
+    import cv2
+
+    x, y, w, h = box
+    out = []
+    for a, b in ((0, .5), (.5, 1)):
+        c = im[int(max(0, y + a * h)):int(y + b * h) + 1, int(max(0, x + .15 * w)):int(x + .85 * w) + 1]
+        c = cv2.resize(c, (24, 24), interpolation=cv2.INTER_AREA) if c.size else np.zeros((24, 24, 3), np.uint8)
+        g = cv2.calcHist([cv2.cvtColor(c, cv2.COLOR_RGB2LAB)], [0, 1, 2], None, [6, 8, 8], [0, 256, 88, 168, 88, 168])
+        g = cv2.GaussianBlur(g.reshape(6, 64), (1, 3), 0).ravel()
+        out.append(g / max(g.sum(), 1e-6))
+    return np.concatenate(out) / 2
+
+
+def alike(a, b) -> float:
+    """1 = the same colours, 0 = nothing in common."""
+    return 1.0 if a is None or b is None else float(np.sqrt(a * b).sum())
+
+
+def _match(tracks, boxes, t, camera, colours=None):
     """Pair tracks with boxes, best overlap first. A near miss still counts if the size and place agree."""
     if not tracks or not boxes:
         return []
@@ -89,6 +116,12 @@ def _match(tracks, boxes, t, camera):
                 iou, ratio = _iou(e, b), min(e[3], b[3]) / size
                 if (iou > .15 or d < room) and ratio > .55:
                     cost[i, j] = min(cost[i, j], 1 - iou + .5 * d + .3 * (1 - ratio) + gap / 2)
+        for j in range(len(boxes)):
+            if colours and cost[i, j] < 5:
+                same = alike(k.colours, colours[j])
+                # after a gap, or with little overlap, it must also look the same
+                doubt = min(1.0, gap / .6 + (1 - _iou(k.boxes[-1], boxes[j])) * .5)
+                cost[i, j] = 10 if same < SAME * doubt else cost[i, j] + 1.5 * (1 - same)
     a, b = linear_sum_assignment(cost)
     return [(i, j) for i, j in zip(a, b) if cost[i, j] < 5]
 
@@ -97,24 +130,26 @@ class Tracker:
     def __init__(self, start: float = .35, keep: float = .1):
         self.start, self.keep, self.live, self.n = start, keep, [], 0
 
-    def step(self, t: float, found: list[tuple[tuple, float]], im: Image.Image | None = None, camera=(0.0, 0.0)) -> list[Track]:
-        """Take the boxes of one moment. Returns the tracks that ended."""
-        sure = [(b, c) for b, c in found if c >= self.start]
-        weak = [(b, c) for b, c in found if self.keep <= c < self.start]
+    def step(self, t: float, found: list[tuple], im: Image.Image | None = None, camera=(0.0, 0.0)) -> list[Track]:
+        """Take the finds of one moment: (box, how sure) or (box, how sure, colours). Returns the tracks that ended."""
+        a = np.asarray(im) if im is not None else None
+        found = [(f[0], f[1], f[2] if len(f) > 2 else colours_of(a, f[0]) if a is not None else None) for f in found if f[1] >= self.keep]
+        sure = [f for f in found if f[1] >= self.start]
+        weak = [f for f in found if f[1] < self.start]
         left = list(self.live)
         for part in (sure, weak):  # sure finds first; weak ones may only carry on a track, never start one
-            pairs = _match(left, [b for b, _ in part], t, camera)
+            pairs = _match(left, [f[0] for f in part], t, camera, [f[2] for f in part])
             for i, j in pairs:
-                left[i].add(t, *part[j], camera)
+                left[i].add(t, *part[j][:2], camera, part[j][2])
             got, used = {i for i, _ in pairs}, {j for _, j in pairs}
             left = [k for i, k in enumerate(left) if i not in got]
             if part is sure:
                 new = [p for j, p in enumerate(part) if j not in used]
-        for b, c in new:
+        for b, c, look in new:
             if all(_iou(b, k.boxes[-1]) < .6 for k in self.live if k.times[-1] == t):
                 self.n += 1
                 k = Track(self.n)
-                k.add(t, b, c, camera)
+                k.add(t, b, c, camera, look)
                 self.live.append(k)
         if im is not None:
             now = [k for k in self.live if k.times[-1] == t]
@@ -239,10 +274,10 @@ class Camera:
         return float(self.at[0]), float(self.at[1])
 
 
-def follow(path: Path, finder, rate: float = RATE, say=lambda m: None):
-    """Yield finished tracks one by one, so that long videos do not fill the memory."""
+def follow(path, finder, rate: float = RATE, say=lambda m: None):
+    """Yield finished tracks one by one, so that long videos do not fill the memory. Takes a video or (seconds, picture) pairs."""
     T, C = Tracker(), Camera()
-    for t, im in moments(path, rate):
+    for t, im in moments(path, rate) if isinstance(path, (str, Path)) else path:
         boxes = [(v.box, v.conf) for v in finder.vehicles(im, min_height=60)]
         yield from T.step(t, boxes, im, C(im))
         say(t)

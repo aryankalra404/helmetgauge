@@ -69,3 +69,25 @@ def test_driver_and_passenger_are_counted_apart():
 
 def test_nobody_found_gives_no_answer():
     assert together([Vehicle((0, 0, 9, 9), .5)]) is None
+
+
+def test_colours_tell_two_bikes_apart():
+    import numpy as np
+    from helmetgauge.track import alike, colours_of
+
+    im = np.zeros((200, 400, 3), np.uint8)
+    im[:, :200], im[:, 200:] = (200, 30, 30), (230, 230, 230)
+    red, white = colours_of(im, (20, 20, 100, 150)), colours_of(im, (240, 20, 100, 150))
+    assert alike(red, red) > .99 and alike(red, white) < .3
+
+
+def test_a_bike_that_looks_different_does_not_take_over_a_track():
+    from helmetgauge.track import Tracker
+
+    a, b = np.eye(4)[0], np.eye(4)[1]
+    T, done = Tracker(), []
+    for k in range(24):
+        t = k / 8
+        found = [((400, 300, 100, 200), .9, a)] if t < 1.2 else [((410, 300, 100, 200), .9, b)] if t > 1.8 else []
+        done += T.step(t, found)
+    assert len(done + T.end()) == 2
