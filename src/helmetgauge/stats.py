@@ -61,6 +61,12 @@ def _cluster_var(psi: np.ndarray, frame: np.ndarray) -> tuple[float, int]:
     return (float((s**2).sum() * G / (G - 1)) if G > 1 else float("inf")), G
 
 
+def _floor(R: float, people: float) -> float:
+    """Riders counted as if each were independent. No range may be tighter than this, however alike the pictures look."""
+    q = (R * people + 2) / (people + 4)
+    return q * (1 - q) / people
+
+
 def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = .05) -> Rate:
     """Helmet-wearing rate with an error range.
 
@@ -86,8 +92,7 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
             return Rate(float("nan"), 0, 1, float("inf"), 0, n, len(np.unique(frame)), m, "hand count")
         R = H[seen, 1].sum() / T
         v, G = _cluster_var((H[seen, 1] - R * H[seen, 0]) / T, frame[seen])
-        se = max(v, .25 / (T + 4) / T) ** .5 if R in (0, 1) else v**.5
-        return out(R, se, G - 1, T, "hand count")
+        return out(R, max(v, _floor(R, T)) ** .5, G - 1, T, "hand count")
 
     T = f[:, 0].sum()
     if T == 0:
@@ -95,7 +100,7 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
     if m < 10 or H[seen, 0].sum() == 0 or len(np.unique(frame[seen])) < 5:  # too few checks to correct anything
         R = f[:, 1].sum() / T
         v, G = _cluster_var((f[:, 1] - R * f[:, 0]) / T, frame)
-        return out(R, (v + computer_error**2) ** .5, G - 1, T, "computer only")
+        return out(R, (max(v, _floor(R, T)) + computer_error**2) ** .5, G - 1, T, "computer only")
 
     # start from the hand-checked part, then let the computer's counts sharpen it
     R = H[seen, 1].sum() / H[seen, 0].sum()

@@ -82,3 +82,8 @@ def test_plan_prefers_many_unhelmeted_riders_and_admits_doubt():
     assert o[0]["name"] == "A" and o[0]["advice"] == "drive here next"
     assert {x["advice"] for x in o if x["name"] in "CD"} == {"count more first"}
     assert o[0]["compare_with"] == "B"
+
+
+def test_a_short_hand_count_is_never_too_sure():
+    r = wearing_rate([1, 2], None, [(13, 4), (11, 4)])  # two minutes that happen to look alike
+    assert r.low < .5 and r.high > .8
