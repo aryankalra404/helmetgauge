@@ -1359,7 +1359,7 @@
   "kind": [
    "night"
   ],
-  "split": "test",
+  "split": "by camera, see police_cameras.json",
   "country": "India",
   "licence": "CC BY 4.0",
   "author": "Arun Natarajan and others, NIT Calicut",
@@ -1372,7 +1372,7 @@
   "kind": [
    "rain"
   ],
-  "split": "train",
+  "split": "not used: single photos from the same drive as rain_labels.json, minutes not checked",
   "country": "India",
   "licence": "CC BY 4.0",
   "author": "Sreejib Pal, Shashvat Tripathi, Ranju Mohan",
