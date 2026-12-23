@@ -4,6 +4,20 @@ All test rounds, with the marks that were missed. The marks were written first (
 round ran once on pictures or video the tool had never seen. Every number comes from the result files in [`data/`](../data).
 
 <!-- results -->
+**Seeing a rise, after changing which vehicles a person checks**
+
+| Test | Pass mark | Round 4, Myanmar, 238 new clips | Round 5, India, 240 new pictures |
+|---|---|---|---|
+| A 15-point rise is seen, 100 checks | 80% or more | 73.0%, **missed** | 90.3%, **met** |
+| The same, with as many checks and riders as the app advises | 80% or more | not tested | 89.7%, **met** |
+| Nothing changed: false alarms | 7.5% or less | 6.4%, **met** | 6.2%, **met** |
+| The range holds the truth | 92.5% or more | 94.8%, **met** | 94.7%, **met** |
+| Typical error, against the older way of picking | 5% smaller or better | 10% smaller, **met** | 9% smaller, **met** |
+| Earlier clips against later ones: the range holds the real change | 90% or more | 99.5% or more in each of 7 places, **met** | no times in this data |
+| Wearing rate, computer alone | within 5 points | +6.6 points (no mark set) | -7.6 points, **missed** |
+| Single riders judged right (balanced) | 85% or more | 79.4% (no mark set) | 91.3%, **met** |
+| 100 vehicles checked: middle error | 3 points or less | not tested | 2.2 points, **met** |
+
 **India, traffic pictures from Bengaluru**
 
 | | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |
@@ -25,6 +39,16 @@ round ran once on pictures or video the tool had never seen. Every number comes 
 | V4 | After up to 100 checks: middle error, and how often the range holds the truth | 4 points or less, 90% or more | 2.1 points, 98% or more, **met** |
 | V5 | Single riders judged right (balanced) | 85% or more | 82.2%, **missed** |
 | V6 | The two places with the lowest wearing are in the tool's lowest three | both | both, **met** |
+
+**Worked out after round 5, so not a test: a 15-point rise from different starting rates**
+
+| Wearing before the drive | Seen with 100 checks, 240 pictures | The app advises, per count | Seen when following that |
+|---|---|---|---|
+| 40% | 34% to 45% | 240 checks, 1160 riders | 69% to 79% |
+| 50% | 40% to 52% | 236 checks, 1136 riders | 76% to 90% |
+| 60% | 51% to 60% | 212 checks, 1016 riders | 81% to 88% |
+| 70% | 64% to 72% | 167 checks, 804 riders | 84% to 86% |
+| 80% | 86% to 90% | 104 checks, 496 riders | 86% to 90% |
 
 | Video, place | Motorbikes | Counted | Wearing, labelled | Computer alone | Middle error after up to 100 checks |
 |---|---|---|---|---|---|
@@ -49,6 +73,25 @@ round ran once on pictures or video the tool had never seen. Every number comes 
 | Drivers | 72.1% | 72.5% | +0.4 (-2.4 to +3.2) |
 | Passengers | 47.7% | 49.3% | +1.6 (-7.5 to +10.1) |
 <!-- /results -->
+
+## Rounds 4 and 5 in short: seeing a rise
+
+Round 3 saw a 15-point rise only 54% of the time. The cause we could fix was the way the app chose which vehicles a person checks.
+The new way was tested on Myanmar clips (round 4, 4 of 5 marks met) and Indian pictures (round 5, 7 of 8 met), all new to the tool.
+
+- **India: seen 90% of the time with 100 checks, mark 80%.** On the same pictures the older way of picking gets 84%.
+- **Do not read that 90% as "always 90%".** In these pictures 80% of riders already wore a helmet, and a rise is easier to see near the
+  top. Worked out after the test: thin the same pictures until 68% wear one, and it falls to 61% (`data/why_india.json`).
+  Where fewer people wear helmets, 100 checks are not enough. The planner in the app asks for more there (see the table of starting rates above).
+  At 40% to 50% even that is sometimes too few: 69% in the weakest case.
+- **Myanmar: missed, 73%, mark 80%.** That test mixes seven places. Taken one place at a time, as in real use, it was 79% to 99%
+  (no mark set).
+- **Computer alone in India: missed, 7.6 points too low, mark 5.** It got 91% of single riders right, so most of the gap is elsewhere: in
+  one two-wheeler out of four or so the reader could not see the heads well, and there the computer guesses "57% wear one". Nobody knows the
+  truth for those. After 100 checks the middle error was 2.2 points.
+- **Real time passing.** Earlier clips of each Myanmar place against later ones: the range held the real change 99.5% of the time or more.
+- **The rises are made on the computer** from real pictures and clips. No real drive has been measured yet.
+- **Labels.** The Indian labels were read twice by the same AI assistant, with no second person for this round.
 
 ## Round 3 in short
 
@@ -103,7 +146,7 @@ helmets was in the tool's top two 72% of the time. By luck alone it would be 25%
 
 ## How good are the labels?
 
-The Indian labels for all three rounds were read by eye by an AI assistant before any model ran. The Myanmar labels come from the
+The Indian labels for all rounds were read by eye by an AI assistant before any model ran. The Myanmar labels come from the
 makers of that dataset. That is a weak spot, so the author
 labelled 50 vehicles of round 2 on a phone without seeing the first answers: 40 drawn at random from vehicles the first
 reader could judge and 10 from those it could not.

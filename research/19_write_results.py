@@ -28,7 +28,25 @@ def who(r, B): return f"| {r} | By eye | Computer alone | Difference (95% range)
     f'| {n} | {q["eye"]}% | {q["tool"]}% | {sg(q["error"])} ({sg(q["error_ci"][0])} to {sg(q["error_ci"][1])}) |' for n, q in (("Everyone", B["rate_all"]), ("Drivers", B["rate_driver"]), ("Passengers", B["rate_passenger"])))
 place = "| Video, place | Motorbikes | Counted | Wearing, labelled | Computer alone | Middle error after up to 100 checks |\n|---|---|---|---|---|---|\n" + "\n".join(
     f'| {n.replace("_", " ")} | {q["motorbikes"]} | {q["counted"]:.0f} | {q["labelled"]:.0f}% | {q["computer"]:.0f}% | {q["error_checked"]:.1f} points |' for n, q in sorted(P.items(), key=lambda t: t[1]["labelled"]))
-main += "\n\n" + video; full = main + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
+K, N, D5 = json.load(open("data/rise_test_results.json")), json.load(open("data/test5_results.json")), json.load(open("data/advice_by_start.json"))
+less = lambda r: 100 * (1 - r["new"]["error"] / r["older"]["error"]); n5, f5 = N["new"], N["following the advice"]; m5 = lambda v, b: f"{v}, {ok(b)}"
+vm = K["video marks again"]; held = min(q["holds"] for q in K["halves"].values()); vgap = vm["everyone"]["computer"] - vm["everyone"]["labelled"]
+rise = f"""**Seeing a rise, after changing which vehicles a person checks**
+
+| Test | Pass mark | Round 4, Myanmar, {K["clips"]} new clips | Round 5, India, 240 new pictures |
+|---|---|---|---|
+| A 15-point rise is seen, 100 checks | 80% or more | {m5(f'{K["new"]["rise_seen"]:.1f}%', K["new"]["rise_seen"] >= 80)} | {m5(f'{n5["rise_seen"]:.1f}%', n5["rise_seen"] >= 80)} |
+| The same, with as many checks and riders as the app advises | 80% or more | not tested | {m5(f'{f5["rise_seen"]:.1f}%', f5["rise_seen"] >= 80)} |
+| Nothing changed: false alarms | 7.5% or less | {m5(f'{K["new"]["false_alarms"]:.1f}%', K["new"]["false_alarms"] <= 7.5)} | {m5(f'{max(n5["false_alarms"], f5["false_alarms"]):.1f}%', max(n5["false_alarms"], f5["false_alarms"]) <= 7.5)} |
+| The range holds the truth | 92.5% or more | {m5(f'{K["new"]["range_holds"]:.1f}%', K["new"]["range_holds"] >= 92.5)} | {m5(f'{n5["range_holds"]:.1f}%', n5["range_holds"] >= 92.5)} |
+| Typical error, against the older way of picking | 5% smaller or better | {m5(f'{less(K):.0f}% smaller', less(K) >= 5)} | {m5(f'{less(N):.0f}% smaller', less(N) >= 5)} |
+| Earlier clips against later ones: the range holds the real change | 90% or more | {m5(f'{held:.1f}% or more in each of {len(K["halves"])} places', held >= 90)} | no times in this data |
+| Wearing rate, computer alone | within 5 points | {vgap:+.1f} points (no mark set) | {m5(f'{N["everyone"]["error"]:+.1f} points', abs(N["everyone"]["error"]) <= 5)} |
+| Single riders judged right (balanced) | 85% or more | {100 * vm["single"]["balanced"]:.1f}% (no mark set) | {m5(f'{N["single riders"]["balanced"]:.1f}%', N["single riders"]["balanced"] >= 85)} |
+| 100 vehicles checked: middle error | 3 points or less | not tested | {m5(f'{N["after 100 checks"]["middle_error"]:.1f} points', N["after 100 checks"]["middle_error"] <= 3)} |"""
+span = lambda a, k: (lambda q: f"{min(q):.0f}% to {max(q):.0f}%")([x[k] for x in D5 if x["start"] == a])
+start = "| Wearing before the drive | Seen with 100 checks, 240 pictures | The app advises, per count | Seen when following that |\n|---|---|---|---|\n" + "\n".join(f'| {a}% | {span(a, "seen_100_checks_240_pictures")} | {next(x["checks"] for x in D5 if x["start"] == a)} checks, {next(x["riders"] for x in D5 if x["start"] == a)} riders | {span(a, "seen")} |' for a in (40, 50, 60, 70, 80))
+main = rise + "\n\n" + main + "\n\n" + video; full = main + "\n\n**Worked out after round 5, so not a test: a 15-point rise from different starting rates**\n\n" + start + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
 for f in ("README.md", "docs/RESULTS.md"):
     s = open(f).read(); t = main if f == "README.md" else full
     n = re.sub(r"<!-- results -->.*?<!-- /results -->", lambda _: f"<!-- results -->\n{t}\n<!-- /results -->", s, flags=re.S); assert "<!-- /results -->" in s, f; open(f, "w").write(n)

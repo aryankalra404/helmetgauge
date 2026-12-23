@@ -3,6 +3,18 @@
 Everything heavy goes to `local/`, which is not in the repo. Run from the repo folder after
 `uv sync --extra vision --extra train`, with `PYTHONPATH=research uv run python research/NAME.py`.
 
+## Rounds 4 and 5: seeing a rise
+
+| Step | Scripts |
+|---|---|
+| Find a better way to choose who is checked | `36_picking_rule.py` |
+| Round 4, new Myanmar clips: watch, then score | `24_watch_clips.py`, `37_score_rise_test.py` |
+| Does the planner's advice hold? | `38_planner_promise.py` |
+| Round 5, new Indian pictures: draw, lock labels, run once, score | `39` to `42` |
+| Afterwards: why India came out as it did, and other starting rates | `43_why_india.py`, `44_advice_by_start.py` |
+
+**To check round 5 without any models or pictures:** `PYTHONPATH=research uv run python research/42_score_india_rise.py`
+
 ## Round 3: video, and the new rider model
 
 | Step | Scripts |

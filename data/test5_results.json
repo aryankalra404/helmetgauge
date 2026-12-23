@@ -1,0 +1,79 @@
+{
+ "everyone": {
+  "eye": 79.76878612716763,
+  "computer": 72.1658406278939,
+  "error": -7.60294549927373,
+  "range": [
+   -10.267387327813502,
+   -5.053826232597305
+  ],
+  "people": 692
+ },
+ "drivers": {
+  "eye": 82.40270727580372,
+  "computer": 74.3276939435965,
+  "error": -8.07501333220722,
+  "range": [
+   -10.555898804796874,
+   -5.628673771697245
+  ],
+  "people": 591
+ },
+ "passengers": {
+  "eye": 64.35643564356435,
+  "computer": 56.47900845747922,
+  "error": -7.877427186085136,
+  "range": [
+   -16.151977261339052,
+   1.0592355026782583
+  ],
+  "people": 101
+ },
+ "single riders": {
+  "riders": 484,
+  "bare": 82,
+  "finds_bare": 87.8048780487805,
+  "passes_helmet": 94.77611940298507,
+  "balanced": 91.29049872588277,
+  "missed": 11
+ },
+ "after 100 checks": {
+  "vehicles": 1137,
+  "middle_error": 2.227465716678634,
+  "worst_tenth": 5.334278864613936
+ },
+ "alike": {
+  "rise_seen": 82.35,
+  "false_alarms": 7.15,
+  "range_holds": 94.425,
+  "error": 4.369480936418222,
+  "runs": 2000
+ },
+ "older": {
+  "rise_seen": 84.4,
+  "false_alarms": 7.1,
+  "range_holds": 92.425,
+  "error": 4.248899261815335,
+  "runs": 2000
+ },
+ "new": {
+  "rise_seen": 90.35,
+  "false_alarms": 5.35,
+  "range_holds": 94.725,
+  "error": 3.8553589638916934,
+  "runs": 2000
+ },
+ "advice": {
+  "by_hand": 125,
+  "film": 500,
+  "checks": 105,
+  "photos": 176
+ },
+ "following the advice": {
+  "rise_seen": 89.65,
+  "false_alarms": 6.25,
+  "range_holds": 94.475,
+  "error": 3.992477132476715,
+  "runs": 2000
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "india2": {
+  "vehicles": 1026,
+  "eye": 68.26156299840511,
+  "computer_all": 64.7712017019313,
+  "computer_where_eye_can_tell": 66.5030783604563,
+  "computer_where_eye_cannot": 57.5336435433012,
+  "share_of_people_eye_cannot": 19.30864869225178
+ },
+ "india3": {
+  "vehicles": 557,
+  "eye": 72.6027397260274,
+  "computer_all": 69.3337367891218,
+  "computer_where_eye_can_tell": 72.37136498594876,
+  "computer_where_eye_cannot": 60.36176172077919,
+  "share_of_people_eye_cannot": 25.2933267632306
+ },
+ "india5": {
+  "vehicles": 1137,
+  "eye": 79.79502196193265,
+  "computer_all": 73.4642021244856,
+  "computer_where_eye_can_tell": 77.32471887753857,
+  "computer_where_eye_cannot": 57.23591254334497,
+  "share_of_people_eye_cannot": 19.217253075320343
+ },
+ "round 5 photos, 80% wearing": {
+  "rise_seen": 89.81854838709677,
+  "false_alarms": 5.241935483870968,
+  "range_holds": 95.11088709677419,
+  "error": 3.81695006454029,
+  "runs": 992,
+  "wearing": 79.79502196193265,
+  "vehicles": 1137
+ },
+ "round 5 photos thinned to 68%": {
+  "rise_seen": 61.391129032258064,
+  "false_alarms": 4.637096774193548,
+  "range_holds": 95.16129032258064,
+  "error": 4.945157091767493,
+  "runs": 992,
+  "wearing": 67.98143851508121,
+  "vehicles": 910
+ },
+ "round 5 photos, only 120 of them": {
+  "rise_seen": 84.87903225806451,
+  "false_alarms": 6.754032258064516,
+  "range_holds": 93.34677419354838,
+  "error": 4.444198823897982,
+  "runs": 992,
+  "wearing": 79.79502196193265,
+  "vehicles": 1137
+ },
+ "round 2 photos, 68% wearing": {
+  "rise_seen": 73.79032258064517,
+  "false_alarms": 5.342741935483871,
+  "range_holds": 94.95967741935483,
+  "error": 4.380536892397716,
+  "runs": 992,
+  "wearing": 68.26156299840511,
+  "vehicles": 1026
+ },
+ "round 2 photos thinned to 80%": {
+  "rise_seen": 88.91129032258064,
+  "false_alarms": 5.94758064516129,
+  "range_holds": 94.60685483870968,
+  "error": 4.089095338765846,
+  "runs": 992,
+  "wearing": 80.0,
+  "vehicles": 949
+ },
+ "round 3 photos, 240 drawn": {
+  "rise_seen": 66.22983870967742,
+  "false_alarms": 6.149193548387097,
+  "range_holds": 95.06048387096774,
+  "error": 4.8830229907381115,
+  "runs": 992,
+  "wearing": 72.6027397260274,
+  "vehicles": 557
+ }
+}

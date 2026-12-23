@@ -108,6 +108,20 @@ places, dates and traffic are made up.
 ## 6. Results
 
 <!-- results -->
+**Seeing a rise, after changing which vehicles a person checks**
+
+| Test | Pass mark | Round 4, Myanmar, 238 new clips | Round 5, India, 240 new pictures |
+|---|---|---|---|
+| A 15-point rise is seen, 100 checks | 80% or more | 73.0%, **missed** | 90.3%, **met** |
+| The same, with as many checks and riders as the app advises | 80% or more | not tested | 89.7%, **met** |
+| Nothing changed: false alarms | 7.5% or less | 6.4%, **met** | 6.2%, **met** |
+| The range holds the truth | 92.5% or more | 94.8%, **met** | 94.7%, **met** |
+| Typical error, against the older way of picking | 5% smaller or better | 10% smaller, **met** | 9% smaller, **met** |
+| Earlier clips against later ones: the range holds the real change | 90% or more | 99.5% or more in each of 7 places, **met** | no times in this data |
+| Wearing rate, computer alone | within 5 points | +6.6 points (no mark set) | -7.6 points, **missed** |
+| Single riders judged right (balanced) | 85% or more | 79.4% (no mark set) | 91.3%, **met** |
+| 100 vehicles checked: middle error | 3 points or less | not tested | 2.2 points, **met** |
+
 **India, traffic pictures from Bengaluru**
 
 | | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |
@@ -135,16 +149,18 @@ places, dates and traffic are made up.
 ([test plan](docs/TEST-PLAN.md)). The Indian labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the
 round 2 vehicles without seeing them, and agreed on 45 of the 46 heads both could judge. The Myanmar labels come with that dataset.
 
-**What this shows:** on single Indian riders the tool is 92.8% right (the average of bare heads found and helmets right). Its video
-count came out 3% under the true one. It put 8 new places in almost exactly the right order of helmet wearing.
+**What this shows:** on new Indian pictures the tool saw a 15-point rise 90% of the time with 100 human checks, and gave a false alarm 5% of
+the time. It judged 91% to 93% of single Indian riders right (the average of bare heads found and helmets right). It put 8 new places
+in almost exactly the right order of helmet wearing.
 
 **Where it fails:**
 
-- **Alone, it reads too high where few people wear helmets:** 8.2 points over all Myanmar places, 14 in the worst one. That is why the
-  human check is part of the tool: after up to 100 checks the middle error was 0.9 to 3.9 points in every place.
-- **Small rises are hard to see.** With 120 pictures and 100 checks, a 15-point rise was seen 54% of the time (mark 80%). Use more
-  pictures and at least 150 checks. When it cannot tell, it says so.
-- It misses about 11 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
+- **Alone, it can be 5 to 8 points off:** too low in India, too high in Myanmar (14 points in the worst place). That is why the human
+  check is part of the tool. After 100 checks the middle error in India was 2.2 points.
+- **Where few people wear helmets, a rise is harder to see.** The 90% above is from pictures where 80% already wore one. Thinned to 68%,
+  it was 61%. The mixed Myanmar test gave 73% and missed its mark. The app says how many checks and riders you need for your place. When it
+  cannot tell, it says so.
+- It misses about 12 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
   counting, never for fines.**
 - Night and rain are untested. The rises were made from real pictures, not from a real drive.
 
@@ -159,5 +175,5 @@ count came out 3% under the true one. It put 8 new places in almost exactly the 
 
 ## 8. Team
 
-**Aryan Kalra**, solo entry: idea, choices and direction. The code, the first reading of the labels and the drafts were
+**Aryan Kalra**: idea, choices and direction. The code, the first reading of the labels and the drafts were
 made with an AI assistant (Claude).

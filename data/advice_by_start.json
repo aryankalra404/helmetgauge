@@ -1,0 +1,122 @@
+[
+ {
+  "start": 40,
+  "photos": "round 2 photos",
+  "wearing": 39.879154078549846,
+  "checks": 240,
+  "riders": 1160,
+  "pictures": 824,
+  "seen": 79.25,
+  "false_alarms": 5.5,
+  "holds": 93.9375,
+  "seen_100_checks_240_pictures": 45.25
+ },
+ {
+  "start": 40,
+  "photos": "round 5 photos",
+  "wearing": 39.737991266375545,
+  "checks": 240,
+  "riders": 1160,
+  "pictures": 1110,
+  "seen": 69.25,
+  "false_alarms": 5.625,
+  "holds": 95.25,
+  "seen_100_checks_240_pictures": 33.75
+ },
+ {
+  "start": 50,
+  "photos": "round 2 photos",
+  "wearing": 49.87405541561713,
+  "checks": 236,
+  "riders": 1136,
+  "pictures": 684,
+  "seen": 90.5,
+  "false_alarms": 6.125,
+  "holds": 95.125,
+  "seen_100_checks_240_pictures": 52.375
+ },
+ {
+  "start": 50,
+  "photos": "round 5 photos",
+  "wearing": 49.63503649635037,
+  "checks": 236,
+  "riders": 1136,
+  "pictures": 946,
+  "seen": 75.75,
+  "false_alarms": 5.75,
+  "holds": 95.5625,
+  "seen_100_checks_240_pictures": 39.625
+ },
+ {
+  "start": 60,
+  "photos": "round 2 photos",
+  "wearing": 59.87903225806452,
+  "checks": 212,
+  "riders": 1016,
+  "pictures": 490,
+  "seen": 87.625,
+  "false_alarms": 5.0,
+  "holds": 95.375,
+  "seen_100_checks_240_pictures": 60.5
+ },
+ {
+  "start": 60,
+  "photos": "round 5 photos",
+  "wearing": 59.883720930232556,
+  "checks": 212,
+  "riders": 1016,
+  "pictures": 695,
+  "seen": 80.75,
+  "false_alarms": 5.5,
+  "holds": 95.4375,
+  "seen_100_checks_240_pictures": 50.875
+ },
+ {
+  "start": 70,
+  "photos": "round 2 photos",
+  "wearing": 70.11494252873564,
+  "checks": 167,
+  "riders": 804,
+  "pictures": 317,
+  "seen": 86.0,
+  "false_alarms": 4.875,
+  "holds": 95.875,
+  "seen_100_checks_240_pictures": 71.75
+ },
+ {
+  "start": 70,
+  "photos": "round 5 photos",
+  "wearing": 69.93464052287581,
+  "checks": 167,
+  "riders": 804,
+  "pictures": 421,
+  "seen": 83.625,
+  "false_alarms": 7.0,
+  "holds": 94.5625,
+  "seen_100_checks_240_pictures": 64.125
+ },
+ {
+  "start": 80,
+  "photos": "round 2 photos",
+  "wearing": 80.0,
+  "checks": 104,
+  "riders": 496,
+  "pictures": 225,
+  "seen": 85.625,
+  "false_alarms": 5.875,
+  "holds": 93.9375,
+  "seen_100_checks_240_pictures": 85.625
+ },
+ {
+  "start": 80,
+  "photos": "round 5 photos",
+  "wearing": 80.0,
+  "checks": 104,
+  "riders": 496,
+  "pictures": 176,
+  "seen": 89.75,
+  "false_alarms": 5.375,
+  "holds": 94.25,
+  "seen_100_checks_240_pictures": 89.75
+ }
+]

@@ -24,6 +24,7 @@ UVH-26 faces and number plates were already blurred by IISc.
 | Round 1 test | 160 | Tested once on 23 Dec 2026. After that, used for training |
 | Round 2 test | 240 | Tested once on 23 Dec 2026. The example project is made from these. After that, used for training |
 | Round 3 test | 120 | Tested once |
+| Round 5 test | 240 | Tested once on 23 Dec 2026 |
 
 All were drawn at random from the validation part of UVH-26, among pictures with three or more two-wheelers at least
 150 pixels high. No picture is in two sets. UVH-26 says nothing about which camera took a picture, so two pictures from
