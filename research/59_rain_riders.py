@@ -6,8 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 J = importlib.import_module("21_jodhpur_clips"); M26 = importlib.import_module("26_make_crops")
 if __name__ == "__main__":
-    from helmetgauge.vision import Analyser
-    I = json.load(open("local/jodhpur/rain_index.json")); a, b = int(sys.argv[1]), min(int(sys.argv[2]), len(I) // J.FPS); far = J.Far(J.BASE + J.FILE["rain"] + "/content"); os.makedirs("local/crops/rain", exist_ok=True); eye, out, t0 = Analyser().find, [], time.time()
+    from helmetgauge.vision import Finder
+    I = json.load(open("local/jodhpur/rain_index.json")); a, b = int(sys.argv[1]), min(int(sys.argv[2]), len(I) // J.FPS); far = J.Far(J.BASE + J.FILE["rain"] + "/content"); os.makedirs("local/crops/rain", exist_ok=True); eye, out, t0 = Finder(), [], time.time()
     def get(s):
         n, off, size, ct = I[s * J.FPS]; d = far.get(f"{off}-{off + size + 400}")[0]; h = 30 + int.from_bytes(d[26:28], "little") + int.from_bytes(d[28:30], "little"); d = d[h:h + size]
         return s, Image.open(io.BytesIO(zlib.decompressobj(-15).decompress(d) if ct == 8 else d)).convert("RGB")

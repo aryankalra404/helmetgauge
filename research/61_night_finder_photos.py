@@ -2,14 +2,15 @@
 Their boxes were made by a machine, so only photos where rider and bike boxes fit together are used, and only for learning. No drive that is in their benchmark is used.
 Reads single photos out of the big files on the web, so 210 GB need not be downloaded.
 usage: 61_night_finder_photos.py HOW_MANY   -> local/thirdeye/night/*.jpg, local/thirdeye/night.json"""
-import collections, json, os, random, re, sys, threading, time, urllib.request
+import collections, json, os, random, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import get_token
 URL = "https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset/resolve/main/data/train-{:05d}-of-00646.tar"; MB = 1 << 20
 SIZE = {int(re.search(r"train-(\d+)", p).group(1)): s for p, s in json.load(open("local/thirdeye/full/files.json")) if p.startswith("data/")} if os.path.exists("local/thirdeye/full/files.json") else {}
 FIRST = {int(k): v for k, v in json.load(open("local/pass/te_first.json")).items()} if os.path.exists("local/pass/te_first.json") else {}
 AT = json.load(open("local/thirdeye/full/at.json")) if os.path.exists("local/thirdeye/full/at.json") else {}  # how many photos come before each drive
-NAME = re.compile(rb"([0-9a-f-]{36})_(\d{4})\.jpg\0"); link, lock = {}, threading.Lock()
+NAME = re.compile(rb"([0-9a-f-]{36})_(\d{4})\.jpg\0"); link = {}
+if os.path.exists("local/finder/links.json"): link = {int(k): (v, time.time() + 1500) for k, v in json.load(open("local/finder/links.json")).items()}  # signed links made elsewhere, so this computer needs no login
 
 def together(r, m):
     """Height of rider and bike together, when they plainly belong together. By eye, boxes like these are right; a lone rider box is often on nothing."""
