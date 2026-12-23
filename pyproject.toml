@@ -8,7 +8,7 @@ license = "AGPL-3.0-or-later"
 dependencies = ["numpy>=2", "pillow>=11", "fastapi>=0.115", "uvicorn>=0.32", "python-multipart>=0.0.18"]
 
 [project.optional-dependencies]
-vision = ["torch>=2.6", "torchvision>=0.21", "ultralytics>=8.3", "transformers>=4.50", "opencv-python>=4.10", "huggingface-hub>=0.26"]
+vision = ["torch>=2.6", "torchvision>=0.21", "ultralytics>=8.3", "transformers>=4.50", "opencv-python>=4.10", "scipy>=1.14", "huggingface-hub>=0.26"]
 train = ["scikit-learn>=1.6"]
 
 [dependency-groups]

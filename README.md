@@ -47,7 +47,10 @@ The sums are in [`stats.py`](src/helmetgauge/stats.py), the camera part in [`vis
 
 ## 4. Setup and run
 
-You need [uv](https://docs.astral.sh/uv/) and Python 3.11 to 3.13 (uv can fetch it).
+**Easiest:** download this folder and double-click `start-mac.command` (Mac) or `start-windows.bat` (Windows, not tried
+on a real Windows computer yet). It asks before it installs anything, then opens the example in your browser.
+
+**By typing:** you need [uv](https://docs.astral.sh/uv/) and Python 3.11 to 3.13 (uv can fetch it).
 
 **Try the example (about a minute, no camera models needed):**
 
