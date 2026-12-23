@@ -83,7 +83,8 @@ two-wheeler, counts it once, and measures the riders per hour itself.
 uv run helmetgauge live road.mp4       # or 0 for the built-in camera, or rtsp://... for a street camera
 ```
 
-It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred and nothing is saved.
+Or press **Watch a road** inside the app. It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred.
+In the app you can save the count to a place, check some riders and put the place on the map. The command above saves nothing.
 On a laptop (Apple M4) it kept up with a busy street at normal speed. A street camera address has not been tried yet.
 
 **No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:

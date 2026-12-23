@@ -41,12 +41,18 @@ function drawStreets(m) {
     <div class="float zoom noprint"><button data-zoom="0.7" aria-label="Zoom in">+</button><button data-zoom="1.43" aria-label="Zoom out">−</button><button data-zoom="0" aria-label="Show all places" data-tip="Show all places"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" style="stroke:currentColor;stroke-width:1.7"/></svg></button></div>
     <span class="osm">© ${esc(m.credit.replace("Streets: ", ""))}</span>`;
   const g = $("svg", mapBox); let from = null;
+  g.addEventListener("click", async e => {
+    if (!view.placing || mapBox.dataset.dragged) return; e.stopPropagation();
+    const r = g.getBoundingClientRect(), id = view.placing, at = STREETS.back(cam.x + (e.clientX - r.left - r.width / 2) * cam.u, cam.y + (e.clientY - r.top - r.height / 2) * cam.u);
+    view.placing = null; mapBox.classList.remove("placing");
+    try { await api("map", { spots: { [id]: at.map(v => v.toFixed(5)).join(", ") } }); await load(); } catch (x) { alert(x.message); } draw();
+  });
   g.addEventListener("wheel", e => { e.preventDefault(); const r = g.getBoundingClientRect(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .006), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }, { passive: false });
   g.addEventListener("pointerdown", e => { from = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false }; });
   g.addEventListener("pointermove", e => { if (!from) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (!from.moved && Math.hypot(dx, dy) < 4) return; if (!from.moved) { from.moved = true; g.setPointerCapture(e.pointerId); g.classList.add("drag"); } cam.x = from.cx - dx * cam.u; cam.y = from.cy - dy * cam.u; look(); });
   for (const t of ["pointerup", "pointercancel"]) g.addEventListener(t, () => { if (from?.moved) { mapBox.dataset.dragged = 1; setTimeout(() => delete mapBox.dataset.dragged); } from = null; g.classList.remove("drag"); });
   new ResizeObserver(() => { if (mapBox?.isConnected && mapBox.clientWidth) look(); }).observe(mapBox);
-  return { h, at: ([a, b]) => [(b - w) * 1e5 * k, h - (a - s) * 1e5 * k * up] };
+  return { h, back: (x, y) => [s + (h - y) / (1e5 * k * up), w + x / (1e5 * k)], at: ([a, b]) => [(b - w) * 1e5 * k, h - (a - s) * 1e5 * k * up] };
 }
 function fit() {
   const P = S.places.filter(p => p.spot && latest(p)).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), W = mapBox.clientWidth, H = mapBox.clientHeight;
@@ -88,19 +94,19 @@ function find() {
   const k = view.role, P = S.places.filter(p => latest(p)).sort((a, b) => latest(a).rates[k].rate - latest(b).rates[k].rate);
   if (!P.length) return `<section class="stage"><div class="empty"><h2>Start with one count</h2><p class="soft">Add pictures or video from a street camera, or a count made by hand. You will see how many riders wear a helmet, and how sure that number is.</p><button class="main" data-do="add">Add a count</button></div></section><section class="panel"></section>`;
   const w = P[0], r = latest(w).rates[k], raw = latest(w).rates.all.method === "computer only", seen = S.places.flatMap(p => p.surveys);
-  return mapStage(false) + `<section class="panel"><div class="sec"><p class="say">${esc(w.name)} has the lowest helmet use${k === "all" ? "" : " among " + ROLE[k]}: ${pc(r.rate)}</p>
+  return mapStage(false) + `<section class="panel"><div class="sec"><p class="say">Lowest helmet use so far${k === "all" ? "" : " among " + ROLE[k]}: <span class="nowrap">${esc(w.name)}, ${pc(r.rate)}</span></p>
     <p>${raw ? "This is the computer's own count. Check some riders before you act on it." : `Likely between ${pc(r.low)} and ${pc(r.high)}.`}</p>
     ${raw ? `<p style="margin-top:10px"><button class="main" data-check="${esc(latest(w).id)}">Check ${esc(w.name)}</button></p>` : ""}</div>
     <div class="sec line" style="padding-block:10px"><div class="seg" role="group" aria-label="Who">${[["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]].map(([v, t]) => `<button data-role="${v}" aria-pressed="${k === v}">${t}</button>`).join("")}</div><button class="link small" data-do="spots">Edit map</button></div>
     ${P.map(p => { const s = latest(p), q = s.rates[k], on = view.open === p.id; return `<div class="place ${on ? "open" : ""}" id="p-${esc(p.id)}"><button data-open="${esc(p.id)}" aria-expanded="${on}"><h3>${esc(p.name)}</h3><span class="v">${q.people ? pc(q.rate) : "–"}</span>
-      <span class="soft small">${s.rates.all.method === "computer only" ? "Not checked yet" : s.kind === "hand" ? "Counted by hand" : `${s.checked} checked by a person`}</span><span class="soft small num">${pc(q.low)} to ${pc(q.high)}</span>${gauge(q)}</button>${on ? detail(p) : ""}</div>`; }).join("")}
+      <span class="soft small">${s.rates.all.method === "computer only" ? "Not checked yet" : s.kind === "hand" ? "Counted by hand" : `${s.checked} checked by a person`}${STREETS && !p.spot ? ", not on the map" : ""}</span><span class="soft small num">${pc(q.low)} to ${pc(q.high)}</span>${gauge(q)}</button>${on ? detail(p) : ""}</div>`; }).join("")}
     <div class="sec soft small">The mark is the best estimate. The band is the likely range (95%): the shorter it is, the surer the count. ${num(seen.reduce((n, s) => n + s.vehicles, 0))} two-wheelers counted, ${num(seen.reduce((n, s) => n + s.checked, 0))} checked by a person.</div></section>`;
 }
 function detail(p) {
   const s = latest(p), q = s.rates;
   return `<div class="more"><dl class="facts"><dt>Drivers</dt><dd>${pc(q.driver.rate)}</dd><dt>Passengers</dt><dd>${q.passenger.people ? pc(q.passenger.rate) : "None seen"}</dd><dt>Riders in an hour${p.measured ? "" : " (your guess)"}</dt><dd>${num(p.flow)}</dd><dt>Without a helmet in an hour</dt><dd>${num(needOf(p))}</dd></dl>
     ${p.surveys.length > 1 ? `<div class="trend">${p.surveys.map(x => `<span class="soft">${new Date(x.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>${gauge(x.rates[view.role])}<b>${pc(x.rates[view.role].rate)}</b>`).join("")}</div>` : `<p class="soft small">Counted once, on ${day(s.date)}. Count again after a drive to see a change.</p>`}
-    <div class="acts">${s.kind === "camera" ? `<button data-check="${esc(s.id)}">${s.checked ? "Check more riders" : "Check riders"}</button>` : ""}<button data-plan="${esc(p.id)}">Plan a drive here</button></div></div>`;
+    ${STREETS && view.placing === p.id ? `<p><b>Now click the map where ${esc(p.name)} is.</b></p>` : ""}<div class="acts">${STREETS && !p.spot ? `<button class="main" data-place="${esc(p.id)}">Put it on the map</button>` : ""}${s.kind === "camera" ? `<button data-check="${esc(s.id)}">${s.checked ? "Check more riders" : "Check riders"}</button>` : ""}<button data-plan="${esc(p.id)}">Plan a drive here</button></div></div>`;
 }
 
 /* ---------------- Check */
@@ -115,7 +121,7 @@ function check() {
   if (!C) return `<section class="stage"><div class="empty"><h2>Nothing to check yet</h2><p class="soft">When you add pictures or video, some of the riders come up here. Your answers correct the computer.</p><button class="main" data-do="add">Add a count</button></div></section><section class="panel"></section>`;
   const s = C.survey, r = s.rates.all, st = view.start[s.id], all = S.places.flatMap(p => p.surveys).filter(x => x.kind === "camera");
   const wide = Math.round((r.high - r.low) * 50), was = Math.round((st.high - st.low) * 50), left = Math.max(0, 30 - s.checked);
-  return `<section class="stage dark">${C.unit ? `<img src="/api/picture/${encodeURIComponent(C.unit.img)}" alt="A two-wheeler to check"><p class="cap">${esc(S.credit)}</p>` : `<p>Every two-wheeler here is checked. The range cannot get smaller without more pictures.</p>`}</section>
+  return `<section class="stage dark">${C.unit ? `<img src="/api/picture/${encodeURIComponent(C.unit.img)}" alt="A two-wheeler to check">${s.own ? "" : `<p class="cap">${esc(S.credit)}</p>`}` : `<p>Every two-wheeler here is checked. The range cannot get smaller without more pictures.</p>`}</section>
   <section class="panel"><div class="sec"><label>Place and day<select id="pick">${all.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? "selected" : ""}>${esc(named(x.place))}, ${day(x.date)}${x.checked ? "" : " (not checked)"}</option>`).join("")}</select></label></div>
     ${C.unit ? `<div class="sec"><h3>Passenger</h3><div class="seg wide" role="group" aria-label="Passenger">${[["", "None"], ["H", "Helmet"], ["N", "No helmet"], ["U", "Can't tell"]].map(([v, t]) => `<button data-pas="${v}" aria-pressed="${view.passenger === v}">${t}</button>`).join("")}</div>
       <h3 style="margin-top:18px">Driver</h3><div class="answers"><button data-label="H">Helmet <kbd>1</kbd></button><button data-label="N">No helmet <kbd>2</kbd></button><button data-label="U">Can't tell <kbd>3</kbd></button><button data-label="-">Nobody riding <kbd>4</kbd></button></div>
@@ -150,9 +156,9 @@ function act() {
     ${L.map(o => { const [c, t] = WORDS[o.advice], p = S.places.find(p => p.id === o.name), done = S.drives.some(d => d.place === o.name && !d.after);
       return `<div class="step ${c || "wait"}" id="p-${esc(p.id)}"><span class="n">${o.rank}</span><div><div class="line"><h3>${esc(p.name)}</h3><span class="tag ${c === "more" ? "more1" : c}">${t}</span></div>
       <div class="track" data-tip="${esc(`About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}`)}"><i class="fill" style="width:${o.need / top * 100}%"></i><i class="err" style="left:${o.low / top * 100}%;width:${(o.high - o.low) / top * 100}%"></i></div>
-      <p class="soft small"><b style="color:var(--ink)">${num(o.need)}</b> an hour without a helmet. ${o.chance > .995 ? "Over 99" : o.chance < .01 ? "Under 1" : Math.round(o.chance * 100)}% sure it is in the top ${view.drives}.${o.focus ? ` Speak to ${o.focus} first.` : ""}</p>
+      <p class="soft small line"><span><b style="color:var(--ink)">${num(o.need)}</b> an hour without a helmet</span><span class="num nowrap">${o.chance > .995 ? "Over 99" : o.chance < .01 ? "Under 1" : Math.round(o.chance * 100)}% sure</span></p>${o.focus ? `<p class="small">Speak to ${o.focus} first.</p>` : ""}
       ${c === "go" ? `<div class="noprint"><button data-plan="${esc(o.name)}" data-with="${esc(o.compare_with ?? "")}">${done ? "Drive planned" : "Plan this drive"}</button></div>` : o.advice === "check first" ? `<div class="noprint"><button class="main" data-check="${esc(o.survey)}">Check it now</button></div>` : ""}</div></div>`; }).join("")}
-    <div class="sec soft small">The thin line is the likely range. Traffic is ${S.places.every(p => p.measured) ? "measured from video or hand counts" : "your own guess until a video or hand count has measured it"}.</div></section>`;
+    <div class="sec soft small">The thin line is the likely range. “Sure” is the chance that a place belongs in the top ${view.drives}. Traffic is ${S.places.every(p => p.measured) ? "measured from video or hand counts" : "your own guess until a video or hand count has measured it"}.</div></section>`;
 }
 
 /* ---------------- Prove */
@@ -265,6 +271,7 @@ document.addEventListener("click", async e => {
   const b = e.target.closest("button,[data-check],[data-open]"); if (!b || mapBox?.dataset.dragged) return; const d = b.dataset;
   if (d.zoom !== undefined) return zoom(+d.zoom);
   if (d.open) { const map = b.matches("g"); view.open = view.open === d.open && !map ? null : d.open; draw(); if (map) document.getElementById("p-" + d.open)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  if (d.place) { view.placing = d.place; draw(); mapBox.classList.add("placing"); }
   if (d.role) { view.role = d.role; draw(); }
   if (d.drive) { view.drive = +d.drive; draw(); }
   if (d.do === "print") print();

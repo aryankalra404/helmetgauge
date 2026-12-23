@@ -50,7 +50,7 @@ def rider_strip(looks: list) -> Image.Image:
         P = [p.resize((max(1, round(p.width * h / p.height)), h), Image.LANCZOS) for p in P]
         each = -(-len(P) // rows)
         L = [P[k:k + each] for k in range(0, len(P), each)]
-        out = Image.new("RGB", (max(sum(p.width + 8 for p in r) for r in L) - 8, len(L) * (h + 8) - 8), "white")
+        out = Image.new("RGB", (max(sum(p.width + 8 for p in r) for r in L) - 8, len(L) * (h + 8) - 8), "#141c24")
         for y, r in enumerate(L):
             x = 0
             for p in r:

@@ -149,8 +149,9 @@ class Live:
             self.lock.notify_all()
 
     def frames(self):
-        last = None
-        while not self.stop.is_set():
+        last, first = None, True
+        while first or not self.stop.is_set():  # someone who opens a finished video still sees its last picture
+            first = False
             with self.lock:
                 self.lock.wait_for(lambda: self.picture is not last, timeout=1)
                 now = self.picture

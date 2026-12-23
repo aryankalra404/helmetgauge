@@ -155,7 +155,7 @@ class Project:
         date.fromisoformat(day)
         with self.lock:
             s = dict(id=_slug(f"{place}-{day}", {s["id"] for s in self.d["surveys"]}), place=place, date=day,
-                     kind=kind, units=units)
+                     kind=kind, units=units, own=True)  # own: not one of the example's pictures
             if kind == "camera":
                 s["pick"] = "riders and unsure more often"
             if minutes:
@@ -210,7 +210,7 @@ class Project:
     # ---- the three answers
 
     def _brief(self, s: dict) -> dict:
-        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], vehicles=len(s["units"]),
+        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), vehicles=len(s["units"]),
                     checked=sum(u.get("human") is not None for u in s["units"]),
                     rates={r: self.rate(s, r).dict() for r in ROLES})
 
