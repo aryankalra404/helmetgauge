@@ -54,13 +54,17 @@ function drawStreets(m) {
   new ResizeObserver(() => { if (mapBox?.isConnected && mapBox.clientWidth) look(); }).observe(mapBox);
   return { h, back: (x, y) => [s + (h - y) / (1e5 * k * up), w + x / (1e5 * k)], at: ([a, b]) => [(b - w) * 1e5 * k, h - (a - s) * 1e5 * k * up] };
 }
+let paper = null; /* the size of the map on an A4 page, while printing */
+const mapSize = () => paper || [mapBox.clientWidth, mapBox.clientHeight];
+addEventListener("beforeprint", () => { if (!mapBox?.isConnected) return; paper = [718, 400]; view.cam = cam; cam = null; look(); });
+addEventListener("afterprint", () => { if (!paper) return; paper = null; cam = view.cam; look(); });
 function fit() {
-  const P = S.places.filter(p => p.spot && latest(p)).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), W = mapBox.clientWidth, H = mapBox.clientHeight;
-  const u = Math.max((Math.max(...X) - Math.min(...X)) / Math.max(W - (W < 600 ? 110 : 190), 80), (Math.max(...Y) - Math.min(...Y)) / Math.max(H - (H < 500 ? 120 : 250), 80), .35);
+  const P = S.places.filter(p => p.spot && latest(p)).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), [W, H] = mapSize();
+  const u = Math.max((Math.max(...X) - Math.min(...X)) / Math.max(W - (W < 600 ? 110 : 190), 80), (Math.max(...Y) - Math.min(...Y)) / Math.max(H - (H < 500 ? 90 : 250), 80), .35);
   cam = { x: (Math.max(...X) + Math.min(...X)) / 2, y: (Math.max(...Y) + Math.min(...Y)) / 2 + 12 * u, u, home: u };
 }
 function look() {
-  const W = mapBox.clientWidth, H = mapBox.clientHeight, g = $("svg", mapBox); if (!W || !H) return;
+  const [W, H] = mapSize(), g = $("svg", mapBox); if (!W || !H) return;
   if (!cam || (cam.auto !== false && cam.size !== W + "x" + H)) { fit(); cam.size = W + "x" + H; }
   cam.u = Math.max(.12, Math.min(cam.u, MAP_W / W, STREETS.h / H)); /* never past the edge of the streets we have */
   cam.x = Math.max(W * cam.u / 2, Math.min(cam.x, MAP_W - W * cam.u / 2)); cam.y = Math.max(H * cam.u / 2, Math.min(cam.y, STREETS.h - H * cam.u / 2));

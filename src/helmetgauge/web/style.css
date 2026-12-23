@@ -145,5 +145,5 @@ dialog form { display: grid; gap: 14px; margin-top: 14px; } .split { display: gr
 }
 @media print {
   html, body, .app { height: auto; display: block; } .side, .tools, .zoom, .noprint, #tip, .stage:not(.report) .osm { display: none !important; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  main { display: block; } .stage:not(.report) { height: 95mm; } .panel { border: 0; overflow: visible; } .report { overflow: visible; padding: 16px 0; } .step, .place, .nums, .ba { break-inside: avoid; }
+  main { display: block; } .stage:not(.report) { height: auto; } .stage .map { position: relative; inset: auto; height: 400px; } .legend { position: static; border: 0; box-shadow: none; grid-auto-flow: column; justify-content: start; gap: 18px; padding: 8px 14px; } .step { padding-block: 8px; } .sec { padding-block: 10px; } .nums { grid-template-columns: repeat(3, 1fr); } .nums div + div { border-top: 0; border-left: 1px solid var(--line); } .panel { border: 0; overflow: visible; } .report { overflow: visible; padding: 16px 0; } .step, .place, .nums, .ba { break-inside: avoid; }
 }
