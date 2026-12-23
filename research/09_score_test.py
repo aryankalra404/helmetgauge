@@ -78,7 +78,9 @@ def draw(drop=0.0):
 v0 = [compare(draw()[0], draw()[0])["verdict"] for _ in range(runs)]
 wrong = np.mean([x != "too small to tell" for x in v0]); res["T4"] = dict(false_alarms=round(100 * float(wrong), 1), passed=bool(wrong <= .075))
 # vehicles with a bare head are dropped so the true rate goes up about 15 points
-drop = min(np.linspace(0, 1, 201), key=lambda d: abs((UH[:, 0] - UH[:, 1]).sum() * 1.0 / 1 - 0 if False else (1 - (UH[:, 1] * (1-d)).sum() / (UH[:, 0] * np.where(UH[:, 1] > 0, 1-d, 1)).sum()) - truth - .15))
+def rate_if(d):
+    k = np.where(UH[:, 1] > 0, 1 - d, 1.0); return 1 - (UH[:, 1] * k).sum() / (UH[:, 0] * k).sum()
+drop = min(np.linspace(0, 1, 201), key=lambda d: abs(rate_if(d) - truth - .15))
 P = [(draw(), draw(drop)) for _ in range(runs)]; v1 = [compare(x[0], y[0])["verdict"] for x, y in P]
 res["T5"] = dict(true_rise=round(100 * float(np.mean([y[1] - x[1] for x, y in P])), 1), seen=round(100 * v1.count("rose") / runs, 1), called_fall=round(100 * v1.count("fell") / runs, 1), passed=bool(v1.count("rose") / runs >= .8))
 
