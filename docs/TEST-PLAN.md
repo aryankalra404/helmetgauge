@@ -1,0 +1,30 @@
+# Test plan, written before the final test was run
+
+Written 23 Dec 2026. At this point no model had been run on the test frames.
+
+**Fresh test set.** 160 frames drawn at random (seed 20261223) from UVH-26-Val, each with 3 or more two-wheelers at
+least 150 pixels high. None was used in the first study. They hold 752 two-wheelers, 520 of them ridden. The labels were
+read by eye by an AI assistant from enlarged crops, before any model ran, and locked in `data/test2_labels.json`
+(sha256 starts `cddbfb9f`). By eye, 73.1% of 453 readable people wore helmets: 76.8% of drivers, 55.1% of passengers.
+
+**What is tested.** The whole tool, frozen: it gets full frames only. It must find the two-wheelers itself. Its helmet
+model was trained on other frames (`research/07_train.py`). Same city cameras, so this does not show it works elsewhere.
+
+Rule for matching: a found two-wheeler matches a labelled one if their boxes overlap by half or more (IoU 0.5).
+
+| Test | What | Pass mark |
+|---|---|---|
+| **T1 Count** (the checkpoint) | Wearing rate from the computer alone, against the eye labels | Within 5 points |
+| **T2 Single riders** | On one-person vehicles, balanced accuracy at saying helmet or no helmet. A missed rider counts as wrong | 85% or more |
+| **T3 Human check** | A person checks 100 random vehicles out of all those the tool matched. Repeat 1,000 times with different random picks | Middle error 3 points or less, **and** the 95% range holds the true rate at least 90% of the time |
+| **T4 No false victories** | Two surveys resampled from the same frames, so nothing changed. 1,000 pairs, 100 vehicles checked in each | Says "rose" or "fell" 7.5% of the time or less |
+| **T5 Real rises are seen** | As T4, but the second survey has a true rise of about 15 points, made by leaving out some vehicles with bare heads | Says "rose" 80% of the time or more |
+
+Reported without a mark: drivers and passengers apart, share of two-wheelers found, how often the plan picks the right
+two of eight pretend places, and accuracy by head size.
+
+**If a test fails** it is reported as failed. The marks will not be changed, and these frames will not be used to improve
+the tool and then quoted again. T1 failing means recommending the backup idea.
+
+**What T3 to T5 do not show.** The pretend surveys reuse real riders from real frames, but the change is made by us. They
+test the sums, not a real helmet drive.
