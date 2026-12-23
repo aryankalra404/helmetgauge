@@ -1,0 +1,103 @@
+"""Command line: helmetgauge demo | open | count | tally | need"""
+from __future__ import annotations
+
+import argparse
+import shutil
+import sys
+import threading
+import webbrowser
+from datetime import date
+from pathlib import Path
+
+from .project import ROLES, Project, need
+
+DEMO = Path(__file__).with_name("demo")
+
+
+def serve(folder: Path, port: int, quiet: bool) -> None:
+    import socket
+
+    import uvicorn
+
+    from .server import make_app
+
+    while port < 65000:  # take the next free port if this one is busy
+        with socket.socket() as s:
+            if s.connect_ex(("127.0.0.1", port)):
+                break
+        port += 1
+    url = f"http://127.0.0.1:{port}"
+    print(f"HelmetGauge is open at {url}  (stop with Ctrl+C)")
+    if not quiet:
+        threading.Timer(1, webbrowser.open, [url]).start()
+    uvicorn.run(make_app(Project(folder)), host="127.0.0.1", port=port, log_level="warning")
+
+
+def main(argv: list[str] | None = None) -> None:
+    a = argparse.ArgumentParser(prog="helmetgauge", description="Find where riders go without helmets, choose where to act, prove if it worked.")
+    s = a.add_subparsers(dest="do", required=True)
+    for name, text in (("demo", "open the example project"), ("open", "open your own project folder")):
+        p = s.add_parser(name, help=text)
+        if name == "open":
+            p.add_argument("folder", type=Path)
+        else:
+            p.add_argument("--fresh", action="store_true", help="throw away changes made in the example")
+        p.add_argument("--port", type=int, default=8017)
+        p.add_argument("--no-browser", action="store_true")
+    p = s.add_parser("count", help="count helmets in pictures or a video and save them as a survey")
+    p.add_argument("input", type=Path)
+    p.add_argument("--project", type=Path, required=True)
+    p.add_argument("--place", required=True)
+    p.add_argument("--flow", type=float, default=100, help="riders passing in an hour (new places only)")
+    p.add_argument("--date", default=date.today().isoformat())
+    p.add_argument("--every", type=float, default=4, help="seconds between pictures taken from a video")
+    p = s.add_parser("tally", help="add a hand count made with tools/tally.html")
+    p.add_argument("csv", type=Path)
+    p.add_argument("--project", type=Path, required=True)
+    p.add_argument("--date", default=date.today().isoformat())
+    p = s.add_parser("need", help="how many riders must be counted to notice a change")
+    p.add_argument("--rate", type=float, required=True, help="helmet wearing now, in percent")
+    p.add_argument("--change", type=float, required=True, help="change you want to be able to see, in points")
+    o = a.parse_args(argv)
+
+    if o.do == "demo":
+        folder = Path("helmetgauge-demo")
+        if o.fresh and (folder / "project.json").exists():
+            shutil.rmtree(folder)
+        if not (folder / "project.json").exists():
+            shutil.copytree(DEMO, folder, dirs_exist_ok=True)
+        serve(folder, o.port, o.no_browser)
+    elif o.do == "open":
+        serve(o.folder, o.port, o.no_browser)
+    elif o.do == "count":
+        from .count import count, find_files
+
+        files = find_files(o.input) if o.input.exists() else []
+        if not files:
+            sys.exit(f"No pictures or videos found in {o.input}")
+        j = Project(o.project)
+        p = next((p for p in j.d["places"] if p["name"].lower() == o.place.lower()), None) or j.add_place(o.place, o.flow)
+        units = count(files, j.dir / "pictures", f"{p['id']}-{o.date}", o.every)
+        if not units:
+            sys.exit("No two-wheelers were found.")
+        show(j, j.add_survey(p["id"], o.date, "camera", units), o.project)
+    elif o.do == "tally":
+        j = Project(o.project)
+        for t in j.import_tally(o.csv.read_text(), o.date):
+            show(j, t, o.project)
+    else:
+        for c, text in ((False, "without a comparison place"), (True, "with one comparison place")):
+            print(f"{need(o.rate / 100, o.change / 100, c)['by_hand']:>6} riders before and again after, at each place, {text}")
+
+
+def show(j: Project, s: dict, folder: Path) -> None:
+    print(f"\n{j.place(s['place'])['name']}, {s['date']}")
+    for r in ROLES:
+        t = j.rate(s, r)
+        if t.people:
+            print(f"  {r:<10} {t.rate:.0%} wear a helmet (range {t.low:.0%} to {t.high:.0%}), {t.people} people, {t.method}")
+    print(f"\nOpen it: helmetgauge open {folder}")
+
+
+if __name__ == "__main__":
+    main()

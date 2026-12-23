@@ -1,0 +1,202 @@
+"""A project on disk: places, surveys, human checks and drives, in one readable JSON file plus small pictures.
+
+A survey is one count at one place on one day. It is either
+  camera  the computer read pictures; people check a random part of the vehicles
+  hand    someone stood at the road and tallied (tools/tally.html)
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import random
+import re
+import threading
+from datetime import date
+from pathlib import Path
+
+from .stats import Rate, compare, plan, riders_needed, wearing_rate
+
+ROLES = ("all", "driver", "passenger")
+LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
+CSV_HEAD = ["place", "minute", "driver_helmet", "driver_none", "passenger_helmet", "passenger_none"]
+
+
+def label_counts(label: str, role: str) -> tuple[int, int]:
+    """(people seen clearly, people without a helmet)"""
+    who = "" if label == "-" else label if role == "all" else label[:1] if role == "driver" else label[1:]
+    return who.count("H") + who.count("N"), who.count("N")
+
+
+def _pair(c: dict, role: str) -> tuple[float, float]:
+    if role != "all":
+        return tuple(c[role])
+    return c["driver"][0] + c["passenger"][0], c["driver"][1] + c["passenger"][1]
+
+
+def survey_rate(s: dict, role: str = "all") -> Rate:
+    U = s["units"]
+    if s["kind"] == "hand":
+        return wearing_rate([u["frame"] for u in U], None, [_pair(u["count"], role) for u in U])
+    human = [None if u.get("human") is None else label_counts(u["human"], role) for u in U]
+    return wearing_rate([u["frame"] for u in U], [_pair(u["ai"], role) for u in U], human)
+
+
+def _slug(name: str, taken) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "item"
+    out, k = base, 2
+    while out in taken:
+        out, k = f"{base}-{k}", k + 1
+    return out
+
+
+class Project:
+    def __init__(self, folder: Path | str):
+        self.dir = Path(folder)
+        self.file = self.dir / "project.json"
+        self.lock = threading.RLock()
+        self.d = json.loads(self.file.read_text()) if self.file.exists() else dict(
+            name=self.dir.name, note="", places=[], surveys=[], drives=[])
+        self._memo: dict = {}
+
+    def save(self) -> None:
+        self.dir.mkdir(parents=True, exist_ok=True)
+        tmp = self.file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.d, indent=1))
+        os.replace(tmp, self.file)
+
+    # ---- reading
+
+    def place(self, pid: str) -> dict:
+        return next(p for p in self.d["places"] if p["id"] == pid)
+
+    def survey(self, sid: str) -> dict:
+        return next(s for s in self.d["surveys"] if s["id"] == sid)
+
+    def surveys(self, pid: str) -> list[dict]:
+        return sorted((s for s in self.d["surveys"] if s["place"] == pid), key=lambda s: s["date"])
+
+    def rate(self, s: dict, role: str = "all") -> Rate:
+        key = (s["id"], role, sum(u.get("human") is not None for u in s["units"]),
+               "".join(u.get("human") or "." for u in s["units"]))
+        if key not in self._memo:
+            self._memo[key] = survey_rate(s, role)
+        return self._memo[key]
+
+    def next_unit(self, s: dict) -> dict | None:
+        """Vehicles are checked in a fixed random order, so stopping early still leaves a fair sample."""
+        order = list(range(len(s["units"])))
+        random.Random(s["id"]).shuffle(order)
+        return next((s["units"][i] for i in order if s["units"][i].get("human") is None), None)
+
+    # ---- changing
+
+    def add_place(self, name: str, flow: float, weight: float = 1.0) -> dict:
+        with self.lock:
+            p = dict(id=_slug(name, {p["id"] for p in self.d["places"]}), name=name.strip()[:80],
+                     flow=max(float(flow), 1), weight=max(float(weight), 0.01))
+            self.d["places"].append(p)
+            self.save()
+            return p
+
+    def add_survey(self, place: str, day: str, kind: str, units: list[dict]) -> dict:
+        self.place(place)
+        date.fromisoformat(day)
+        with self.lock:
+            s = dict(id=_slug(f"{place}-{day}", {s["id"] for s in self.d["surveys"]}), place=place, date=day,
+                     kind=kind, units=units)
+            self.d["surveys"].append(s)
+            self.save()
+            return s
+
+    def add_drive(self, place: str, day: str, others: list[str] = ()) -> dict:
+        self.place(place)
+        date.fromisoformat(day)
+        with self.lock:
+            d = dict(place=place, date=day, others=[self.place(o)["id"] for o in others if o != place])
+            self.d["drives"] = [x for x in self.d["drives"] if (x["place"], x["date"]) != (place, day)] + [d]
+            self.save()
+            return d
+
+    def check(self, sid: str, uid: str, label: str | None) -> None:
+        if label is not None and not LABEL.match(label):
+            raise ValueError("A label is one letter per person: H, N or U. Use - for nobody.")
+        with self.lock:
+            u = next(u for u in self.survey(sid)["units"] if u["id"] == uid)
+            u["human"] = label
+            self.save()
+
+    def import_tally(self, text: str, day: str) -> list[dict]:
+        """Read the CSV made by tools/tally.html. New places are added; set their traffic later."""
+        rows = list(csv.DictReader(io.StringIO(text.strip().lstrip("\ufeff"))))
+        if not rows or any(h not in rows[0] for h in CSV_HEAD):
+            raise ValueError("The first line must be: " + ",".join(CSV_HEAD))
+        by: dict[str, list[dict]] = {}
+        for k, r in enumerate(rows):
+            try:
+                a, b, c, d = (int(r[h] or 0) for h in CSV_HEAD[2:])
+            except ValueError:
+                raise ValueError(f"Line {k + 2} has something that is not a whole number.") from None
+            if min(a, b, c, d) < 0:
+                raise ValueError(f"Line {k + 2} has a number below zero.")
+            if not (r["place"] or "").strip():
+                raise ValueError(f"Line {k + 2} has no place name.")
+            by.setdefault(r["place"].strip(), []).append(dict(
+                id=f"m{k}", frame=str(r["minute"]), count=dict(driver=[a + b, b], passenger=[c + d, d])))
+        out = []
+        for name, units in by.items():
+            p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
+            riders = sum(u["count"]["driver"][0] + u["count"]["passenger"][0] for u in units)
+            minutes = len({u["frame"] for u in units})
+            p = p or self.add_place(name, round(riders / max(minutes, 1) * 60))
+            out.append(self.add_survey(p["id"], day, "hand", units))
+        return out
+
+    # ---- the three answers
+
+    def _brief(self, s: dict) -> dict:
+        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], vehicles=len(s["units"]),
+                    checked=sum(u.get("human") is not None for u in s["units"]),
+                    rates={r: self.rate(s, r).dict() for r in ROLES})
+
+    def state(self, drives: int = 2) -> dict:
+        places, ready = [], []
+        for p in self.d["places"]:
+            S = self.surveys(p["id"])
+            places.append(p | dict(surveys=[self._brief(s) for s in S]))
+            if S and self.rate(S[-1]).people:
+                ready.append(dict(name=p["id"], rate=self.rate(S[-1]), flow=p["flow"], weight=p["weight"]))
+        steps = plan(ready, drives) if ready else []
+        for o in steps:
+            s = self.surveys(o["name"])[-1]
+            d, q = self.rate(s, "driver"), self.rate(s, "passenger")
+            o["focus"] = None  # only name a group when the gap is clearly bigger than its error
+            if d.people and q.people and abs(d.rate - q.rate) > 1.96 * (d.se**2 + q.se**2) ** .5:
+                o["focus"] = "passengers" if q.rate < d.rate else "drivers"
+        return dict(name=self.d["name"], note=self.d.get("note", ""), example=bool(self.d.get("example")),
+                    credit=self.d.get("credit", ""), places=places, plan=steps,
+                    drives=[self.prove(d) for d in self.d["drives"]])
+
+    def around(self, pid: str, day: str) -> tuple[dict | None, dict | None]:
+        S = self.surveys(pid)
+        return ([s for s in S if s["date"] <= day] or [None])[-1], ([s for s in S if s["date"] > day] or [None])[0]
+
+    def prove(self, d: dict, role: str = "all") -> dict:
+        b, a = self.around(d["place"], d["date"])
+        out = dict(d, name=self.place(d["place"])["name"], result=None, before=b and self._brief(b),
+                   after=a and self._brief(a), other_rates=[])
+        if not (a and b):
+            return out
+        pairs = []
+        for o in d["others"]:
+            ob, oa = self.around(o, d["date"])
+            if ob and oa:
+                pairs.append((self.rate(ob, role), self.rate(oa, role)))
+                out["other_rates"].append(dict(name=self.place(o)["name"], before=pairs[-1][0].dict(), after=pairs[-1][1].dict()))
+        out["result"] = compare(self.rate(b, role), self.rate(a, role), pairs)
+        return out
+
+
+def need(rate: float, change: float, comparison: bool = True, counted: int = 0, skill: float = .5) -> dict:
+    return riders_needed(rate, change, comparison=comparison, counted=counted, skill=skill)

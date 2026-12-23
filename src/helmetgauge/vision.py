@@ -1,7 +1,8 @@
 """Camera frame in, list of two-wheelers with their riders out.
 
-Steps: find two-wheelers -> find people on each one -> cut out heads -> describe each head with two image models
--> small classifiers decide "wearing", "not wearing" or "cannot tell" -> decide who is driving.
+Steps: find two-wheelers -> find the two likeliest people on each -> chance it is ridden, chance of a second rider
+-> cut out heads -> describe each head with two image models -> small classifiers give the chance of "no helmet"
+and of "can be read at all" -> decide who is driving. Everything is counted as chances, not as yes or no.
 """
 from __future__ import annotations
 
@@ -27,13 +28,17 @@ class Person:
     role: str = "driver"
     p_no: float | None = None  # chance of no helmet
     p_read: float | None = None  # chance the head can be read at all
+    main: bool = True  # the clearest person on this vehicle
 
 
 @dataclass
 class Vehicle:
     box: tuple[float, float, float, float]  # x, y, width, height
     conf: float
-    people: list[Person] = field(default_factory=list)
+    people: list[Person] = field(default_factory=list)  # driver first; at most two
+    clues: list[float] = field(default_factory=list)  # how the people sit, used to judge "is there a second rider"
+    p_ridden: float = 1.0
+    p_two: float = 1.0  # chance of a second rider, if ridden
 
 
 def device() -> str:
@@ -91,7 +96,7 @@ class Finder:
 
         self.dev = device()
         self.bikes = YOLO(_weights("UVH-26-MV-YOLOv11-S.pt", TWO_WHEELER_URL))
-        self.pose = YOLO(_weights("yolo11m-pose.pt"))
+        self.pose = YOLO(_weights("yolo11x-pose.pt"))
         self.bike_class = [k for k, v in self.bikes.names.items() if v == "Two-wheeler"]
 
     def vehicles(self, im: Image.Image, conf=0.1) -> list[Vehicle]:
@@ -104,8 +109,6 @@ class Finder:
         return out
 
     def people(self, im: Image.Image, vehicles: list[Vehicle]) -> None:
-        if not vehicles:
-            return
         crops, origin = [], []
         for v in vehicles:
             x, y, w, h = v.box
@@ -116,52 +119,53 @@ class Finder:
             crops.append(c.resize((max(1, int(c.width * s)), max(1, int(c.height * s))), Image.BICUBIC))
             origin.append((X[0], X[1], s))
         res = []
-        for j in range(0, len(crops), 16):
-            res += self.pose.predict(crops[j:j + 16], imgsz=640, conf=.05, iou=.6, device=self.dev, verbose=False)
-        for v, r, c, (ox, oy, s) in zip(vehicles, res, crops, origin):
-            W, H = c.size
-            found = []
-            for b, cf, k, kc in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy(),
-                                    r.keypoints.xy.cpu().numpy(), r.keypoints.conf.cpu().numpy()):
-                x1, y1, x2, y2 = b
-                w, h = x2 - x1, y2 - y1
-                if h < .2 * H or x2 < .2 * W or x1 > .8 * W or y2 < .3 * H or y1 > .5 * H:
-                    continue
-                face, sh = kc[:5] > .3, kc[5:7] > .3
-                hs = max(.30 * h if not sh.all() else 1.25 * abs(k[5, 0] - k[6, 0]), .26 * h)
-                hs = min(hs, .42 * h, W)
-                cx = k[:5][face][:, 0].mean() if face.any() else k[5:7][sh][:, 0].mean() if sh.any() else (x1 + x2) / 2
-                area = float(w * h * (1 - abs((x1 + x2) / 2 / W - .5)))
-                P = Person((ox + cx / s, oy + (y1 + .42 * hs) / s, hs / s),
-                           (ox + x1 / s, oy + y1 / s, w / s, h / s), float(cf),
-                           [[ox + a / s, oy + b_ / s, float(q)] for (a, b_), q in zip(k, kc)])
-                found.append((area, P))
-            sure = [f for f in found if f[1].conf >= .2]
-            found = sorted(sure or found, key=lambda t: -t[0])
-            v.people = [p for a, p in found if a >= .35 * found[0][0]][:3]
-        self._one_vehicle_each(vehicles)
-        for v in vehicles:
-            order = order_people(v.people)
-            v.people = [v.people[i] for i in order]
+        for j in range(0, len(crops), 8):
+            res += self.pose.predict(crops[j:j + 8], imgsz=640, conf=.03, iou=.7, device=self.dev, verbose=False)
+        for v, r, c, o in zip(vehicles, res, crops, origin):
+            B, C, K, KC = (t.cpu().numpy() for t in (r.boxes.xyxy, r.boxes.conf, r.keypoints.xy, r.keypoints.conf))
+            pick, v.clues = _likeliest_two(c.size, B, C, KC)
+            v.people = [_person(B[j], C[j], K[j], KC[j], o, c.width) for j in pick]
+            for j, p in enumerate(v.people):
+                p.main = j == 0
+            v.people = [v.people[i] for i in order_people(v.people)]
             for j, p in enumerate(v.people):
                 p.role = "passenger" if j else "driver"
 
-    @staticmethod
-    def _one_vehicle_each(vehicles: list[Vehicle]) -> None:
-        """The same person can show up in two overlapping crops. Keep them on the vehicle they sit over best."""
-        def fit(v, p):
-            x, y, w, h = v.box
-            bx, by, bw, bh = p.body
-            return abs(bx + bw / 2 - x - w / 2) / w + abs(by - y) / h
 
-        flat = sorted(((fit(v, p), i, p) for i, v in enumerate(vehicles) for p in v.people), key=lambda t: t[0])
-        kept: list[tuple[int, Person]] = []
-        for _, i, p in flat:
-            if all(np.hypot(p.head[0] - q.head[0], p.head[1] - q.head[1]) > .5 * max(p.head[2], q.head[2])
-                   for _, q in kept):
-                kept.append((i, p))
-        for i, v in enumerate(vehicles):
-            v.people = [p for p in v.people if any(p is q for _, q in kept)]
+def _likeliest_two(size, B, C, KC) -> tuple[list[int], list[float]]:
+    """Pick the clearest person on the vehicle and the next likeliest, and note how they sit together."""
+    W, H = size
+    x1, y1, x2, y2 = B.T if len(B) else np.zeros((4, 0))
+    w, h, cx = x2 - x1, y2 - y1, (x1 + x2) / 2
+    ok = np.where((h > .2 * H) & (x2 > .2 * W) & (x1 < .8 * W) & (y2 > .3 * H) & (y1 < .5 * H))[0]
+    if not len(ok):
+        return [], [0.0] * 17
+    score = w * h / W / H * (1 - np.abs(cx / W - .5)) * np.sqrt(C)
+    ok = ok[np.argsort(-score[ok])]
+    p = ok[0]
+    clues = [len(ok), C[p], w[p] * h[p] / W / H, cx[p] / W, y1[p] / H, y2[p] / H, W / H]
+    if len(ok) < 2:
+        return [int(p)], [float(t) for t in clues + [0] * 10]
+    q = ok[1]
+    ix, iy = min(x2[p], x2[q]) - max(x1[p], x1[q]), min(y2[p], y2[q]) - max(y1[p], y1[q])
+    clues += [C[q], w[q] * h[q] / (w[p] * h[p]), abs(cx[q] - cx[p]) / h[p], (y1[q] - y1[p]) / h[p],
+              max(0, ix) * max(0, iy) / (w[q] * h[q]), h[q] / h[p], (y2[q] - y2[p]) / h[p],
+              KC[q, :5].mean(), KC[q, 5:7].mean(), KC[q, 11:17].mean()]
+    return [int(p), int(q)], [float(t) for t in clues]
+
+
+def _person(b, conf, k, kc, origin, W) -> Person:
+    """Guess where the head is from the face points, the shoulders and the body box."""
+    ox, oy, s = origin
+    x1, y1, x2, y2 = b
+    w, h = x2 - x1, y2 - y1
+    face, sh = kc[:5] > .3, kc[5:7] > .3
+    hs = max(.30 * h if not sh.all() else 1.25 * abs(k[5, 0] - k[6, 0]), .26 * h)
+    hs = min(hs, .42 * h, W)
+    cx = k[:5][face][:, 0].mean() if face.any() else k[5:7][sh][:, 0].mean() if sh.any() else (x1 + x2) / 2
+    return Person(tuple(float(t) for t in (ox + cx / s, oy + (y1 + .42 * hs) / s, hs / s)),
+                  tuple(float(t) for t in (ox + x1 / s, oy + y1 / s, w / s, h / s)), float(conf),
+                  [[float(ox + a / s), float(oy + b_ / s), float(q)] for (a, b_), q in zip(k, kc)])
 
 
 def head_crops(im: Image.Image, p: Person) -> tuple[Image.Image, Image.Image]:
@@ -170,8 +174,14 @@ def head_crops(im: Image.Image, p: Person) -> tuple[Image.Image, Image.Image]:
                  .resize((224, 224), Image.BICUBIC) for q in (.5, .85))
 
 
+def vehicle_crop(im: Image.Image, v: Vehicle) -> Image.Image:
+    x, y, w, h = v.box
+    s, cx, cy = max(w * 1.16, h * 1.14), x + w / 2, y + .47 * h
+    return im.crop((int(cx - s / 2), int(cy - s / 2), int(cx + s / 2), int(cy + s / 2))).resize((224, 224), Image.BICUBIC)
+
+
 class Describer:
-    """Turns head pictures into numbers with DINOv2 (wide crop) and CLIP (tight crop)."""
+    """Turns pictures into numbers. Heads: DINOv2 (wide crop) and CLIP (tight crop). Whole vehicles: DINOv2."""
 
     MODELS = (("dino", "facebook/dinov2-base", 1), ("clip", "openai/clip-vit-base-patch16", 0))
 
@@ -184,21 +194,27 @@ class Describer:
             m = getattr(m, "vision_model", m).to(self.dev).eval()
             self.m[tag] = (AutoImageProcessor.from_pretrained(name), m, scale)
 
-    def __call__(self, heads: list[tuple[Image.Image, Image.Image]]) -> dict[str, np.ndarray]:
+    def _run(self, tag, ims, skip=0, **kw) -> np.ndarray:
         import torch
 
+        proc, m, _ = self.m[tag]
+        F = []
+        with torch.no_grad():
+            for j in range(0, len(ims), 32):
+                o = m(**proc(images=ims[j:j + 32], return_tensors="pt", **kw).to(self.dev))
+                F.append(torch.cat([o.pooler_output, o.last_hidden_state[:, skip:].mean(1)], 1).float().cpu().numpy())
+        return np.concatenate(F) if F else np.zeros((0, 1536))
+
+    def __call__(self, heads: list[tuple[Image.Image, Image.Image]]) -> dict[str, np.ndarray]:
         out = {}
-        for tag, (proc, m, scale) in self.m.items():
+        for tag, (_, _, scale) in self.m.items():
             ims = [h[scale] for h in heads]
-            for suffix, batch in (("", ims), ("_flip", [ImageOps.mirror(i) for i in ims])):
-                F = []
-                with torch.no_grad():
-                    for j in range(0, len(batch), 32):
-                        t = proc(images=batch[j:j + 32], return_tensors="pt").to(self.dev)
-                        o = m(**t)
-                        F.append(torch.cat([o.pooler_output, o.last_hidden_state.mean(1)], 1).float().cpu().numpy())
-                out[tag + suffix] = np.concatenate(F) if F else np.zeros((0, 1536))
+            out[tag], out[tag + "_flip"] = self._run(tag, ims), self._run(tag, [ImageOps.mirror(i) for i in ims])
         return out
+
+    def vehicles(self, crops: list[Image.Image]) -> dict[str, np.ndarray]:
+        kw = dict(skip=1, do_center_crop=False, size={"height": 224, "width": 224})
+        return {"veh": self._run("dino", crops, **kw), "veh_flip": self._run("dino", [ImageOps.mirror(c) for c in crops], **kw)}
 
 
 class HeadModel:
