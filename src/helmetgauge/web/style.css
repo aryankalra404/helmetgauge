@@ -22,7 +22,7 @@ nav a { display: flex; align-items: center; gap: 8px; padding: 2px 18px 0; borde
 nav svg { width: 14px; height: 14px; fill: currentColor; }
 nav a:hover { color: #fff; } nav a[aria-current] { color: #fff; font-weight: 700; border-color: #fff; background: rgb(255 255 255 / .1); }
 .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; } #status { color: #c3cddb; margin-right: 6px; }
-.head button { background: none; border-color: #7385a0; color: #fff; } .head button:hover { background: rgb(255 255 255 / .12); } .head button.main { background: #fff; border-color: #fff; color: var(--navy); font-weight: 700; } .head button.main:hover { background: #e4e9f0; } .head :focus-visible { outline-color: #fff; }
+.head button { white-space: nowrap; background: none; border-color: #7385a0; color: #fff; } .head button:hover { background: rgb(255 255 255 / .12); } .head button.main { background: #fff; border-color: #fff; color: var(--navy); font-weight: 700; } .head button.main:hover { background: #e4e9f0; } .head :focus-visible { outline-color: #fff; }
 
 /* a working panel on the left, a stage on the right */
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: 360px minmax(0, 1fr); outline: none; }

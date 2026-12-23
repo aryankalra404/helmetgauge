@@ -124,3 +124,28 @@ def test_a_camera_the_computer_cannot_keep_up_with_says_so(monkeypatch):
         live = L.Live("rtsp://camera", Eye())
         live.run()
         assert live.state["missing"] is missing
+
+
+def test_switching_cameras_never_closes_one_that_is_being_read(monkeypatch):
+    import helmetgauge.live as L
+
+    clash = []
+
+    class Slow:
+        reading = False
+        def __init__(self, source): pass
+        def isOpened(self): return True
+        def read(self):
+            self.reading = True
+            time.sleep(.05)
+            self.reading = False
+            return True, np.zeros((90, 160, 3), np.uint8)
+        def release(self): clash.append(self.reading)
+
+    monkeypatch.setattr(cv2, "VideoCapture", Slow)
+    for _ in range(6):
+        live = L.Live("rtsp://camera", Eye()).start()
+        time.sleep(.13)
+        live.stop.set()
+    time.sleep(.5)
+    assert clash and not any(clash)

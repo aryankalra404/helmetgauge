@@ -31,27 +31,30 @@ def camera_moments(source, stop: threading.Event):
         raise ValueError("No camera answered with that number. 0 is the camera in this computer." if isinstance(source, int) else
                          "No video came from that link. It must be the camera's own video address, often starting with rtsp:// or ending in "
                          "/video or .m3u8. A web page such as YouTube does not work.")
-    new, start = deque(maxlen=1), time.time()
+    new, start, left = deque(maxlen=1), time.time(), threading.Event()
 
     def read():
-        while not stop.is_set():
+        while not (stop.is_set() or left.is_set()):
             ok, im = v.read()
             if not ok:
                 break
             new.append((time.time() - start, im))
+        v.release()  # only here: closing a camera while it is being read crashes the whole app
         new.append(None)
 
     threading.Thread(target=read, daemon=True).start()
     last = -1.0
-    while not stop.is_set():
-        if not new or (new[0] is not None and new[0][0] - last < 1 / RATE):
-            time.sleep(.004)
-            continue
-        if (q := new[0]) is None:
-            break
-        last = q[0]
-        yield last, Image.fromarray(cv2.cvtColor(q[1], cv2.COLOR_BGR2RGB))
-    v.release()
+    try:
+        while not stop.is_set():
+            if not new or (new[0] is not None and new[0][0] - last < 1 / RATE):
+                time.sleep(.004)
+                continue
+            if (q := new[0]) is None:
+                break
+            last = q[0]
+            yield last, Image.fromarray(cv2.cvtColor(q[1], cv2.COLOR_BGR2RGB))
+    finally:
+        left.set()
 
 
 def file_moments(path: Path):
@@ -61,6 +64,9 @@ def file_moments(path: Path):
         start = time.time() - t if start is None else start
         time.sleep(max(0, start + t - time.time()))
         yield t, im
+
+
+ONE = threading.Lock()  # the models look at one road at a time: a new one waits until the old one has let go
 
 
 class Live:
@@ -77,7 +83,9 @@ class Live:
 
     def _safe(self):
         try:
-            self.run()
+            with ONE:
+                if not self.stop.is_set():
+                    self.run()
         except Exception as e:  # shown on the page; a broken camera must not look like an empty road
             self.state.update(status="Stopped", error=str(e) or type(e).__name__)
 
