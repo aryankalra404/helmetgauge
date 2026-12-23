@@ -40,17 +40,27 @@ def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
     return c
 
 
-def rider_strip(looks: list, n: int = 3) -> Image.Image:
-    """The clearest few looks at one followed two-wheeler, side by side in time order, for the human check."""
-    best = sorted(sorted(looks, key=lambda q: -q.quality)[:n], key=lambda q: q.t)
-    P = [vehicle_picture(q.im, q.vehicle) for q in best]
-    h = max(p.height for p in P)
-    P = [p.resize((max(1, round(p.width * h / p.height)), h), Image.LANCZOS) for p in P]
-    out, x = Image.new("RGB", (sum(p.width for p in P) + 8 * (len(P) - 1), h), "white"), 0
-    for p in P:
-        out.paste(p, (x, 0))
-        x += p.width + 8
-    return out
+def rider_strip(looks: list) -> Image.Image:
+    """The clearest few looks at one followed two-wheeler, in time order, for the human check. One row or two, whichever shows them larger."""
+
+    def sheet(n: int, rows: int) -> Image.Image:
+        best = sorted(sorted(looks, key=lambda q: -q.quality)[:n], key=lambda q: q.t)
+        P = [vehicle_picture(q.im, q.vehicle) for q in best]
+        h = max(p.height for p in P)
+        P = [p.resize((max(1, round(p.width * h / p.height)), h), Image.LANCZOS) for p in P]
+        each = -(-len(P) // rows)
+        L = [P[k:k + each] for k in range(0, len(P), each)]
+        out = Image.new("RGB", (max(sum(p.width + 8 for p in r) for r in L) - 8, len(L) * (h + 8) - 8), "white")
+        for y, r in enumerate(L):
+            x = 0
+            for p in r:
+                out.paste(p, (x, y * (h + 8)))
+                x += p.width + 8
+        return out
+
+    n = len(looks)
+    return max([sheet(min(n, 3), 1)] + ([sheet(4, 2)] if n > 3 else [sheet(2, 2)] if n > 1 else []),
+               key=lambda q: (q.height + 8) / (1 if q.height <= 370 else 2) / max(q.size))
 
 
 def mark(im: Image.Image, vehicles) -> Image.Image:

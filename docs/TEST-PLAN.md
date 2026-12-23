@@ -78,3 +78,34 @@ The training labels had one mistake too: 32 of 302 newly labelled vehicles were 
 looking at the pictures. They were put back to the notes and the models were trained again.
 
 The test runs once. Round 1 and round 2 are both reported.
+
+---
+
+# Video test (round 3), written before its run
+
+Written 23 Dec 2026, while the test clips were still downloading and before any of them was opened or run.
+
+**What is new.** The tool now follows each two-wheeler through a video and counts it once, puts several looks at a rider
+together, and measures riders per hour. The helmet model is trained on two countries.
+
+**Test set.** The HELMET dataset (`docs/DATA.md`): real roadside cameras in Myanmar, 10-second clips, with every motorbike
+followed and labelled by the people who made the dataset, not by us. Mandalay and Nyaung-U were used for practice and
+training. The test uses five other towns, 8 places: Bago (3), Naypyitaw (2), Pakokku, Pathein and Yangon. Up to 18 clips for
+each place, picked at random (`research/22_myanmar_clips.py`). By the labels, the share of bare-headed drivers in these places runs from about
+21% to 66%, so there is something to rank.
+
+**Who counts as there.** Every labelled motorbike that is at least 140 pixels high at its best and labelled for half a second
+or more. Everyone on it counts, children too. Scoring: `research/25_score_video.py`.
+
+| Test | What | Pass mark |
+|---|---|---|
+| **V1 Counted once** | Two-wheelers counted, against the labels, all places together | Within 10% |
+| **V2 Wearing rate, all places** | Computer alone, nobody checking | Within 5 points |
+| **V3 Wearing rate, each place** | Computer alone, middle error over the 8 places | 5 points or less |
+| **V4 After 100 checks** | Middle error over the places, and how often the 95% range holds the truth | 4 points or less, and 90% or more |
+| **V5 Single riders** | Average of "bare heads found" and "helmets right"; a rider never followed counts as wrong | 85% or more |
+| **V6 Where to go** | The two places with the lowest wearing rate by the labels are in the tool's lowest three | Both |
+
+It is run once. A mark that is missed is reported as missed. If something is changed afterwards, these clips are used up.
+
+**What it cannot show:** India (Myanmar's traffic and helmets are alike but not the same), night, or a real before and after.
