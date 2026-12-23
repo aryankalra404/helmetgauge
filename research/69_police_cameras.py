@@ -69,6 +69,7 @@ if __name__ == "__main__":
     else:
         F = [f for f in S if for_practice(f)][::int(os.environ.get("EVERY", 1))]
         for name in sys.argv[2:] or ["app"]:
-            eye = Analyser()
-            if name != "app": from helmetgauge.riders import RiderModel; eye.riders = RiderModel(f"local/rider/{name}.safetensors")
+            eye = Analyser(); rider, _, finder = name.partition("@")  # small_p@night_a = that rider model with that finder (local/finder/night_a.pt)
+            if rider != "app": from helmetgauge.riders import RiderModel; eye.riders = RiderModel(f"local/rider/{rider}.safetensors")
+            if finder: from ultralytics import YOLO; eye.find.bikes = YOLO(f"local/finder/{finder}.pt"); eye.find.bike_class = [k for k, v in eye.find.bikes.names.items() if v == "Two-wheeler"]
             print(name, json.dumps(score(R := run(F, eye))), flush=True); json.dump(R, open(f"local/pass/police_{name}.json", "w"))
