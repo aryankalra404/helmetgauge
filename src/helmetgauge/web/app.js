@@ -180,7 +180,8 @@ function check() {
   <section class="panel"><h1>Check the computer</h1>
     <div class="box grey"><label>Place and day<select id="pick">${all.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? "selected" : ""}>${esc(named(x.place))}, ${day(x.date)}${x.checked ? "" : " (not checked)"}</option>`).join("")}</select></label></div>
     ${C.unit ? `<div class="box"><h3>Passenger</h3>${pick("pas", view.passenger, [["", "None"], ["H", "Helmet"], ["N", "No helmet"], ["U", "Can't tell"]])}
-      <h3>Driver</h3><div class="answers"><button data-label="H">Helmet <kbd>1</kbd></button><button data-label="N">No helmet <kbd>2</kbd></button><button data-label="U">Can't tell <kbd>3</kbd></button><button data-label="-">Nobody riding <kbd>4</kbd></button></div>
+      <h3>Driver</h3><div class="answers"><button data-label="H">Helmet <kbd>1</kbd></button><button data-label="N">No helmet <kbd>2</kbd></button><button data-label="U">Can't tell <kbd>3</kbd></button><button data-label="-">Not a rider <kbd>4</kbd></button></div>
+      <p class="note">Caps, turbans and scarves are "No helmet". Parked bikes, cycles and people walking are "Not a rider".</p>
       <p class="note line"><span>Set the passenger first (P). The driver answer moves on.</span>${view.last ? `<button class="link" data-do="undo">Undo</button>` : ""}</p></div>` : ""}
     <div class="box"><h3>Wearing a helmet at ${esc(named(s.place))}</h3>${chart([...(moved ? [rateRow("At the start", st, { cls: "past" })] : []), rateRow("Now", r, { cls: level(r.rate) + (r.method === "computer only" ? " raw" : "") })])}
       <p class="note">Black line: likely range (95%), ${pc(r.low)} to ${pc(r.high)}.</p>
