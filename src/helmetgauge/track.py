@@ -85,7 +85,9 @@ def colours_of(im: np.ndarray, box) -> np.ndarray:
     for a, b in ((0, .5), (.5, 1)):
         c = im[int(max(0, y + a * h)):int(y + b * h) + 1, int(max(0, x + .15 * w)):int(x + .85 * w) + 1]
         c = cv2.resize(c, (24, 24), interpolation=cv2.INTER_AREA) if c.size else np.zeros((24, 24, 3), np.uint8)
-        g = cv2.calcHist([cv2.cvtColor(c, cv2.COLOR_RGB2LAB)], [0, 1, 2], None, [6, 8, 8], [0, 256, 88, 168, 88, 168])
+        c = cv2.cvtColor(c, cv2.COLOR_RGB2LAB)
+        c[..., 1:] = np.clip(c[..., 1:], 88, 167)  # strong colours go in the outer bins
+        g = cv2.calcHist([c], [0, 1, 2], None, [6, 8, 8], [0, 256, 88, 168, 88, 168])
         g = cv2.GaussianBlur(g.reshape(6, 64), (1, 3), 0).ravel()
         out.append(g / max(g.sum(), 1e-6))
     return np.concatenate(out) / 2
