@@ -2,6 +2,7 @@
 (ThirdEye Labs, CC BY 4.0) mixed with Bengaluru day photos (UVH-26-Train, CC BY 4.0), some of these turned dark, so that it stays good by day.
 Night labels: the makers' machine boxes where rider and bike fit together, and boxes on which two big finders agree. What only one of them sees is painted grey: not taught as anything.
 usage: 62_train_finder.py label            -> finder/set/
+       62_train_finder.py label_more N OF  -> adds the second batch: night_more.json (61) and the training roads of the Kerala police cameras (69, 70). N OF: do one share, to run side by side
        62_train_finder.py train NAME [EPOCHS] -> finder/runs/NAME/weights/best.pt
        62_train_finder.py score WEIGHTS...    -> riders found on the practice half of the ThirdEye benchmark (boxes checked by people, never trained on)"""
 import collections, importlib, json, os, random, sys
@@ -21,27 +22,31 @@ def ridden(bikes, people, inside, join):
         out.append((b, c))
     return out
 
-def label():
+def label(more=False, n0=0, of=1):
     from ultralytics import YOLO
     N = importlib.import_module("57_night_photos"); X, C = YOLO(F + "UVH-26-MV-YOLOv11-X.pt"), YOLO(F + "yolo11x.pt"); W = importlib.import_module("55_night_and_rain")
     for a in ("images", "labels"): os.makedirs(f"{F}set/{a}/train", exist_ok=True); os.makedirs(f"{F}set/{a}/val", exist_ok=True)
-    R, st, r = json.load(open("local/thirdeye/night.json")), collections.Counter(), random.Random(3)
+    R, st, r = [q | dict(at="local/thirdeye/night/" + q["file"], heads=[]) for q in json.load(open("local/thirdeye/night_more.json" if more else "local/thirdeye/night.json"))], collections.Counter(), random.Random(3)
     def save(im, B, name, part, grey=()):
         k = 1280 / max(im.size); d = ImageDraw.Draw(im); [d.rectangle((x, y, x + w, y + h), fill=(114, 114, 114)) for x, y, w, h in grey]; L = []
         for x, y, w, h in B: x1, y1, x2, y2 = max(0, x), max(0, y), min(im.width, x + w), min(im.height, y + h); L.append(f"0 {(x1 + x2) / 2 / im.width:.5f} {(y1 + y2) / 2 / im.height:.5f} {(x2 - x1) / im.width:.5f} {(y2 - y1) / im.height:.5f}")
         if k < 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         im.save(f"{F}set/images/{part}/{name}.jpg", quality=90); open(f"{F}set/labels/{part}/{name}.txt", "w").write("\n".join(L))
+    if more:
+        P = importlib.import_module("69_police_cameras"); K = [f for f, c in P.SPLIT().items() if c.startswith("train")] + [f for f, c in json.load(open("data/police_day.json")).items() if c == "train"]
+        R += [dict(file="kerala_" + os.path.basename(f), at=P.photo(f), boxes=[], heads=P.heads(f)) for f in K]; R = R[n0::of]
     for n, q in enumerate(R):
-        im = Image.open("local/thirdeye/night/" + q["file"]).convert("RGB")
+        im = Image.open(q["at"]).convert("RGB")
         A = [(xywh(b), c) for k, c, b in q["boxes"] if k == "motorcycle"], [(xywh(b), c) for k, c, b in q["boxes"] if k == "rider"]
         T = [(b, "theirs") for b, c in ridden([m for m in A[0] if m[1] >= .5 and any(N.inside(p, m[0]) > .5 and s >= .5 for p, s in A[1])], [p for p in A[1] if p[1] >= .5], N.inside, N.join)]
         x = [b for s in (640, 960) for b, c, _ in ask(X, im, s, .15, ("Two-wheeler",))]; z = ask(C, im, 1280, .15, ("motorcycle", "person")); c = [b for b, _ in ridden([(b, s) for b, s, k in z if k == "motorcycle"], [(b, s) for b, s, k in z if k == "person" and s > .3], N.inside, N.join)]
         T += [(b, "IISc big") for b in x] + [(b, "public big") for b in c]; G = []
         for b, s in T:
             g = next((g for g in G if max(over(b, o) for o, _ in g) > .5), None); G.append([(b, s)]) if g is None else g.append((b, s))
-        good = [g for g in G if len({s for _, s in g}) >= 2 or g[0][1] == "theirs"]; bad = [g[0][0] for g in G if g not in good]; B = [np.median([o for o, _ in g], 0).tolist() for g in good]
+        good = [g for g in G if len({s for _, s in g}) >= 2 or g[0][1] == "theirs" or any(b[0] <= h[1] <= b[0] + b[2] and b[1] - .05 * b[3] <= h[2] <= b[1] + .4 * b[3] and .08 < h[3] / b[3] < .4 for h in q["heads"] for b in [np.median([o for o, _ in g], 0)])]; bad = [g[0][0] for g in G if g not in good]; B = [np.median([o for o, _ in g], 0).tolist() for g in good]
         bad = [b for b in bad if max((over(b, o) for o in B), default=0) < .1]; st["taught"] += len(B); st["painted grey"] += len(bad); st["photos"] += 1; save(im, B, "n_" + q["file"][:-4], "train", bad)
         if n % 200 == 199: print(n + 1, dict(st), flush=True)
+    if more: return print("done", dict(st))
     D = json.load(open(F + "day.json")); dark = 0
     for n, (f, q) in enumerate(sorted(D.items())):
         p = f"{F}day/{f.rsplit('.', 1)[0]}.jpg"
@@ -74,4 +79,4 @@ def score(weights):
     json.dump(out, open(F + "scores.json", "w"), indent=1)
 
 if __name__ == "__main__":
-    dict(label=label, train=lambda: train(sys.argv[2], int((sys.argv + ["12"])[3])), score=lambda: score(sys.argv[2:]))[sys.argv[1]]()
+    dict(label=label, label_more=lambda: label(True, *map(int, sys.argv[2:4])), train=lambda: train(sys.argv[2], int((sys.argv + ["12"])[3])), score=lambda: score(sys.argv[2:]))[sys.argv[1]]()

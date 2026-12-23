@@ -1,7 +1,8 @@
 """Night, dusk and rain photos to teach the two-wheeler finder (ThirdEye Labs, Indian Road Dataset, CC BY 4.0).
 Their boxes were made by a machine, so only photos where rider and bike boxes fit together are used, and only for learning. No drive that is in their benchmark is used.
 Reads single photos out of the big files on the web, so 210 GB need not be downloaded.
-usage: 61_night_finder_photos.py HOW_MANY   -> local/thirdeye/night/*.jpg, local/thirdeye/night.json"""
+usage: 61_night_finder_photos.py HOW_MANY [ROUNDS]   -> local/thirdeye/night/*.jpg, local/thirdeye/night.json
+With ROUNDS (second batch, 24 Dec) it takes up to that many photos from every drive, well apart, and smaller riders too -> local/thirdeye/night_more.json"""
 import collections, json, os, random, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import get_token
@@ -45,13 +46,21 @@ def photo(clip, frame):
     return None
 
 if __name__ == "__main__":
-    many = int(sys.argv[1]); os.makedirs("local/thirdeye/night", exist_ok=True); G = {}
+    many = int(sys.argv[1]); more = int(sys.argv[2]) if len(sys.argv) > 2 else 0; LIST = "local/thirdeye/night_more.json" if more else "local/thirdeye/night.json"; os.makedirs("local/thirdeye/night", exist_ok=True); G = {}
     for name, when, sky, L in json.load(open("local/thirdeye/picked.json")):
         if when not in ("night", "dusk") and sky != "rainy": continue
-        if any(c >= .6 and together(b, m) >= 120 for k, c, b in L if k == "rider" for q, e, m in L if q == "motorcycle" and e >= .5): G.setdefault(name.split("/")[0], []).append((name, when, sky, L))
+        if any(c >= .6 and together(b, m) >= (90 if more else 120) for k, c, b in L if k == "rider" for q, e, m in L if q == "motorcycle" and e >= .5): G.setdefault(name.split("/")[0], []).append((name, when, sky, L))
     r = random.Random(5); C = sorted(G); r.shuffle(C); J = []
     for c in C: r.shuffle(G[c])
-    for k in range(3): J += [G[c][k] for c in C if len(G[c]) > 12 * k]  # a second and third photo only from long drives
+    if more:
+        for c in C:
+            keep = []
+            for q in G[c]:
+                if len(keep) < more and all(abs(int(q[0][-8:-4]) - int(o[0][-8:-4])) >= 5 for o in keep): keep.append(q)
+            G[c] = keep
+        J = [G[c][k] for k in range(more) for c in C if len(G[c]) > k]
+    else:
+      for k in range(3): J += [G[c][k] for c in C if len(G[c]) > 12 * k]  # a second and third photo only from long drives
     J = J[:many]; print(len(C), "drives,", len(J), "photos wanted", collections.Counter((j[1], j[2] == "rainy") for j in J), flush=True); out, t0 = [], time.time()
     def one(j):
         c, f = j[0].split("/"); f = int(f.split(".")[0]); p = f"local/thirdeye/night/{c}_{f:04d}.jpg"
@@ -65,5 +74,5 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(16) as p:
         for k, q in enumerate(p.map(one, J)):
             if q: out.append(q)
-            if k % 50 == 49: print(k + 1, len(out), round(time.time() - t0), "s", flush=True); json.dump(out, open("local/thirdeye/night.json", "w"))
-    json.dump(out, open("local/thirdeye/night.json", "w")); print("done", len(out))
+            if k % 50 == 49: print(k + 1, len(out), round(time.time() - t0), "s", flush=True); json.dump(out, open(LIST, "w"))
+    json.dump(out, open(LIST, "w")); print("done", len(out))

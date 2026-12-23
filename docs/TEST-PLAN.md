@@ -259,3 +259,13 @@ Scoring: `research/66_run_weather.py final`, which refuses to run twice.
 
 **Limits known now:** the cut-outs are riders the police picked out for riding without a helmet, so the share of bare heads here says nothing about Kozhikode. A few training cut-outs may come from one test camera (D), with other riders. When one of two people on a two-wheeler is bare, the score does not check which one. The same rider can be in two photos.
 Scoring: `research/69_police_cameras.py final`, which refuses to run twice.
+
+---
+
+# Round 7b: single photos at night, in rain and on village roads, locked 24 Dec before any helmet model saw them
+
+64 photos and 5 clips from 69 more public sources (`data/test7b_labels.json`, sha256 starts `fe2b85f9`), read by eye by an AI assistant.
+Two-wheelers at least 140 pixels high: night 124 (93 readable heads, all with helmets), rain 52 (37 with, 9 without), village 13 (12 with, 4 without). One photo can count in two groups.
+
+**No pass mark, and always reported apart from round 7.** These are mostly clear stock photos, many from Vietnam, so they are easier than a street camera. They can show
+that helmets are still seen in the dark. They cannot show how many bare heads are found at night, since there are none. Round 8 can.
