@@ -33,7 +33,7 @@ function find() {
   const P = S.places.filter(p => latest(p)).sort((a, b) => latest(a).rates.all.rate - latest(b).rates.all.rate);
   if (!P.length) return `<h1>Start with one count</h1><p class="lead">Add pictures from a street camera, or a count made by hand. You will see how many riders wear a helmet, and how sure that number is.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
   const w = P[0], r = latest(w).rates.all, open = P.filter(p => latest(p).rates.all.method === "computer only");
-  return `<h1>${esc(w.name)} has the fewest helmets: ${pc(r.rate)}</h1>
+  return `<h1>${esc(w.name)} ${r.method === "computer only" ? "looks lowest at " + pc(r.rate) + ", but nobody has checked it" : "has the fewest helmets: " + pc(r.rate)}</h1>
   <p class="lead">The blue mark is the best estimate. The band is the likely range: the shorter it is, the surer the count.</p>
   <div class="bar"><div class="key"><span><i class="k1"></i>Share wearing a helmet</span><span><i class="k2"></i>Likely range (95%)</span></div>
     <div class="seg" role="group" aria-label="Show"><button data-do="all" aria-pressed="${!view.split}">Everyone</button><button data-do="split" aria-pressed="${view.split}">Drivers and passengers</button></div></div>
@@ -84,11 +84,11 @@ async function answer(label) {
 }
 
 /* ---------------- Act */
-const WORDS = { "drive here next": ["go", "Drive here next"], "count more first": ["more", "Count more first"], "wait": ["", "Can wait"] };
+const WORDS = { "drive here next": ["go", "Drive here next"], "check first": ["more", "Check the count first"], "count more first": ["more", "Count more first"], "wait": ["", "Can wait"] };
 function act() {
   const L = S.plan; if (!L.length) return `<h1>No places to compare yet</h1><p class="lead">Add a count for two or more places, and this page suggests where to go next.</p>`;
   const go = L.filter(o => o.advice === "drive here next"), top = Math.max(...L.map(o => o.high)) * 1.04, W = S.places.some(p => p.weight !== 1);
-  return `<h1>${go.length ? "Next: " + go.map(o => esc(named(o.name))).join(" and ") : "Too close to call. Count more first"}</h1>
+  return `<h1>${go.length ? "Next: " + go.map(o => esc(named(o.name))).join(" and ") : L[0].advice === "check first" ? `${esc(named(L[0].name))} looks worst. Check the count first` : "Too close to call. Count more first"}</h1>
   <p class="lead">Places are ranked by how many riders without a helmet pass in an hour${W ? ", times the crash weight you gave" : ""}. The thin line shows the likely range.</p>
   <div class="bar"><div class="key"><span><i class="k3"></i>Riders without a helmet each hour</span></div>
     <div><span class="soft small" style="margin-right:10px">Drives I can run</span><div class="seg" role="group" aria-label="Drives I can run">${[1, 2, 3].map(n => `<button data-drives="${n}" aria-pressed="${view.drives === n}">${n}</button>`).join("")}</div></div></div>
@@ -96,7 +96,7 @@ function act() {
     return `<div class="need ${c}"><span class="n">${o.rank}</span><div><h3>${esc(p.name)}</h3><span class="soft small">${num(p.flow)} riders an hour, ${pc(latest(p).rates.all.rate)} wear one</span></div>
     <div class="track" tabindex="0" data-tip="${esc(`About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}\n${pc(o.chance)} sure it belongs in your top ${view.drives}`)}"><i class="fill" style="width:${o.need / top * 100}%"></i><i class="err" style="left:${o.low / top * 100}%;width:${(o.high - o.low) / top * 100}%"></i></div>
     <div class="do"><div class="advice"><i></i>${t}</div><span class="soft small">${num(o.need)} an hour. ${o.chance > .995 ? "Over 99" : o.chance < .01 ? "Under 1" : Math.round(o.chance * 100)}% sure it is in the top ${view.drives}${o.focus ? `. Speak to ${o.focus} first` : ""}</span>
-      ${c === "go" ? `<div><button class="link" data-plan="${esc(o.name)}" data-with="${esc(o.compare_with ?? "")}">${done ? "Drive planned" : "Plan this drive"}</button></div>` : ""}</div></div>`; }).join("")}</div>`;
+      ${c === "go" ? `<div><button class="link" data-plan="${esc(o.name)}" data-with="${esc(o.compare_with ?? "")}">${done ? "Drive planned" : "Plan this drive"}</button></div>` : o.advice === "check first" ? `<div><button class="link" data-check="${esc(o.survey)}">Check it now</button></div>` : ""}</div></div>`; }).join("")}</div>`;
 }
 
 /* ---------------- Prove */

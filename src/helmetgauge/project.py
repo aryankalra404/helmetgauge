@@ -171,6 +171,9 @@ class Project:
         for o in steps:
             s = self.surveys(o["name"])[-1]
             d, q = self.rate(s, "driver"), self.rate(s, "passenger")
+            o["survey"] = s["id"]
+            if o["advice"] == "drive here next" and self.rate(s).method == "computer only":
+                o["advice"], o["compare_with"] = "check first", None  # never send police out on an unchecked count
             o["focus"] = None  # only name a group when the gap is clearly bigger than its error
             if d.people and q.people and abs(d.rate - q.rate) > 1.96 * (d.se**2 + q.se**2) ** .5:
                 o["focus"] = "passengers" if q.rate < d.rate else "drivers"
