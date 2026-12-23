@@ -14,6 +14,7 @@ main { max-width: 1500px; padding-top: 24px; display: grid; grid-template-column
 .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
 .big { font-size: 68px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .side > * + * { margin-top: 22px; }
+#range { margin-top: 12px; }
 .span { height: 14px; border-radius: 4px; background: var(--no-wash); position: relative; margin-top: 14px; }
 .span b { position: absolute; top: 0; bottom: 0; background: var(--yes-wash); }
 .span i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
@@ -35,7 +36,7 @@ dt { color: var(--soft); } dd { margin: 0; font-weight: 700; font-variant-numeri
     <p class="key"><span><i style="background:var(--yes)"></i>helmet</span><span><i style="background:var(--no)"></i>no helmet</span><span><i style="background:#6b7780"></i>can't tell</span></p>
   </section>
   <section class="side">
-    <div><p class="soft">Wearing a helmet</p><p class="big" id="rate">–</p><div class="span" id="bar" hidden><b></b><i></i></div><p class="small soft" id="range">Shown after 5 people have passed.</p></div>
+    <div><p class="soft">Wearing a helmet</p><p class="big" id="rate">–</p><div class="span" id="bar" hidden><b></b><i></i></div><p class="small soft" id="range">Shown after 10 people have passed.</p></div>
     <dl><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl>
     <p class="small soft">The computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. Nothing is saved.</p>
   </section>
@@ -49,8 +50,9 @@ async function look() {
   $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
   if (!on && s.seconds > 0) { on = true; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = "view"; $("screen").replaceChildren(i); }
   if (s.error && !on) $("screen").textContent = s.error;
-  const e = s.everyone; $("rate").textContent = pc(e.rate); $("bar").hidden = e.rate == null;
-  if (e.rate != null) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
+  const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
+  if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;
+  if (sure) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
   $("n").textContent = s.two_wheelers; $("d").textContent = pc(s.drivers.rate); $("p").textContent = pc(s.passengers.rate); $("h").textContent = s.per_hour ?? "after 1 minute";
   $("t").textContent = `${Math.floor(s.seconds / 60)}:${String(Math.floor(s.seconds % 60)).padStart(2, "0")}`;
   const ids = s.recent.map(r => r.id).join();

@@ -63,11 +63,11 @@ def rider_strip(looks: list) -> Image.Image:
                key=lambda q: (q.height + 8) / (1 if q.height <= 370 else 2) / max(q.size))
 
 
-def mark(im: Image.Image, vehicles) -> Image.Image:
+def mark(im: Image.Image, vehicles, size: float = 1.0) -> Image.Image:
     """Draw what the computer saw on each ridden two-wheeler. Blue = helmet, orange = no helmet, grey = cannot tell."""
     from .vision import NO_HELMET_LINE
 
-    im, k = im.copy(), max(im.width / 1920, .5)
+    im, k = im.copy(), max(im.width / 1920, .5) * size
     d, font = ImageDraw.Draw(im), ImageFont.load_default(size=22 * k)
     for v in vehicles:  # no number plate is ever shown
         x, y, w, h = v.box

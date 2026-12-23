@@ -16,6 +16,7 @@ from .track import RATE, Camera, Tracker, best_looks, facts, moments, passing, r
 from .vision import NO_HELMET_LINE, Vehicle
 
 WIDE = 1280  # the picture on the page
+ENOUGH = 10  # people, before a wearing rate is shown
 LOOK_AGAIN = (1, 3, 5)  # a rider in view is judged again when this many looks are in
 
 
@@ -132,10 +133,11 @@ class Live:
                 self.recent.appendleft(dict(id=self.turn, picture=b.getvalue(), driver=word("driver"), passenger=word("behind") if p["two"] >= .5 else None))
 
     def _show(self, im, vehicles):
-        k = min(1, WIDE / im.width)
-        b = io.BytesIO()
-        out = mark(im, vehicles)
-        (out.resize((WIDE, round(im.height * k)), Image.BILINEAR) if k < 1 else out).save(b, "JPEG", quality=78)
+        k, b = min(1, WIDE / im.width), io.BytesIO()
+        if k < 1:
+            im = im.resize((WIDE, round(im.height * k)), Image.BILINEAR)
+            vehicles = [Vehicle(tuple(t * k for t in v.box), v.conf, v.says) for v in vehicles]
+        mark(im, vehicles, 1.5).save(b, "JPEG", quality=80)
         with self.lock:
             self.picture = b.getvalue()
             self.lock.notify_all()
@@ -156,7 +158,7 @@ class Live:
         out["per_hour"] = round(sum(u["ridden"] for u in U) / self.state["seconds"] * 3600) if self.state["seconds"] >= 60 else None
         for name, key in (("everyone", "ai"), ("drivers", "driver"), ("passengers", "passenger")):
             n = sum(u[key][0] for u in U)
-            r = wearing_rate([u["frame"] for u in U], [u[key] for u in U]) if n >= 5 else None
+            r = wearing_rate([u["frame"] for u in U], [u[key] for u in U]) if n >= ENOUGH else None
             out[name] = dict(people=round(n), rate=None if r is None else r.rate, low=None if r is None else r.low, high=None if r is None else r.high)
         out["recent"] = [{a: b for a, b in r.items() if a != "picture"} for r in list(self.recent)]
         return out
