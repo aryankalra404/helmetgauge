@@ -23,6 +23,19 @@ Everything heavy goes to `local/`, which is not in the repo. Run from the repo f
 | Get unlabelled Bengaluru photos and let the model label them | `48_unlabelled_photos.py`, `49_guess_labels.py` |
 | Train further, with some towns kept out to compare | `46_train_further.py`, `47_compare_models.py` |
 
+## Night, rain and police cameras
+
+| Step | Scripts |
+|---|---|
+| Night photos from Delhi, and guesses for them by a bigger model | `57_night_photos.py`, `61_night_finder_photos.py`, `63_night_riders.py` |
+| Train the finder on the dark, mend it, check it at night and by day | `62_train_finder.py`, `68_mend_finder.py`, `73_finder_by_day.py` |
+| Riders from clips, the Jodhpur rain drive and Kerala police cameras | `65_weather_riders.py`, `59_rain_riders.py`, `69_police_cameras.py`, `70_police_day.py`, `71_rain_test.py split` |
+| Train the rider model further and score it on practice pictures | `46_train_further.py`, `72_weather_practice.py` |
+| Choose the finder by what the whole app counts | `74_choose_finder.py` |
+| The tests, once each | `66_run_weather.py final`, `69_police_cameras.py final`, `71_rain_test.py final` |
+
+The scripts of rounds 3 to 5 used the finder as IISc made it. To repeat those counts exactly: `git worktree add ../helmetgauge-round-5 round-5`.
+
 ## Round 3: video, and the new rider model
 
 | Step | Scripts |

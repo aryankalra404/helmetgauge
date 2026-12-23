@@ -37,7 +37,7 @@ video or pictures -> two-wheelers, each followed and counted once -> driver and 
                                                                        plan the drive  <-  rank  -+-> before and after
 ```
 
-1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic) looks 8 times a second. Each two-wheeler is followed
+1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic, then by us on night, dusk and rain photos) looks 8 times a second. Each two-wheeler is followed
    through the video, also behind a bus for a moment, so it is counted once. That also gives riders per hour.
 2. One small model, trained for this project, takes up to five good looks at each two-wheeler and gives chances: is it
    ridden, by how many, who has no helmet.
@@ -77,7 +77,7 @@ uv run helmetgauge open my-town
 uv run helmetgauge look one_picture.jpg      # draws what the computer sees, saved as look.jpg
 ```
 
-The rider model (45 MB) is in this folder. The first count downloads the two-wheeler finder (57 MB). `--flow` is your guess of riders per hour. You can also add
+Both models are in this folder (19 MB and 45 MB), so counting works without internet after setup. `--flow` is your guess of riders per hour. You can also add
 pictures inside the app. In a video from a fixed camera it follows each
 two-wheeler, counts it once, and measures the riders per hour itself.
 
@@ -110,7 +110,9 @@ is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIR
 | What | Licence |
 |---|---|
 | [UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) traffic pictures, Bengaluru, daytime, IISc | CC BY 4.0 |
-| Two-wheeler finder, YOLOv11-S trained on UVH-26 | Apache 2.0 on its page |
+| Starting point of the two-wheeler finder: YOLOv11-S trained on UVH-26, IISc | Apache 2.0 on its page |
+| [Indian Road Dataset](https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset), Delhi night, dusk and rain photos, ThirdEye Labs | CC BY 4.0 |
+| [Police camera photos](https://doi.org/10.6084/m9.figshare.32310867), Kozhikode, Arun Natarajan and others, NIT Calicut | CC BY 4.0 |
 | [HELMET](https://osf.io/4pwj8) labelled traffic video, Myanmar, Lin and others 2020 | CC BY 4.0 |
 | DINOv2-small, Meta: the starting point of the rider model | Apache 2.0 |
 | Ultralytics, runs the finder | AGPL-3.0 |

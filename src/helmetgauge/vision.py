@@ -14,7 +14,7 @@ from PIL import Image
 from .riders import RiderModel, count_of, together
 
 MIN_HEIGHT = 140  # two-wheelers smaller than this (pixels) are too far away to read
-TWO_WHEELER_URL = "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt"
+WEIGHTS = Path(__file__).with_name("finder.pt")  # IISc's finder (UVH-26), trained further here on night, dusk and rain photos
 CLOSE = .25  # taller than this part of the picture = close to the camera, worth a second look
 MODEL_DIR = Path(os.environ.get("HELMETGAUGE_MODELS", Path.home() / ".cache" / "helmetgauge"))
 
@@ -64,7 +64,7 @@ class Finder:
         from ultralytics import YOLO
 
         self.dev = device()
-        self.bikes = YOLO(_weights("UVH-26-MV-YOLOv11-S.pt", TWO_WHEELER_URL))
+        self.bikes = YOLO(str(WEIGHTS))
         self.bike_class = [k for k, v in self.bikes.names.items() if v == "Two-wheeler"]
 
     def _boxes(self, im: Image.Image, size: int, conf: float) -> list[Vehicle]:
