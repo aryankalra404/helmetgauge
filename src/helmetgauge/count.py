@@ -14,6 +14,35 @@ VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".m4v", ".webm"}
 class Counted:
     units: list[dict] = field(default_factory=list)
     minutes: float = 0.0  # of video watched; still pictures cannot tell how many riders pass in an hour
+    dark: list[bool] = field(default_factory=list)  # one for each picture looked at
+
+    @property
+    def share_dark(self) -> float:
+        return sum(self.dark) / max(len(self.dark), 1)
+
+
+DARK = 110  # the brighter quarter of a road picture starts here or lower: nearly always night (research/60_tell_night.py)
+
+
+def is_dark(im: Image.Image) -> bool:
+    """Night, or close to it. The sky and lit road decide, so dark clothes or shade do not."""
+    h, n = im.resize((160, 90), Image.BILINEAR).convert("L").histogram(), 0
+    for level in range(255, -1, -1):
+        n += h[level]
+        if n >= 160 * 90 / 4:
+            return level < DARK
+    return True
+
+
+class _Light:
+    """The finder, noting on the way how light each picture is."""
+
+    def __init__(self, find, dark: list[bool]):
+        self.find, self.dark = find, dark
+
+    def vehicles(self, im, **more):
+        self.dark.append(is_dark(im))
+        return self.find.vehicles(im, **more)
 
 
 def find_files(path: Path) -> list[Path]:
@@ -120,6 +149,7 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
             say(f"{broken} {'picture' if broken == 1 else 'pictures'} could not be opened, left out")
             continue
         n += 1
+        out.dark.append(is_dark(im))
         vs = eye(im)
         for v in vs:
             add(f.stem, vehicle_picture(im, v), lambda r: ai_count(v, r), seen=to_json(v))
@@ -152,7 +182,7 @@ def _video(f: Path, eye, add, out: Counted, say) -> None:
                 seen={a: round(b, 4) for a, b in p.items()}, time=round(t, 1), riders=round(people(p), 3))
         waiting.clear()
 
-    for k in follow(f, eye.find, say=tick):
+    for k in follow(f, _Light(eye.find, out.dark), say=tick):
         if real(k):
             waiting.append(k)
         if len(waiting) >= 12:

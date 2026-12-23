@@ -9,7 +9,7 @@ import webbrowser
 from datetime import date
 from pathlib import Path
 
-from .project import ROLES, Project, need
+from .project import ROLES, Project, in_the_dark, need
 
 DEMO = Path(__file__).with_name("demo")
 
@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> None:
         c = count(files, j.dir / "pictures", f"{p['id']}-{o.date}")
         if not c.units:
             sys.exit("No two-wheelers were found.")
-        show(j, j.add_survey(p["id"], o.date, "camera", c.units, c.minutes), o.project)
+        show(j, j.add_survey(p["id"], o.date, "camera", c.units, c.minutes, c.share_dark), o.project)
     elif o.do == "live":
         need_camera_part()
         from .live import Live, make_app
@@ -139,6 +139,8 @@ def show(j: Project, s: dict, folder: Path) -> None:
         t = j.rate(s, r)
         if t.people:
             print(f"  {r:<10} {t.rate:.0%} wear a helmet (range {t.low:.0%} to {t.high:.0%}), {t.people} people, {t.method}")
+    if in_the_dark(s):
+        print("  Filmed in the dark: many riders are missed, so riders per hour is too low. Count by day if you can.")
     print(f"\nOpen it: helmetgauge open {folder}")
 
 

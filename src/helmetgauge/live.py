@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .count import GROUP, mark, rider_strip, vehicle_picture
+from .count import GROUP, is_dark, mark, rider_strip, vehicle_picture
 from .riders import count_of, people, together
 from .stats import wearing_rate
 from .track import RATE, Camera, Tracker, best_looks, facts, moments, passing, real
@@ -72,7 +72,7 @@ ONE = threading.Lock()  # the models look at one road at a time: a new one waits
 class Live:
     def __init__(self, source: str, eye=None, name: str = "live", keep: bool = False):
         self.source, self.eye, self.name, self.keep = source, eye, name, keep  # keep: hold a picture of each, so the count can be saved
-        self.saved = False
+        self.saved, self.dark = False, [0, 0]  # dark: pictures too dark, pictures in all
         self.stop, self.lock = threading.Event(), threading.Condition()
         self.picture, self.units, self.recent, self.turn = b"", [], deque(maxlen=8), 0
         self.state = dict(status="Getting ready", error="", seconds=0.0, speed=None, missing=False)
@@ -110,6 +110,7 @@ class Live:
             began = time.time() - t if began is None else began
             boxes = [(v.box, v.conf) for v in self.eye.find.vehicles(im, min_height=60)]
             done = T.step(t, boxes, im, C(im))
+            self.dark = [self.dark[0] + is_dark(im), self.dark[1] + 1]
             seen = [k for k in T.live if k.times[-1] == t]
             self._judge([k for k in seen if k.looks and says.get(k.id, (0,))[0] < max((n for n in LOOK_AGAIN if n <= len(k.looks)), default=0)], says)
             self._count(done)
@@ -192,7 +193,7 @@ class Live:
             units.append(dict(id=uid, frame=f"{self.name}-{u['frame'] * int(GROUP)}s", img=f"{uid}.jpg", human=None,
                               ai={r: [round(float(t), 4) for t in u[r]] for r in ("driver", "passenger")}, seen=u["seen"], time=u["time"], riders=round(u["riders"], 3)))
         self.saved = True
-        return project.add_survey(place, day, "camera", units, self.state["seconds"] / 60)
+        return project.add_survey(place, day, "camera", units, self.state["seconds"] / 60, self.dark[0] / max(self.dark[1], 1))
 
     def summary(self) -> dict:
         U, out = list(self.units), dict(self.state)
@@ -202,6 +203,7 @@ class Live:
             n = sum(u[key][0] for u in U)
             r = wearing_rate([u["frame"] for u in U], [u[key] for u in U]) if n >= ENOUGH else None
             out[name] = dict(people=round(n), rate=None if r is None else r.rate, low=None if r is None else r.low, high=None if r is None else r.high)
+        out["dark"] = self.dark[0] >= .3 * max(self.dark[1], 1) and self.dark[1] >= 8
         out["can_save"] = self.keep and not self.saved
         out["recent"] = [{a: b for a, b in r.items() if a != "picture"} for r in list(self.recent)]
         return out

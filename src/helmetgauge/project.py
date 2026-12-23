@@ -68,6 +68,10 @@ def _slug(name: str, taken) -> str:
     return out
 
 
+def in_the_dark(s: dict) -> bool:
+    return s.get("dark", 0) >= .3
+
+
 class Project:
     def __init__(self, folder: Path | str):
         self.dir = Path(folder)
@@ -192,7 +196,7 @@ class Project:
         s, w, n, e = json.loads(f.read_text())["box"]
         return all(s < a < n and w < b < e for a, b in known)
 
-    def add_survey(self, place: str, day: str, kind: str, units: list[dict], minutes: float = 0.0) -> dict:
+    def add_survey(self, place: str, day: str, kind: str, units: list[dict], minutes: float = 0.0, dark: float = 0.0) -> dict:
         self.place(place)
         date.fromisoformat(day)
         with self.lock:
@@ -202,6 +206,8 @@ class Project:
                 s["pick"] = "riders and unsure more often"
             if minutes:
                 s["minutes"] = round(float(minutes), 2)
+            if dark:
+                s["dark"] = round(float(dark), 2)  # share of its pictures taken at night, or close to it
             self.d["surveys"].append(s)
             self.save()
             return s
@@ -258,7 +264,7 @@ class Project:
     # ---- the three answers
 
     def _brief(self, s: dict) -> dict:
-        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), small=self.small(s),
+        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), small=self.small(s), dark=in_the_dark(s),
                     vehicles=sum(u["count"]["driver"][0] for u in s["units"]) if s["kind"] == "hand" else len(s["units"]),  # by hand: one driver each
                     checked=sum(u.get("human") is not None for u in s["units"]),
                     rates={r: self.rate(s, r).dict() for r in ROLES})

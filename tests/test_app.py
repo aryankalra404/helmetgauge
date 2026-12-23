@@ -200,3 +200,24 @@ def test_a_hand_count_of_every_second_rider_and_quiet_minutes(tmp_path):
     assert abs(p.rate(s).rate - .75) < 1e-9
     with pytest.raises(ValueError):
         p.import_tally(head + "Gate,1,1,1,0,0,7\n", "2026-12-24")
+
+
+def test_a_count_filmed_in_the_dark_says_so(project, tmp_path):
+    from PIL import Image, ImageDraw
+
+    from helmetgauge.count import count, is_dark
+
+    day = Image.new("RGB", (640, 360), (180, 185, 190))
+    ImageDraw.Draw(day).rectangle((0, 180, 640, 360), fill=(40, 40, 40))  # a dark road under a day sky
+    night = Image.new("RGB", (640, 360), (25, 22, 20))
+    ImageDraw.Draw(night).ellipse((300, 200, 360, 260), fill="white")  # a headlight does not make it day
+    assert is_dark(night) and not is_dark(day)
+    night.save(tmp_path / "a.jpg"), day.save(tmp_path / "b.jpg")
+    c = count([tmp_path / "a.jpg", tmp_path / "b.jpg"], tmp_path / "pictures", "x", say=lambda m: None, eye=lambda im: [])
+    assert c.share_dark == .5
+    place = project.d["places"][0]["id"]
+    u = [dict(id=f"q{k}", frame=str(k), img="", human=None, ai=dict(driver=[1, 0], passenger=[0, 0])) for k in range(40)]
+    project.add_survey(place, "2026-12-01", "camera", u, dark=c.share_dark)
+    project.add_survey(place, "2026-12-02", "camera", u)
+    last = next(p for p in project.state()["places"] if p["id"] == place)["surveys"][-2:]
+    assert [s["dark"] for s in last] == [True, False]

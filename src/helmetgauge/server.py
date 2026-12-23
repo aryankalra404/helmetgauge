@@ -174,7 +174,7 @@ def make_app(project: Project) -> FastAPI:
                               say=lambda m: job.update(text=m))
                 if not c.units:
                     raise ValueError("No two-wheelers were found in these files.")
-                s = project.add_survey(place, day, "camera", c.units, c.minutes)
+                s = project.add_survey(place, day, "camera", c.units, c.minutes, c.share_dark)
                 job.update(busy=False, text="Done", done=s["id"])
             except Exception as e:  # shown to the user in the app
                 job.update(busy=False, text="", error=str(e))

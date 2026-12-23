@@ -21,6 +21,7 @@
       <div class="chart" id="bar" hidden><div class="row raw" style="grid-template-columns:1fr"><span class="plot"><i class="fill"></i><i class="err"></i></span></div><div class="row axis" style="grid-template-columns:1fr"><span class="plot"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></span></div></div>
       <p class="note" id="range">Shown after 10 people have passed.</p></div>
     <p class="error" id="slow" hidden>This computer is too busy to keep up, so riders are being missed. Close other programs, or record a video and use that instead.</p>
+    <p class="error" id="dark" hidden>It is dark here. In the dark the computer misses many riders, so the count per hour is too low. Count by day if you can.</p>
     <div class="box"><h3>Count so far</h3><dl class="facts"><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl></div>
     <p class="foot">This is the computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></p>
   </section>
@@ -39,7 +40,7 @@ async function look() {
   if (s.status === "Finished" && s.seconds > 0 && !done) { done = true; const i = new Image(); i.alt = "The last picture of the video"; i.src = "last.jpg"; $("screen").replaceChildren(i); }
   if (s.error && !on) $("screen").textContent = s.error;
   if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("nav").hidden = false; $("kept").textContent = "Nothing is saved until you press Save."; }
-  $("slow").hidden = !s.missing;
+  $("slow").hidden = !s.missing; $("dark").hidden = !s.dark;
   $("save").disabled = !s.two_wheelers;
   const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
   if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;

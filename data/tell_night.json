@@ -1,0 +1,29 @@
+{
+ "limit": 110,
+ "share_called_dark_percent": {
+  "Delhi, night": {
+   "pictures": 230,
+   "called_dark": 86
+  },
+  "Delhi, dusk": {
+   "pictures": 60,
+   "called_dark": 38
+  },
+  "Delhi, day": {
+   "pictures": 160,
+   "called_dark": 4
+  },
+  "Jodhpur by day, clear": {
+   "pictures": 80,
+   "called_dark": 0
+  },
+  "Jodhpur by day, rain": {
+   "pictures": 80,
+   "called_dark": 0
+  },
+  "Myanmar by day": {
+   "pictures": 200,
+   "called_dark": 0
+  }
+ }
+}
