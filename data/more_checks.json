@@ -1,0 +1,22 @@
+[
+{
+"checked": 100,
+"rise_seen": 72.3,
+"false_alarms": 4.8
+},
+{
+"checked": 150,
+"rise_seen": 82.8,
+"false_alarms": 5.0
+},
+{
+"checked": 200,
+"rise_seen": 87.9,
+"false_alarms": 4.9
+},
+{
+"checked": 300,
+"rise_seen": 93.3,
+"false_alarms": 5.3
+}
+]
