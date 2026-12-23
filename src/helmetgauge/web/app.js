@@ -146,7 +146,7 @@ const blank = (h, t, b) => `<section class="stage"><div class="empty"><h2>${h}</
 function find() {
   const M = months(), k = view.role; if (!M.includes(view.month)) view.month = M[M.length - 1] ?? null;
   const P = S.places.filter(shown).sort((a, b) => shown(a).rates[k].rate - shown(b).rates[k].rate);
-  if (!P.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand. You will see how many riders wear a helmet, and how sure that number is.", `<button class="main" data-do="add">Add a count</button>`);
+  if (!P.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand.", `<ol class="steps"><li><b>Find</b>See where riders go without helmets</li><li><b>Check</b>Correct the computer on a few riders</li><li><b>Act</b>Choose where the next drive goes</li><li><b>Prove</b>Count again and see if it worked</li></ol><button class="main" data-do="add">Add a count</button><p class="soft small">To look around first, run <code>helmetgauge demo</code>. It opens an example city.</p>`);
   if (!P.some(p => p.id === view.open)) view.open = P[0].id;
   return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>
     <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
@@ -255,9 +255,9 @@ function prove() {
   const D = S.drives, done = D.filter(d => d.result), rose = done.filter(d => d.result.verdict === "rose").length; view.drive = Math.min(view.drive, Math.max(D.length - 1, 0));
   return `<section class="stage report">${D.length ? proof(D[view.drive]) : `<div class="empty"><h2>No drives yet</h2><p class="soft">Add a drive, then count again after it. This page says if helmet use really rose, or if it is too early to tell.</p><button class="main" data-do="drive">Add a drive</button></div>`}</section>
   <section class="panel noprint"><h1>Did the drive work?</h1>
-    <div class="box"><h3>${done.length ? `${rose} of ${done.length} ${done.length === 1 ? "drive" : "drives"} clearly raised helmet use` : "Drives"}</h3>
+    ${D.length ? `<div class="box"><h3>${done.length ? `${rose} of ${done.length} ${done.length === 1 ? "drive" : "drives"} clearly raised helmet use` : "Drives"}</h3>
       ${D.length ? `<div class="list">${D.map((d, i) => `<button data-drive="${i}" aria-pressed="${i === view.drive}"><b>${esc(d.name)}</b><span>${d.result ? VERDICT[d.result.verdict][1] : "Waiting for a second count"}</span><span class="soft">${day(d.date)}</span></button>`).join("")}</div>` : ""}
-      <p class="note">A rise only counts when it is bigger than chance, and bigger than at a similar place with no drive.</p><div class="acts"><button data-do="drive">Add a drive</button>${D.length ? `<button class="link" data-drop="${view.drive}">Remove this drive</button>` : ""}</div></div>
+      <p class="note">A rise only counts when it is bigger than chance, and bigger than at a similar place with no drive.</p><div class="acts"><button data-do="drive">Add a drive</button>${D.length ? `<button class="link" data-drop="${view.drive}">Remove this drive</button>` : ""}</div></div>` : ""}
     <div class="box grey"><h3>How many riders must I count?</h3><label><span>Wearing a helmet now <output id="o1"></output></span><input type="range" id="n1" min="10" max="90" step="5" value="${view.need.rate}"></label>
       <label><span>Rise I want to be able to see <output id="o2"></output></span><input type="range" id="n2" min="3" max="25" value="${view.need.change}"></label><div id="needed" aria-live="polite"></div></div>${foot()}</section>`;
 }
@@ -276,7 +276,8 @@ function addCount() {
   const places = S.places.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
   say(`<h2>Add a count</h2><div class="seg" style="margin-top:14px"><button data-tab="cam" aria-pressed="true">Pictures or video</button><button data-tab="hand" aria-pressed="false">Hand count</button></div>
   <form id="cam"><label>Place<select name="place">${places}<option value="+">A new place</option></select></label>
-    <div class="split" data-new hidden><label>Name<input name="name" maxlength="80"></label><label>Riders in an hour<input name="flow" type="number" min="1" value="500"></label></div>
+    <div class="split" data-new hidden><label>Name<input name="name" maxlength="80"></label><label>Riders in an hour<input name="flow" type="number" min="1" placeholder="Your best guess"></label></div>
+    <p class="soft small" data-new hidden>A guess is fine. A video of 5 minutes or more, or a hand count, replaces it with a real number.</p>
     <label>Day of the pictures<input type="date" name="day" value="${S.today}" required></label>
     <label>Pictures or video<input type="file" name="files" accept="image/*,video/*" multiple required></label>
     <p class="soft small">${S.can_see ? "They stay on this computer. Expect a few seconds for each picture." : "The camera reader is not installed. Run <b>uv sync --extra vision</b> first. Hand counts work without it."}</p>
@@ -284,7 +285,7 @@ function addCount() {
   <form id="hand" hidden><p>Count at the roadside with the <a href="/tally.html" target="_blank">tally page</a>, then add its file here.</p>
     <label>Day of the count<input type="date" name="day" value="${S.today}" required></label><label>Tally file (CSV)<input type="file" name="file" accept=".csv,text/csv" required></label>
     <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Add hand count</button></div></form>`);
-  const sel = $("select[name=place]", box), flip = () => { $("[data-new]", box).hidden = sel.value !== "+"; }; sel.onchange = flip; flip();
+  const sel = $("select[name=place]", box), flip = () => { const on = sel.value === "+"; $$("[data-new]", box).forEach(e => e.hidden = !on); $$("[data-new] input", box).forEach(e => e.required = on); }; sel.onchange = flip; flip();
 }
 function editPlace(id) {
   const p = S.places.find(p => p.id === id);
