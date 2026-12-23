@@ -109,3 +109,23 @@ or more. Everyone on it counts, children too. Scoring: `research/25_score_video.
 It is run once. A mark that is missed is reported as missed. If something is changed afterwards, these clips are used up.
 
 **What it cannot show:** India (Myanmar's traffic and helmets are alike but not the same), night, or a real before and after.
+
+---
+
+# India photo test (round 3), written before its run
+
+Written 23 Dec 2026, before any model saw the new frames.
+
+**What changed since round 2.** One small model now looks at the whole two-wheeler and answers every question at once: is
+it ridden, how many people, who has no helmet. It was trained on the used-up Indian frames of rounds 1 and 2 and on
+practice clips from Mandalay and Nyaung-U. The round 2 frames are now used up, and no score on them will be quoted for the new model.
+
+**New test set.** 120 frames drawn at random (seed 20261225) from UVH-26-Val with the same rule, none used before. They hold
+588 two-wheelers, 386 of them ridden. Labels were read by eye by an AI assistant from enlarged crops, before any model ran,
+and locked in `data/test4_labels.json` (sha256 starts `e3413d50`). By eye, 72.5% of 302 readable people wore helmets:
+76.6% of 252 drivers, 52.0% of 50 passengers. The set is half the size of round 2, so its ranges are wider.
+
+**Marks.** T1 to T6 again, with the same pass marks. For T2 the tool says "no helmet" when that chance is above one half,
+because the new model's chances were trained to be right at one half. A rider not found, or judged "nobody riding", counts as wrong.
+
+It is run once, with the final model. A missed mark is reported as missed.
