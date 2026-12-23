@@ -32,6 +32,10 @@ one camera can land in different sets.
 **Video.** HELMET clips are kept apart by town. Mandalay and Nyaung-U are for practice and training. Bago, Naypyitaw,
 Pakokku, Pathein and Yangon (8 places) are only for the final video test. Its labels come from the dataset, not from us.
 
+**Demo clips.** Only to show the tool working. No helmet rate is quoted from them, and the model never trained on them.
+Main one: Dr. Rajkumar Road, Bengaluru (2025), by Gpkp on Wikimedia Commons, CC BY-SA 4.0, filmed from above like a street camera.
+Second: Pexels video 15328413, a bridge in Ahmedabad, Pexels licence.
+
 **What UVH-26 cannot show:** night, rain, villages, other cities, or real places and dates.
 
 ## Street map in the example
