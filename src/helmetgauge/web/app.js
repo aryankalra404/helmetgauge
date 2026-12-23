@@ -57,9 +57,9 @@ function check() {
   if (!C) return `<h1>Nothing to check yet</h1><p class="lead">When you add pictures, some of the riders show up here, picked by chance, the unsure ones more often. Your answers correct the computer.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
   const s = C.survey, r = s.rates.all, st = view.start[s.id], all = S.places.flatMap(p => p.surveys).filter(x => x.kind === "camera");
   const wide = Math.round((r.high - r.low) * 50), was = Math.round((st.high - st.low) * 50);
-  const left = Math.max(0, 10 - s.checked);
+  const left = Math.max(0, 30 - s.checked);
   return `<h1>Who wears a helmet here?</h1>
-  <p class="lead">The computer makes mistakes. You check a random few, and the count is corrected for everyone.</p>
+  <p class="lead">The computer makes mistakes. You check a few, picked by chance, and the count is corrected for everyone.</p>
   <div class="checker"><div>
     <div class="shot">${C.unit ? `<img src="/api/picture/${encodeURIComponent(C.unit.img)}" alt="A two-wheeler to check">` : `<p>Every two-wheeler here is checked. The range cannot get smaller without more pictures.</p>`}</div>
     <p style="margin-top:14px"><label class="small">Place and day<select id="pick">${all.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? "selected" : ""}>${esc(named(x.place))}, ${day(x.date)}</option>`).join("")}</select></label></p>
@@ -72,7 +72,7 @@ function check() {
     <div class="tell"><div class="soft">Helmet wearing at ${esc(named(s.place))}</div>
       <p style="margin:8px 0 10px"><span class="hero">${pc(r.rate)}</span> <span class="soft">likely ${pc(r.low)} to ${pc(r.high)}</span></p>
       ${gauge(r, { ghost: st.low !== r.low || st.high !== r.high ? st : null })}${scale}
-      <p style="margin-top:12px" aria-live="polite">${left ? `<b>${s.checked}</b> checked. ${left} more and the computer's mistakes get corrected.` : `<b>${s.checked}</b> checked by a person. The answer is good to about <b>${wide}</b> points either way${was > wide ? `, down from ${was}` : ""}.`}</p>
+      <p style="margin-top:12px" aria-live="polite">${left ? `<b>${s.checked}</b> checked. ${left} more and the computer's mistakes get corrected.` : `<b>${s.checked}</b> checked by a person. ${pc(st.rate) !== pc(r.rate) ? `That moved the rate from ${pc(st.rate)} to <b>${pc(r.rate)}</b>. ` : ""}It is good to about <b>${wide}</b> points either way${was > wide ? `, down from ${was}` : ""}.${s.checked < 150 ? " Check 150 before and after a drive to see its effect well." : ""}`}</p>
       ${view.last ? `<button class="link" data-do="undo">Undo last answer</button>` : ""}</div>
   </div></div>`;
 }

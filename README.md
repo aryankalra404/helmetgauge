@@ -56,8 +56,8 @@ uv sync
 uv run helmetgauge demo
 ```
 
-Your browser opens with six example places. Open **Check** and label a few riders at Station Road to watch the range
-shrink. `uv run helmetgauge demo --fresh` starts over.
+Your browser opens with six example places. Open **Check** and label 30 riders at Station Road to watch your
+answers correct the computer. `uv run helmetgauge demo --fresh` starts over.
 
 **Count helmets in your own pictures or video:**
 
