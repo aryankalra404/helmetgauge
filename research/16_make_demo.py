@@ -1,5 +1,5 @@
 """Build the example project that ships with the tool: real pictures and real tool output, made-up places and dates.
-Pictures are sorted into the places on purpose so that the places differ. Usage: 13_make_demo.py LABELS PREDICTIONS OUT"""
+Pictures are sorted into the places on purpose so that the places differ. Usage: 16_make_demo.py LABELS PREDICTIONS OUT"""
 import json, random, shutil, sys
 from pathlib import Path
 from PIL import Image
@@ -25,6 +25,7 @@ for f in frames:
         a, b, fs = got[k]; aim = S[k][2]; now = abs(a - aim * (a + b)); then = abs(a + h - aim * (a + b + h + n)); return then - now + .6 * len(fs) / quota
     k = min((k for k in range(len(S)) if len(got[k][2]) < quota), key=cost); got[k][0] += h; got[k][1] += n; got[k][2].append(f)
 if out.exists(): shutil.rmtree(out)
+ALL = {}
 j = Project(out); (out / "pictures").mkdir(parents=True)
 j.d.update(name="Example city", example=True, places=[dict(id=a, name=b, flow=c, weight=1.0) for a, b, c in P],
            note="Example. The places, dates and traffic are made up, and pictures were sorted into them to show how the tool works. The pictures are real.",
@@ -37,6 +38,7 @@ for (pid, d, _, checks), (h, n, fs) in zip(S, got):
             u = f"{pid}-{d[5:]}-{len(units):03d}"; vehicle_picture(im, Vehicle(tuple(v["box"]), 1), 260).save(out / "pictures" / f"{u}.jpg", quality=78)
             units.append(dict(id=u, frame=f[:-4], img=u + ".jpg", human=None, ai={r: [round(x, 4) for x in ai_count(v, r)] for r in ("driver", "passenger")}))
             m = max(eye[f], key=lambda r: iou(r["box"], v["box"]), default=None); truth[u] = m["label"] if m and iou(m["box"], v["box"]) >= .5 else None
+    ALL.update(truth)
     s = j.add_survey(pid, d, "camera", units); left = checks
     while left and (u := j.next_unit(s)):
         u["human"] = truth[u["id"]] or "-"; left -= 1
@@ -44,3 +46,4 @@ for (pid, d, _, checks), (h, n, fs) in zip(S, got):
 j.d["drives"] = [dict(place="market-circle", date="2026-10-12", others=["temple-street"]), dict(place="college-gate", date="2026-10-13", others=["temple-street"])]
 j.save()
 for d in j.d["drives"]: print(d["place"], j.prove(d)["result"])
+json.dump(ALL, open("local/demo_truth.json", "w"))  # used only to answer the check correctly in the demo video
