@@ -216,19 +216,34 @@ class HeadModel:
         return 1 / (1 + np.exp(-(a * s + c)))
 
 
+class Analyser:
+    """The whole eye: one picture in, two-wheelers with people, roles and helmet chances out."""
+
+    def __init__(self):
+        self.find, self.describe = Finder(), Describer()
+        self.model = HeadModel(Path(__file__).with_name("weights.npz"))
+
+    def __call__(self, im: Image.Image) -> list[Vehicle]:
+        vs = self.find.vehicles(im)
+        self.find.people(im, vs)
+        people = [p for v in vs for p in v.people]
+        if people:
+            f = self.describe([head_crops(im, p) for p in people])
+            for p, a, b in zip(people, self.model.score(f, "no"), self.model.score(f, "read")):
+                p.p_no, p.p_read = float(a), float(b)
+        return vs
+
+
+def ai_count(v: Vehicle | dict, role: str | None = None) -> tuple[float, float]:
+    """(people, people without a helmet) on one vehicle. Heads count by how readable they are."""
+    people = v["people"] if isinstance(v, dict) else [p.__dict__ for p in v.people]
+    people = [p for p in people if role in (None, p["role"])]
+    return sum(p["p_read"] for p in people), sum(p["p_read"] * p["p_no"] for p in people)
+
+
 def to_json(vs: list[Vehicle]) -> list[dict]:
     r = lambda t: [round(float(x), 1) for x in t]
     return [dict(box=r(v.box), conf=round(v.conf, 3), people=[
         dict(role=p.role, head=r(p.head), conf=round(p.conf, 3),
              p_no=None if p.p_no is None else round(float(p.p_no), 4),
              p_read=None if p.p_read is None else round(float(p.p_read), 4)) for p in v.people]) for v in vs]
-
-
-if __name__ == "__main__":
-    import sys
-
-    f = Finder()
-    im = Image.open(sys.argv[1]).convert("RGB")
-    v = f.vehicles(im)
-    f.people(im, v)
-    print(json.dumps(to_json(v))[:3000])

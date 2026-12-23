@@ -1,4 +1,5 @@
-local/
+local
+local.nosync/
 .venv/
 __pycache__/
 *.pyc
