@@ -1,0 +1,119 @@
+{
+ "rate_all": {
+  "eye": 67.9,
+  "eye_ci": [
+   62.4,
+   73.0
+  ],
+  "tool": 69.0,
+  "tool_ci": [
+   65.7,
+   72.1
+  ],
+  "error": 1.1,
+  "error_ci": [
+   -2.0,
+   4.0
+  ]
+ },
+ "rate_driver": {
+  "eye": 72.1,
+  "eye_ci": [
+   67.2,
+   76.6
+  ],
+  "tool": 72.5,
+  "tool_ci": [
+   69.5,
+   75.6
+  ],
+  "error": 0.4,
+  "error_ci": [
+   -2.4,
+   3.2
+  ]
+ },
+ "rate_passenger": {
+  "eye": 47.7,
+  "eye_ci": [
+   36.7,
+   58.2
+  ],
+  "tool": 49.3,
+  "tool_ci": [
+   43.7,
+   54.7
+  ],
+  "error": 1.6,
+  "error_ci": [
+   -7.5,
+   10.1
+  ]
+ },
+ "T1": {
+  "error": 1.1,
+  "passed": true
+ },
+ "found": {
+  "ridden": 753,
+  "ridden_found": 730,
+  "vehicles_reported": 1322,
+  "people_reported": 1719
+ },
+ "T6": {
+  "error": 1.6,
+  "passed": true
+ },
+ "T2": {
+  "riders": 413,
+  "bare": 111,
+  "finds_bare": 84.7,
+  "passes_helmet": 85.1,
+  "balanced": 84.9,
+  "ci": [
+   80.7,
+   89.0
+  ],
+  "missed": 23,
+  "passed": false,
+  "for_information_line_at_half": [
+   70.3,
+   90.1
+  ]
+ },
+ "by_size": {
+  "smaller half": [
+   85.5,
+   84.7
+  ],
+  "bigger half": [
+   83.9,
+   85.5
+  ]
+ },
+ "units": {
+  "vehicles": 1026,
+  "truth": 68.3
+ },
+ "T3": {
+  "middle_error": 2.55,
+  "worst_tenth": 5.89,
+  "holds_truth": 98.2,
+  "hand_only_middle_error": 4.15,
+  "passed": true
+ },
+ "T4": {
+  "false_alarms": 4.5,
+  "passed": true
+ },
+ "T5": {
+  "true_rise": 15.0,
+  "seen": 74.6,
+  "called_fall": 0.0,
+  "passed": false
+ },
+ "plan": {
+  "worst_place_in_top_two": 71.5,
+  "overlap_top_two": 59.8
+ }
+}
