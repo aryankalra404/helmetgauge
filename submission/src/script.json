@@ -89,7 +89,7 @@
 150
 ]
 ],
-"text": "Station Road has only been counted by the computer, so its range is wide. A person now checks a small random sample."
+"text": "Station Road has only been counted by the computer. A person now checks some riders, picked by chance."
 },
 {
 "steps": [
@@ -164,8 +164,8 @@
 8
 ]
 ],
-"text": "The computer's answer stays hidden. After 60 checks, its mistakes are corrected and the range shrinks. (Checks sped up.)",
-"say": "The computer's answer stays hidden. After sixty checks, here sped up, its mistakes are corrected and the range shrinks."
+"text": "The computer's answer stays hidden. After 60 checks its mistakes are corrected: the rate moves from 67% to 59%. (Sped up.)",
+"say": "The computer's answer stays hidden. After sixty checks, here sped up, its mistakes are corrected. The rate moves from sixty seven to fifty nine percent."
 },
 {
 "steps": [
@@ -231,9 +231,10 @@
 0.5,
 0.6
 ],
-"big": "RESULT",
-"under": "RESULT",
-"text": "RESULT"
+"big": "1.1 points off",
+"under": "the count by eye, on 240 new pictures.\n4 of 6 pass marks met, 2 missed.",
+"text": "On 240 new pictures, the computer alone was 1.1 points off a count by eye. It met four of our six pass marks, and the report shows the two it missed.",
+"note": "docs/RESULTS.md"
 },
 {
 "picture": "road3.jpg",

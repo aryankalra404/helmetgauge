@@ -27,7 +27,7 @@ def serve(folder: Path, port: int, quiet: bool) -> None:
                 break
         port += 1
     url = f"http://127.0.0.1:{port}"
-    print(f"HelmetGauge is open at {url}  (stop with Ctrl+C)")
+    print(f"HelmetGauge is open at {url}  (stop with Ctrl+C)", flush=True)
     if not quiet:
         threading.Timer(1, webbrowser.open, [url]).start()
     uvicorn.run(make_app(Project(folder)), host="127.0.0.1", port=port, log_level="warning")

@@ -101,7 +101,30 @@ places, dates and traffic are made up.
 ## 6. Results
 
 <!-- results -->
+| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures |
+|---|---|---|---|---|
+| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** |
+| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** |
+| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** |
+| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** |
+| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** |
+| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** |
 <!-- /results -->
+
+**Conditions:** real Bengaluru traffic pictures, new to the tool, each round run once, pass marks written first
+([test plan](docs/TEST-PLAN.md)). Labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the round 2
+vehicles without seeing them, and agreed on 45 of the 46 heads both could judge.
+
+**Where it fails:**
+
+- Two marks are missed. Single riders are 84.9% right (mark 85%), and with 100 vehicles checked a 15-point rise is seen 74.6% of
+  the time (mark 80%). Worked out afterwards, checking 150 brings that to 83%, so the app asks for 150.
+- It misses about 15 in 100 single riders without helmets. **Use it for counting, never for fines.**
+- Night, rain, villages and other cities are untested. The rises were made from real pictures, not from a real drive.
+
+![What the computer sees: a ring on each head, helmet or no helmet, driver and passenger](docs/pictures/look.jpg)
+
+*Made with `helmetgauge look`. Picture: UVH-26, IISc, CC BY 4.0.* More in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 ## 7. Demo and pitch links
 
