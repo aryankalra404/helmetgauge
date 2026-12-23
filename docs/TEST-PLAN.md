@@ -172,3 +172,30 @@ V1, V2, V3 and V5 are also worked out again on the new clips and reported, with 
 On used-up clips R1 came out at 83%, so it can go either way. It is run once. A missed mark is reported as missed.
 
 **What it cannot show:** India, night, or a real drive. The rise is made on the computer.
+
+---
+
+# Seeing a rise in India (round 5), written before its run
+
+Written 23 Dec 2026, after round 4 was scored and before any model saw the new photos.
+
+**What changed since round 4.** Nothing in the tool. This asks the same question on Indian roads.
+
+**Test set.** 240 photos drawn at random (seed 20261226) from UVH-26-Val with the same rule, none used before. Labels were
+read by eye by an AI assistant from enlarged crops, then checked a second time side by side by the same assistant, and locked in
+`data/test5_labels.json` (sha256 starts `00023e79`).
+
+| Test | What | Pass mark |
+|---|---|---|
+| **I1 Sees a rise, 100 checks** | "Before" and "after" of 240 photos each, a real 15-point rise is called "rose" | 80% or more |
+| **I2 Sees a rise, following the app's advice** | The same, with as many checks and riders as the app's planner says for a 15-point rise | 80% or more |
+| **I3 No false alarm** | No change, but called "rose" or "fell", in both I1 and I2 | 7.5% or less |
+| **I4 Range holds** | The 95% range of a single count holds the labelled rate, 100 checks | 92.5% or more |
+| **I5 Better than the older rule** | Typical error after 100 checks, new picking rule against the older one | At least 5% smaller |
+| **I6 Computer alone** | Wearing rate, nobody checking | Within 5 points |
+| **I7 Single riders** | Average of "bare heads found" and "helmets right" | 85% or more |
+| **I8 After 100 checks** | Middle error on these photos | 3 points or less |
+
+On used-up photos I1 came out near 73%, so it will probably be missed. The mark stays at 80%. Scoring: `research/42_score_india_rise.py`.
+It is run once. A missed mark is reported as missed. The rise is made on the computer: these photos carry no place or time, so this
+is not a real before and after. Night, rain and villages are still not tested.
