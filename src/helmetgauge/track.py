@@ -20,6 +20,8 @@ LOST = 2.5  # seconds a two-wheeler may be hidden before its track ends
 BIN = .5  # at most one stored look for each half second
 SAME = .85  # how alike the colours must be to join two finds after a gap
 COLOUR = 3.0  # how much different colours count against a pairing
+TURN, SWING = .6, .35  # leaving and coming back at the edge: this far (in its own heights) within this many seconds, both ways
+FAST = .8  # heights a second. Faster than this, a two-wheeler cannot have stopped by the next look
 MIN_SEEN = 3  # found fewer times than this = a false find
 
 
@@ -123,6 +125,29 @@ def alike(a, b) -> float:
     return 1.0 if a is None or b is None else float(np.sqrt(a * b).sum())
 
 
+def parts(k: Track, width: float) -> list[Track]:
+    """One rider leaves the picture and another comes in at the same edge a moment later: that is two riders, not one.
+    It shows as a box at the left or right edge that shrinks away to it and then grows back in."""
+    t, B, h = np.array(k.times), np.array(k.boxes), k.height
+    for side in (0, 1):
+        at_edge = B[:, 0] < 4 if side == 0 else B[:, 0] + B[:, 2] > width - 4
+        inside = B[:, 0] + B[:, 2] if side == 0 else width - B[:, 0]  # how far into the picture it reaches
+        for i in np.where(at_edge)[0]:
+            i = int(i)
+            a, b = (t >= t[i] - TURN) & (t <= t[i]), (t > t[i]) & (t <= t[i] + TURN + .13)
+            if a.sum() < 3 or b.sum() < 3 or inside[i] > inside[a | b].min():
+                continue
+            if inside[a][0] - inside[i] > SWING * h and inside[b][-1] - inside[i] > SWING * h:
+                return [_cut(k, 0, i + 1)] + parts(_cut(k, i + 1, len(t)), width)
+    return [k]
+
+
+def _cut(k: Track, a: int, b: int) -> Track:
+    q = Track(k.id, k.times[a:b], k.boxes[a:b], k.confs[a:b], {}, k.camera[a:b], k.colours, k.joined)
+    q.looks = {s: v for s, v in k.looks.items() if q.times[0] - 1e-6 <= v.t <= q.times[-1] + 1e-6}
+    return q
+
+
 def _fits(a: Track, k: Track) -> float:
     """How badly k would continue a after a gap. Below 1 it fits: right place, right size, right direction, same colours."""
     gap = k.times[0] - a.times[-1]
@@ -153,7 +178,8 @@ def _match(tracks, boxes, t, camera, colours=None):
         room = .35 + .4 * gap  # the longer it was hidden, the less sure we are where it is
         if len(k.times) == 1:  # speed not known yet; at 40 km/h a bike moves about 6.5 of its heights in a second
             room = max(room, min(6.5 * gap, 1.7))
-        for keep_speed in (True, False):
+        fast = np.linalg.norm(k.speed(False)) > FAST * k.boxes[-1][3]
+        for keep_speed in (True,) if fast else (True, False):
             e = k.expect(t, camera, keep_speed)
             for j, b in enumerate(boxes):
                 size = max(e[3], b[3])
@@ -172,12 +198,13 @@ def _match(tracks, boxes, t, camera, colours=None):
 
 
 class Tracker:
-    def __init__(self, start: float = .35, keep: float = .25):
-        self.start, self.keep, self.live, self.n = start, keep, [], 0
+    def __init__(self, start: float = .35, keep: float = .25, width: float = 0):
+        self.start, self.keep, self.width, self.live, self.n = start, keep, width, [], 0
 
     def step(self, t: float, found: list[tuple], im: Image.Image | None = None, camera=(0.0, 0.0)) -> list[Track]:
         """Take the finds of one moment: (box, how sure) or (box, how sure, colours). Returns the tracks that ended."""
         a = np.asarray(im) if im is not None else None
+        self.width = im.width if im is not None else self.width
         found = [(f[0], f[1], f[2] if len(f) > 2 else colours_of(a, f[0]) if a is not None else None) for f in found if f[1] >= self.keep]
         sure = [f for f in found if f[1] >= self.start]
         weak = [f for f in found if f[1] < self.start]
@@ -208,11 +235,14 @@ class Tracker:
                 self.live.remove(k)
         done = [k for k in self.live if t - k.times[-1] > LOST]
         self.live = [k for k in self.live if t - k.times[-1] <= LOST]
-        return done
+        return self._ended(done)
 
     def end(self) -> list[Track]:
         done, self.live = self.live, []
-        return done
+        return self._ended(done)
+
+    def _ended(self, done: list[Track]) -> list[Track]:
+        return [q for k in done for q in (parts(k, self.width) if self.width else [k])]
 
     @staticmethod
     def _look(k: Track, t, im, others):

@@ -94,3 +94,17 @@ def test_a_bike_that_looks_different_does_not_take_over_a_track():
         found = [((400, 300, 100, 200), .9, a)] if t < 1.2 else [((410, 300, 100, 200), .9, b)] if t > 1.8 else []
         done += T.step(t, found)
     assert len(done + T.end()) == 2
+
+
+def test_one_leaves_and_another_comes_in_at_the_same_edge():
+    def out_then_in(t):
+        reach = 500 - 450 * t / 1.5 if t < 1.5 else 50 + 450 * (t - 1.5) / 1.5  # how far it reaches in from the left edge
+        return (max(0, reach - 200), 400, min(200, reach), 300)
+    k = Tracker(width=1920)
+    done = [d for i in range(25) for d in k.step(i / 8, [(out_then_in(i / 8), .9)])] + k.end()
+    assert len(done) == 2
+
+
+def test_two_who_cross_keep_their_own_way():
+    k = run([lambda t: (100 + 700 * t, 400, 120, 200), lambda t: (1700 - 700 * t, 410, 120, 200)], 2.2)
+    assert len(k) == 2 and sorted(np.sign(q.boxes[-1][0] - q.boxes[0][0]) for q in k) == [-1, 1]
