@@ -1,1 +1,112 @@
 # HelmetGauge
+
+**Police count helmet fines. HelmetGauge counts helmets:** where riders go without them, where the next drive should go,
+and whether it worked.
+
+![The Find screen, with the example project](docs/pictures/find.png)
+
+Entry for the Road Safety Hackathon 2027, IIT Madras.
+
+## 1. Theme and problem
+
+**Theme 2, two-wheeler safety.** In 2025, 59,161 people killed on Indian roads were not wearing a helmet: 43,236 drivers
+and 15,925 passengers ([sources](docs/EVIDENCE.md)). Police know how many fines they gave. They rarely know how many
+people wear helmets at each place, so they cannot tell where a drive is needed or whether it worked.
+
+## 2. Solution overview
+
+For a district road safety committee or traffic police, on one laptop:
+
+- **Find** the helmet-wearing rate at each place, for drivers and passengers, with an error range.
+- **Act:** see where the next drive should go, and which similar place to leave alone for comparison.
+- **Prove:** count again. The answer is *rose*, *fell* or *too small to tell*.
+
+It reads no number plates, names nobody and fines nobody. **It misses some riders without helmets, so never use it for
+fines.**
+
+## 3. How it works
+
+```
+camera pictures -> two-wheelers -> driver and passenger -> chance of "no helmet" -> count
+                                                                                    |
+              a person labels a small random sample, without seeing the answer  -> correction -> rate and range
+                                                                                                  |
+                                                                       plan the drive  <-  rank  -+-> before and after
+```
+
+1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic) and a pose model find riders.
+2. Two image models describe each head and each vehicle. Small models trained for this project turn that into chances: is
+   it ridden, is there a second rider, can the head be read, is there no helmet.
+3. A person labels a random sample. The tool finds the computer's average mistake there and takes it out of the full
+   count. Statisticians call this double sampling, or prediction-powered inference.
+4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
+5. Places are ranked by riders without helmets per hour, with the doubt included. Before and after are compared with a
+   place that had no drive.
+
+The sums are in [`stats.py`](src/helmetgauge/stats.py), the camera part in [`vision.py`](src/helmetgauge/vision.py).
+
+## 4. Setup and run
+
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 to 3.13 (uv can fetch it).
+
+**Try the example (about a minute, no camera models needed):**
+
+```bash
+uv sync
+uv run helmetgauge demo
+```
+
+Your browser opens with six example places. Open **Check** and label a few riders at Station Road to watch the range
+shrink. `uv run helmetgauge demo --fresh` starts over.
+
+**Count helmets in your own pictures or video:**
+
+```bash
+uv sync --extra vision
+uv run helmetgauge count my_pictures/ --project my-town --place "Main Gate" --flow 600
+uv run helmetgauge open my-town
+```
+
+The first count downloads about 1 GB of public models. `--flow` is your guess of riders per hour. You can also add
+pictures inside the app. For a video it takes one picture every 4 seconds (`--every`).
+
+**No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:
+
+```bash
+uv run helmetgauge tally my_count.csv --project my-town
+uv run helmetgauge need --rate 60 --change 10
+```
+
+The last line says how many riders to count to notice a 10-point change.
+
+**Tests:** `uv run pytest`. **Redo the numbers:** see [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
+*Mac with the folder in iCloud (Desktop or Documents):* if Python says a module is missing right after `uv sync`, iCloud
+is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIRONMENT=~/.venvs/helmetgauge`.
+
+## 5. Data or components
+
+| What | Licence |
+|---|---|
+| [UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) traffic pictures, Bengaluru, daytime, IISc | CC BY 4.0 |
+| Two-wheeler finder, YOLOv11-S trained on UVH-26 | Apache 2.0 on its page |
+| YOLO11x-pose, Ultralytics | AGPL-3.0 |
+| DINOv2-base, Meta. CLIP ViT-B/16, OpenAI | Apache 2.0. MIT |
+| Helmet labels in `data/`, made for this project | CC BY 4.0 |
+
+Details in [`docs/DATA.md`](docs/DATA.md). The code is AGPL-3.0-or-later. The example project uses real pictures, but its
+places, dates and traffic are made up.
+
+## 6. Results
+
+<!-- results -->
+
+## 7. Demo and pitch links
+
+- Demo video: *link to be added*
+- Pitch deck: *link to be added* (also in [`submission/`](submission))
+
+## 8. Team
+
+**Aryan Kalra**, solo entry: idea, choices and direction. The code, the first reading of the labels and the drafts were
+made with an AI assistant (Claude).
