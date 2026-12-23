@@ -105,12 +105,12 @@ class Finder:
         self.pose = YOLO(_weights("yolo11x-pose.pt"))
         self.bike_class = [k for k, v in self.bikes.names.items() if v == "Two-wheeler"]
 
-    def vehicles(self, im: Image.Image, conf=0.1) -> list[Vehicle]:
+    def vehicles(self, im: Image.Image, conf=0.1, min_height=MIN_HEIGHT) -> list[Vehicle]:
         r = self.bikes.predict(im, imgsz=640, conf=conf, classes=self.bike_class, device=self.dev, verbose=False)[0]
         out: list[Vehicle] = []
         for (x1, y1, x2, y2), c in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()):
             b = (float(x1), float(y1), float(x2 - x1), float(y2 - y1))
-            if b[3] >= MIN_HEIGHT and all(_iou(b, v.box) < 0.6 for v in out):
+            if b[3] >= min_height and all(_iou(b, v.box) < 0.6 for v in out):
                 out.append(Vehicle(b, float(c)))
         return out
 
@@ -269,16 +269,21 @@ class Analyser:
     def __call__(self, im: Image.Image) -> list[Vehicle]:
         vs = self.find.vehicles(im)
         self.find.people(im, vs)
-        people = [p for v in vs for p in v.people]
-        if people:
-            f = self.describe([head_crops(im, p) for p in people])
-            say = (self.model.score(f, "no"), self.model.score(f, "no", coef="no_platt_passenger"), self.model.score(f, "read"))
-            for p, a, b, c in zip(people, *say):
-                p.p_no, p.p_no_behind, p.p_read = float(a), float(b), float(c)
-            r, two = self.model.riders(self.describe.vehicles([vehicle_crop(im, v) for v in vs]), np.array([v.clues for v in vs]))
-            for v, a, b in zip(vs, r, two):
-                v.p_ridden, v.p_two = float(a), float(b) if len(v.people) > 1 else 0.0
+        self.judge([(im, v) for v in vs])
         return vs
+
+    def judge(self, looks: list[tuple[Image.Image, Vehicle]]) -> None:
+        """Fill in the chances for vehicles whose people are already found. Each comes with the picture it is in."""
+        people = [(im, p) for im, v in looks for p in v.people]
+        if not people:
+            return
+        f = self.describe([head_crops(im, p) for im, p in people])
+        say = (self.model.score(f, "no"), self.model.score(f, "no", coef="no_platt_passenger"), self.model.score(f, "read"))
+        for (_, p), a, b, c in zip(people, *say):
+            p.p_no, p.p_no_behind, p.p_read = float(a), float(b), float(c)
+        r, two = self.model.riders(self.describe.vehicles([vehicle_crop(im, v) for im, v in looks]), np.array([v.clues for _, v in looks]))
+        for (_, v), a, b in zip(looks, r, two):
+            v.p_ridden, v.p_two = float(a), float(b) if len(v.people) > 1 else 0.0
 
 
 def ai_count(v: Vehicle | dict, role: str | None = None) -> tuple[float, float]:

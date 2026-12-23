@@ -1,0 +1,253 @@
+"""Follow each two-wheeler through a video from a fixed camera, so that every rider is counted once.
+
+find two-wheelers several times a second -> join them into tracks -> keep a few good looks at each one, spread over time
+-> judge every look -> put the looks together into one answer per two-wheeler.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from .vision import MIN_HEIGHT, Vehicle, _iou
+
+RATE = 8.0  # looks for two-wheelers this many times a second
+LOOKS = 5  # judged looks for each two-wheeler
+LOST = 1.5  # seconds a two-wheeler may be hidden before its track ends
+BIN = .5  # at most one stored look for each half second
+MIN_SEEN = 3  # found fewer times than this = a false find
+
+
+@dataclass
+class Look:
+    t: float
+    im: Image.Image  # part of the frame around the vehicle
+    vehicle: Vehicle  # box inside that part
+    quality: float
+
+
+@dataclass
+class Track:
+    id: int
+    times: list[float] = field(default_factory=list)
+    boxes: list[tuple] = field(default_factory=list)
+    confs: list[float] = field(default_factory=list)
+    looks: dict[int, Look] = field(default_factory=dict)  # best look in each half second
+    camera: list[tuple] = field(default_factory=list)  # how far the whole picture had shifted at that moment
+
+    def add(self, t, box, conf, camera=(0.0, 0.0)):
+        self.camera.append(tuple(camera))
+        self.times.append(t)
+        self.boxes.append(tuple(float(x) for x in box))
+        self.confs.append(float(conf))
+
+    def expect(self, t, camera=(0.0, 0.0), keep_speed: bool = True) -> tuple:
+        """Where the box should be now, if it kept its speed or if it stopped."""
+        b = np.array(self.boxes[-1])
+        b[:2] += np.array(camera) - self.camera[-1]
+        k = next((k for k in range(len(self.times) - 2, -1, -1) if self.times[-1] - self.times[k] >= .7), 0)
+        dt = self.times[-1] - self.times[k]
+        if dt <= 0 or not keep_speed:
+            return tuple(b)
+        v = (np.array(self.boxes[-1]) - self.boxes[k]) / dt
+        v[:2] -= (np.array(self.camera[-1]) - self.camera[k]) / dt
+        ahead = t - self.times[-1]
+        b[:2] += v[:2] * ahead
+        b[2:] = np.maximum(b[2:] + np.clip(v[2:] * ahead, -.3 * b[2:], .3 * b[2:]), 8)
+        return tuple(b)
+
+    @property
+    def moved(self) -> float:
+        """How far it went along the road, in its own heights. A shaking or turning camera does not count."""
+        c = np.array([(x + w / 2, y + h / 2) for x, y, w, h in self.boxes]) - np.array(self.camera)
+        return float(np.linalg.norm(c - c[0], axis=1).max() / np.median([b[3] for b in self.boxes]))
+
+    @property
+    def height(self) -> float:
+        return float(max(b[3] for b in self.boxes))
+
+
+def _match(tracks, boxes, t, camera):
+    """Pair tracks with boxes, best overlap first. A near miss still counts if the size and place agree."""
+    if not tracks or not boxes:
+        return []
+    from scipy.optimize import linear_sum_assignment
+
+    cost = np.full((len(tracks), len(boxes)), 10.0)
+    for i, k in enumerate(tracks):
+        gap = t - k.times[-1]
+        room = .35 + .4 * gap  # the longer it was hidden, the less sure we are where it is
+        if len(k.times) == 1:  # speed not known yet; at 40 km/h a bike moves about 6.5 of its heights in a second
+            room = max(room, min(6.5 * gap, 1.7))
+        for keep_speed in (True, False):
+            e = k.expect(t, camera, keep_speed)
+            for j, b in enumerate(boxes):
+                size = max(e[3], b[3])
+                d = np.hypot(e[0] + e[2] / 2 - b[0] - b[2] / 2, e[1] + e[3] / 2 - b[1] - b[3] / 2) / size
+                iou, ratio = _iou(e, b), min(e[3], b[3]) / size
+                if (iou > .15 or d < room) and ratio > .55:
+                    cost[i, j] = min(cost[i, j], 1 - iou + .5 * d + .3 * (1 - ratio) + gap / 2)
+    a, b = linear_sum_assignment(cost)
+    return [(i, j) for i, j in zip(a, b) if cost[i, j] < 5]
+
+
+class Tracker:
+    def __init__(self, start: float = .35, keep: float = .1):
+        self.start, self.keep, self.live, self.n = start, keep, [], 0
+
+    def step(self, t: float, found: list[tuple[tuple, float]], im: Image.Image | None = None, camera=(0.0, 0.0)) -> list[Track]:
+        """Take the boxes of one moment. Returns the tracks that ended."""
+        sure = [(b, c) for b, c in found if c >= self.start]
+        weak = [(b, c) for b, c in found if self.keep <= c < self.start]
+        left = list(self.live)
+        for part in (sure, weak):  # sure finds first; weak ones may only carry on a track, never start one
+            pairs = _match(left, [b for b, _ in part], t, camera)
+            for i, j in pairs:
+                left[i].add(t, *part[j], camera)
+            got, used = {i for i, _ in pairs}, {j for _, j in pairs}
+            left = [k for i, k in enumerate(left) if i not in got]
+            if part is sure:
+                new = [p for j, p in enumerate(part) if j not in used]
+        for b, c in new:
+            if all(_iou(b, k.boxes[-1]) < .6 for k in self.live if k.times[-1] == t):
+                self.n += 1
+                k = Track(self.n)
+                k.add(t, b, c, camera)
+                self.live.append(k)
+        if im is not None:
+            now = [k for k in self.live if k.times[-1] == t]
+            for k in now:
+                self._look(k, t, im, [o.boxes[-1] for o in now if o is not k])
+        done = [k for k in self.live if t - k.times[-1] > LOST]
+        self.live = [k for k in self.live if t - k.times[-1] <= LOST]
+        return done
+
+    def end(self) -> list[Track]:
+        done, self.live = self.live, []
+        return done
+
+    @staticmethod
+    def _look(k: Track, t, im, others):
+        x, y, w, h = k.boxes[-1]
+        if h < MIN_HEIGHT:
+            return
+        cut = x < 4 or x + w > im.width - 4 or y < 4 or y + h > im.height - 4
+        # hidden behind something nearer: a vehicle lower in the picture that covers this one
+        hidden = max((max(0, min(x + w, a + c) - max(x, a)) * max(0, min(y + h, b + d) - max(y, b)) / (w * h)
+                      for a, b, c, d in others if b + d > y + h), default=0)
+        q = min(h, 400) * k.confs[-1] * (1 - hidden) * (.4 if cut else 1)
+        slot = int(t / BIN)
+        if slot in k.looks and k.looks[slot].quality >= q:
+            return
+        m = .6 * max(w, h)
+        X = (int(max(0, x - m)), int(max(0, y - m)), int(min(im.width, x + w + m)), int(min(im.height, y + h + m)))
+        k.looks[slot] = Look(t, im.crop(X), Vehicle((x - X[0], y - X[1], w, h), k.confs[-1]), q)
+        if len(k.looks) > 40:  # somebody waiting for minutes: drop the poorest
+            del k.looks[min(k.looks, key=lambda s: k.looks[s].quality)]
+
+
+def best_looks(k: Track, n: int = LOOKS) -> list[Look]:
+    """Good looks that are apart in time: the best one from each part of the track."""
+    L = [k.looks[s] for s in sorted(k.looks)]
+    if len(L) <= n:
+        return L
+    return [max((L[i] for i in part), key=lambda q: q.quality) for part in np.array_split(np.arange(len(L)), n)]
+
+
+def together(looks: list[Vehicle], moved: float = 0.0) -> dict | None:
+    """One answer from several looks at the same two-wheeler, in the form of vision.to_json for one vehicle."""
+    looks = [v for v in looks if v.people]
+    if not looks:
+        return None
+    lo = lambda p: np.log(np.clip(p, .01, .99) / (1 - np.clip(p, .01, .99)))
+    up = lambda z: float(1 / (1 + np.exp(-z)))
+    ridden = up(np.mean([lo(v.p_ridden) for v in looks]))
+    if moved > 1.5 and ridden > .3:  # parked two-wheelers do not travel
+        ridden = max(ridden, .97)
+    two = up(np.mean([lo(v.p_two if len(v.people) > 1 else .02) for v in looks]))
+
+    def join(P, main):
+        """Looks that can be read count more. The chance that a head can be read is that of the best look."""
+        w = np.array([p.p_read for p in P]) ** 2 + 1e-3
+        mean = lambda key: up((w * lo(np.array([getattr(p, key) for p in P]))).sum() / w.sum())
+        b = P[int(np.argmax([p.p_read for p in P]))]
+        return dict(role=b.role, main=main, head=[round(float(t), 1) for t in b.head], conf=round(float(b.conf), 3),
+                    p_no=round(mean("p_no"), 4), p_no_behind=round(mean("p_no_behind"), 4), p_read=round(max(p.p_read for p in P), 4))
+
+    alone = [next(p for p in v.people if p.main) for v in looks]
+    pairs = [v for v in looks if len(v.people) > 1]
+    if pairs and two > .02:
+        people = [join([v.people[0] for v in pairs], False), join([v.people[1] for v in pairs], False)]
+        people[0]["role"], people[1]["role"] = "driver", "passenger"
+        single = join(alone, True) | dict(role="driver")
+    else:
+        people, single, two = [], join(alone, True) | dict(role="driver"), 0.0
+    return dict(people=people, single=single, p_ridden=round(ridden, 4), p_two=round(two, 4))
+
+
+def count_of(j: dict, role: str | None = None) -> tuple[float, float]:
+    """(people, people without a helmet) for one followed two-wheeler, as expected numbers."""
+    a = np.zeros(2)
+    see = lambda p, key: np.array([p["p_read"], p["p_read"] * p[key]])
+    if role in (None, "driver"):
+        a += (1 - j["p_two"]) * see(j["single"], "p_no")
+        if j["people"]:
+            a += j["p_two"] * see(j["people"][0], "p_no")
+    if role in (None, "passenger") and j["people"]:
+        a += j["p_two"] * see(j["people"][1], "p_no_behind")
+    return tuple(float(j["p_ridden"] * x) for x in a)
+
+
+def moments(path: Path, rate: float = RATE):
+    """(seconds, picture) several times a second."""
+    import cv2
+
+    v = cv2.VideoCapture(str(path))
+    fps, k, nxt = v.get(cv2.CAP_PROP_FPS) or 25, 0, 0.0
+    while v.grab():
+        t = k / fps
+        if t + 1e-6 >= nxt:
+            ok, im = v.retrieve()
+            if ok:
+                yield t, Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
+            nxt += 1 / rate
+        k += 1
+    v.release()
+
+
+class Camera:
+    """How far the whole picture has shifted since the start, from the still parts of the scene."""
+
+    W = 320
+
+    def __init__(self):
+        self.last, self.at = None, np.zeros(2)
+
+    def __call__(self, im: Image.Image) -> tuple[float, float]:
+        import cv2
+
+        s = im.width / self.W
+        g = np.float32(im.convert("L").resize((self.W, max(8, round(im.height / s))), Image.BILINEAR))
+        if self.last is not None:
+            win = cv2.createHanningWindow(g.shape[::-1], cv2.CV_32F)
+            (dx, dy), sure = cv2.phaseCorrelate(self.last, g, win)
+            if sure > .08 and np.hypot(dx, dy) > .3:  # smaller shifts are noise and would add up
+                self.at = self.at + np.array([dx, dy]) * s
+        self.last = g
+        return float(self.at[0]), float(self.at[1])
+
+
+def follow(path: Path, finder, rate: float = RATE, say=lambda m: None):
+    """Yield finished tracks one by one, so that long videos do not fill the memory."""
+    T, C = Tracker(), Camera()
+    for t, im in moments(path, rate):
+        boxes = [(v.box, v.conf) for v in finder.vehicles(im, min_height=60)]
+        yield from T.step(t, boxes, im, C(im))
+        say(t)
+    yield from T.end()
+
+
+def real(k: Track) -> bool:
+    return len(k.times) >= MIN_SEEN and k.height >= MIN_HEIGHT and bool(k.looks)
