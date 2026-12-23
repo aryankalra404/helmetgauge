@@ -5,6 +5,10 @@
 | UVH-26 traffic camera frames, Bengaluru, Feb 2025, 06:00 to 18:00 | IISc AIM, huggingface.co/datasets/iisc-aim/UVH-26, arXiv 2511.02563 | CC BY 4.0 | A few sample frames only, with credit |
 | HELMET: 910 fixed-camera clips, 10 s each, 12 places in Myanmar, 2016. Every motorbike followed and labelled by its makers | Lin, Deng, Albers and Siebert (IEEE Access 2020), osf.io/4pwj8 | CC BY 4.0 | No, clips fetched as needed |
 | IDS-JODHA: 4K video from a car in Jodhpur, dry and in rain | Pal, Tripathi and Mohan (2025), zenodo.org/records/17258045 | CC BY 4.0 | No, clips fetched as needed |
+| Indian Road Dataset and Indian Road Detection Benchmark: photos from cars in Delhi NCR by day, dusk, night, rain and fog | ThirdEye Labs, huggingface.co/datasets/thirdeyelabs/indian-road-dataset | CC BY 4.0 | No, single photos fetched as needed. Only our labels |
+| Motorcycle Safety Violation Dataset: police cameras in Kozhikode, Kerala, 3,927 photos, 1,105 of them at night | Arun Natarajan and others, NIT Calicut, with the Kozhikode District Police, doi.org/10.6084/m9.figshare.32310867 | CC BY 4.0 | No. Only the list of which photo is used for what |
+| 262 photos and clips of night, rain and village roads by many people | Pexels and others, each with author and page in `data/weather_sources.json` | Pexels License, some CC | No. Only our labels |
+| TrafficCAM: fixed traffic cameras in Indian cities. Kept for a final test only | Deng and others, "TrafficCAM: A Versatile Dataset for Traffic Flow Segmentation", doi.org/10.6084/m9.figshare.25399681 | CC BY 4.0 | No |
 | Two-wheeler finder, YOLOv11-S trained on UVH-26 | huggingface.co/iisc-aim/UVH-26 | Apache 2.0 on its page (made with Ultralytics, AGPL-3.0) | No, downloaded |
 | Ultralytics, runs the finder | github.com/ultralytics/ultralytics | AGPL-3.0 | No, installed |
 | DINOv2-small, the starting point of the rider model | Meta, huggingface.co/facebook/dinov2-small | Apache 2.0 | Yes, trained further, as `riders.safetensors` |
@@ -32,11 +36,22 @@ one camera can land in different sets.
 **Video.** HELMET clips are kept apart by town. Mandalay and Nyaung-U are for practice and training. Bago, Naypyitaw,
 Pakokku, Pathein and Yangon (8 places) are only for the final video test. Its labels come from the dataset, not from us.
 
+**Night, rain and villages.** Each source is on one side only, training or final test, and the split was written down before any helmet model saw the test side.
+
+| Set | Training | Final test only |
+|---|---|---|
+| Delhi, night, dusk and rain | drives that are not in the makers' benchmark; the benchmark's practice half only to choose settings | the benchmark's test half |
+| Kerala police cameras | one camera and seven other roads, plus 855 daylight photos | every other camera and three roads. Daylight photos of those roads are thrown out too |
+| Jodhpur rain drive | minutes 0 to 4:30 | from minute 5 on |
+| Night, rain and village clips and photos | those marked `train` | those marked `test` |
+
+Labels of the Kerala heads were made by its authors. The others were read by eye by an AI assistant, or guessed by the model and then checked in part.
+
 **Demo clips.** Only to show the tool working. No helmet rate is quoted from them, and the model never trained on them.
 Main one: Dr. Rajkumar Road, Bengaluru (2025), by Gpkp on Wikimedia Commons, CC BY-SA 4.0, filmed from above like a street camera.
 Second: Pexels video 15328413, a bridge in Ahmedabad, Pexels licence.
 
-**What UVH-26 cannot show:** night, rain, villages, other cities, or real places and dates.
+**What UVH-26 cannot show:** night, rain, villages, other cities, or real places and dates. The sets above fill the first three. Dates and real drives are still missing.
 
 ## Street map in the example
 
