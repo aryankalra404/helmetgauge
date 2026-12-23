@@ -118,3 +118,18 @@ def test_a_rider_close_to_the_camera_gets_the_whole_box():
     got = with_close([bike_only, far], [whole, alone])
     assert [v.box for v in got] == [far.box, whole.box, alone.box]
     assert with_close([whole], [Vehicle((402, 205, 196, 290), .9)]) == [whole]  # as good as the same: keep the usual box
+
+
+def test_a_rider_going_away_is_counted_once():
+    """It shrinks and slows down on screen, and is hidden for half a second on the way."""
+    T, done = Tracker(), []
+    for i in range(40):
+        t = i / 8
+        h = 900 / (1 + 1.4 * t)
+        if 5 <= i <= 8:
+            found = []
+        else:
+            found = [((600 + 1.6 * h, 500 + .3 * h, .6 * h, h), .9)]
+        done += T.step(t, found)
+    done += T.end()
+    assert len(done) == 1 and len(done[0].times) == 36

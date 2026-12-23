@@ -15,6 +15,8 @@ from .vision import MIN_HEIGHT, Vehicle, _iou
 
 RATE = 8.0  # looks for two-wheelers this many times a second
 LOOKS = 5  # judged looks for each two-wheeler
+AWAY = .8  # seconds that such a guess can be trusted
+DEPTH = .1  # a height that changes by more than about 10% in .7 s means riding away or towards us
 NEAR = .4  # seconds. After a longer gap a new track is started, and joined to the old one if it fits
 LOST = 2.5  # seconds a two-wheeler may be hidden before its track ends
 BIN = .5  # at most one stored look for each half second
@@ -63,9 +65,23 @@ class Track:
         v = (np.array(self.boxes[-1]) - self.boxes[k]) / dt
         v[:2] -= (np.array(self.camera[-1]) - self.camera[k]) / dt
         ahead = t - self.times[-1]
+        h0, h1 = self.boxes[k][3], self.boxes[-1][3]
+        if abs(np.log(h1 / h0)) > DEPTH:
+            # Riding away or towards us. At a steady speed 1/height changes evenly, and the middle moves in step with the
+            # height, so on screen it slows down as it gets smaller.
+            grow = float(np.clip(1 / max(1 + (1 - h1 / h0) / dt * ahead, .1), .5, 1.8))
+            went = v[:2] * dt + (np.array(self.boxes[-1][2:]) - self.boxes[k][2:]) / 2  # of its middle
+            mid = b[:2] + b[2:] / 2 + went / (h1 - h0) * (h1 * grow - h1)
+            size = b[2:] * grow
+            return tuple(np.concatenate([mid - size / 2, size]))
         b[:2] += v[:2] * ahead
         b[2:] = np.maximum(b[2:] + np.clip(v[2:] * ahead, -.3 * b[2:], .3 * b[2:]), 8)
         return tuple(b)
+
+    @property
+    def depth(self) -> bool:
+        k = next((k for k in range(len(self.times) - 2, -1, -1) if self.times[-1] - self.times[k] >= .7), 0)
+        return abs(np.log(self.boxes[-1][3] / self.boxes[k][3])) > DEPTH
 
     def speed(self, first: bool) -> np.ndarray:
         """Pixels a second at the start or at the end of the track, without the camera's own movement."""
@@ -154,7 +170,14 @@ def _fits(a: Track, k: Track) -> float:
     if gap <= 0:
         return 9.0
     (x, y, w, h), (X, Y, W, H) = a.boxes[-1], k.boxes[0]
-    if min(h, H) / max(h, H) < .55 or alike(a.colours, k.colours) < SAME:
+    if alike(a.colours, k.colours) < SAME:
+        return 9.0
+    if gap <= AWAY and a.depth and len(a.times) >= 4:  # riding away or towards us: compare with where it should be by now
+        e = a.expect(k.times[0], k.camera[0])
+        off = np.hypot(e[0] + e[2] / 2 - X - W / 2, e[1] + e[3] / 2 - Y - H / 2) / max(e[3], H)
+        if min(e[3], H) / max(e[3], H) > .7 and off < .6:
+            return float(off + (1 - alike(a.colours, k.colours)) * 1.5 + .1 * gap)
+    if min(h, H) / max(h, H) < .55:
         return 9.0
     size, u, v = max(h, H), a.speed(False), k.speed(True)
     went = np.array([X + W / 2, Y + H / 2]) - k.camera[0] - np.array([x + w / 2, y + h / 2]) + a.camera[-1]
