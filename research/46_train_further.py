@@ -15,7 +15,7 @@ class Riders(T.Riders):
         return x, torch.tensor(q["soft"], dtype=torch.float32), torch.tensor([1, r, r * two, r * rd, r * two * rb, r, r * two], dtype=torch.float32), i
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
     random.seed(1); np.random.seed(1); torch.manual_seed(1); dev = "mps" if torch.backends.mps.is_available() else "cpu"; out = [w for w in o.without.split(",") if w]
     A = [r | dict(src=s) for s in ("india", "india2", "myanmar", "myanmar2") for r in json.load(open(f"local/crops/{s}.json"))]
     A = [r for r in A if not any((r.get("part") or "") == w or r["group"].startswith(w) for w in out)]; n, V = {}, {}
@@ -27,7 +27,9 @@ if __name__ == "__main__":
     share = {p: v ** .5 for p, v in V.items() if p != "India"}; s = sum(share.values()); share = {p: .5 * v / s for p, v in share.items()} | dict(India=.5)  # half India; big places count for more, but not in full
     w = np.array([share[place(r)] / V[place(r)] / n[r["who"]] * (o.hard if r["who"] in hard else 1) for r in A]); print("shown more often:", len(hard & set(n))); print(len(A), "pictures of", len(n), "two-wheelers", V, flush=True)
     if o.guesses:
-        M = json.load(open("local/crops/more.json")); w = np.concatenate([w / w.sum() * (1 - o.guesses), np.full(len(M), o.guesses / len(M))]); A += M; print("and", len(M), "guessed", flush=True)
+        M = json.load(open("local/crops/more.json")); eye = {r["who"]: r["driver"] for r in json.load(open("data/cap_labels.json"))}  # caps, prayer caps, turbans and look-alike helmets, read by eye
+        M = [m | dict(soft=m["soft"][:3] + [float(eye[m["who"]] == "N")] + m["soft"][4:5] + [1.0] + m["soft"][6:]) if m["who"] in eye else m for m in M]; g = np.array([o.caps if m["who"] in eye else 1.0 for m in M])
+        w = np.concatenate([w / w.sum() * (1 - o.guesses), g / g.sum() * o.guesses]); A += M; print("and", len(M), "guessed,", len(eye), "of them corrected by eye", flush=True)
     d = dict(base=o.base, size=o.size) if o.base else torch.load(f"local/rider/{o.start}.pt", weights_only=True); net = T.Net(d["base"])
     if not o.base: net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in d["state"].items()})
     net.to(dev)
