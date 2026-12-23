@@ -148,6 +148,8 @@ def make_app(project: Project) -> FastAPI:
 
     @app.get("/{name:path}")
     def page(name: str):
+        if name.startswith("api/"):
+            raise HTTPException(404, "Not found")
         f = WEB / (Path(name).name or "index.html")
         return FileResponse(f if f.is_file() else WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
