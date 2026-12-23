@@ -40,6 +40,19 @@ def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
     return c
 
 
+def rider_strip(looks: list, n: int = 3) -> Image.Image:
+    """The clearest few looks at one followed two-wheeler, side by side in time order, for the human check."""
+    best = sorted(sorted(looks, key=lambda q: -q.quality)[:n], key=lambda q: q.t)
+    P = [vehicle_picture(q.im, q.vehicle) for q in best]
+    h = max(p.height for p in P)
+    P = [p.resize((max(1, round(p.width * h / p.height)), h), Image.LANCZOS) for p in P]
+    out, x = Image.new("RGB", (sum(p.width for p in P) + 8 * (len(P) - 1), h), "white"), 0
+    for p in P:
+        out.paste(p, (x, 0))
+        x += p.width + 8
+    return out
+
+
 def mark(im: Image.Image, vehicles) -> Image.Image:
     """Draw what the computer saw: a ring on each head. Blue = helmet, orange = no helmet, grey = cannot tell."""
     from .vision import NO_HELMET_LINE
@@ -84,9 +97,9 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
     eye, out, n = eye or Analyser(), Counted(), 0
     pictures.mkdir(parents=True, exist_ok=True)
 
-    def add(group, im, v, ai, **more):
+    def add(group, picture, ai, **more):
         uid = f"{prefix}-{len(out.units):05d}"
-        vehicle_picture(im, v).save(pictures / f"{uid}.jpg", quality=82)
+        picture.save(pictures / f"{uid}.jpg", quality=82)
         out.units.append(dict(id=uid, frame=group, img=f"{uid}.jpg", human=None,
                               ai={r: [round(float(t), 4) for t in ai(r)] for r in ("driver", "passenger")}, **more))
 
@@ -97,7 +110,7 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
         n += 1
         vs = eye(im)
         for v, j in zip(vs, to_json(vs)):
-            add(f.stem, im, v, lambda r: ai_count(v, r), seen=j)
+            add(f.stem, vehicle_picture(im, v), lambda r: ai_count(v, r), seen=j)
         say(f"{n} pictures read, {len(out.units)} two-wheelers found")
     for f in files:
         if f.suffix.lower() in VIDEOS:
@@ -122,8 +135,8 @@ def _video(f: Path, eye, add, out: Counted, say) -> None:
         for k, L in zip(waiting, looks):
             j = together([q.vehicle for q in L], k.moved)
             if j:
-                q, t = max(L, key=lambda q: q.quality), k.times[-1]
-                add(f"{f.stem}-{int(t // GROUP) * int(GROUP)}s", q.im, q.vehicle, lambda r: count_of(j, r), seen=j,
+                t = k.times[-1]
+                add(f"{f.stem}-{int(t // GROUP) * int(GROUP)}s", rider_strip(L), lambda r: count_of(j, r), seen=j,
                     time=round(t, 1), riders=round(j["p_ridden"] * (1 + j["p_two"]), 3))
         waiting.clear()
 
