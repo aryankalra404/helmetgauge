@@ -58,4 +58,9 @@ were put back to the notes and the file was locked again. The rate by eye moved 
 |---|---|---|
 | **T6 Passengers** | Passenger wearing rate from the computer alone, against the eye labels | Within 10 points |
 
+How T2 is judged now: on a one-person vehicle the tool's answer is that of the clearest person it found, "no helmet" if that
+chance is above one half. If the vehicle was not found, has no person, or the tool thinks nobody is riding (chance under
+one half), the rider counts as missed, and a miss counts as wrong. The scoring script is
+`research/15_score_fresh_test.py`, saved before the run.
+
 The test runs once. Round 1 and round 2 are both reported.
