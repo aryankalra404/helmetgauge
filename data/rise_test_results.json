@@ -1,0 +1,233 @@
+{
+ "clips": 238,
+ "vehicles": 1886,
+ "people": 2062,
+ "wearing": 46.84772065955383,
+ "alike": {
+  "rise_seen": 69.95,
+  "false_alarms": 5.25,
+  "range_holds": 94.8,
+  "error": 4.169876204489402,
+  "runs": 2000
+ },
+ "older": {
+  "rise_seen": 66.3,
+  "false_alarms": 5.85,
+  "range_holds": 94.625,
+  "error": 4.556437340482951,
+  "runs": 2000
+ },
+ "new": {
+  "rise_seen": 73.0,
+  "false_alarms": 6.4,
+  "range_holds": 94.75,
+  "error": 4.089464564328944,
+  "runs": 2000
+ },
+ "new, 150 checks": {
+  "rise_seen": 79.65,
+  "false_alarms": 5.8,
+  "range_holds": 94.425,
+  "error": 3.7313459163548135,
+  "runs": 2000
+ },
+ "halves": {
+  "Bago_highway": {
+   "clips": 17,
+   "vehicles": 112,
+   "before": 52.4390243902439,
+   "after": 58.490566037735846,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  },
+  "Bago_rural": {
+   "clips": 40,
+   "vehicles": 211,
+   "before": 37.2093023255814,
+   "after": 37.62376237623762,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  },
+  "Bago_urban": {
+   "clips": 45,
+   "vehicles": 583,
+   "before": 65.31531531531532,
+   "after": 68.20276497695852,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  },
+  "Naypyitaw_1": {
+   "clips": 33,
+   "vehicles": 115,
+   "before": 59.036144578313255,
+   "after": 78.75,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  },
+  "Naypyitaw_2": {
+   "clips": 25,
+   "vehicles": 123,
+   "before": 78.3132530120482,
+   "after": 78.4090909090909,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  },
+  "Pakokku_urban": {
+   "clips": 57,
+   "vehicles": 650,
+   "before": 28.846153846153843,
+   "after": 30.541871921182263,
+   "holds": 99.5,
+   "wrong_way": 0.0
+  },
+  "Yangon_II": {
+   "clips": 21,
+   "vehicles": 92,
+   "before": 34.285714285714285,
+   "after": 19.999999999999996,
+   "holds": 100.0,
+   "wrong_way": 0.0
+  }
+ },
+ "one place": {
+  "Bago_highway": {
+   "rise_seen": 81.5625,
+   "false_alarms": 5.9375,
+   "range_holds": 93.125,
+   "error": 3.656136102128208,
+   "runs": 320
+  },
+  "Bago_rural": {
+   "rise_seen": 79.0625,
+   "false_alarms": 5.9375,
+   "range_holds": 94.84375,
+   "error": 3.664195283977006,
+   "runs": 320
+  },
+  "Bago_urban": {
+   "rise_seen": 81.25,
+   "false_alarms": 5.625,
+   "range_holds": 94.0625,
+   "error": 3.958256920379275,
+   "runs": 320
+  },
+  "Naypyitaw_1": {
+   "rise_seen": 96.5625,
+   "false_alarms": 2.8125,
+   "range_holds": 96.875,
+   "error": 2.8108464285928783,
+   "runs": 320
+  },
+  "Naypyitaw_2": {
+   "rise_seen": 99.375,
+   "false_alarms": 4.6875,
+   "range_holds": 96.40625,
+   "error": 2.5617276162512543,
+   "runs": 320
+  },
+  "Pakokku_urban": {
+   "rise_seen": 83.125,
+   "false_alarms": 7.1875,
+   "range_holds": 93.28125,
+   "error": 3.4199062324687333,
+   "runs": 320
+  },
+  "Yangon_II": {
+   "rise_seen": 83.125,
+   "false_alarms": 6.875,
+   "range_holds": 93.4375,
+   "error": 3.0267161768253192,
+   "runs": 320
+  }
+ },
+ "video marks again": {
+  "count": {
+   "labelled": 1430,
+   "counted": 1326.1,
+   "never": 148,
+   "again": 73,
+   "unlabelled": 95.7
+  },
+  "single": {
+   "bare": 0.7252124645892352,
+   "helmet": 0.8635346756152126,
+   "balanced": 0.7943735701022239,
+   "n": 800
+  },
+  "everyone": {
+   "labelled": 45.70624120131394,
+   "computer": 52.276638391423,
+   "people": 2131
+  },
+  "drivers": {
+   "labelled": 52.58741258741259,
+   "computer": 56.3251785493795,
+   "people": 1430
+  },
+  "passengers": {
+   "labelled": 31.669044222539227,
+   "computer": 42.53099635359566,
+   "people": 701
+  },
+  "places": {
+   "Bago_highway": {
+    "labelled": 56.09756097560975,
+    "computer": 60.39149231076096,
+    "motorbikes": 81,
+    "counted": 86.4,
+    "error_checked": 1.433932436943497,
+    "holds": 1.0
+   },
+   "Bago_rural": {
+    "labelled": 38.4180790960452,
+    "computer": 42.44364402292879,
+    "motorbikes": 123,
+    "counted": 120.5,
+    "error_checked": 1.3184343984252278,
+    "holds": 1.0
+   },
+   "Bago_urban": {
+    "labelled": 67.98029556650246,
+    "computer": 64.4628332823707,
+    "motorbikes": 275,
+    "counted": 330.1,
+    "error_checked": 2.6553979923563342,
+    "holds": 0.99
+   },
+   "Naypyitaw_1": {
+    "labelled": 68.78980891719745,
+    "computer": 69.76221598326822,
+    "motorbikes": 108,
+    "counted": 102.5,
+    "error_checked": 0.7379113916016755,
+    "holds": 1.0
+   },
+   "Naypyitaw_2": {
+    "labelled": 77.45664739884393,
+    "computer": 79.17384228053524,
+    "motorbikes": 119,
+    "counted": 112.9,
+    "error_checked": 0.7916225075683958,
+    "holds": 1.0
+   },
+   "Pakokku_urban": {
+    "labelled": 29.288702928870293,
+    "computer": 37.838960558949765,
+    "motorbikes": 647,
+    "counted": 492.6,
+    "error_checked": 2.2419798128891943,
+    "holds": 0.965
+   },
+   "Yangon_II": {
+    "labelled": 28.057553956834543,
+    "computer": 39.786065394365565,
+    "motorbikes": 77,
+    "counted": 81.0,
+    "error_checked": 1.161002232696634,
+    "holds": 1.0
+   }
+  },
+  "middle_place_error": 4.02556492688359,
+  "order": 0.9642857142857145
+ }
+}
