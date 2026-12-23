@@ -193,11 +193,12 @@ def compare(before: Rate, after: Rate, others: list[tuple[Rate, Rate]] = (), lev
                 deaths_cut=lower(net), deaths_cut_low=lower(lo), deaths_cut_high=lower(hi))
 
 
-def riders_needed(rate: float, change: float, power: float = .8, level: float = .95, alike: float = 1.4,
+def riders_needed(rate: float, change: float, power: float = .8, level: float = .95, alike: float = 1.7,
                   comparison: bool = False, skill: float = 0.0, counted: int = 0) -> dict:
     """How many riders to check in each round (before, and again after) to notice a given change.
 
-    alike: how much riders in one picture resemble each other (1 = not at all).
+    alike: how much riders in one picture resemble each other (1 = not at all). 1.7 was measured on real clips,
+    one place at a time, over 8 places (research/36_picking_rule.py).
     skill: how closely the computer agrees with people, 0 to 1 (a correlation). counted: riders the computer counts.
     """
     p2 = min(max(rate + change, .01), .99)

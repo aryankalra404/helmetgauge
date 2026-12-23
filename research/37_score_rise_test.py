@@ -19,7 +19,9 @@ if __name__ == "__main__":
     out = dict(clips=len(set(U[0])), vehicles=len(U[0]), people=int(U[2][:, 0].sum()), wearing=100 - 100 * U[2][:, 1].sum() / U[2][:, 0].sum()); print(out)
     for r in ("alike", "older", "new"): out[r] = many(U, r, 100, 120); print(r, out[r], flush=True)
     out["new, 150 checks"] = many(U, "new", 150, 120); print("150", out["new, 150 checks"])
-    out["halves"] = halves(U)
+    out["halves"] = halves(U); P = np.array([f.rsplit("_", 1)[0] for f in U[0]]); out["one place"] = {}
+    for p in sorted(set(P)):  # reported, no mark
+        i = P == p; out["one place"][p] = many(tuple(x[i] for x in U), "new", 100, 120, 320); print("one place", p, out["one place"][p], flush=True)
     for p, x in out["halves"].items(): print(p, x)
     V = importlib.import_module("25_score_video"); D = V.load("test", FOLDER); V.judged(D); out["video marks again"] = V.score(D)
     json.dump(out, open("data/rise_test_results.json", "w"), indent=1)

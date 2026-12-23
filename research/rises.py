@@ -39,6 +39,12 @@ def power(a):
         b, same, up = draw(rng, D, rule, m, groups), draw(rng, D, rule, m, groups), draw(rng, D, rule, m, groups, d)
         q += say(b, up) == "rose", say(b, same) != "too small to tell", int(b.low <= t <= b.high) + int(same.low <= t <= same.high), 1; e += [b.rate - t, same.rate - t]
     return q, e
+def likeness(U):
+    """One place at a time: how much wider the doubt is than for riders who have nothing to do with each other (1 = no wider)."""
+    F, A, H = U; P = np.array([f.rsplit("_", 1)[0] for f in F]); out = {}
+    for p in sorted(set(P)):
+        h, f = H[P == p], F[P == p]; T = h[:, 0].sum(); R = h[:, 1].sum() / T; out[p] = (float(S._cluster_var((h[:, 1] - R * h[:, 0]) / T, f)[0] * T / (R * (1 - R))), int(T))
+    return out, float(np.average([x[0] for x in out.values()], weights=[x[1] for x in out.values()]))
 def many(U, rule, m, groups=None, runs=2000, workers=8):
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(workers) as p: R = list(p.map(power, [(U, rule, m, groups, runs // (workers * 2), s) for s in range(workers * 2)]))

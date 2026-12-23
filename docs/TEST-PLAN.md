@@ -163,6 +163,10 @@ checked, using the makers' labels as the person's answers. 2,000 tries. Scoring:
 | **R4 Better than the older rule** | Typical error after 100 checks, new rule against the older one, same clips | At least 5% smaller |
 | **R5 Real time passing** | Each place's earlier clips against its later ones, as filmed: the range for the change holds the labelled change | 90% or more, all places together |
 
+Also reported, with no mark (added 23 Dec 2026, still before any clip was opened): R1 to R3 one place at a time, with "before" and
+"after" drawn from that place's own clips. That is closer to real use, because R1 mixes eight places, and riders from
+different places differ more.
+
 V1, V2, V3 and V5 are also worked out again on the new clips and reported, with no new marks: nothing about them changed.
 
 On used-up clips R1 came out at 83%, so it can go either way. It is run once. A missed mark is reported as missed.
