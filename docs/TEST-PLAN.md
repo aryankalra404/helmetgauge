@@ -217,3 +217,5 @@ is not a real before and after. Night, rain and villages are still not tested.
 | C3 | Wearing rate from the computer alone within 7 points of the rate by eye |
 
 **Limits known now:** few riders, so each number has a wide range and it will be shown. Some clips are dark or grainy. Clips of 2 seconds cannot test counting over a long video. No clip may be used for training or tuning before this test has run.
+
+**Labels locked 23 Dec** in `data/test6_labels.json` (sha256 starts `31c9d1b0`): 182 two-wheelers, 193 people who can be read, 57.5% with a helmet. 48 people cannot be read and are left out. Caps, turbans, scarves and a helmet on the arm count as no helmet. (Sikh riders who wear a turban are exempt by law; the count does not judge that.) C1 counts two-wheelers with at least one readable person. C2 and C3 use the readable people on the two-wheelers that were found. Scoring: `research/52_run_india_video.py final`, which refuses to run twice.
