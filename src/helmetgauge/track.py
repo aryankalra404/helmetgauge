@@ -15,9 +15,11 @@ from .vision import MIN_HEIGHT, Vehicle, _iou
 
 RATE = 8.0  # looks for two-wheelers this many times a second
 LOOKS = 5  # judged looks for each two-wheeler
-LOST = 1.5  # seconds a two-wheeler may be hidden before its track ends
+NEAR = .4  # seconds. After a longer gap a new track is started, and joined to the old one if it fits
+LOST = 2.5  # seconds a two-wheeler may be hidden before its track ends
 BIN = .5  # at most one stored look for each half second
-SAME = .8  # how alike the colours must be to join two finds after a gap
+SAME = .85  # how alike the colours must be to join two finds after a gap
+COLOUR = 3.0  # how much different colours count against a pairing
 MIN_SEEN = 3  # found fewer times than this = a false find
 
 
@@ -38,6 +40,7 @@ class Track:
     looks: dict[int, Look] = field(default_factory=dict)  # best look in each half second
     camera: list[tuple] = field(default_factory=list)  # how far the whole picture had shifted at that moment
     colours: np.ndarray | None = None  # what it looks like, a slow average
+    joined: bool = False  # checked against the tracks lost before it
 
     def add(self, t, box, conf, camera=(0.0, 0.0), colours=None):
         if colours is not None:
@@ -61,6 +64,24 @@ class Track:
         b[:2] += v[:2] * ahead
         b[2:] = np.maximum(b[2:] + np.clip(v[2:] * ahead, -.3 * b[2:], .3 * b[2:]), 8)
         return tuple(b)
+
+    def speed(self, first: bool) -> np.ndarray:
+        """Pixels a second at the start or at the end of the track, without the camera's own movement."""
+        n = len(self.times)
+        a, b = (0, min(n - 1, 5)) if first else (max(0, n - 6), n - 1)
+        dt = self.times[b] - self.times[a]
+        c = [np.array([x + w / 2, y + h / 2]) - self.camera[k] for k in (a, b) for x, y, w, h in [self.boxes[k]]]
+        return (c[1] - c[0]) / dt if dt > .15 else np.zeros(2)
+
+    def carry_on(self, k: Track) -> None:
+        """k turned out to be the same two-wheeler, seen again after a gap."""
+        for a in ("times", "boxes", "confs", "camera"):
+            getattr(self, a).extend(getattr(k, a))
+        for s, q in k.looks.items():
+            if s not in self.looks or self.looks[s].quality < q.quality:
+                self.looks[s] = q
+        if k.colours is not None:
+            self.colours = k.colours if self.colours is None else (self.colours + k.colours) / 2
 
     @property
     def moved(self) -> float:
@@ -98,6 +119,22 @@ def alike(a, b) -> float:
     return 1.0 if a is None or b is None else float(np.sqrt(a * b).sum())
 
 
+def _fits(a: Track, k: Track) -> float:
+    """How badly k would continue a after a gap. Below 1 it fits: right place, right size, right direction, same colours."""
+    gap = k.times[0] - a.times[-1]
+    if gap <= 0:
+        return 9.0
+    (x, y, w, h), (X, Y, W, H) = a.boxes[-1], k.boxes[0]
+    if min(h, H) / max(h, H) < .55 or alike(a.colours, k.colours) < SAME:
+        return 9.0
+    size, u, v = max(h, H), a.speed(False), k.speed(True)
+    went = np.array([X + W / 2, Y + H / 2]) - k.camera[0] - np.array([x + w / 2, y + h / 2]) + a.camera[-1]
+    if np.linalg.norm(u - v) / size > 2.5:
+        return 9.0
+    off = min(np.linalg.norm(went - s * gap) for s in (u, v, (u + v) / 2)) / size
+    return float(off / (.35 + .4 * gap) * .6 + (1 - alike(a.colours, k.colours)) * 1.5 + .1 * gap)
+
+
 def _match(tracks, boxes, t, camera, colours=None):
     """Pair tracks with boxes, best overlap first. A near miss still counts if the size and place agree."""
     if not tracks or not boxes:
@@ -107,6 +144,8 @@ def _match(tracks, boxes, t, camera, colours=None):
     cost = np.full((len(tracks), len(boxes)), 10.0)
     for i, k in enumerate(tracks):
         gap = t - k.times[-1]
+        if gap > NEAR + 1e-6:
+            continue
         room = .35 + .4 * gap  # the longer it was hidden, the less sure we are where it is
         if len(k.times) == 1:  # speed not known yet; at 40 km/h a bike moves about 6.5 of its heights in a second
             room = max(room, min(6.5 * gap, 1.7))
@@ -123,13 +162,13 @@ def _match(tracks, boxes, t, camera, colours=None):
                 same = alike(k.colours, colours[j])
                 # after a gap, or with little overlap, it must also look the same
                 doubt = min(1.0, gap / .6 + (1 - _iou(k.boxes[-1], boxes[j])) * .5)
-                cost[i, j] = 10 if same < SAME * doubt else cost[i, j] + 1.5 * (1 - same)
+                cost[i, j] = 10 if same < SAME * doubt else cost[i, j] + COLOUR * (1 - same)
     a, b = linear_sum_assignment(cost)
     return [(i, j) for i, j in zip(a, b) if cost[i, j] < 5]
 
 
 class Tracker:
-    def __init__(self, start: float = .35, keep: float = .1):
+    def __init__(self, start: float = .35, keep: float = .25):
         self.start, self.keep, self.live, self.n = start, keep, [], 0
 
     def step(self, t: float, found: list[tuple], im: Image.Image | None = None, camera=(0.0, 0.0)) -> list[Track]:
@@ -157,6 +196,12 @@ class Tracker:
             now = [k for k in self.live if k.times[-1] == t]
             for k in now:
                 self._look(k, t, im, [o.boxes[-1] for o in now if o is not k])
+        for k in [k for k in self.live if k.times[-1] == t and not k.joined and t - k.times[0] >= .4]:
+            k.joined = True  # it has shown where it is going: is it somebody we lost a moment ago?
+            old = [(_fits(a, k), a) for a in self.live if t - a.times[-1] > .2]
+            if old and (best := min(old, key=lambda q: q[0]))[0] < 1:
+                best[1].carry_on(k)
+                self.live.remove(k)
         done = [k for k in self.live if t - k.times[-1] > LOST]
         self.live = [k for k in self.live if t - k.times[-1] <= LOST]
         return done

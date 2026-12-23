@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image
 from scipy.optimize import linear_sum_assignment
-from helmetgauge.track import Camera, Tracker, real, MIN_HEIGHT, colours_of
+from helmetgauge.track import Camera, Tracker, MIN_HEIGHT, colours_of
 from helmetgauge.vision import _iou
 
 D = "local/myanmar/"; FPS = 10
@@ -18,33 +18,39 @@ def labels(clip):
     return dict(T)
 
 def pair(tracks, truth):
-    """{our track: labelled track}. One to one, by the number of moments in which the boxes agree."""
-    ids = list(truth); M = np.zeros((len(tracks), len(ids)))
+    """Moments in which each of our tracks agrees best with each labelled one. At every moment boxes are paired one to one."""
+    ids = list(truth); at = {g: n for n, g in enumerate(ids)}; M = np.zeros((len(tracks), len(ids))); now = defaultdict(list)
     for i, k in enumerate(tracks):
-        for t, b in zip(k.times, k.boxes):
-            f = round(t * FPS)
-            for j, g in enumerate(ids):
-                if f in truth[g] and _iou(b, truth[g][f][0]) > .3: M[i, j] += 1
+        for t, b in zip(k.times, k.boxes): now[round(t * FPS)].append((i, b))
+    for f, ours in now.items():
+        G = [(at[g], d[f][0]) for g, d in truth.items() if f in d]
+        if not G: continue
+        S = np.array([[_iou(b, c) for _, c in G] for _, b in ours])
+        for x, y in zip(*linear_sum_assignment(-S)):
+            if S[x, y] > .3: M[ours[x][0], G[y][0]] += 1
     return M, ids
 
+def finds(clip, finder=[None]):
+    """Boxes, colours and camera movement for a clip, saved after the first time."""
+    p = f"{D}finds/{clip}.pkl"
+    if not os.path.exists(p):
+        from helmetgauge.vision import Finder
+        finder[0] = finder[0] or Finder(); C, S = Camera(), []
+        for t, im in pictures(clip):
+            a = np.asarray(im); S.append((t, [(v.box, v.conf, colours_of(a, v.box)) for v in finder[0].vehicles(im, min_height=60)], C(im)))
+        os.makedirs(D + "finds", exist_ok=True); pickle.dump(S, open(p, "wb"))
+    return pickle.load(open(p, "rb"))
+
+def score(clip, **kw):
+    T, K = Tracker(**kw), []
+    for t, found, cam in finds(clip): K += T.step(t, found, camera=cam)
+    K += T.end(); K = [k for k in K if len(k.times) >= 3 and k.height >= MIN_HEIGHT]
+    L = labels(clip); M, ids = pair(K, L); big = [j for j, g in enumerate(ids) if len(L[g]) >= 5 and max(b[3] for b, _ in L[g].values()) >= MIN_HEIGHT]
+    a, b = linear_sum_assignment(-M); one = {j for i, j in zip(a, b) if M[i, j] >= 3}; ours = Counter(int(np.argmax(m)) for m in M if m.max() >= 3)
+    return Counter(truth=len(big), found=sum(j in one for j in big), split=sum(max(0, ours[j] - 1) for j in big), nothing=int(sum(m.max() < 3 for m in M)),
+                   mixed=int(sum(np.sort(m)[-2] >= max(3, .15 * m.sum()) for m in M)) if len(ids) > 1 else 0, ours=len(K), small=sum(j not in big for j in ours))
+
 if __name__ == "__main__":
-    from helmetgauge.vision import Finder
-    clips = sys.argv[1:] or sorted(os.listdir(D + "clips")); F = None; tot = Counter()
-    for c in clips:
-        p = f"{D}finds/{c}.pkl"
-        if not os.path.exists(p):
-            F = F or Finder(); C, S = Camera(), []
-            for t, im in pictures(c):
-                a = np.asarray(im); S.append((t, [(v.box, v.conf, colours_of(a, v.box)) for v in F.vehicles(im, min_height=60)], C(im)))
-            os.makedirs(D + "finds", exist_ok=True); pickle.dump(S, open(p, "wb"))
-        S = pickle.load(open(p, "rb")); T, K = Tracker(), []
-        for t, found, cam in S: K += T.step(t, found, camera=cam)
-        K += T.end(); K = [k for k in K if len(k.times) >= 3 and k.height >= MIN_HEIGHT]
-        G = {g: d for g, d in labels(c).items() if max(b[3] for b, _ in d.values()) >= MIN_HEIGHT and len(d) >= 5}; L = labels(c)
-        M, ids = pair(K, L); big = [j for j, g in enumerate(ids) if g in G]
-        a, b = linear_sum_assignment(-M); one = {j for i, j in zip(a, b) if M[i, j] >= 3}
-        ours = Counter(int(np.argmax(m)) for m in M if m.max() >= 3)
-        mixed = sum(np.sort(m)[-2] >= max(3, .2 * m.sum()) for m in M) if len(ids) > 1 else 0
-        r = dict(truth=len(big), found=sum(j in one for j in big), split=sum(max(0, ours[j] - 1) for j in big), nothing=sum(m.max() < 3 for m in M), mixed=int(mixed), ours=len(K), small=sum(j not in big for j in ours))
-        print(c, r); tot.update(r)
+    tot = Counter()
+    for c in sys.argv[1:] or sorted(os.listdir(D + "clips")): r = score(c); tot.update(r); print(c, dict(r))
     print("ALL", dict(tot))
