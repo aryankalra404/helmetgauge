@@ -114,9 +114,10 @@ class Finder:
                 out.append(Vehicle(b, float(c)))
         return out
 
-    def people(self, im: Image.Image, vehicles: list[Vehicle]) -> None:
+    def people(self, looks: list[tuple[Image.Image, Vehicle]]) -> None:
+        """Find the people on each vehicle. Each vehicle comes with the picture it is in."""
         crops, origin = [], []
-        for v in vehicles:
+        for im, v in looks:
             x, y, w, h = v.box
             X = (int(max(0, x - .08 * w)), int(max(0, y - .1 * h)),
                  int(min(im.width, x + 1.08 * w)), int(min(im.height, y + 1.04 * h)))
@@ -127,7 +128,7 @@ class Finder:
         res = []
         for j in range(0, len(crops), 8):
             res += self.pose.predict(crops[j:j + 8], imgsz=640, conf=.03, iou=.7, device=self.dev, verbose=False)
-        for v, r, c, o in zip(vehicles, res, crops, origin):
+        for v, r, c, o in zip([v for _, v in looks], res, crops, origin):
             B, C, K, KC = (t.cpu().numpy() for t in (r.boxes.xyxy, r.boxes.conf, r.keypoints.xy, r.keypoints.conf))
             pick, v.clues = _likeliest_two(c.size, B, C, KC)
             v.people = [_person(B[j], C[j], K[j], KC[j], o, c.width) for j in pick]
@@ -268,12 +269,12 @@ class Analyser:
 
     def __call__(self, im: Image.Image) -> list[Vehicle]:
         vs = self.find.vehicles(im)
-        self.find.people(im, vs)
         self.judge([(im, v) for v in vs])
         return vs
 
     def judge(self, looks: list[tuple[Image.Image, Vehicle]]) -> None:
-        """Fill in the chances for vehicles whose people are already found. Each comes with the picture it is in."""
+        """Find the people and fill in all the chances. Each vehicle comes with the picture it is in."""
+        self.find.people(looks)
         people = [(im, p) for im, v in looks for p in v.people]
         if not people:
             return

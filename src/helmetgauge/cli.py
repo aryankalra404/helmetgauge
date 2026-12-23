@@ -55,9 +55,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("input", type=Path)
     p.add_argument("--project", type=Path, required=True)
     p.add_argument("--place", required=True)
-    p.add_argument("--flow", type=float, default=100, help="riders passing in an hour (new places only)")
+    p.add_argument("--flow", type=float, default=100, help="your guess of riders passing in an hour, used until a video or hand count has measured it")
     p.add_argument("--date", default=date.today().isoformat())
-    p.add_argument("--every", type=float, default=4, help="seconds between pictures taken from a video")
     p = s.add_parser("look", help="draw what the computer sees on one picture")
     p.add_argument("picture", type=Path)
     p.add_argument("--out", type=Path, default=Path("look.jpg"))
@@ -90,10 +89,10 @@ def main(argv: list[str] | None = None) -> None:
         need_camera_part()
         j = Project(o.project)
         p = next((p for p in j.d["places"] if p["name"].lower() == o.place.lower()), None) or j.add_place(o.place, o.flow)
-        units = count(files, j.dir / "pictures", f"{p['id']}-{o.date}", o.every)
-        if not units:
+        c = count(files, j.dir / "pictures", f"{p['id']}-{o.date}")
+        if not c.units:
             sys.exit("No two-wheelers were found.")
-        show(j, j.add_survey(p["id"], o.date, "camera", units), o.project)
+        show(j, j.add_survey(p["id"], o.date, "camera", c.units, c.minutes), o.project)
     elif o.do == "look":
         need_camera_part()
         from PIL import Image

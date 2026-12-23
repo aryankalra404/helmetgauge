@@ -127,11 +127,11 @@ def make_app(project: Project) -> FastAPI:
             from .count import count, find_files
 
             try:
-                units = count([t for t in saved if t in find_files(tmp)], project.dir / "pictures", f"{place}-{day}",
+                c = count([t for t in saved if t in find_files(tmp)], project.dir / "pictures", f"{place}-{day}",
                               say=lambda m: job.update(text=m))
-                if not units:
+                if not c.units:
                     raise ValueError("No two-wheelers were found in these files.")
-                s = project.add_survey(place, day, "camera", units)
+                s = project.add_survey(place, day, "camera", c.units, c.minutes)
                 job.update(busy=False, text="Done", done=s["id"])
             except Exception as e:  # shown to the user in the app
                 job.update(busy=False, text="", error=str(e))

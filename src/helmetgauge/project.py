@@ -26,6 +26,9 @@ LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: 
 CSV_HEAD = ["place", "minute", "driver_helmet", "driver_none", "passenger_helmet", "passenger_none"]
 
 
+MIN_MINUTES = 5  # shorter counts say too little about how many riders pass in an hour
+
+
 def label_counts(label: str, role: str) -> tuple[int, int]:
     """(people seen clearly, people without a helmet)"""
     who = "" if label == "-" else label if role == "all" else label[:1] if role == "driver" else label[1:]
@@ -92,6 +95,16 @@ class Project:
             self._memo[key] = survey_rate(s, role)
         return self._memo[key]
 
+    def flow(self, p: dict) -> dict:
+        """Riders passing in an hour: measured by the newest long enough video or hand count, or else the typed guess."""
+        for s in reversed(self.surveys(p["id"])):
+            if s.get("minutes", 0) >= MIN_MINUTES:
+                n = sum(u["riders"] if "riders" in u else sum(u["count"][r][0] for r in ("driver", "passenger")) if "count" in u else 0
+                        for u in s["units"])
+                if n:
+                    return dict(flow=round(n / s["minutes"] * 60), measured=s["minutes"])
+        return dict(flow=p["flow"], measured=0)
+
     def next_unit(self, s: dict) -> dict | None:
         """Vehicles are checked in a fixed random order, unsure ones more often near the front.
 
@@ -112,7 +125,7 @@ class Project:
             self.save()
             return p
 
-    def add_survey(self, place: str, day: str, kind: str, units: list[dict]) -> dict:
+    def add_survey(self, place: str, day: str, kind: str, units: list[dict], minutes: float = 0.0) -> dict:
         self.place(place)
         date.fromisoformat(day)
         with self.lock:
@@ -120,6 +133,8 @@ class Project:
                      kind=kind, units=units)
             if kind == "camera":
                 s["pick"] = "unsure more often"
+            if minutes:
+                s["minutes"] = round(float(minutes), 2)
             self.d["surveys"].append(s)
             self.save()
             return s
@@ -164,7 +179,7 @@ class Project:
             riders = sum(u["count"]["driver"][0] + u["count"]["passenger"][0] for u in units)
             minutes = len({u["frame"] for u in units})
             p = p or self.add_place(name, round(riders / max(minutes, 1) * 60))
-            out.append(self.add_survey(p["id"], day, "hand", units))
+            out.append(self.add_survey(p["id"], day, "hand", units, minutes))
         return out
 
     # ---- the three answers
@@ -178,9 +193,9 @@ class Project:
         places, ready = [], []
         for p in self.d["places"]:
             S = self.surveys(p["id"])
-            places.append(p | dict(surveys=[self._brief(s) for s in S]))
+            places.append(p | self.flow(p) | dict(surveys=[self._brief(s) for s in S]))
             if S and self.rate(S[-1]).people:
-                ready.append(dict(name=p["id"], rate=self.rate(S[-1]), flow=p["flow"], weight=p["weight"]))
+                ready.append(dict(name=p["id"], rate=self.rate(S[-1]), flow=self.flow(p)["flow"], weight=p["weight"]))
         steps = plan(ready, drives) if ready else []
         for o in steps:
             s = self.surveys(o["name"])[-1]

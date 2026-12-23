@@ -139,3 +139,13 @@ def test_look_marks_only_riders_it_believes_in():
     p.p_no, p.p_read = .9, .9
     assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.1)])).min() == 255
     assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.9)])).min() < 100
+
+
+def test_riders_per_hour_are_measured_when_the_count_is_long_enough(tmp_path):
+    p = Project(tmp_path / "p")
+    q = p.add_place("Gate", 500)
+    units = [u | dict(riders=1.5) for u in camera_units(rate=.7, seed=4)]
+    p.add_survey(q["id"], "2026-01-05", "camera", units, minutes=2)
+    assert p.flow(q) == dict(flow=500, measured=0)
+    p.add_survey(q["id"], "2026-01-06", "camera", units, minutes=30)
+    assert p.flow(q)["flow"] == round(len(units) * 1.5 * 2) and p.state()["plan"][0]["name"] == q["id"]

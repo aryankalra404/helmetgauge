@@ -1,32 +1,19 @@
 """Turn pictures or a video into survey units (needs the "vision" extra)."""
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".m4v"}
+VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".m4v", ".webm"}
 
 
-def frames(paths: list[Path], every: float = 4.0):
-    """Yield (name, picture). Videos give one frame every few seconds, so the same rider is rarely counted twice."""
-    for p in paths:
-        if p.suffix.lower() in PICTURES:
-            yield p.stem, Image.open(p).convert("RGB")
-        elif p.suffix.lower() in VIDEOS:
-            import cv2
-
-            v = cv2.VideoCapture(str(p))
-            fps = v.get(cv2.CAP_PROP_FPS) or 25
-            k, step = 0, max(1, round(fps * every))
-            while v.grab():
-                if k % step == 0:
-                    ok, im = v.retrieve()
-                    if ok:
-                        yield f"{p.stem}-{k / fps:.0f}s", Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
-                k += 1
-            v.release()
+@dataclass
+class Counted:
+    units: list[dict] = field(default_factory=list)
+    minutes: float = 0.0  # of video watched; still pictures cannot tell how many riders pass in an hour
 
 
 def find_files(path: Path) -> list[Path]:
@@ -87,19 +74,65 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
     return im
 
 
-def count(files: list[Path], pictures: Path, prefix: str, every: float = 4.0, say=print, eye=None) -> list[dict]:
+GROUP = 10.0  # seconds. Riders who pass within the same ten seconds are alike, so they are one piece of evidence
+
+
+def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -> Counted:
+    """Pictures: every two-wheeler in each one. Videos: every two-wheeler is followed and counted once."""
     from .vision import Analyser, ai_count, to_json
 
-    eye = eye or Analyser()
+    eye, out, n = eye or Analyser(), Counted(), 0
     pictures.mkdir(parents=True, exist_ok=True)
-    units, n = [], 0
-    for name, im in frames(files, every):
+
+    def add(group, im, v, ai, **more):
+        uid = f"{prefix}-{len(out.units):05d}"
+        vehicle_picture(im, v).save(pictures / f"{uid}.jpg", quality=82)
+        out.units.append(dict(id=uid, frame=group, img=f"{uid}.jpg", human=None,
+                              ai={r: [round(float(t), 4) for t in ai(r)] for r in ("driver", "passenger")}, **more))
+
+    for f in files:
+        if f.suffix.lower() not in PICTURES:
+            continue
+        im = Image.open(f).convert("RGB")
         n += 1
         vs = eye(im)
         for v, j in zip(vs, to_json(vs)):
-            uid = f"{prefix}-{len(units):05d}"
-            vehicle_picture(im, v).save(pictures / f"{uid}.jpg", quality=82)
-            units.append(dict(id=uid, frame=name, img=f"{uid}.jpg", human=None,
-                              ai={r: [round(float(t), 4) for t in ai_count(v, r)] for r in ("driver", "passenger")}, seen=j))
-        say(f"{n} pictures read, {len(units)} two-wheelers found")
-    return units
+            add(f.stem, im, v, lambda r: ai_count(v, r), seen=j)
+        say(f"{n} pictures read, {len(out.units)} two-wheelers found")
+    for f in files:
+        if f.suffix.lower() in VIDEOS:
+            _video(f, eye, add, out, say)
+    return out
+
+
+def _video(f: Path, eye, add, out: Counted, say) -> None:
+    from .track import RATE, best_looks, count_of, follow, real, together
+
+    seconds, waiting, told = [0.0], [], [0.0]
+
+    def tick(t):
+        seconds[0] = t + 1 / RATE
+        if t - told[0] >= 10:
+            told[0] = t
+            say(f"{t / 60:.1f} minutes of video watched, {len(out.units)} two-wheelers counted")
+
+    def judge():
+        looks = [best_looks(k) for k in waiting]
+        eye.judge([(q.im, q.vehicle) for L in looks for q in L])
+        for k, L in zip(waiting, looks):
+            j = together([q.vehicle for q in L], k.moved)
+            if j:
+                q, t = max(L, key=lambda q: q.quality), k.times[-1]
+                add(f"{f.stem}-{int(t // GROUP) * int(GROUP)}s", q.im, q.vehicle, lambda r: count_of(j, r), seen=j,
+                    time=round(t, 1), riders=round(j["p_ridden"] * (1 + j["p_two"]), 3))
+        waiting.clear()
+
+    for k in follow(f, eye.find, say=tick):
+        if real(k):
+            waiting.append(k)
+        if len(waiting) >= 8:
+            judge()
+    if waiting:
+        judge()
+    out.minutes += seconds[0] / 60
+    say(f"{out.minutes:.1f} minutes of video watched, {len(out.units)} two-wheelers counted")

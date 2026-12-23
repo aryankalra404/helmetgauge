@@ -69,7 +69,8 @@ uv run helmetgauge look one_picture.jpg      # draws what the computer sees, sav
 ```
 
 The first count downloads about 1.7 GB of public models. `--flow` is your guess of riders per hour. You can also add
-pictures inside the app. For a video it takes one picture every 4 seconds (`--every`).
+pictures inside the app. In a video from a fixed camera it follows each
+two-wheeler, counts it once, and measures the riders per hour itself.
 
 **No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:
 
