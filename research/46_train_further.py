@@ -25,8 +25,8 @@ class Riders(T.Riders):
         return x, torch.tensor(q["soft"], dtype=torch.float32), torch.tensor([1, r, r * two, r * rd, r * two * rb, r, r * two], dtype=torch.float32), i
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--weather", type=float, default=0, help="share of the pictures turned into dusk, night or rain"); a.add_argument("--also", default="", help="more guessed photos, e.g. more3"); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
-    random.seed(1); np.random.seed(1); torch.manual_seed(1); dev = "mps" if torch.backends.mps.is_available() else "cpu"; out = [w for w in o.without.split(",") if w]
+    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--weather", type=float, default=0, help="share of the pictures turned into dusk, night or rain"); a.add_argument("--also", default="", help="more guessed photos, e.g. more3"); a.add_argument("--night", type=float, default=5, help="how much more often to show real night photos than other guessed ones"); a.add_argument("--workers", type=int, default=5); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
+    random.seed(1); np.random.seed(1); torch.manual_seed(1); dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"; out = [w for w in o.without.split(",") if w]
     A = [r | dict(src=s) for s in ("india", "india2", "myanmar", "myanmar2") for r in json.load(open(f"local/crops/{s}.json"))]
     A = [r for r in A if not any((r.get("part") or "") == w or r["group"].startswith(w) for w in out)]; n, V = {}, {}
     fix = {f"{f['clip']}/{f['track']}": f["now"] for f in json.load(open("data/myanmar_label_fixes.json"))} if o.hard != 1 else {}  # labels that are plainly wrong, seen by eye; None = leave out
@@ -38,7 +38,9 @@ if __name__ == "__main__":
     w = np.array([share[place(r)] / V[place(r)] / n[r["who"]] * (o.hard if r["who"] in hard else 1) for r in A]); print("shown more often:", len(hard & set(n))); print(len(A), "pictures of", len(n), "two-wheelers", V, flush=True)
     if o.guesses:
         M = [m for f in ["more"] + [f for f in o.also.split(",") if f] for m in json.load(open(f"local/crops/{f}.json"))]; eye = {r["who"]: r["driver"] for r in json.load(open("data/cap_labels.json"))}  # caps, prayer caps, turbans and look-alike helmets, read by eye
-        M = [m | dict(soft=m["soft"][:3] + [float(eye[m["who"]] == "N")] + m["soft"][4:5] + [1.0] + m["soft"][6:]) if m["who"] in eye else m for m in M]; g = np.array([o.caps if m["who"] in eye else 1.0 for m in M])
+        fixed = json.load(open("data/night_fixes.json"))  # night guesses put right by eye
+        M = [m | (dict(label=fixed[m["who"]], soft=T.target(fixed[m["who"]])[0].tolist()) if m["who"] in fixed else {}) for m in M]
+        M = [m | dict(soft=m["soft"][:3] + [float(eye[m["who"]] == "N")] + m["soft"][4:5] + [1.0] + m["soft"][6:]) if m["who"] in eye else m for m in M]; g = np.array([o.caps if m["who"] in eye else 3 * o.night if m["who"] in fixed else o.night if m["src"] == "night" else 1.0 for m in M])
         w = np.concatenate([w / w.sum() * (1 - o.guesses), g / g.sum() * o.guesses]); A += M; print("and", len(M), "guessed,", len(eye), "of them corrected by eye", flush=True)
     if o.nots and os.path.exists("local/crops/not.json"):  # cycles, walkers and carts. A quarter of the photos is kept out, to see if it learned
         M = [r for r in json.load(open("local/crops/not.json")) if not kept_out(r["group"])]; g = np.array([1.0 if "_cycle" in r["file"] else 5.0 for r in M])  # walkers and carts are rarer here than cycles
@@ -55,11 +57,12 @@ if __name__ == "__main__":
     if os.path.exists(P):
         q = torch.load(P, weights_only=True); net.load_state_dict(q["net"]); opt.load_state_dict(q["opt"]); ema = {k: v.to(dev) for k, v in q["ema"].items()}; first = q["at"]; print("carrying on at", first, flush=True)
     S = Riders(A, d["size"], True); S.weather = o.weather
-    data = DataLoader(S, o.bs, sampler=WeightedRandomSampler(torch.tensor(w), (o.steps - first) * o.bs, replacement=True, generator=torch.Generator().manual_seed(first + 1)), num_workers=5, drop_last=True, persistent_workers=True)
+    data = DataLoader(S, o.bs, sampler=WeightedRandomSampler(torch.tensor(w), (o.steps - first) * o.bs, replacement=True, generator=torch.Generator().manual_seed(first + 1)), num_workers=o.workers, drop_last=True, persistent_workers=True)
     for it, (x, y, k, _) in enumerate(data, first):
         f = min(1, (it + 1) / 50) * (.5 + .5 * math.cos(math.pi * it / o.steps)); net.train()
         for g, l in zip(G, top): g["lr"] = l * f
-        x, y, k = x.to(dev), y.to(dev), k.to(dev); z = net(x)
+        x, y, k = x.to(dev), y.to(dev), k.to(dev)
+        with torch.autocast(dev, torch.bfloat16, enabled=dev == "cuda"): z = net(x)
         loss = (F.binary_cross_entropy_with_logits(z.float(), y * .97 + .015, reduction="none") * k * J).sum() / (k * J).sum(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); tot += loss.item() if it % 10 == 0 else 0
         with torch.no_grad():
             m = min(.995, (it + 1) / (it + 20)); st = net.state_dict(); q = [n for n in ema if ema[n].is_floating_point()]; torch._foreach_lerp_([ema[n] for n in q], [st[n] for n in q], 1 - m)

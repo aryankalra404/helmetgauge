@@ -1,0 +1,17 @@
+{
+ "small_f": {
+  "people": 150,
+  "bare": 28,
+  "drives": 123,
+  "bare_found": 100.0,
+  "helmets_right": 98.4,
+  "balanced": 99.2,
+  "balanced_range": [
+   97.8,
+   100.0
+  ],
+  "wearing_by_eye": 81.3,
+  "says": 78.3,
+  "seen_as_ridden": 100.0
+ }
+}
