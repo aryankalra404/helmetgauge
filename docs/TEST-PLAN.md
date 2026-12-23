@@ -269,3 +269,10 @@ Two-wheelers at least 140 pixels high: night 124 (93 readable heads, all with he
 
 **No pass mark, and always reported apart from round 7.** These are mostly clear stock photos, many from Vietnam, so they are easier than a street camera. They can show
 that helmets are still seen in the dark. They cannot show how many bare heads are found at night, since there are none. Round 8 can.
+
+# Round 7c: one real rain drive in Jodhpur, locked 24 Dec before any helmet model saw it
+
+IDS-JODHA rain drive, filmed from a car, CC BY 4.0. Minutes 0 to 4:30 may be used for training, from minute 5 on only for this test, the half minute between is left out.
+We first planned to split at 45% of the time. Nearly all riders came in the first ten minutes, so the split was moved before anything was labelled or run.
+29 two-wheelers, each scored once from up to five of its pictures: 34 readable people, 17 with helmets and 17 without (`data/test7c_rain_labels.json`, sha256 starts `09ac6f1b`, read by eye by an AI assistant).
+**No pass mark: too few people for one.** It is the same drive and camera as the training part, with other riders. Scoring: `research/71_rain_test.py final`.

@@ -1,0 +1,315 @@
+[
+{
+"rider": "beige shirt",
+"label": "H",
+"files": [
+"00300_0.jpg",
+"00301_0.jpg",
+"00302_0.jpg"
+]
+},
+{
+"rider": "pink shirt",
+"label": "N",
+"files": [
+"00303_0.jpg",
+"00305_3.jpg"
+]
+},
+{
+"rider": "white shirt, bridge",
+"label": "H",
+"files": [
+"00305_1.jpg",
+"00306_0.jpg",
+"00307_0.jpg",
+"00308_1.jpg"
+]
+},
+{
+"rider": "lilac shirt",
+"label": "H",
+"files": [
+"00308_0.jpg",
+"00309_0.jpg"
+]
+},
+{
+"rider": "purple stripes",
+"label": "H",
+"files": [
+"00314_0.jpg",
+"00315_1.jpg"
+]
+},
+{
+"rider": "grey helmet",
+"label": "H",
+"files": [
+"00315_0.jpg",
+"00316_0.jpg"
+]
+},
+{
+"rider": "red backpack",
+"label": "H",
+"files": [
+"00327_0.jpg",
+"00328_1.jpg",
+"00329_1.jpg",
+"00330_0.jpg",
+"00331_1.jpg",
+"00332_0.jpg",
+"00333_0.jpg",
+"00336_0.jpg",
+"00337_0.jpg",
+"00338_0.jpg",
+"00341_2.jpg",
+"00342_2.jpg",
+"00343_1.jpg",
+"00344_2.jpg",
+"00345_3.jpg",
+"00346_2.jpg",
+"00367_0.jpg",
+"00368_0.jpg"
+]
+},
+{
+"rider": "red scarf",
+"label": "HN",
+"files": [
+"00328_0.jpg",
+"00329_0.jpg"
+]
+},
+{
+"rider": "dark oncoming",
+"label": "N",
+"files": [
+"00352_0.jpg",
+"00353_0.jpg"
+]
+},
+{
+"rider": "white shirt, wall",
+"label": "N",
+"files": [
+"00355_0.jpg",
+"00357_0.jpg"
+]
+},
+{
+"rider": "orange shirt",
+"label": "H",
+"files": [
+"00415_0.jpg",
+"00416_0.jpg",
+"00418_0.jpg",
+"00421_2.jpg",
+"00422_0.jpg",
+"00423_1.jpg"
+]
+},
+{
+"rider": "denim shirt",
+"label": "H",
+"files": [
+"00415_3.jpg",
+"00417_0.jpg",
+"00420_0.jpg",
+"00421_0.jpg",
+"00423_0.jpg"
+]
+},
+{
+"rider": "yellow shirt, scooter",
+"label": "N",
+"files": [
+"00417_1.jpg"
+]
+},
+{
+"rider": "purple, scooter",
+"label": "H",
+"files": [
+"00418_1.jpg"
+]
+},
+{
+"rider": "dark shirt",
+"label": "N",
+"files": [
+"00418_2.jpg"
+]
+},
+{
+"rider": "white shirt, backpack",
+"label": "H",
+"files": [
+"00461_0.jpg"
+]
+},
+{
+"rider": "black shirt",
+"label": "N",
+"files": [
+"00493_0.jpg",
+"00494_0.jpg"
+]
+},
+{
+"rider": "lime shirt",
+"label": "H",
+"files": [
+"00494_1.jpg"
+]
+},
+{
+"rider": "black scarf",
+"label": "?N",
+"files": [
+"00523_0.jpg",
+"00524_0.jpg",
+"00526_0.jpg",
+"00527_0.jpg",
+"00528_0.jpg",
+"00529_0.jpg",
+"00530_0.jpg",
+"00531_0.jpg",
+"00532_0.jpg",
+"00534_0.jpg",
+"00535_0.jpg",
+"00536_0.jpg",
+"00537_0.jpg"
+]
+},
+{
+"rider": "green scarf",
+"label": "HN",
+"files": [
+"00586_0.jpg",
+"00587_1.jpg",
+"00588_0.jpg",
+"00589_0.jpg",
+"00590_0.jpg",
+"00591_0.jpg",
+"00592_0.jpg",
+"00593_0.jpg",
+"00594_0.jpg",
+"00595_0.jpg",
+"00596_0.jpg",
+"00597_0.jpg",
+"00598_0.jpg",
+"00599_0.jpg",
+"00600_0.jpg",
+"00602_1.jpg"
+]
+},
+{
+"rider": "red child",
+"label": "HN",
+"files": [
+"00591_1.jpg",
+"00592_1.jpg",
+"00593_2.jpg",
+"00594_1.jpg",
+"00595_1.jpg",
+"00596_1.jpg",
+"00602_0.jpg",
+"00604_1.jpg",
+"00605_1.jpg",
+"00606_0.jpg",
+"00607_0.jpg",
+"00608_0.jpg",
+"00609_0.jpg",
+"00610_1.jpg",
+"00611_0.jpg"
+]
+},
+{
+"rider": "yellow shirt",
+"label": "N",
+"files": [
+"00602_2.jpg",
+"00603_1.jpg",
+"00604_0.jpg",
+"00605_0.jpg",
+"00606_2.jpg",
+"00607_1.jpg",
+"00608_2.jpg",
+"00609_3.jpg",
+"00610_0.jpg",
+"00611_1.jpg",
+"00612_1.jpg",
+"00613_1.jpg",
+"00614_2.jpg"
+]
+},
+{
+"rider": "blue jacket",
+"label": "H",
+"files": [
+"00609_1.jpg",
+"00610_2.jpg",
+"00611_2.jpg",
+"00612_0.jpg",
+"00613_0.jpg",
+"00614_0.jpg",
+"00615_0.jpg",
+"00616_0.jpg",
+"00617_0.jpg"
+]
+},
+{
+"rider": "red shirt",
+"label": "H",
+"files": [
+"00692_0.jpg"
+]
+},
+{
+"rider": "towel",
+"label": "N",
+"files": [
+"00711_0.jpg",
+"00712_1.jpg",
+"00713_0.jpg",
+"00714_1.jpg"
+]
+},
+{
+"rider": "blue shirt, scooter",
+"label": "N",
+"files": [
+"00712_0.jpg"
+]
+},
+{
+"rider": "purple scarf",
+"label": "?N",
+"files": [
+"00713_1.jpg",
+"00714_0.jpg"
+]
+},
+{
+"rider": "pink scarf",
+"label": "NN",
+"files": [
+"00834_0.jpg"
+]
+},
+{
+"rider": "maroon shirt",
+"label": "HN",
+"files": [
+"00851_0.jpg",
+"00853_0.jpg",
+"00854_0.jpg",
+"00855_0.jpg",
+"00856_0.jpg",
+"00857_0.jpg",
+"00858_0.jpg"
+]
+}
+]
