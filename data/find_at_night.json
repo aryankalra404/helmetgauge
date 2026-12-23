@@ -1,0 +1,91 @@
+{
+ "90 pixels or higher": {
+  "day": {
+   "riders": 95,
+   "drives": 51,
+   "found": 72.6,
+   "low": 63,
+   "high": 82
+  },
+  "dusk": {
+   "riders": 49,
+   "drives": 18,
+   "found": 75.5,
+   "low": 55,
+   "high": 92
+  },
+  "night": {
+   "riders": 99,
+   "drives": 53,
+   "found": 49.5,
+   "low": 39,
+   "high": 60
+  },
+  "rain": {
+   "riders": 16,
+   "drives": 8,
+   "found": 37.5,
+   "low": 6,
+   "high": 67
+  },
+  "dark_riders": {
+   "riders": 24,
+   "drives": 19,
+   "found": 75.0,
+   "low": 55,
+   "high": 92
+  }
+ },
+ "140 pixels or higher": {
+  "day": {
+   "riders": 66,
+   "drives": 35,
+   "found": 81.8,
+   "low": 70,
+   "high": 91
+  },
+  "dusk": {
+   "riders": 34,
+   "drives": 14,
+   "found": 85.3,
+   "low": 67,
+   "high": 97
+  },
+  "night": {
+   "riders": 68,
+   "drives": 43,
+   "found": 54.4,
+   "low": 41,
+   "high": 67
+  },
+  "rain": {
+   "riders": 12,
+   "drives": 7,
+   "found": 41.7,
+   "low": 9,
+   "high": 71
+  },
+  "dark_riders": {
+   "riders": 20,
+   "drives": 15,
+   "found": 85.0,
+   "low": 67,
+   "high": 100
+  }
+ },
+ "false finds": {
+  "day": {
+   "boxes": 124,
+   "nothing_there": 15
+  },
+  "dusk": {
+   "boxes": 51,
+   "nothing_there": 12
+  },
+  "night": {
+   "boxes": 97,
+   "nothing_there": 31
+  }
+ },
+ "note": "filmed from moving cars, not from a pole; boxes by the makers of the photos"
+}

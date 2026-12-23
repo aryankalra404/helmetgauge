@@ -6,18 +6,26 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from torch.utils.data import DataLoader, WeightedRandomSampler
 T = importlib.import_module("27_train_rider_model")
 
+W = importlib.import_module("55_night_and_rain"); plain = T.view
+
 def kept_out(photo): return zlib.crc32(photo.encode()) % 4 == 0
 
 class Riders(T.Riders):
-    """As before, and pictures with guessed answers: chances instead of yes or no. A question that does not apply (who sits behind, when nobody does) counts less."""
+    """As before, and pictures with guessed answers: chances instead of yes or no. A question that does not apply (who sits behind, when nobody does) counts less.
+    A share of them (weather) is turned into dusk, night or rain on the way."""
+    weather = 0
+    def seen(s, im, box, size):
+        c = plain(im, box, size)
+        if random.random() >= s.weather: return c
+        return W.night(c, random.random() ** 1.3) if random.random() < .65 else W.rain(c, random.random())
     def __getitem__(s, i):
-        q = s.R[i]
+        T.view = s.seen; q = s.R[i]
         if "soft" not in q: return super().__getitem__(i)
         s.R[i] = q | dict(label="-"); x, *_ = super().__getitem__(i); s.R[i] = q; r, two, more, nd, nb, rd, rb = q["soft"]
         return x, torch.tensor(q["soft"], dtype=torch.float32), torch.tensor([1, r, r * two, r * rd, r * two * rb, r, r * two], dtype=torch.float32), i
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--weather", type=float, default=0, help="share of the pictures turned into dusk, night or rain"); a.add_argument("--also", default="", help="more guessed photos, e.g. more3"); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
     random.seed(1); np.random.seed(1); torch.manual_seed(1); dev = "mps" if torch.backends.mps.is_available() else "cpu"; out = [w for w in o.without.split(",") if w]
     A = [r | dict(src=s) for s in ("india", "india2", "myanmar", "myanmar2") for r in json.load(open(f"local/crops/{s}.json"))]
     A = [r for r in A if not any((r.get("part") or "") == w or r["group"].startswith(w) for w in out)]; n, V = {}, {}
@@ -29,7 +37,7 @@ if __name__ == "__main__":
     share = {p: v ** .5 for p, v in V.items() if p != "India"}; s = sum(share.values()); share = {p: .5 * v / s for p, v in share.items()} | dict(India=.5)  # half India; big places count for more, but not in full
     w = np.array([share[place(r)] / V[place(r)] / n[r["who"]] * (o.hard if r["who"] in hard else 1) for r in A]); print("shown more often:", len(hard & set(n))); print(len(A), "pictures of", len(n), "two-wheelers", V, flush=True)
     if o.guesses:
-        M = json.load(open("local/crops/more.json")); eye = {r["who"]: r["driver"] for r in json.load(open("data/cap_labels.json"))}  # caps, prayer caps, turbans and look-alike helmets, read by eye
+        M = [m for f in ["more"] + [f for f in o.also.split(",") if f] for m in json.load(open(f"local/crops/{f}.json"))]; eye = {r["who"]: r["driver"] for r in json.load(open("data/cap_labels.json"))}  # caps, prayer caps, turbans and look-alike helmets, read by eye
         M = [m | dict(soft=m["soft"][:3] + [float(eye[m["who"]] == "N")] + m["soft"][4:5] + [1.0] + m["soft"][6:]) if m["who"] in eye else m for m in M]; g = np.array([o.caps if m["who"] in eye else 1.0 for m in M])
         w = np.concatenate([w / w.sum() * (1 - o.guesses), g / g.sum() * o.guesses]); A += M; print("and", len(M), "guessed,", len(eye), "of them corrected by eye", flush=True)
     if o.nots and os.path.exists("local/crops/not.json"):  # cycles, walkers and carts. A quarter of the photos is kept out, to see if it learned
@@ -46,7 +54,8 @@ if __name__ == "__main__":
     P, first = f"local/rider/{o.name}.part", 0
     if os.path.exists(P):
         q = torch.load(P, weights_only=True); net.load_state_dict(q["net"]); opt.load_state_dict(q["opt"]); ema = {k: v.to(dev) for k, v in q["ema"].items()}; first = q["at"]; print("carrying on at", first, flush=True)
-    data = DataLoader(Riders(A, d["size"], True), o.bs, sampler=WeightedRandomSampler(torch.tensor(w), (o.steps - first) * o.bs, replacement=True, generator=torch.Generator().manual_seed(first + 1)), num_workers=5, drop_last=True, persistent_workers=True)
+    S = Riders(A, d["size"], True); S.weather = o.weather
+    data = DataLoader(S, o.bs, sampler=WeightedRandomSampler(torch.tensor(w), (o.steps - first) * o.bs, replacement=True, generator=torch.Generator().manual_seed(first + 1)), num_workers=5, drop_last=True, persistent_workers=True)
     for it, (x, y, k, _) in enumerate(data, first):
         f = min(1, (it + 1) / 50) * (.5 + .5 * math.cos(math.pi * it / o.steps)); net.train()
         for g, l in zip(G, top): g["lr"] = l * f
