@@ -7,8 +7,8 @@ import av, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
-HERE = Path(__file__).parent; SHOTS = HERE / "src/shots"; DRAFT = "--draft" in sys.argv
-FPS, W, H, BAR, RATE = (10 if DRAFT else 30), 1920, 1080, 120, 44100
+HERE = Path(__file__).parent; SHOTS = HERE / "src/shots"; DRAFT, PEEK = "--draft" in sys.argv or "--peek" in sys.argv, "--peek" in sys.argv
+FPS, W, H, BAR, RATE = (2 if PEEK else 10 if DRAFT else 30), 1920, 1080, 120, 44100
 S = json.load(open(HERE / "src/script.json")); TRUTH = json.load(open(HERE.parent / "local/demo_truth.json"))
 font = lambda s, w="Bold": (lambda f: (f.set_variation_by_axes([{"Bold": 750, "Text": 450}[w]]), f)[1])(ImageFont.truetype(str(HERE / "src/overpass.ttf"), s))
 tmp = Path(tempfile.mkdtemp(prefix="hgvideo-"))
@@ -25,8 +25,8 @@ total = sum(l["len"] for l in S["lines"]); print("length %.1f s" % total)
 if total > 119: sys.exit("Too long: the limit is 2 minutes.")
 
 # ---- picture out
-name = tmp / "v.mp4"; box = av.open(str(name), "w"); vs = box.add_stream("libx264", rate=FPS); vs.width, vs.height, vs.pix_fmt = W, H, "yuv420p"; vs.options = {"crf": "20", "preset": "medium", "movflags": "+faststart"}
-sound = box.add_stream("aac", rate=RATE); sound.bit_rate = 128000; sound.layout = "mono"
+name = tmp / "v.mp4"; box = av.open(str(name), "w", options={"movflags": "+faststart"}); vs = box.add_stream("libx264", rate=FPS); vs.width, vs.height, vs.pix_fmt = W, H, "yuv420p"; vs.options = {"crf": "20", "preset": "medium"}
+sound = box.add_stream("aac", rate=RATE); sound.codec_context.bit_rate = 128000; sound.codec_context.layout = "mono"
 F = {"big": font(118), "mid": font(50), "cap": font(35, "Text"), "small": font(25, "Text")}; caps = {}
 def bar(text):
     if text not in caps:
@@ -88,7 +88,7 @@ try:
             with socket.socket() as s:
                 if not s.connect_ex(("127.0.0.1", port)): break
             time.sleep(.25)
-        b = pw.chromium.launch(channel="chrome", headless=True); page = b.new_page(viewport=dict(width=1280, height=640), device_scale_factor=1.5)
+        b = pw.chromium.launch(channel="chrome", headless=True); page = b.new_page(viewport=dict(width=1440, height=720), device_scale_factor=4 / 3)
         page.goto(f"http://127.0.0.1:{port}/"); page.wait_for_timeout(700); app = App(page); start = 0.0
         for l in S["lines"]:
             scene = Street(l) if l.get("picture") else app
@@ -96,7 +96,7 @@ try:
             n = round((start + l["len"]) * FPS) - round(start * FPS)
             for k in range(n):
                 im = scene.frame(k / FPS, l["len"])
-                if DRAFT and k == n // 2: im.save(tmp / f"mid{S['lines'].index(l):02d}.jpg")
+                if DRAFT and k == n * 3 // 4: im.save(tmp / f"mid{S['lines'].index(l):02d}.jpg")
                 put(im, l["text"])
             start += l["len"]; print("%5.1f  %s" % (start, l["text"][:70]), flush=True)
         b.close()
