@@ -4,44 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HelmetGauge live</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23182430'/><rect x='5' y='13.5' width='22' height='5' rx='2.5' fill='%23fff'/><rect x='18' y='8' width='4' height='16' rx='2' fill='%23e8a600'/></svg>">
 <link rel="stylesheet" href="style.css">
-<style>
-[hidden] { display: none !important; }
-main { max-width: 1500px; padding-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
-.screen { background: var(--ink); border-radius: 10px; aspect-ratio: 16 / 9; display: grid; place-items: center; color: #c9d2da; overflow: hidden; }
-.screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 15px; color: var(--soft); }
-.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
-.big { font-size: 68px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.side > * + * { margin-top: 22px; }
-#range { margin-top: 12px; }
-.span { height: 14px; border-radius: 4px; background: var(--no-wash); position: relative; margin-top: 14px; }
-.span b { position: absolute; top: 0; bottom: 0; background: var(--yes-wash); }
-.span i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
-dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; border-top: 1px solid var(--line); padding-top: 14px; }
-dt { color: var(--soft); } dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
-.last { grid-column: 1 / -1; }
-.riders { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; margin-top: 12px; min-height: 150px; }
-.riders figure { margin: 0; } .riders img { width: 100%; height: 130px; object-fit: contain; object-position: center bottom; background: var(--wash); border-radius: 6px; display: block; }
-.riders figcaption { font-size: 14px; line-height: 1.3; margin-top: 5px; } .no { color: var(--no); font-weight: 700; } .yes { color: var(--yes); font-weight: 700; } .un { color: var(--soft); }
-#status { margin-left: auto; margin-right: 8px; color: #c9d2da; font-size: 15px; }
-@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } .riders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-</style>
 </head>
 <body>
-<header class="top"><a class="mark" id="home"><i></i>HelmetGauge live</a><span id="status" role="status">Getting ready</span><button class="quiet" id="save" hidden disabled>Save this count</button></header>
+<aside class="side">
+  <a class="brand" id="home"><i></i>HelmetGauge</a>
+  <nav id="nav" hidden aria-label="Steps">
+    <a href="/#find"><svg viewBox="0 0 20 20"><path d="M10 17.5s5.5-5 5.5-9.2a5.5 5.5 0 0 0-11 0c0 4.2 5.5 9.2 5.5 9.2z"/><circle cx="10" cy="8.3" r="2"/></svg><b>Find</b><span>Helmet use by place</span></a>
+    <a href="/#check"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="m6.6 10.2 2.4 2.4 4.6-5"/></svg><b>Check</b><span>Correct the computer</span></a>
+    <a href="/#act"><svg viewBox="0 0 20 20"><path d="M4.5 17.5v-14h10l-2 3.5 2 3.5h-10"/></svg><b>Act</b><span>Where to go next</span></a>
+    <a href="/#prove"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5.5 13.5v-3M10 13.5v-6M14.5 13.5v-10"/></svg><b>Prove</b><span>Did the drive work?</span></a>
+  </nav>
+  <div class="about"><p>It counts. It reads no number plates, names nobody and fines nobody. Everything stays on this computer.</p></div>
+</aside>
+<div class="app">
+<header class="bar"><h1>Watching the road</h1><span id="status" role="status">Getting ready</span><div class="tools"><button class="main" id="save" hidden disabled>Save this count</button></div></header>
 <main>
-  <section>
+  <section class="stage watch">
     <div class="screen" id="screen"><p>Loading the helmet model. This takes a few seconds.</p></div>
-    <p class="key"><span><i style="background:var(--yes)"></i>helmet</span><span><i style="background:var(--no)"></i>no helmet</span><span><i style="background:#6b7780"></i>can't tell</span></p>
+    <div class="strip"><div class="line"><h2>Last riders counted</h2><p class="key"><span><i style="background:var(--yes)"></i>Helmet</span><span><i style="background:var(--no)"></i>No helmet</span><span><i style="background:#6b7780"></i>Can't tell</span></p></div><div class="riders" id="riders"></div></div>
   </section>
-  <section class="side">
-    <div><p class="soft">Wearing a helmet</p><p class="big" id="rate">–</p><div class="span" id="bar" hidden><b></b><i></i></div><p class="small soft" id="range">Shown after 10 people have passed.</p></div>
-    <dl><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl>
-    <p class="small soft">The computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></p>
+  <section class="panel">
+    <div class="sec"><p class="soft">Wearing a helmet</p><p class="hero" id="rate" style="font-size:44px;margin:6px 0 10px">–</p>
+      <div class="gauge raw" id="bar" hidden><i class="band"></i><i class="needle"></i></div><div class="scale" id="scale" hidden><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div>
+      <p class="soft" id="range" style="margin-top:6px">Shown after 10 people have passed.</p></div>
+    <div class="sec"><dl class="facts"><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl></div>
+    <div class="sec soft small">This is the computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></div>
   </section>
-  <section class="last"><h2>Last riders counted</h2><div class="riders" id="riders"></div></section>
 </main>
+</div>
 <dialog id="box"><h2>Save this count</h2><form id="form" method="dialog"><label>Place<select id="place"></select></label>
   <div class="split" id="new" hidden><label>Name<input id="name" maxlength="80"></label><label>Riders in an hour, your guess<input id="flow" type="number" min="1" value="500"></label></div>
   <label>Day it was filmed<input type="date" id="day" required></label><p class="soft small">Watching stops. Next you check some of the riders, so the computer's mistakes get corrected.</p>
@@ -54,15 +46,15 @@ async function look() {
   $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
   if (!on && s.seconds > 0) { on = true; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = "view"; $("screen").replaceChildren(i); }
   if (s.error && !on) $("screen").textContent = s.error;
-  if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("kept").textContent = "Nothing is saved until you press Save."; }
+  if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("nav").hidden = false; $("kept").textContent = "Nothing is saved until you press Save."; }
   $("save").disabled = !s.two_wheelers;
-  const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
+  const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = $("scale").hidden = !sure;
   if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;
   if (sure) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
   $("n").textContent = s.two_wheelers; $("d").textContent = pc(s.drivers.rate); $("p").textContent = pc(s.passengers.rate); $("h").textContent = s.per_hour ?? "after 1 minute";
   $("t").textContent = `${Math.floor(s.seconds / 60)}:${String(Math.floor(s.seconds % 60)).padStart(2, "0")}`;
   const ids = s.recent.map(r => r.id).join();
-  if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + ": ", b); c.append(l); } f.append(i, c); return f; })); }
+  if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.slice(0, 6).map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + " ", b); c.append(l); } f.append(i, c); return f; })); }
   setTimeout(look, 500);
 }
 const post = async (u, b) => { const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(typeof j.detail === "string" ? j.detail : "That did not work. Check the boxes and try again."); return j; };

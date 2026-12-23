@@ -1,6 +1,6 @@
 {
  "name": "Example city",
- "note": "Example. The places, dates and traffic are made up and put on a real street map to show how the tool works. The pictures are real, but not from these spots.",
+ "note": "Example. Made-up places, dates and traffic, on a real street map. The pictures are real, but not from these spots.",
  "places": [
   {
    "id": "market-circle",
@@ -8,8 +8,8 @@
    "flow": 1450,
    "weight": 1.0,
    "spot": [
-    12.93981,
-    77.60219
+    12.94607,
+    77.60256
    ]
   },
   {
@@ -28,8 +28,8 @@
    "flow": 1180,
    "weight": 1.0,
    "spot": [
-    12.92869,
-    77.58382
+    12.92862,
+    77.58599
    ]
   },
   {
@@ -38,8 +38,8 @@
    "flow": 820,
    "weight": 1.0,
    "spot": [
-    12.93906,
-    77.57157
+    12.94061,
+    77.57532
    ]
   },
   {
@@ -48,8 +48,8 @@
    "flow": 1900,
    "weight": 1.0,
    "spot": [
-    12.9325,
-    77.61354
+    12.93106,
+    77.6104
    ]
   },
   {
@@ -58,8 +58,8 @@
    "flow": 540,
    "weight": 1.0,
    "spot": [
-    12.92696,
-    77.59712
+    12.92158,
+    77.59704
    ]
   }
  ],

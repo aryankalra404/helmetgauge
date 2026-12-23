@@ -143,7 +143,7 @@ class Live:
         if k < 1:
             im = im.resize((WIDE, round(im.height * k)), Image.BILINEAR)
             vehicles = [Vehicle(tuple(t * k for t in v.box), v.conf, v.says) for v in vehicles]
-        mark(im, vehicles, 1.5).save(b, "JPEG", quality=80)
+        mark(im, vehicles, 1.4, im.width * .075).save(b, "JPEG", quality=80)
         with self.lock:
             self.picture = b.getvalue()
             self.lock.notify_all()

@@ -9,7 +9,7 @@ import urllib.request
 
 SERVERS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
 KINDS = dict(motorway=3, trunk=3, primary=3, secondary=2, tertiary=2, unclassified=1, residential=1)  # how wide it is drawn
-SHAPE = 2.3  # the map is this much wider than high
+SHAPE = 1.25  # the map is this much wider than high
 CREDIT = "Streets: OpenStreetMap contributors, ODbL."
 
 
@@ -25,7 +25,7 @@ def area(spots: list[tuple[float, float]]) -> list[float]:
     """South, west, north, east around the places, with room at the edges, in the shape of the map."""
     la, lo = [s[0] for s in spots], [s[1] for s in spots]
     mid, k = (min(la) + max(la)) / 2, math.cos(math.radians(sum(la) / len(la)))
-    high = max((max(la) - min(la)) * 1.6, (max(lo) - min(lo)) * k * 1.35 / SHAPE, .009)  # at least about 1 km high
+    high = max((max(la) - min(la)) * 1.7, (max(lo) - min(lo)) * k * 1.5 / SHAPE, .009)  # at least about 1 km high
     if high > .3:
         raise ValueError("These places are too far apart for one street map (more than about 30 km).")
     wide, c = high * SHAPE / k, (min(lo) + max(lo)) / 2

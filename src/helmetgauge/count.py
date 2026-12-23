@@ -63,8 +63,9 @@ def rider_strip(looks: list) -> Image.Image:
                key=lambda q: (q.height + 8) / (1 if q.height <= 370 else 2) / max(q.size))
 
 
-def mark(im: Image.Image, vehicles, size: float = 1.0) -> Image.Image:
-    """Draw what the computer saw on each ridden two-wheeler. Blue = helmet, orange = no helmet, grey = cannot tell."""
+def mark(im: Image.Image, vehicles, size: float = 1.0, words_from: float = 0) -> Image.Image:
+    """Draw what the computer saw on each ridden two-wheeler. Blue = helmet, orange = no helmet, grey = cannot tell.
+    words_from: riders lower than this many pixels get the coloured box only, so far-away labels do not pile up."""
     from .vision import NO_HELMET_LINE
 
     im, k = im.copy(), max(im.width / 1920, .5) * size
@@ -84,7 +85,7 @@ def mark(im: Image.Image, vehicles, size: float = 1.0) -> Image.Image:
         d.rounded_rectangle((x, y, x + w, y + h), 8 * k, outline="white", width=round(5 * k))
         d.rounded_rectangle((x + k, y + k, x + w - k, y + h - k), 8 * k, outline=min(tags, key=lambda t: "no helmet" not in t[0])[1], width=round(3 * k))
         Y = max(2, y - len(tags) * 34 * k)
-        for t, col in tags:
+        for t, col in tags if h >= words_from else []:
             a = d.textbbox((0, 0), t, font=font)
             X = min(max(4, x + w / 2 - a[2] / 2 - 6 * k), im.width - a[2] - 14 * k)
             d.rounded_rectangle((X, Y, X + a[2] + 12 * k, Y + a[3] + 8 * k), 5 * k, fill=col)
