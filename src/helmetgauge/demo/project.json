@@ -1,6 +1,6 @@
 {
  "name": "Example city",
- "note": "Example. Made-up places, dates and traffic, on a real street map. The pictures are real, but not from these spots.",
+ "note": "Example data. The places, dates and traffic are made up. The pictures are real, but from elsewhere.",
  "places": [
   {
    "id": "market-circle",

@@ -37,7 +37,7 @@ def fetch(box: list[float]) -> dict:
     big = box[2] - box[0] > .06  # small streets would fill a large map with ink
     kinds = "|".join(k for k, w in KINDS.items() if w > 1 or not big)
     b = ",".join(str(v) for v in box)
-    q = (f'[out:json][timeout:50];(way["highway"~"^({kinds})$"]({b});way["leisure"="park"]({b});way["natural"="water"]({b}););out geom;')
+    q = (f'[out:json][timeout:50];(way["highway"~"^({kinds})$"]({b});way["leisure"="park"]({b});way["natural"="water"]({b});node["place"~"^(suburb|neighbourhood|quarter)$"]({b}););out geom;')
     for url in (SERVERS[0], *SERVERS):  # the main server is often busy for a moment, so it gets a second try
         try:
             r = urllib.request.Request(url, urllib.parse.urlencode(dict(data=q)).encode(), {"User-Agent": "street-map-fetch/1.0"})
@@ -50,9 +50,15 @@ def fetch(box: list[float]) -> dict:
 
 def shape(found: dict, box: list[float]) -> dict:
     """Lines as whole numbers: hundred-thousandths of a degree from the south-west corner."""
-    out = dict(box=box, roads={"1": [], "2": [], "3": []}, parks=[], water=[], credit=CREDIT)
+    out = dict(box=box, roads={"1": [], "2": [], "3": []}, parks=[], water=[], names=[], areas=[], credit=CREDIT)
+    named: dict[tuple[str, int], list] = {}
     for w in found.get("elements", []):
         line, t = [], w.get("tags", {})
+        name = t.get("name:en") or t.get("name") or ""
+        if w.get("type") == "node":
+            if name:
+                out["areas"].append([name, round((w["lon"] - box[1]) * 1e5), round((w["lat"] - box[0]) * 1e5)])
+            continue
         for p in w.get("geometry") or []:
             q = [round((p["lon"] - box[1]) * 1e5), round((p["lat"] - box[0]) * 1e5)]
             if not line or abs(q[0] - line[-1][0]) + abs(q[1] - line[-1][1]) > 3:
@@ -62,10 +68,38 @@ def shape(found: dict, box: list[float]) -> dict:
             continue
         if t.get("highway") in KINDS:
             out["roads"][str(KINDS[t["highway"]])].append(flat)
+            if name and KINDS[t["highway"]] > 1:
+                named.setdefault((name, KINDS[t["highway"]]), []).append(line)
         elif t.get("leisure") == "park":
             out["parks"].append(flat)
         elif t.get("natural") == "water":
             out["water"].append(flat)
     if not any(out["roads"].values()):
         raise ValueError("No streets found around these places. Check the numbers.")
+    out["names"] = [[name, k, [v for q in line for v in q]] for (name, k), lines in named.items() for line in join(lines)]
+    return out
+
+
+def join(lines: list[list]) -> list[list]:
+    """OpenStreetMap cuts a street into many pieces. Put the pieces end to end, so a name can be written along it."""
+    left, out = [list(x) for x in lines], []
+    while left:
+        a, found = left.pop(), True
+        while found:
+            found = False
+            for i, b in enumerate(left):
+                if a[-1] == b[0]:
+                    a = a + b[1:]
+                elif a[0] == b[-1]:
+                    a = b + a[1:]
+                elif a[-1] == b[-1]:
+                    a = a + b[-2::-1]
+                elif a[0] == b[0]:
+                    a = b[:0:-1] + a
+                else:
+                    continue
+                left.pop(i)
+                found = True
+                break
+        out.append(a)
     return out

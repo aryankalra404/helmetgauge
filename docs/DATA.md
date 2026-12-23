@@ -9,7 +9,6 @@
 | Ultralytics, runs the finder | github.com/ultralytics/ultralytics | AGPL-3.0 | No, installed |
 | DINOv2-small, the starting point of the rider model | Meta, huggingface.co/facebook/dinov2-small | Apache 2.0 | Yes, trained further, as `riders.safetensors` |
 | Rounds 1 and 2 only: YOLO11 pose, DINOv2-base, CLIP ViT-B/16 | Ultralytics, Meta, OpenAI | AGPL-3.0, Apache 2.0, MIT | No, not used any more |
-| Overpass font | Red Hat, github.com/RedHatOfficial/Overpass | SIL Open Font Licence 1.1 | Yes, with its licence |
 | Helmet labels | Made for this project | CC BY 4.0 | Yes |
 
 Because Ultralytics is AGPL-3.0, this whole project is AGPL-3.0-or-later.
@@ -37,4 +36,4 @@ Pakokku, Pathein and Yangon (8 places) are only for the final video test. Its la
 
 ## Street map in the example
 
-Streets, parks and water around the made-up places: OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), fetched 23 Dec 2026 through the Overpass API and kept in `src/helmetgauge/demo/streets.json`. For your own project the app fetches the streets once, when you say where the places are. Only the edges of the area are sent.
+Streets, street and area names, parks and water around the made-up places: OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), fetched 23 Dec 2026 through the Overpass API and kept in `src/helmetgauge/demo/streets.json`. For your own project the app fetches the streets once, when you say where the places are. Only the edges of the area are sent.

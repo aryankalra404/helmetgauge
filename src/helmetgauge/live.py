@@ -236,7 +236,7 @@ def make_app(now, save=None):
 
     @app.get("/{name}")
     def part(name: str):
-        if name not in ("style.css", "overpass.woff2"):
+        if name != "style.css":
             raise HTTPException(404, "Not found")
         return FileResponse(web / name)
 

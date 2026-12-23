@@ -51,3 +51,8 @@ def test_places_stay_saved_when_the_streets_cannot_be_fetched(tmp_path, monkeypa
     with pytest.raises(ValueError):
         j.put_on_map({a["id"]: "12.93, 77.58"})
     assert Project(tmp_path).place(a["id"])["spot"] == [12.93, 77.58] and not j.state()["on_map"]
+
+
+def test_pieces_of_a_street_are_joined_for_its_name():
+    assert streets.join([[[0, 0], [1, 0]], [[2, 0], [3, 0]], [[2, 0], [1, 0]]])[0] in ([[0, 0], [1, 0], [2, 0], [3, 0]], [[3, 0], [2, 0], [1, 0], [0, 0]])
+    assert len(streets.join([[[0, 0], [1, 0]], [[5, 5], [6, 6]]])) == 2

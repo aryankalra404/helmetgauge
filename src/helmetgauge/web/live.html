@@ -4,36 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HelmetGauge live</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23182430'/><rect x='5' y='13.5' width='22' height='5' rx='2.5' fill='%23fff'/><rect x='18' y='8' width='4' height='16' rx='2' fill='%23e8a600'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2317365f'/><path d='M3 9h2v4H3zM7 6h2v7H7zM11 3h2v10h-2z' fill='white'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<aside class="side">
-  <a class="brand" id="home"><i></i>HelmetGauge</a>
-  <nav id="nav" hidden aria-label="Steps">
-    <a href="/#find"><svg viewBox="0 0 20 20"><path d="M10 17.5s5.5-5 5.5-9.2a5.5 5.5 0 0 0-11 0c0 4.2 5.5 9.2 5.5 9.2z"/><circle cx="10" cy="8.3" r="2"/></svg><b>Find</b><span>Helmet use by place</span></a>
-    <a href="/#check"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="m6.6 10.2 2.4 2.4 4.6-5"/></svg><b>Check</b><span>Correct the computer</span></a>
-    <a href="/#act"><svg viewBox="0 0 20 20"><path d="M4.5 17.5v-14h10l-2 3.5 2 3.5h-10"/></svg><b>Act</b><span>Where to go next</span></a>
-    <a href="/#prove"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5.5 13.5v-3M10 13.5v-6M14.5 13.5v-10"/></svg><b>Prove</b><span>Did the drive work?</span></a>
-  </nav>
-  <div class="about"><p>It counts. It reads no number plates, names nobody and fines nobody. Everything stays on this computer.</p></div>
-</aside>
-<div class="app">
-<header class="bar"><h1>Watching the road</h1><span id="status" role="status">Getting ready</span><div class="tools"><button class="main" id="save" hidden disabled>Save this count</button></div></header>
+<header class="head"><a class="brand" id=home>HelmetGauge</a>
+  <nav id="nav" aria-label="Pages" hidden><a href="/#find"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a5 5 0 0 0-5 5c0 3.600 5 9.400 5 9.400s5-5.800 5-9.400a5 5 0 0 0-5-5zm0 6.900a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>Find</a><a href="/#check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.500h12a.8.8 0 0 1 .8.8v11.400a.8.8 0 0 1-.8.8H2a.8.8 0 0 1-.8-.8V2.300a.8.8 0 0 1 .8-.8zm4.900 10 5.300-6-1.300-1.200-4 4.600-2-1.900-1.200 1.300z" fill-rule="evenodd"/></svg>Check</a><a href="/#act"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h1.500v14H3zM5.500 1.800H14l-2.200 3.300L14 8.400H5.500z"/></svg>Act</a><a href="/#prove"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 9h3v5.500h-3zM6.500 5.500h3v9h-3zM11.500 1.500h3v13h-3z"/></svg>Prove</a></nav>
+  <div class="tools"><span id="status" role="status">Getting ready</span><button class="main" id="save" hidden disabled>Save this count</button></div></header>
 <main>
   <section class="stage watch">
     <div class="screen" id="screen"><p>Loading the helmet model. This takes a few seconds.</p></div>
-    <div class="strip"><div class="line"><h2>Last riders counted</h2><p class="key"><span><i style="background:var(--yes)"></i>Helmet</span><span><i style="background:var(--no)"></i>No helmet</span><span><i style="background:#6b7780"></i>Can't tell</span></p></div><div class="riders" id="riders"></div></div>
+    <div class="strip"><div class="line"><h3>Last riders counted</h3><p class="key"><span><i style="background:var(--blue)"></i>Helmet</span><span><i style="background:var(--no)"></i>No helmet</span><span><i style="background:#6b7780"></i>Can't tell</span></p></div><div class="riders" id="riders"></div></div>
   </section>
-  <section class="panel">
-    <div class="sec"><p class="soft">Wearing a helmet</p><p class="hero" id="rate" style="font-size:44px;margin:6px 0 10px">–</p>
-      <div class="gauge raw" id="bar" hidden><i class="band"></i><i class="needle"></i></div><div class="scale" id="scale" hidden><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div>
-      <p class="soft" id="range" style="margin-top:6px">Shown after 10 people have passed.</p></div>
-    <div class="sec"><dl class="facts"><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl></div>
-    <div class="sec soft small">This is the computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></div>
+  <section class="panel"><h1>Watching the road</h1>
+    <div class="box"><h3>Wearing a helmet</h3><p class="big" id="rate">–</p>
+      <div class="chart" id="bar" hidden><div class="row raw" style="grid-template-columns:1fr"><span class="plot"><i class="fill"></i><i class="err"></i></span></div><div class="row axis" style="grid-template-columns:1fr"><span class="plot"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></span></div></div>
+      <p class="note" id="range">Shown after 10 people have passed.</p></div>
+    <div class="box"><h3>Count so far</h3><dl class="facts"><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl></div>
+    <p class="foot">This is the computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></p>
   </section>
 </main>
-</div>
 <dialog id="box"><h2>Save this count</h2><form id="form" method="dialog"><label>Place<select id="place"></select></label>
   <div class="split" id="new" hidden><label>Name<input id="name" maxlength="80"></label><label>Riders in an hour, your guess<input id="flow" type="number" min="1" value="500"></label></div>
   <label>Day it was filmed<input type="date" id="day" required></label><p class="soft small">Watching stops. Next you check some of the riders, so the computer's mistakes get corrected.</p>
@@ -48,13 +38,13 @@ async function look() {
   if (s.error && !on) $("screen").textContent = s.error;
   if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("nav").hidden = false; $("kept").textContent = "Nothing is saved until you press Save."; }
   $("save").disabled = !s.two_wheelers;
-  const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = $("scale").hidden = !sure;
+  const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
   if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;
-  if (sure) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
+  if (sure) { const f = $("bar").querySelector(".fill"), r = $("bar").querySelector(".err"); f.style.width = 100 * e.rate + "%"; r.style.left = 100 * e.low + "%"; r.style.width = 100 * (e.high - e.low) + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
   $("n").textContent = s.two_wheelers; $("d").textContent = pc(s.drivers.rate); $("p").textContent = pc(s.passengers.rate); $("h").textContent = s.per_hour ?? "after 1 minute";
   $("t").textContent = `${Math.floor(s.seconds / 60)}:${String(Math.floor(s.seconds % 60)).padStart(2, "0")}`;
   const ids = s.recent.map(r => r.id).join();
-  if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.slice(0, 6).map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + " ", b); c.append(l); } f.append(i, c); return f; })); }
+  if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + " ", b); c.append(l); } f.append(i, c); return f; })); }
   setTimeout(look, 500);
 }
 const post = async (u, b) => { const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(typeof j.detail === "string" ? j.detail : "That did not work. Check the boxes and try again."); return j; };
