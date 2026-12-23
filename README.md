@@ -25,6 +25,8 @@ For a district road safety committee or traffic police, on one laptop:
 It reads no number plates, names nobody and fines nobody. **It misses some riders without helmets, so never use it for
 fines.**
 
+Who runs it after a pilot, and what it takes: [`docs/RUNNING-IT.md`](docs/RUNNING-IT.md). Privacy and limits: [`docs/PRIVACY.md`](docs/PRIVACY.md).
+
 ## 3. How it works
 
 ```
