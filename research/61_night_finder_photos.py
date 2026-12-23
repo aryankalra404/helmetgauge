@@ -1,5 +1,5 @@
-"""Night, dusk and rain photos to teach the two-wheeler finder (ThirdEye Labs, Indian Road Dataset, CC BY 4.0, faces blurred by the makers).
-Their boxes were made by a machine, so only photos where it was sure are used, and only for learning. No drive that is in their benchmark is used.
+"""Night, dusk and rain photos to teach the two-wheeler finder (ThirdEye Labs, Indian Road Dataset, CC BY 4.0).
+Their boxes were made by a machine, so only photos where rider and bike boxes fit together are used, and only for learning. No drive that is in their benchmark is used.
 Reads single photos out of the big files on the web, so 210 GB need not be downloaded.
 usage: 61_night_finder_photos.py HOW_MANY   -> local/thirdeye/night/*.jpg, local/thirdeye/night.json"""
 import collections, json, os, random, re, sys, threading, time, urllib.request
@@ -10,6 +10,11 @@ SIZE = {int(re.search(r"train-(\d+)", p).group(1)): s for p, s in json.load(open
 FIRST = {int(k): v for k, v in json.load(open("local/pass/te_first.json")).items()} if os.path.exists("local/pass/te_first.json") else {}
 AT = json.load(open("local/thirdeye/full/at.json")) if os.path.exists("local/thirdeye/full/at.json") else {}  # how many photos come before each drive
 NAME = re.compile(rb"([0-9a-f-]{36})_(\d{4})\.jpg\0"); link, lock = {}, threading.Lock()
+
+def together(r, m):
+    """Height of rider and bike together, when they plainly belong together. By eye, boxes like these are right; a lone rider box is often on nothing."""
+    x = min(r[2], m[2]) - max(r[0], m[0]); y = min(r[3], m[3]) - max(r[1], m[1])
+    return max(r[3], m[3]) - min(r[1], m[1]) if x > .6 * min(r[2] - r[0], m[2] - m[0]) and y > .1 * (r[3] - r[1]) and r[1] < m[1] else 0
 
 def part(n, a, b):
     for k in range(4):
@@ -42,8 +47,7 @@ if __name__ == "__main__":
     many = int(sys.argv[1]); os.makedirs("local/thirdeye/night", exist_ok=True); G = {}
     for name, when, sky, L in json.load(open("local/thirdeye/picked.json")):
         if when not in ("night", "dusk") and sky != "rainy": continue
-        big = [c for k, c, (x1, y1, x2, y2) in L if k == "rider" and y2 - y1 >= 50]
-        if min(big) >= .55 and max(big) >= .7: G.setdefault(name.split("/")[0], []).append((name, when, sky, L))
+        if any(c >= .6 and together(b, m) >= 120 for k, c, b in L if k == "rider" for q, e, m in L if q == "motorcycle" and e >= .5): G.setdefault(name.split("/")[0], []).append((name, when, sky, L))
     r = random.Random(5); C = sorted(G); r.shuffle(C); J = []
     for c in C: r.shuffle(G[c])
     for k in range(3): J += [G[c][k] for c in C if len(G[c]) > 12 * k]  # a second and third photo only from long drives
