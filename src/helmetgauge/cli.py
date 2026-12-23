@@ -33,6 +33,13 @@ def serve(folder: Path, port: int, quiet: bool) -> None:
     uvicorn.run(make_app(Project(folder)), host="127.0.0.1", port=port, log_level="warning")
 
 
+def need_camera_part() -> None:
+    from importlib.util import find_spec
+
+    if not all(find_spec(m) for m in ("torch", "ultralytics", "transformers")):
+        sys.exit("Reading pictures needs the camera part. Install it with: uv sync --extra vision")
+
+
 def main(argv: list[str] | None = None) -> None:
     a = argparse.ArgumentParser(prog="helmetgauge", description="Find where riders go without helmets, choose where to act, prove if it worked.")
     s = a.add_subparsers(dest="do", required=True)
@@ -80,6 +87,7 @@ def main(argv: list[str] | None = None) -> None:
         files = find_files(o.input) if o.input.exists() else []
         if not files:
             sys.exit(f"No pictures or videos found in {o.input}")
+        need_camera_part()
         j = Project(o.project)
         p = next((p for p in j.d["places"] if p["name"].lower() == o.place.lower()), None) or j.add_place(o.place, o.flow)
         units = count(files, j.dir / "pictures", f"{p['id']}-{o.date}", o.every)
@@ -87,6 +95,7 @@ def main(argv: list[str] | None = None) -> None:
             sys.exit("No two-wheelers were found.")
         show(j, j.add_survey(p["id"], o.date, "camera", units), o.project)
     elif o.do == "look":
+        need_camera_part()
         from PIL import Image
 
         from .count import mark

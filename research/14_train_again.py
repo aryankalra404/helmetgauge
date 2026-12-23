@@ -32,7 +32,7 @@ for r in pickle.load(open("local/dev_matched.pkl", "rb"))[1]: match(r["frame"], 
 n_old = len(lab)
 if os.path.exists("local/two_labels.txt"):
     pick = json.load(open("local/two_pick.json")); T = dict(x.split() for l in open("local/two_labels.txt") for x in l.split(";") if x.strip())
-    rec = [dict(frame=p["frame"], box=[round(b, 1) for b in p["box"]], label=T.get(str(p["n"]), "-")) for p in pick]
+    rec = [dict(frame=p["frame"], box=[round(b, 1) for b in p["box"]], label=T[str(p["n"])]) for p in pick if str(p["n"]) in T]  # numbers without a label could not be judged
     json.dump(rec, open("data/train_two_labels.json", "w"), indent=0)
     for r in rec: match(r["frame"], r["box"], r["label"])
 # vehicles in the first test that no label covers are boxes drawn twice or parked bikes the first finder missed: nobody labelled them, leave them out
