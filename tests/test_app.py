@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from helmetgauge.count import find_files, vehicle_picture
+from helmetgauge.count import find_files, mark, vehicle_picture
 from helmetgauge.project import Project, label_counts
 from helmetgauge.server import make_app
 from helmetgauge.vision import Person, Vehicle, ai_count, order_people
@@ -131,3 +131,11 @@ def test_plates_cannot_be_read_in_check_pictures(tmp_path):
     noise.save(tmp_path / "x.jpg")
     (tmp_path / "notes.txt").write_text("hi")
     assert [f.name for f in find_files(tmp_path)] == ["x.jpg"]
+
+
+def test_look_marks_only_riders_it_believes_in():
+    im = Image.new("RGB", (400, 400), "white")
+    p = _person(200, 200)
+    p.p_no, p.p_read = .9, .9
+    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.1)])).min() == 255
+    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.9)])).min() < 100

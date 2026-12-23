@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".m4v"}
@@ -44,6 +44,32 @@ def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
     small = low.resize((max(1, low.width // 14), max(1, low.height // 14)), Image.BOX)
     c.paste(small.resize(low.size, Image.BICUBIC), (0, top))
     return c
+
+
+def mark(im: Image.Image, vehicles) -> Image.Image:
+    """Draw what the computer saw: a ring on each head. Blue = helmet, orange = no helmet, grey = cannot tell."""
+    im, k = im.copy(), max(im.width / 1920, .5)
+    d, font = ImageDraw.Draw(im), ImageFont.load_default(size=22 * k)
+    for v in vehicles:
+        if v.p_ridden < .5:
+            continue
+        two = len(v.people) > 1 and v.p_two >= .5
+        for p in v.people:
+            if not two and not p.main:
+                continue
+            role = p.role if two else "driver"
+            clear = p.p_read >= .5
+            word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if p.p_no > .5 else ("helmet", "#1f5fa8")
+            x, y, r = p.head[0], p.head[1], .62 * p.head[2]
+            d.ellipse((x - r, y - r, x + r, y + r), outline="white", width=round(7 * k))
+            d.ellipse((x - r + 2 * k, y - r + 2 * k, x + r - 2 * k, y + r - 2 * k), outline=col, width=round(4 * k))
+            t = f"{role}: {word}" if two else word
+            a = d.textbbox((0, 0), t, font=font)
+            X = min(max(4, x - a[2] / 2 - 6 * k), im.width - a[2] - 14 * k)
+            Y = max(2, y - r - a[3] - 14 * k)
+            d.rounded_rectangle((X, Y, X + a[2] + 12 * k, Y + a[3] + 8 * k), 5 * k, fill=col)
+            d.text((X + 6 * k, Y + 2 * k), t, fill="white", font=font)
+    return im
 
 
 def count(files: list[Path], pictures: Path, prefix: str, every: float = 4.0, say=print, eye=None) -> list[dict]:

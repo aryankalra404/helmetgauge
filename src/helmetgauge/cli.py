@@ -1,4 +1,4 @@
-"""Command line: helmetgauge demo | open | count | tally | need"""
+"""Command line: helmetgauge demo | open | count | look | tally | need"""
 from __future__ import annotations
 
 import argparse
@@ -51,6 +51,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--flow", type=float, default=100, help="riders passing in an hour (new places only)")
     p.add_argument("--date", default=date.today().isoformat())
     p.add_argument("--every", type=float, default=4, help="seconds between pictures taken from a video")
+    p = s.add_parser("look", help="draw what the computer sees on one picture")
+    p.add_argument("picture", type=Path)
+    p.add_argument("--out", type=Path, default=Path("look.jpg"))
     p = s.add_parser("tally", help="add a hand count made with tools/tally.html")
     p.add_argument("csv", type=Path)
     p.add_argument("--project", type=Path, required=True)
@@ -83,6 +86,15 @@ def main(argv: list[str] | None = None) -> None:
         if not units:
             sys.exit("No two-wheelers were found.")
         show(j, j.add_survey(p["id"], o.date, "camera", units), o.project)
+    elif o.do == "look":
+        from PIL import Image
+
+        from .count import mark
+        from .vision import Analyser
+
+        im = Image.open(o.picture).convert("RGB")
+        mark(im, Analyser()(im)).save(o.out, quality=92)
+        print(f"Saved {o.out}")
     elif o.do == "tally":
         j = Project(o.project)
         for t in j.import_tally(o.csv.read_text(), o.date):
