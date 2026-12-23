@@ -1,6 +1,8 @@
 """Run the app on night, rain and village-road clips and score it against labels read by eye. The app follows riders for 3 seconds around the labelled moment.
 usage: 66_run_weather.py practice   (clips set aside for training, labels in data/weather_practice.json)
-       66_run_weather.py final      (the test, data/test7_labels.json; refuses to run twice)"""
+       66_run_weather.py final      (the test, data/test7_labels.json; refuses to run twice)
+       66_run_weather.py stills     (round 7b, data/test7b_labels.json, each picture on its own as in `count` with photos; refuses to run twice)
+       66_run_weather.py stills-practice   (the same on the practice clips, to try the script)"""
 import json, os, sys
 from collections import defaultdict
 import cv2, numpy as np
@@ -42,6 +44,14 @@ def score(R, T):
         out[name] = {k: round(float(v), 1) for k, v in a.items()} | dict(clips=len(C), range={k: [round(float(q), 1) for q in np.nanpercentile([b[k] for b in B], (2.5, 97.5))] for k in ("found", "bare", "helmets", "average", "off")})
     return out
 if __name__ == "__main__":
+    if sys.argv[1].startswith("stills"):
+        final = sys.argv[1] == "stills"; OUT = OUT.replace("result", "result_7b")
+        if final and os.path.exists(OUT): sys.exit("This test has been run already.")
+        R = json.load(open("data/test7b_labels.json" if final else "data/weather_practice.json")); at = f"local/extra/{'test2' if final else 'train'}_frames/"; eye = Analyser()
+        T = {f"{c}|{t}": [dict(box=[float(q) for q in v.box], p={a: float(b) for a, b in v.says.items()}) for v in eye(Image.open(f"{at}{c}_{t:.2f}.jpg").convert("RGB"))] for c, t in sorted({(r["clip"], r["t"]) for r in R})}; S = score(R, T)
+        if final: json.dump(dict(score=S, pictures=T), open(OUT, "w"))
+        for k, q in S.items(): print(k, json.dumps(q))
+        sys.exit()
     final = sys.argv[1] == "final"
     if final and os.path.exists(OUT): sys.exit("This test has been run already.")
     R = json.load(open("data/test7_labels.json" if final else "data/weather_practice.json")); eye = Analyser(); T = {f"{c}|{t}": watch(eye, c, t) for c, t in sorted({(r["clip"], r["t"]) for r in R})}; S = score(R, T)
