@@ -18,4 +18,6 @@ Let results steer the design. The few things that do not bend:
 - Keep the repo private, and keep emails, machine details and secrets out, until the user says otherwise.
 - Write for the user in short, simple language.
 
+- `docs/PITCH-FACTS.md` holds the numbers that are safe to quote. Run `research/67_pitch_facts.py` after new data or tests.
+
 Commits: commit often, one small step each, and push to GitHub (private: aryankalra404/helmetgauge) after each one. One-line messages in natural words, starting with `feat:`, `fix:`, `docs:`, `test:` or `chore:`. No "authored by Claude" line.
