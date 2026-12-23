@@ -1,0 +1,272 @@
+{
+"vehicles": 50,
+"heads_both_could_read": 46,
+"same_answer": 45,
+"agreement": 97.8,
+"kappa": 0.95,
+"pairs_first_then_second": {
+"HH": 33,
+"UH": 6,
+"UN": 3,
+"NN": 12,
+"NH": 1,
+"UU": 6,
+"HU": 4,
+".H": 2,
+"H.": 1,
+".U": 1,
+"U.": 1
+},
+"rows": [
+{
+"i": 448,
+"first": "H",
+"second": "H"
+},
+{
+"i": 743,
+"first": "U",
+"second": "H"
+},
+{
+"i": 690,
+"first": "U",
+"second": "N"
+},
+{
+"i": 412,
+"first": "U",
+"second": "H"
+},
+{
+"i": 949,
+"first": "NU",
+"second": "NN"
+},
+{
+"i": 635,
+"first": "HN",
+"second": "HH"
+},
+{
+"i": 666,
+"first": "HH",
+"second": "HH"
+},
+{
+"i": 489,
+"first": "U",
+"second": "H"
+},
+{
+"i": 7,
+"first": "HNN",
+"second": "HN"
+},
+{
+"i": 215,
+"first": "H",
+"second": "H"
+},
+{
+"i": 182,
+"first": "UU",
+"second": "UU"
+},
+{
+"i": 636,
+"first": "NN",
+"second": "NN"
+},
+{
+"i": 140,
+"first": "N",
+"second": "N"
+},
+{
+"i": 930,
+"first": "U",
+"second": "H"
+},
+{
+"i": 179,
+"first": "HU",
+"second": "UU"
+},
+{
+"i": 230,
+"first": "H",
+"second": "H"
+},
+{
+"i": 155,
+"first": "H",
+"second": "H"
+},
+{
+"i": 648,
+"first": "HH",
+"second": "HH"
+},
+{
+"i": 860,
+"first": "HH",
+"second": "HH"
+},
+{
+"i": 986,
+"first": "H",
+"second": "H"
+},
+{
+"i": 619,
+"first": "H",
+"second": "H"
+},
+{
+"i": 378,
+"first": "HH",
+"second": "HU"
+},
+{
+"i": 1064,
+"first": "H",
+"second": "UH"
+},
+{
+"i": 926,
+"first": "H",
+"second": "H"
+},
+{
+"i": 1072,
+"first": "NU",
+"second": "NN"
+},
+{
+"i": 891,
+"first": "N",
+"second": "N"
+},
+{
+"i": 700,
+"first": "N",
+"second": "N"
+},
+{
+"i": 709,
+"first": "U",
+"second": "U"
+},
+{
+"i": 554,
+"first": "U",
+"second": "H"
+},
+{
+"i": 98,
+"first": "H",
+"second": "H"
+},
+{
+"i": 502,
+"first": "HH",
+"second": "H"
+},
+{
+"i": 645,
+"first": "H",
+"second": "HH"
+},
+{
+"i": 359,
+"first": "H",
+"second": "HU"
+},
+{
+"i": 422,
+"first": "H",
+"second": "H"
+},
+{
+"i": 104,
+"first": "H",
+"second": "H"
+},
+{
+"i": 613,
+"first": "H",
+"second": "U"
+},
+{
+"i": 135,
+"first": "H",
+"second": "H"
+},
+{
+"i": 226,
+"first": "HH",
+"second": "HH"
+},
+{
+"i": 271,
+"first": "H",
+"second": "H"
+},
+{
+"i": 415,
+"first": "HN",
+"second": "HN"
+},
+{
+"i": 392,
+"first": "HH",
+"second": "HH"
+},
+{
+"i": 509,
+"first": "H",
+"second": "H"
+},
+{
+"i": 866,
+"first": "N",
+"second": "N"
+},
+{
+"i": 827,
+"first": "HU",
+"second": "H"
+},
+{
+"i": 775,
+"first": "U",
+"second": "U"
+},
+{
+"i": 861,
+"first": "N",
+"second": "N"
+},
+{
+"i": 990,
+"first": "H",
+"second": "H"
+},
+{
+"i": 417,
+"first": "N",
+"second": "N"
+},
+{
+"i": 508,
+"first": "H",
+"second": "H"
+},
+{
+"i": 126,
+"first": "UU",
+"second": "HU"
+}
+]
+}

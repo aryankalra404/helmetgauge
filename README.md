@@ -68,7 +68,7 @@ uv run helmetgauge open my-town
 uv run helmetgauge look one_picture.jpg      # draws what the computer sees, saved as look.jpg
 ```
 
-The first count downloads about 1 GB of public models. `--flow` is your guess of riders per hour. You can also add
+The first count downloads about 1.7 GB of public models. `--flow` is your guess of riders per hour. You can also add
 pictures inside the app. For a video it takes one picture every 4 seconds (`--every`).
 
 **No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:
