@@ -1,0 +1,98 @@
+[
+{
+"clip": "Bago_urban_10",
+"track": "_e3x17in0g",
+"label": "HHH",
+"now": "NNN"
+},
+{
+"clip": "Bago_highway_35",
+"track": "_cnbyoxwv1",
+"label": "N",
+"now": "H"
+},
+{
+"clip": "Bago_rural_49",
+"track": "_ps93tilrn",
+"label": "N",
+"now": "H"
+},
+{
+"clip": "Bago_highway_17",
+"track": "_ubnca3a2j",
+"label": "N",
+"now": "H"
+},
+{
+"clip": "Bago_rural_49",
+"track": "_38ozl7wb6",
+"label": "NN",
+"now": "HN"
+},
+{
+"clip": "Bago_urban_9",
+"track": "_nle3x740b",
+"label": "N",
+"now": "HH"
+},
+{
+"clip": "Bago_rural_49",
+"track": "_yuomnb1mv",
+"label": "H",
+"now": null
+},
+{
+"clip": "Bago_urban_49",
+"track": "_zc0me0bma",
+"label": "HNN",
+"now": null
+},
+{
+"clip": "Pakokku_urban_31",
+"track": "_so07sehly",
+"label": "HN",
+"now": null
+},
+{
+"clip": "Bago_highway_29",
+"track": "_vdgrck404",
+"label": "NH",
+"now": null
+},
+{
+"clip": "Bago_urban_1",
+"track": "_x7vlt6wrp",
+"label": "N",
+"now": null
+},
+{
+"clip": "Bago_urban_26",
+"track": "_3m6g86rpq",
+"label": "N",
+"now": null
+},
+{
+"clip": "Bago_urban_33",
+"track": "_a6ggvih8d",
+"label": "NH",
+"now": null
+},
+{
+"clip": "Naypyitaw_2_24",
+"track": "_5s7ybyi0k",
+"label": "NH",
+"now": null
+},
+{
+"clip": "Bago_highway_28",
+"track": "_9trxh2lh8",
+"label": "HN",
+"now": null
+},
+{
+"clip": "Naypyitaw_1_21",
+"track": "_ou4x4x0st",
+"label": "HN",
+"now": null
+}
+]
