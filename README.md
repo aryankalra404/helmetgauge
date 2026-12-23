@@ -65,6 +65,7 @@ shrink. `uv run helmetgauge demo --fresh` starts over.
 uv sync --extra vision
 uv run helmetgauge count my_pictures/ --project my-town --place "Main Gate" --flow 600
 uv run helmetgauge open my-town
+uv run helmetgauge look one_picture.jpg      # draws what the computer sees, saved as look.jpg
 ```
 
 The first count downloads about 1 GB of public models. `--flow` is your guess of riders per hour. You can also add

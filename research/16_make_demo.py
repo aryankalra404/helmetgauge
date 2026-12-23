@@ -18,12 +18,12 @@ def iou(a, b):
     x = max(0, min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0])); y = max(0, min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1]))
     return x*y / (a[2]*a[3] + b[2]*b[3] - x*y)
 frames = sorted(pred); random.Random(5).shuffle(frames); eye = {f: [r for r in labels if r["frame"] == f] for f in frames}
-got = [[0, 0, []] for _ in S]; quota = len(frames) / len(S)
+got = [[0, 0, []] for _ in S]; share = [2.2 if s[0] == "station-road" else 1 for s in S]; quota = [len(frames) * a / sum(share) for a in share]  # more pictures where the live check happens
 for f in frames:
     t = "".join(r["label"] for r in eye[f]); h, n = t.count("H"), t.count("N")
     def cost(k):
-        a, b, fs = got[k]; aim = S[k][2]; now = abs(a - aim * (a + b)); then = abs(a + h - aim * (a + b + h + n)); return then - now + .6 * len(fs) / quota
-    k = min((k for k in range(len(S)) if len(got[k][2]) < quota), key=cost); got[k][0] += h; got[k][1] += n; got[k][2].append(f)
+        a, b, fs = got[k]; aim = S[k][2]; now = abs(a - aim * (a + b)); then = abs(a + h - aim * (a + b + h + n)); return then - now + .6 * len(fs) / quota[k]
+    k = min((k for k in range(len(S)) if len(got[k][2]) < quota[k]), key=cost); got[k][0] += h; got[k][1] += n; got[k][2].append(f)
 if out.exists(): shutil.rmtree(out)
 ALL = {}
 j = Project(out); (out / "pictures").mkdir(parents=True)
