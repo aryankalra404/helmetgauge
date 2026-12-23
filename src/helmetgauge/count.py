@@ -34,15 +34,22 @@ def find_files(path: Path) -> list[Path]:
     return [f for f in files if f.suffix.lower() in PICTURES | VIDEOS and not f.name.startswith(".")]
 
 
+def _hide(im: Image.Image, box) -> None:
+    """Blur one part of a picture beyond reading."""
+    x1, y1, x2, y2 = (int(t) for t in box)
+    x1, y1, x2, y2 = max(0, x1), max(0, y1), min(im.width, x2), min(im.height, y2)
+    if x2 - x1 > 2 and y2 - y1 > 2:
+        c = im.crop((x1, y1, x2, y2))
+        n = max(1, min(c.size) // 9)
+        im.paste(c.resize((max(1, c.width // n), max(1, c.height // n)), Image.BOX).resize(c.size, Image.BICUBIC), (x1, y1))
+
+
 def vehicle_picture(im: Image.Image, v, size: int = 360) -> Image.Image:
     """The vehicle for the human check. The part below the riders is blurred so that number plates cannot be read."""
     x, y, w, h = v.box
     c = im.crop((int(max(0, x - .08 * w)), int(max(0, y - .12 * h)), int(min(im.width, x + 1.08 * w)), int(min(im.height, y + 1.04 * h))))
     c.thumbnail((size, size), Image.LANCZOS)
-    top = int(c.height * .56)
-    low = c.crop((0, top, c.width, c.height))
-    small = low.resize((max(1, low.width // 14), max(1, low.height // 14)), Image.BOX)
-    c.paste(small.resize(low.size, Image.BICUBIC), (0, top))
+    _hide(c, (0, c.height * .56, c.width, c.height))
     return c
 
 
@@ -50,6 +57,9 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
     """Draw what the computer saw: a ring on each head. Blue = helmet, orange = no helmet, grey = cannot tell."""
     im, k = im.copy(), max(im.width / 1920, .5)
     d, font = ImageDraw.Draw(im), ImageFont.load_default(size=22 * k)
+    for v in vehicles:  # no number plate is ever shown
+        x, y, w, h = v.box
+        _hide(im, (x + .1 * w, y + .6 * h, x + .9 * w, y + h))
     for v in vehicles:
         if v.p_ridden < .5:
             continue
@@ -61,12 +71,15 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
             clear = p.p_read >= .5
             word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if p.p_no > .5 else ("helmet", "#1f5fa8")
             x, y, r = p.head[0], p.head[1], .62 * p.head[2]
+            r *= .85 if two else 1
             d.ellipse((x - r, y - r, x + r, y + r), outline="white", width=round(7 * k))
             d.ellipse((x - r + 2 * k, y - r + 2 * k, x + r - 2 * k, y + r - 2 * k), outline=col, width=round(4 * k))
             t = f"{role}: {word}" if two else word
             a = d.textbbox((0, 0), t, font=font)
             X = min(max(4, x - a[2] / 2 - 6 * k), im.width - a[2] - 14 * k)
             Y = max(2, y - r - a[3] - 14 * k)
+            if two and p is max(v.people, key=lambda q: q.head[1]):  # the lower head gets its label underneath
+                Y = min(im.height - a[3] - 10 * k, y + r + 6 * k)
             d.rounded_rectangle((X, Y, X + a[2] + 12 * k, Y + a[3] + 8 * k), 5 * k, fill=col)
             d.text((X + 6 * k, Y + 2 * k), t, fill="white", font=font)
     return im
