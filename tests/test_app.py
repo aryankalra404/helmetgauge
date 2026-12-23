@@ -7,8 +7,9 @@ from PIL import Image
 
 from helmetgauge.count import find_files, mark, vehicle_picture
 from helmetgauge.project import Project, label_counts
+from helmetgauge.riders import count_of, people
 from helmetgauge.server import make_app
-from helmetgauge.vision import Person, Vehicle, ai_count, order_people
+from helmetgauge.vision import Vehicle
 
 CSV = "place,minute,driver_helmet,driver_none,passenger_helmet,passenger_none\n"
 
@@ -102,25 +103,15 @@ def test_web_app(project, tmp_path):
     assert r.json()["added"] == ["bridge-2026-04-01"]
 
 
-def _person(x, y, face=1):
-    k = [[x, y, 0]] * 17
-    k[5], k[6] = [x + 20 * face, y + 30, .9], [x - 20 * face, y + 30, .9]
-    return Person((x, y, 30), (x - 25, y - 15, 50, 120), .9, k)
-
-
-def test_driver_is_the_one_in_front():
-    assert order_people([_person(100, 50), _person(100, 80)])[0] == 1  # facing us: lower in the picture is nearer
-    assert order_people([_person(100, 50, -1), _person(100, 80, -1)])[0] == 0  # facing away: higher is further ahead
+def chances(**kw):
+    return dict(ridden=1.0, two=0.0, more=0.0, no_driver=0.0, no_behind=0.0, read_driver=1.0, read_behind=1.0) | kw
 
 
 def test_a_doubtful_second_rider_counts_a_little():
-    a, b = _person(100, 50), _person(120, 50)
-    a.p_read = b.p_read = 1.0
-    a.p_no, b.p_no, b.main, b.role = 0.0, 1.0, False, "passenger"
-    v = Vehicle((0, 0, 200, 300), .9, [a, b], p_ridden=1.0, p_two=.25)
-    assert ai_count(v, "passenger") == pytest.approx((.25, .25)) and ai_count(v) == pytest.approx((1.25, .25))
-    a.main, b.main = False, True  # the clear person is the one behind: probably alone, so probably the driver
-    assert ai_count(v, "driver") == pytest.approx((1, .75))
+    p = chances(two=.25, no_behind=1.0)
+    assert count_of(p, "passenger") == pytest.approx((.25, .25)) and count_of(p) == pytest.approx((1.25, .25))
+    assert count_of(p, "driver") == pytest.approx((1, 0)) and people(p) == pytest.approx(1.25)
+    assert count_of(chances(ridden=0.0)) == (0, 0)
 
 
 def test_plates_cannot_be_read_in_check_pictures(tmp_path):
@@ -135,10 +126,8 @@ def test_plates_cannot_be_read_in_check_pictures(tmp_path):
 
 def test_look_marks_only_riders_it_believes_in():
     im = Image.new("RGB", (400, 400), "white")
-    p = _person(200, 200)
-    p.p_no, p.p_read = .9, .9
-    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.1)])).min() == 255
-    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, [p], p_ridden=.9)])).min() < 100
+    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, chances(ridden=.1))])).min() == 255
+    assert np.asarray(mark(im, [Vehicle((100, 100, 200, 250), .9, chances(no_driver=.9))])).min() < 100
 
 
 def test_riders_per_hour_are_measured_when_the_count_is_long_enough(tmp_path):

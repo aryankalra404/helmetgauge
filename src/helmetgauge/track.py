@@ -84,11 +84,15 @@ class Track:
             self.colours = k.colours if self.colours is None else (self.colours + k.colours) / 2
 
     @property
+    def camera_moved(self) -> bool:
+        return bool(np.ptp(np.array(self.camera), axis=0).max() > .5 * np.median([b[3] for b in self.boxes]))
+
+    @property
     def moved(self) -> float:
         """How far it went along the road, in its own heights. 0 if the camera itself moved a lot: then we cannot tell."""
-        h = np.median([b[3] for b in self.boxes])
-        if np.ptp(np.array(self.camera), axis=0).max() > .5 * h:
+        if self.camera_moved:
             return 0.0
+        h = np.median([b[3] for b in self.boxes])
         c = np.array([(x + w / 2, y + h / 2) for x, y, w, h in self.boxes]) - np.array(self.camera)
         return float(np.linalg.norm(c - c[0], axis=1).max() / h)
 
@@ -238,50 +242,6 @@ def best_looks(k: Track, n: int = LOOKS) -> list[Look]:
     return [max((L[i] for i in part), key=lambda q: q.quality) for part in np.array_split(np.arange(len(L)), n)]
 
 
-def together(looks: list[Vehicle], moved: float = 0.0) -> dict | None:
-    """One answer from several looks at the same two-wheeler, in the form of vision.to_json for one vehicle."""
-    looks = [v for v in looks if v.people]
-    if not looks:
-        return None
-    lo = lambda p: np.log(np.clip(p, .01, .99) / (1 - np.clip(p, .01, .99)))
-    up = lambda z: float(1 / (1 + np.exp(-z)))
-    ridden = up(np.mean([lo(v.p_ridden) for v in looks]))
-    if moved > 1.5 and ridden > .3:  # parked two-wheelers do not travel
-        ridden = max(ridden, .97)
-    two = up(np.mean([lo(v.p_two if len(v.people) > 1 else .02) for v in looks]))
-
-    def join(P, main):
-        """Looks that can be read count more. The chance that a head can be read is that of the best look."""
-        w = np.array([p.p_read for p in P]) ** 2 + 1e-3
-        mean = lambda key: up((w * lo(np.array([getattr(p, key) for p in P]))).sum() / w.sum())
-        b = P[int(np.argmax([p.p_read for p in P]))]
-        return dict(role=b.role, main=main, head=[round(float(t), 1) for t in b.head], conf=round(float(b.conf), 3),
-                    p_no=round(mean("p_no"), 4), p_no_behind=round(mean("p_no_behind"), 4), p_read=round(max(p.p_read for p in P), 4))
-
-    alone = [next(p for p in v.people if p.main) for v in looks]
-    pairs = [v for v in looks if len(v.people) > 1]
-    if pairs and two > .02:
-        people = [join([v.people[0] for v in pairs], False), join([v.people[1] for v in pairs], False)]
-        people[0]["role"], people[1]["role"] = "driver", "passenger"
-        single = join(alone, True) | dict(role="driver")
-    else:
-        people, single, two = [], join(alone, True) | dict(role="driver"), 0.0
-    return dict(people=people, single=single, p_ridden=round(ridden, 4), p_two=round(two, 4))
-
-
-def count_of(j: dict, role: str | None = None) -> tuple[float, float]:
-    """(people, people without a helmet) for one followed two-wheeler, as expected numbers."""
-    a = np.zeros(2)
-    see = lambda p, key: np.array([p["p_read"], p["p_read"] * p[key]])
-    if role in (None, "driver"):
-        a += (1 - j["p_two"]) * see(j["single"], "p_no")
-        if j["people"]:
-            a += j["p_two"] * see(j["people"][0], "p_no")
-    if role in (None, "passenger") and j["people"]:
-        a += j["p_two"] * see(j["people"][1], "p_no_behind")
-    return tuple(float(j["p_ridden"] * x) for x in a)
-
-
 def moments(path: Path, rate: float = RATE):
     """(seconds, picture) several times a second."""
     import cv2
@@ -329,6 +289,23 @@ def follow(path, finder, rate: float = RATE, say=lambda m: None):
         yield from T.step(t, boxes, im, C(im))
         say(t)
     yield from T.end()
+
+
+# How far each fact speaks against "a rider passing by": found by comparing tracks with labelled ones (research/29_real_riders.py).
+FACTS = dict(ridden=.42, still_long=-.99, still_short=-2.38, brief=-1.75, unsure=-2.90, start=.37)
+
+
+def facts(k: Track) -> dict[str, bool]:
+    """What following it tells us. A camera that moves cannot say who stood still."""
+    seconds, still = k.times[-1] - k.times[0], k.moved < .5 and not k.camera_moved
+    return dict(still_long=still and seconds >= 2, still_short=still and seconds < 2, brief=seconds < .55, unsure=max(k.confs) < .6)
+
+
+def passing(ridden: float, f: dict[str, bool]) -> float:
+    """Chance that this track is one rider passing by, and not a parked bike, a piece of another track or a mistake."""
+    r = min(max(ridden, .001), .999)
+    z = FACTS["start"] + FACTS["ridden"] * np.log(r / (1 - r)) + sum(FACTS[a] for a, yes in f.items() if yes)
+    return float(1 / (1 + np.exp(-z)))
 
 
 def real(k: Track) -> bool:

@@ -1,7 +1,7 @@
 import numpy as np
 
-from helmetgauge.track import Tracker, count_of, together
-from helmetgauge.vision import Person, Vehicle
+from helmetgauge.riders import count_of, together
+from helmetgauge.track import Tracker, facts, passing
 
 
 def run(paths, seconds, miss=0.0, camera=lambda t: (0, 0), seed=0):
@@ -48,27 +48,30 @@ def test_a_moving_camera_does_not_make_a_parked_bike_travel():
     assert len(k) == 1 and k[0].moved < .3
 
 
-def look(no, read, two=0.0, no2=None):
-    P = [Person((0, 0, 9), (0, 0, 9, 9), .9, [], "driver", no, no, read, True)]
-    if no2 is not None:
-        P.append(Person((0, 0, 9), (0, 0, 9, 9), .9, [], "passenger", no2, no2, read, False))
-    return Vehicle((0, 0, 100, 200), .9, P, [], .95, two)
+PLAIN = np.tile([1.0, 0.0, 0.0], (7, 1))
+
+
+def look(no, read, ridden=4.0, two=-4.0, no2=0.0):
+    lo = lambda p: np.log(p / (1 - p))
+    return [ridden, two, -5, lo(no), no2, lo(read), 3]
 
 
 def test_clear_looks_beat_blurred_ones():
-    j = together([look(.9, .1), look(.05, .95), look(.05, .9), look(.8, .1)])
-    a, n = count_of(j)
-    assert n / a < .15
+    p = together([look(.9, .1), look(.05, .95), look(.05, .9), look(.8, .1)], PLAIN)
+    assert p["no_driver"] < .15
 
 
 def test_driver_and_passenger_are_counted_apart():
-    j = together([look(.05, .95, .97, .9)] * 3)
-    d, p, both = count_of(j, "driver"), count_of(j, "passenger"), count_of(j)
-    assert d[1] / d[0] < .1 and p[1] / p[0] > .8 and abs(d[0] + p[0] - both[0]) < 1e-9 and both[0] > 1.5
+    p = together([look(.05, .95, two=3, no2=3)] * 3, PLAIN)
+    d, q, both = count_of(p, "driver"), count_of(p, "passenger"), count_of(p)
+    assert d[1] / d[0] < .1 and q[1] / q[0] > .8 and abs(d[0] + q[0] - both[0]) < 1e-9 and both[0] > 1.5
 
 
-def test_nobody_found_gives_no_answer():
-    assert together([Vehicle((0, 0, 9, 9), .5)]) is None
+def test_parked_bikes_and_doubtful_finds_hardly_count():
+    k = run([lambda t: (800, 400, 120, 200)], 6)[0]
+    rides = run([cross(0, 300, 400)], 6)[0]
+    assert passing(.9, facts(k)) < .75 < passing(.97, facts(rides))
+    assert passing(.9, dict(unsure=True)) < .2
 
 
 def test_colours_tell_two_bikes_apart():

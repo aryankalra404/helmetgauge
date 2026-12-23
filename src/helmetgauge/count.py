@@ -64,7 +64,7 @@ def rider_strip(looks: list) -> Image.Image:
 
 
 def mark(im: Image.Image, vehicles) -> Image.Image:
-    """Draw what the computer saw: a ring on each head. Blue = helmet, orange = no helmet, grey = cannot tell."""
+    """Draw what the computer saw on each ridden two-wheeler. Blue = helmet, orange = no helmet, grey = cannot tell."""
     from .vision import NO_HELMET_LINE
 
     im, k = im.copy(), max(im.width / 1920, .5)
@@ -72,28 +72,24 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
     for v in vehicles:  # no number plate is ever shown
         x, y, w, h = v.box
         _hide(im, (x + .1 * w, y + .6 * h, x + .9 * w, y + h))
-    for v in vehicles:
-        if v.p_ridden < .5:
+    for v in sorted(vehicles, key=lambda v: v.box[1] + v.box[3]):
+        p, (x, y, w, h) = v.says, v.box
+        if p["ridden"] < .5:
             continue
-        two = len(v.people) > 1 and v.p_two >= .5
-        for p in v.people:
-            if not two and not p.main:
-                continue
-            role = p.role if two else "driver"
-            clear = p.p_read >= .5
-            word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if (p.p_no_behind if two and p.role == "passenger" and p.p_no_behind is not None else p.p_no) > NO_HELMET_LINE else ("helmet", "#1f5fa8")
-            x, y, r = p.head[0], p.head[1], .62 * p.head[2]
-            r *= .85 if two else 1
-            d.ellipse((x - r, y - r, x + r, y + r), outline="white", width=round(7 * k))
-            d.ellipse((x - r + 2 * k, y - r + 2 * k, x + r - 2 * k, y + r - 2 * k), outline=col, width=round(4 * k))
-            t = f"{role}: {word}" if two else word
+        two, tags = p["two"] >= .5, []
+        for who, a in (("driver", "driver"), ("passenger", "behind"))[:2 if two else 1]:
+            clear, bare = p["read_" + a] >= .5, p["no_" + a] > NO_HELMET_LINE
+            word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if bare else ("helmet", "#1f5fa8")
+            tags.append((f"{who}: {word}" if two else word, col))
+        d.rounded_rectangle((x, y, x + w, y + h), 8 * k, outline="white", width=round(5 * k))
+        d.rounded_rectangle((x + k, y + k, x + w - k, y + h - k), 8 * k, outline=min(tags, key=lambda t: "no helmet" not in t[0])[1], width=round(3 * k))
+        Y = max(2, y - len(tags) * 34 * k)
+        for t, col in tags:
             a = d.textbbox((0, 0), t, font=font)
-            X = min(max(4, x - a[2] / 2 - 6 * k), im.width - a[2] - 14 * k)
-            Y = max(2, y - r - a[3] - 14 * k)
-            if two and p is max(v.people, key=lambda q: q.head[1]):  # the lower head gets its label underneath
-                Y = min(im.height - a[3] - 10 * k, y + r + 6 * k)
+            X = min(max(4, x + w / 2 - a[2] / 2 - 6 * k), im.width - a[2] - 14 * k)
             d.rounded_rectangle((X, Y, X + a[2] + 12 * k, Y + a[3] + 8 * k), 5 * k, fill=col)
             d.text((X + 6 * k, Y + 2 * k), t, fill="white", font=font)
+            Y += 34 * k
     return im
 
 
@@ -119,8 +115,8 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
         im = Image.open(f).convert("RGB")
         n += 1
         vs = eye(im)
-        for v, j in zip(vs, to_json(vs)):
-            add(f.stem, vehicle_picture(im, v), lambda r: ai_count(v, r), seen=j)
+        for v in vs:
+            add(f.stem, vehicle_picture(im, v), lambda r: ai_count(v, r), seen=to_json(v))
         say(f"{n} pictures read, {len(out.units)} two-wheelers found")
     for f in files:
         if f.suffix.lower() in VIDEOS:
@@ -129,7 +125,8 @@ def count(files: list[Path], pictures: Path, prefix: str, say=print, eye=None) -
 
 
 def _video(f: Path, eye, add, out: Counted, say) -> None:
-    from .track import RATE, best_looks, count_of, follow, real, together
+    from .riders import count_of, people, together
+    from .track import RATE, best_looks, facts, follow, passing, real
 
     seconds, waiting, told = [0.0], [], [0.0]
 
@@ -141,19 +138,18 @@ def _video(f: Path, eye, add, out: Counted, say) -> None:
 
     def judge():
         looks = [best_looks(k) for k in waiting]
-        eye.judge([(q.im, q.vehicle) for L in looks for q in L])
+        z, at = eye.riders([(q.im, q.vehicle.box) for L in looks for q in L]), 0
         for k, L in zip(waiting, looks):
-            j = together([q.vehicle for q in L], k.moved)
-            if j:
-                t = k.times[-1]
-                add(f"{f.stem}-{int(t // GROUP) * int(GROUP)}s", rider_strip(L), lambda r: count_of(j, r), seen=j,
-                    time=round(t, 1), riders=round(j["p_ridden"] * (1 + j["p_two"]), 3))
+            p, at, t = together(z[at:at + len(L)], eye.riders.fit), at + len(L), k.times[-1]
+            p["ridden"] = passing(p["ridden"], facts(k))
+            add(f"{f.stem}-{int(t // GROUP) * int(GROUP)}s", rider_strip(L), lambda r: count_of(p, r),
+                seen={a: round(b, 4) for a, b in p.items()}, time=round(t, 1), riders=round(people(p), 3))
         waiting.clear()
 
     for k in follow(f, eye.find, say=tick):
         if real(k):
             waiting.append(k)
-        if len(waiting) >= 8:
+        if len(waiting) >= 12:
             judge()
     if waiting:
         judge()

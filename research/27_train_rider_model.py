@@ -7,7 +7,7 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from PIL import Image, ImageFilter
 from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader, Dataset
-OUTS = ("ridden", "two", "more", "no_driver", "no_behind", "read_driver", "read_behind"); GREY = (124, 116, 104)
+from helmetgauge.riders import ASKS as OUTS, network, view
 
 def target(l):
     """Answers and which of them are known."""
@@ -23,13 +23,9 @@ def target(l):
         if clear: y[3 + a], k[3 + a] = clear.count("N") / len(clear), 1
     return y, k
 
-def view(im, box, size, r=None):
-    """The upper three quarters of the two-wheeler, on a square. r: random changes for training."""
-    x, y, w, h = box
-    if r: s = 1 + r.uniform(-.08, .08); x, y, w, h = x + r.uniform(-.06, .06) * w, y + r.uniform(-.05, .05) * h, w * s, h * (s + r.uniform(-.04, .04))
-    X = (x - .08 * w, y - .14 * h, x + 1.08 * w, y + .74 * h); s = size / max(X[2] - X[0], X[3] - X[1]); cx, cy = (X[0] + X[2]) / 2, (X[1] + X[3]) / 2; q = size / 2 / s
-    c = im.transform((size, size), Image.AFFINE, (1 / s, 0, cx - q, 0, 1 / s, cy - q), Image.BICUBIC, fillcolor=GREY) if s > .8 else im.crop(tuple(int(t) for t in (cx - q, cy - q, cx + q, cy + q))).resize((size, size), Image.BILINEAR)
-    m = Image.new("L", (size, size), 0); a, b = int((X[0] - cx + q) * s), int((X[1] - cy + q) * s); m.paste(255, (max(0, a), max(0, b), size - max(0, a), size - max(0, b))); return Image.composite(c, Image.new("RGB", c.size, GREY), m)
+def shift(box, r):
+    """Random changes of the box, for training."""
+    x, y, w, h = box; s = 1 + r.uniform(-.08, .08); return x + r.uniform(-.06, .06) * w, y + r.uniform(-.05, .05) * h, w * s, h * (s + r.uniform(-.04, .04))
 
 class Riders(Dataset):
     def __init__(s, R, size, train): s.R, s.size, s.train = R, size, train
@@ -38,7 +34,7 @@ class Riders(Dataset):
         q = s.R[i]; im = Image.open(f"local/crops/{q['src']}/{q['file']}").convert("RGB"); r = random if s.train else None
         if r and r.random() < .3:  # seen from further away
             k = r.uniform(.3, .8); b = im.size; im = im.resize((max(8, int(b[0] * k)), max(8, int(b[1] * k))), Image.BILINEAR).resize(b, Image.BILINEAR)
-        c = view(im, q["box"], s.size, r)
+        c = view(im, shift(q["box"], r) if r else q["box"], s.size)
         if r:
             if r.random() < .5: c = c.transpose(Image.FLIP_LEFT_RIGHT)
             if r.random() < .15: c = c.filter(ImageFilter.GaussianBlur(r.uniform(.5, 2)))
@@ -48,14 +44,10 @@ class Riders(Dataset):
             x = (x * torch.tensor([r.uniform(.9, 1.1) for _ in range(3)])[:, None, None]).clamp(0, 1)
         y, k = target(q["label"]); return x, torch.from_numpy(y), torch.from_numpy(k), i
 
-class Net(nn.Module):
-    def __init__(s, base="small"):
-        super().__init__(); from transformers import AutoModel
-        s.body = AutoModel.from_pretrained(f"facebook/dinov2-{base}"); d = s.body.config.hidden_size; s.look = nn.Parameter(torch.randn(len(OUTS), d) * .02); s.at = nn.MultiheadAttention(d, 6, batch_first=True); s.norm = nn.LayerNorm(d); s.out = nn.Parameter(torch.zeros(len(OUTS), d)); s.bias = nn.Parameter(torch.zeros(len(OUTS)))
-        s.register_buffer("mu", torch.tensor([.485, .456, .406])[:, None, None]); s.register_buffer("sd", torch.tensor([.229, .224, .225])[:, None, None])
-    def forward(s, x):
-        h = s.body((x - s.mu) / s.sd, interpolate_pos_encoding=True).last_hidden_state; q = s.look[None].expand(len(x), -1, -1)
-        z = s.norm(q + s.at(q, h, h, need_weights=False)[0]); return (z * s.out).sum(-1) + s.bias  # each question looks where it needs to
+def Net(base="small"):
+    """The app's network, starting from the public DINOv2."""
+    from transformers import AutoModel
+    m = AutoModel.from_pretrained(f"facebook/dinov2-{base}"); n = network(m.config.to_dict()); n.body.load_state_dict(m.state_dict()); return n
 
 def run(net, R, size, dev, bs=64):
     P = np.zeros((len(R), 7)); net.eval()

@@ -7,7 +7,8 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import spearmanr
 from helmetgauge.stats import _picked, check_weights, wearing_rate
-from helmetgauge.track import MIN_HEIGHT, count_of, together
+from helmetgauge.riders import count_of, people as heads, together
+from helmetgauge.track import MIN_HEIGHT, passing
 from helmetgauge.vision import NO_HELMET_LINE
 T23 = importlib.import_module("23_follow_practice"); C = importlib.import_module("22_myanmar_clips")
 
@@ -31,9 +32,14 @@ def load(kind, folder):
         out.append(dict(clip=clip, place=place, name=name, big=big, R=R, one=one, near=near))
     return out
 
+FIT = np.tile([1.0, 0.0, 0.0], (7, 1))
 def judged(D):
+    """The app's own way of putting looks together, with the setting that is inside the app's model file."""
+    from safetensors import safe_open
+    from helmetgauge.riders import WEIGHTS
+    with safe_open(str(WEIGHTS), "np") as f: FIT[:] = json.loads(f.metadata()["fit"])
     for d in D:
-        for r in d["R"]: r["j"] = together([v for _, _, v in r["looks"]], r["moved"])
+        for r in d["R"]: r["j"] = together(r["z"], FIT); r["j"]["ridden"] = passing(r["j"]["ridden"], r["facts"])
 
 def score(D, say=print, draws=200):
     out = {}; P = defaultdict(lambda: np.zeros((3, 2, 2))); N = defaultdict(lambda: np.zeros(2)); again = lost = nobody = 0; hit = []
@@ -44,13 +50,13 @@ def score(D, say=print, draws=200):
         seen = Counter(g for g in d["near"] if g); again += sum(v - 1 for v in seen.values()); byone = {g: i for i, g in d["one"].items()}
         for r, g in zip(d["R"], d["near"]):
             if r["j"] is None: continue
-            N[d["place"]][1] += r["j"]["p_ridden"]; nobody += (g is None) * r["j"]["p_ridden"]
+            N[d["place"]][1] += r["j"]["ridden"]; nobody += (g is None) * r["j"]["ridden"]
             for a, role in enumerate((None, "driver", "passenger")): P[d["place"]][a, 1] += count_of(r["j"], role)
         for g in d["big"]:
             lost += g not in seen; l = d["name"][g]
             if len(l) == 1:
                 j = d["R"][byone[g]]["j"] if g in byone else None
-                hit.append((l, "?" if j is None or j["p_ridden"] < .5 else "N" if j["single"]["p_no"] > NO_HELMET_LINE else "H"))
+                hit.append((l, "?" if j is None or j["ridden"] < .5 else "N" if j["no_driver"] > NO_HELMET_LINE else "H"))
     n = sum(N.values()); say(f"clips {len(D)}  motorbikes labelled {n[0]:.0f}, counted {n[1]:.0f} ({n[1] / n[0] - 1:+.1%})  never followed {lost}  followed again {again}  not a labelled one {nobody:.0f}")
     out["count"] = dict(labelled=int(n[0]), counted=round(n[1], 1), never=lost, again=again, unlabelled=round(nobody, 1))
     c = Counter(hit); b, h = c["N", "N"] / max(1, sum(c["N", x] for x in "NH?")), c["H", "H"] / max(1, sum(c["H", x] for x in "NH?"))
