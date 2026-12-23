@@ -162,6 +162,49 @@ def make_app(project: Project) -> FastAPI:
     def job_state():
         return job
 
+    # ---- watch a camera or a video, and save what was counted
+
+    watching = dict(live=None, eye=None, folder=None)
+
+    def leave():
+        if watching["live"]:
+            watching["live"].stop.set()
+        if watching["folder"]:
+            shutil.rmtree(watching["folder"], ignore_errors=True)
+        watching.update(live=None, folder=None)
+
+    @app.post("/api/watch")
+    async def watch(source: str = Form(""), file: UploadFile | None = File(None)):
+        from .live import Live
+
+        if not CAN_SEE:
+            raise ValueError("The camera reader is not installed. Run: uv sync --extra vision")
+        source, folder, name = source.strip(), None, "live"
+        if file is not None and file.filename:
+            folder = Path(tempfile.mkdtemp(prefix="helmetgauge-"))
+            t = folder / f"video{Path(file.filename).suffix.lower()[:6]}"
+            with t.open("wb") as o:
+                shutil.copyfileobj(file.file, o)
+            source, name = str(t), Path(file.filename).stem[:40]
+        elif not (source.isdigit() or source.startswith(("rtsp://", "http://", "https://"))):
+            raise ValueError("Choose a video, or give a camera number (0 is the built-in one) or an address that starts with rtsp://")
+        old = watching["live"]
+        leave()
+        if watching["eye"] is None and old is not None:
+            watching["eye"] = old.eye  # the models are loaded only once
+        watching.update(live=Live(source, watching["eye"], name=name, keep=True).start(), folder=folder)
+        return dict(ok=True)
+
+    def keep(live, place: str, day: str):
+        s = find(live.save, project, place, day)
+        watching["eye"] = live.eye
+        leave()
+        return dict(survey=s["id"])
+
+    from .live import make_app as live_app
+
+    app.mount("/live", live_app(lambda: watching["live"], keep))
+
     @app.get("/{name:path}")
     def page(name: str):
         if name.startswith("api/"):

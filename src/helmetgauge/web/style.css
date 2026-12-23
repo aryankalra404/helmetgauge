@@ -36,6 +36,7 @@ button.main, .btn.main { background: var(--ink); color: #fff; }
 button.main:hover, .btn.main:hover { background: #26384a; }
 button.quiet { border-color: #5b6b79; background: transparent; color: #fff; }
 button.quiet:hover { background: #26384a; }
+.tools { display: flex; gap: 10px; }
 button.link { border: 0; background: none; color: var(--yes); padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
 button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
@@ -142,7 +143,7 @@ dialog form { display: grid; gap: 16px; margin-top: 16px; }
 
 @media (max-width: 820px) {
   .map .scroll { overflow-x: auto; border-radius: 14px; } .map svg { width: 760px; max-width: none; }
-  .top { flex-wrap: wrap; gap: 8px 12px; } nav { order: 3; flex-basis: 100%; } nav a { flex: 1; text-align: center; padding: 8px 4px; } .top .quiet { margin-left: auto; }
+  .top { flex-wrap: wrap; gap: 8px 12px; } nav { order: 3; flex-basis: 100%; } nav a { flex: 1; text-align: center; padding: 8px 4px; } .top .tools { margin-left: auto; } .top .quiet { padding: 8px 12px; min-height: 40px; }
   main { padding-top: 26px; }
   .row { grid-template-columns: 1fr auto; } .row .g { grid-column: 1 / -1; order: 3; } .row .end { grid-column: 1 / -1; order: 4; text-align: left; } .row.head { display: none; }
   .checker, .verdict, .helper { grid-template-columns: 1fr; gap: 22px; }

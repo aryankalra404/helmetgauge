@@ -72,3 +72,30 @@ def test_a_missing_camera_says_so():
     live = Live("no-such-road.mp4", Eye()).start()
     time.sleep(.3)
     assert live.state["status"] == "Stopped" and "no-such-road.mp4" in live.state["error"]
+
+
+def test_a_watched_road_can_be_saved_and_checked(video, tmp_path):
+    from helmetgauge.project import Project
+
+    j = Project(tmp_path / "town")
+    p = j.add_place("Market", 500)
+    live = Live(str(video), Eye(), name="road", keep=True)
+    live.run()
+    web = TestClient(make_app(live, lambda q, place, day: q.save(j, place, day)))
+    assert web.get("/api/live").json()["can_save"]
+    s = web.post("/save", json=dict(place=p["id"], day="2026-12-23")).json()
+    file = count([video], tmp_path / "pictures", "a", say=lambda m: None, eye=Eye())
+    assert [u["ai"] for u in s["units"]] == [u["ai"] for u in file.units]
+    assert [u["frame"] for u in s["units"]] == [u["frame"] for u in file.units]
+    assert all((j.dir / "pictures" / u["img"]).is_file() for u in s["units"])
+    assert j.next_unit(j.survey(s["id"])) and not web.get("/api/live").json()["can_save"]
+
+
+def test_the_app_only_watches_videos_and_cameras(tmp_path):
+    from helmetgauge.project import Project
+    from helmetgauge.server import make_app as whole_app
+
+    web = TestClient(whole_app(Project(tmp_path)))
+    assert web.get("/live/").status_code == 200 and web.get("/live/api/live").status_code == 404
+    for source in ("", "/etc/passwd", "file:///etc/passwd"):
+        assert web.post("/api/watch", data=dict(source=source)).status_code == 400

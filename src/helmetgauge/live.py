@@ -1,4 +1,4 @@
-"""Watch a camera or a video and count as it goes: the same finder, tracker and rider model as `count`. Nothing is saved."""
+"""Watch a camera or a video and count as it goes: the same finder, tracker and rider model as `count`. Nothing is kept unless somebody saves it."""
 from __future__ import annotations
 
 import io
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .count import GROUP, mark, vehicle_picture
+from .count import GROUP, mark, rider_strip, vehicle_picture
 from .riders import count_of, people, together
 from .stats import wearing_rate
 from .track import RATE, Camera, Tracker, best_looks, facts, moments, passing, real
@@ -17,6 +17,7 @@ from .vision import NO_HELMET_LINE, Vehicle
 
 WIDE = 1280  # the picture on the page
 ENOUGH = 10  # people, before a wearing rate is shown
+KEEP = 6000  # two-wheelers with a picture for the human check, about 200 MB
 LOOK_AGAIN = (1, 3, 5)  # a rider in view is judged again when this many looks are in
 
 
@@ -60,8 +61,9 @@ def file_moments(path: Path):
 
 
 class Live:
-    def __init__(self, source: str, eye=None):
-        self.source, self.eye = source, eye
+    def __init__(self, source: str, eye=None, name: str = "live", keep: bool = False):
+        self.source, self.eye, self.name, self.keep = source, eye, name, keep  # keep: hold a picture of each, so the count can be saved
+        self.saved = False
         self.stop, self.lock = threading.Event(), threading.Condition()
         self.picture, self.units, self.recent, self.turn = b"", [], deque(maxlen=8), 0
         self.state = dict(status="Getting ready", error="", seconds=0.0, speed=None)
@@ -125,6 +127,10 @@ class Live:
         for k, Q, p in self._says(done):
             p["ridden"] = passing(p["ridden"], facts(k))
             self.units.append(dict(frame=int(k.times[-1] // GROUP), ai=count_of(p), driver=count_of(p, "driver"), passenger=count_of(p, "passenger"), ridden=p["ridden"], riders=people(p)))
+            if self.keep and len(self.units) <= KEEP:
+                b = io.BytesIO()
+                rider_strip(Q).save(b, "JPEG", quality=82)
+                self.units[-1].update(strip=b.getvalue(), time=round(k.times[-1], 1), seen={a: round(float(v), 4) for a, v in p.items()})
             if p["ridden"] >= .5:
                 word = lambda a: "can't tell" if p["read_" + a] < .5 else "no helmet" if p["no_" + a] > NO_HELMET_LINE else "helmet"
                 b, q = io.BytesIO(), max(Q, key=lambda q: q.quality)
@@ -152,6 +158,26 @@ class Live:
                 last = now
                 yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + now + b"\r\n"
 
+    def save(self, project, place: str, day: str) -> dict:
+        """Stop watching and put the count into the project, just as if the video had been counted there."""
+        project.place(place)
+        if not self.units:
+            raise ValueError("Nobody has passed yet, so there is nothing to save.")
+        self.stop.set()
+        for _ in range(100):  # let it count the riders who are still in view
+            if self.state["status"] in ("Finished", "Stopped"):
+                break
+            time.sleep(.1)
+        units, prefix, folder = [], f"{place}-{day}-{int(time.time())}", project.dir / "pictures"
+        folder.mkdir(parents=True, exist_ok=True)
+        for u in [u for u in list(self.units) if "strip" in u]:
+            uid = f"{prefix}-{len(units):05d}"
+            (folder / f"{uid}.jpg").write_bytes(u["strip"])
+            units.append(dict(id=uid, frame=f"{self.name}-{u['frame'] * int(GROUP)}s", img=f"{uid}.jpg", human=None,
+                              ai={r: [round(float(t), 4) for t in u[r]] for r in ("driver", "passenger")}, seen=u["seen"], time=u["time"], riders=round(u["riders"], 3)))
+        self.saved = True
+        return project.add_survey(place, day, "camera", units, self.state["seconds"] / 60)
+
     def summary(self) -> dict:
         U, out = list(self.units), dict(self.state)
         out["two_wheelers"] = round(sum(u["ridden"] for u in U))
@@ -160,28 +186,45 @@ class Live:
             n = sum(u[key][0] for u in U)
             r = wearing_rate([u["frame"] for u in U], [u[key] for u in U]) if n >= ENOUGH else None
             out[name] = dict(people=round(n), rate=None if r is None else r.rate, low=None if r is None else r.low, high=None if r is None else r.high)
+        out["can_save"] = self.keep and not self.saved
         out["recent"] = [{a: b for a, b in r.items() if a != "picture"} for r in list(self.recent)]
         return out
 
 
-def make_app(live: Live):
+def make_app(now, save=None):
+    """now: a Live, or a function that gives the present one (or None). save(place, day) puts the count into a project."""
     from fastapi import FastAPI, HTTPException
-    from fastapi.responses import FileResponse, Response, StreamingResponse
+    from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 
     web = Path(__file__).with_name("web")
     app = FastAPI(title="HelmetGauge live", docs_url=None, redoc_url=None)
 
+    def live() -> Live:
+        q = now if isinstance(now, Live) else now()
+        if q is None:
+            raise HTTPException(404, "Nothing is being watched")
+        return q
+
+    @app.exception_handler(ValueError)
+    async def bad(_, e):
+        return JSONResponse(dict(detail=str(e)), 400)
+
     @app.get("/view")
     def view():
-        return StreamingResponse(live.frames(), media_type="multipart/x-mixed-replace; boundary=frame")
+        return StreamingResponse(live().frames(), media_type="multipart/x-mixed-replace; boundary=frame")
 
     @app.get("/api/live")
     def state():
-        return live.summary()
+        return live().summary()
+
+    if save:
+        @app.post("/save")
+        def keep(q: dict):
+            return save(live(), str(q.get("place", "")), str(q.get("day", "")))
 
     @app.get("/rider/{n}.jpg")
     def rider(n: int):
-        r = next((r for r in list(live.recent) if r["id"] == n), None)
+        r = next((r for r in list(live().recent) if r["id"] == n), None)
         if r is None:
             raise HTTPException(404, "Not found")
         return Response(r["picture"], media_type="image/jpeg")

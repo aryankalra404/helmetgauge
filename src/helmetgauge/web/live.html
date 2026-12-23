@@ -24,12 +24,12 @@ dt { color: var(--soft); } dd { margin: 0; font-weight: 700; font-variant-numeri
 .riders { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; margin-top: 12px; min-height: 150px; }
 .riders figure { margin: 0; } .riders img { width: 100%; height: 130px; object-fit: contain; object-position: center bottom; background: var(--wash); border-radius: 6px; display: block; }
 .riders figcaption { font-size: 14px; line-height: 1.3; margin-top: 5px; } .no { color: var(--no); font-weight: 700; } .yes { color: var(--yes); font-weight: 700; } .un { color: var(--soft); }
-#status { margin-left: auto; color: #c9d2da; font-size: 15px; }
+#status { margin-left: auto; margin-right: 8px; color: #c9d2da; font-size: 15px; }
 @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } .riders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
-<header class="top"><span class="mark"><i></i>HelmetGauge live</span><span id="status" role="status">Getting ready</span></header>
+<header class="top"><a class="mark" id="home"><i></i>HelmetGauge live</a><span id="status" role="status">Getting ready</span><button class="quiet" id="save" hidden disabled>Save this count</button></header>
 <main>
   <section>
     <div class="screen" id="screen"><p>Loading the helmet model. This takes a few seconds.</p></div>
@@ -38,18 +38,24 @@ dt { color: var(--soft); } dd { margin: 0; font-weight: 700; font-variant-numeri
   <section class="side">
     <div><p class="soft">Wearing a helmet</p><p class="big" id="rate">–</p><div class="span" id="bar" hidden><b></b><i></i></div><p class="small soft" id="range">Shown after 10 people have passed.</p></div>
     <dl><dt>Two-wheelers counted</dt><dd id="n">0</dd><dt>Drivers with a helmet</dt><dd id="d">–</dd><dt>Passengers with a helmet</dt><dd id="p">–</dd><dt>Riders per hour</dt><dd id="h">–</dd><dt>Watched</dt><dd id="t">0:00</dd></dl>
-    <p class="small soft">The computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. Nothing is saved.</p>
+    <p class="small soft">The computer's own count, with nobody checking it. Each rider is counted once, after leaving the view. For counting, never for fines. <span id="kept">Nothing is saved.</span></p>
   </section>
   <section class="last"><h2>Last riders counted</h2><div class="riders" id="riders"></div></section>
 </main>
+<dialog id="box"><h2>Save this count</h2><form id="form" method="dialog"><label>Place<select id="place"></select></label>
+  <div class="split" id="new" hidden><label>Name<input id="name" maxlength="80"></label><label>Riders in an hour, your guess<input id="flow" type="number" min="1" value="500"></label></div>
+  <label>Day it was filmed<input type="date" id="day" required></label><p class="soft small">Watching stops. Next you check some of the riders, so the computer's mistakes get corrected.</p>
+  <p class="error" id="err" hidden></p><div class="actions"><button type="button" id="cancel">Keep watching</button><button class="main" id="ok">Save and check</button></div></form></dialog>
 <script>
 const $ = i => document.getElementById(i), pc = x => x == null ? "–" : Math.round(100 * x) + "%";
-let shown = "", on = false;
+let shown = "", on = false, app = false;
 async function look() {
   let s; try { s = await (await fetch("api/live")).json(); } catch { $("status").textContent = "Lost contact with the app"; return setTimeout(look, 2000); }
   $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
   if (!on && s.seconds > 0) { on = true; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = "view"; $("screen").replaceChildren(i); }
   if (s.error && !on) $("screen").textContent = s.error;
+  if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("kept").textContent = "Nothing is saved until you press Save."; }
+  $("save").disabled = !s.two_wheelers;
   const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
   if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;
   if (sure) { const [b, i] = $("bar").children; b.style.left = 100 * e.low + "%"; b.style.width = 100 * (e.high - e.low) + "%"; i.style.left = 100 * e.rate + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
@@ -59,6 +65,17 @@ async function look() {
   if (ids !== shown) { shown = ids; $("riders").replaceChildren(...s.recent.map(r => { const f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption"); i.src = `rider/${r.id}.jpg`; i.alt = ""; for (const [w, x] of [["Driver", r.driver], ["Passenger", r.passenger]]) if (x) { const l = document.createElement("div"), b = document.createElement("span"); b.className = x === "helmet" ? "yes" : x === "no helmet" ? "no" : "un"; b.textContent = x; l.append(w + ": ", b); c.append(l); } f.append(i, c); return f; })); }
   setTimeout(look, 500);
 }
+const post = async (u, b) => { const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(typeof j.detail === "string" ? j.detail : "That did not work. Check the boxes and try again."); return j; };
+$("save").onclick = async () => {
+  const S = await (await fetch("/api/state")).json(); $("place").replaceChildren(...S.places.map(p => new Option(p.name, p.id)), new Option("A new place", "+")); $("day").value = S.today; $("err").hidden = true;
+  $("place").onchange = () => { $("new").hidden = $("place").value !== "+"; }; $("place").onchange(); $("box").showModal();
+};
+$("cancel").onclick = () => $("box").close();
+$("form").onsubmit = async e => {
+  e.preventDefault(); $("ok").disabled = true; $("err").hidden = true;
+  try { const place = $("place").value === "+" ? (await post("/api/places", { name: $("name").value, flow: +$("flow").value })).id : $("place").value; location.href = `/?count=${encodeURIComponent((await post("save", { place, day: $("day").value })).survey)}#check`; }
+  catch (x) { $("err").textContent = x.message; $("err").hidden = false; $("ok").disabled = false; }
+};
 look();
 </script>
 </body>

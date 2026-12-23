@@ -190,6 +190,13 @@ function addCount() {
     <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Add hand count</button></div></form>`);
   const sel = $("select[name=place]", box), flip = () => { $("[data-new]", box).hidden = sel.value !== "+"; }; sel.onchange = flip; flip();
 }
+function askWatch() {
+  say(`<h2>Watch a road</h2><p style="margin-top:10px">See the riders being counted, then save the count to a place.</p>
+  <form id="watch"><label>A video<input type="file" name="file" accept="video/*"></label>
+  <label>Or a camera<input name="source" placeholder="0, or rtsp://..." autocomplete="off"></label><p class="soft small">0 is the camera in this computer. A street camera has an address that starts with rtsp://. Everything stays on this computer.</p>
+  ${S.can_see ? "" : `<p class="error">The camera reader is not installed. Run uv sync --extra vision first.</p>`}
+  <p class="error" data-err hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main" ${S.can_see ? "" : "disabled"}>Start watching</button></div></form>`);
+}
 function addDrive(place, other) {
   say(`<h2>Plan a drive</h2><form id="drive"><label>Place<select name="place">${S.places.map(p => `<option value="${esc(p.id)}" ${p.id === place ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
   <label>Day of the drive<input type="date" name="date" value="${S.today}" required></label>
@@ -198,9 +205,14 @@ function addDrive(place, other) {
   <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Save drive</button></div></form>`);
 }
 box.addEventListener("submit", async e => {
-  e.preventDefault(); const f = e.target, d = new FormData(f), err = $(".error", f); err.hidden = true;
+  e.preventDefault(); const f = e.target, d = new FormData(f), err = $("[data-err]", f) || $(".error", f); err.hidden = true;
   try {
     if (f.id === "hand") { await api("tally", d); await load(); close(); go("find"); }
+    if (f.id === "watch") {
+      if (!d.get("file")?.size) d.delete("file");
+      if (!d.get("file") && !d.get("source").trim()) throw Error("Choose a video or a camera.");
+      await api("watch", d); location.href = "/live/"; return;
+    }
     if (f.id === "spots") {
       const b = $(".main", f); b.disabled = true; b.textContent = "Getting the streets...";
       try { await api("map", { spots: Object.fromEntries(d) }); } finally { b.disabled = false; b.textContent = "Show the map"; }
@@ -238,6 +250,7 @@ document.addEventListener("click", async e => {
   if (d.do === "all" || d.do === "split") { view.split = d.do === "split"; draw(); }
   if (d.do === "drive") addDrive();
   if (d.do === "spots") askSpots();
+  if (d.do === "watch") askWatch();
   if (d.do === "undo") { C = await api(`check/${C.survey.id}/${view.last}`, { label: null }); view.last = null; await load(); draw(); }
   if (d.check) { await openCheck(d.check); go("check"); }
   if (d.pas !== undefined) { view.passenger = d.pas; draw(); }
@@ -263,4 +276,4 @@ function hint(e) {
 }
 document.addEventListener("pointermove", hint); document.addEventListener("focusin", hint); addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 
-(async () => { try { await load(); if (page() === "check") await openCheck(); draw(); if (S.job.busy) watch(); } catch (x) { $("#main").innerHTML = `<h1>Can't reach HelmetGauge</h1><p class="lead">${esc(x.message)} Is it still running in the terminal?</p>`; } })();
+(async () => { try { await load(); if (page() === "check") await openCheck(new URLSearchParams(location.search).get("count")); draw(); if (S.job.busy) watch(); } catch (x) { $("#main").innerHTML = `<h1>Can't reach HelmetGauge</h1><p class="lead">${esc(x.message)} Is it still running in the terminal?</p>`; } })();
