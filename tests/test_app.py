@@ -152,3 +152,26 @@ def test_the_planner_shows_what_the_computer_saves():
     r = need(.6, .1)
     assert r["checks"] < .85 * r["by_hand"] and r["film"] > r["by_hand"]
     assert need(.6, .05)["by_hand"] > 3 * r["by_hand"]
+
+
+def test_a_tiny_count_never_replaces_a_good_one(project):
+    a = project.d["places"][0]["id"]
+    good = project.newest(project.surveys(a))
+    tiny = project.add_survey(a, "2030-01-01", "camera", camera_units(n=8, rate=.1))
+    assert project.newest(project.surveys(a))["id"] == good["id"]
+    assert next(o for o in project.state()["plan"] if o["name"] == a)["survey"] == good["id"]
+    project.remove_survey(tiny["id"])
+    assert [s["id"] for s in project.surveys(a)][-1] == good["id"]
+
+
+def test_places_can_be_changed_and_removed(project):
+    c = TestClient(make_app(project))
+    a, b = [p["id"] for p in project.d["places"]][:2]
+    assert c.post(f"/api/places/{a}", json=dict(name="New name", flow=300)).json()["ok"]
+    assert project.place(a)["name"] == "New name" and project.place(a)["flow"] == 300
+    assert c.post(f"/api/places/{a}", json=dict(name=" ", flow=300)).status_code == 400
+    project.add_drive(b, "2026-01-05", [a])
+    assert c.delete(f"/api/places/{a}").json()["ok"] and c.delete(f"/api/places/{a}").status_code == 404
+    assert not project.surveys(a) and all(a not in d["others"] for d in project.d["drives"])
+    assert c.delete(f"/api/drives/{b}/2026-01-05").json()["ok"] and not [d for d in project.d["drives"] if d["place"] == b]
+    assert "tally" in c.get("/tally.html").text.lower()

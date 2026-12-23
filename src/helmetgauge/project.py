@@ -27,6 +27,7 @@ LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: 
 CSV_HEAD = ["place", "minute", "driver_helmet", "driver_none", "passenger_helmet", "passenger_none"]
 
 
+MIN_PEOPLE = 30  # a smaller count is kept, but never used in place of a bigger one
 MIN_MINUTES = 5  # shorter counts say too little about how many riders pass in an hour
 
 
@@ -100,6 +101,13 @@ class Project:
             self._memo[key] = survey_rate(s, role)
         return self._memo[key]
 
+    def small(self, s: dict) -> bool:
+        return self.rate(s).people < MIN_PEOPLE
+
+    def newest(self, S: list[dict]) -> dict | None:
+        """The newest count that is big enough, or the newest one if all are small."""
+        return next((s for s in reversed(S) if not self.small(s)), S[-1] if S else None)
+
     def flow(self, p: dict) -> dict:
         """Riders passing in an hour: measured by the newest long enough video or hand count, or else the typed guess."""
         for s in reversed(self.surveys(p["id"])):
@@ -129,6 +137,40 @@ class Project:
             self.d["places"].append(p)
             self.save()
             return p
+
+    def change_place(self, pid: str, name: str, flow: float) -> None:
+        if not name.strip():
+            raise ValueError("Give the place a name.")
+        if not flow >= 1:
+            raise ValueError("Riders in an hour must be 1 or more.")
+        with self.lock:
+            self.place(pid).update(name=name.strip()[:80], flow=float(flow))
+            self.save()
+
+    def remove_place(self, pid: str) -> None:
+        """Take out a place with its counts and drives."""
+        with self.lock:
+            self.place(pid)
+            for s in self.surveys(pid):
+                self.remove_survey(s["id"])
+            self.d["places"] = [p for p in self.d["places"] if p["id"] != pid]
+            self.d["drives"] = [d | dict(others=[o for o in d["others"] if o != pid]) for d in self.d["drives"] if d["place"] != pid]
+            self.save()
+
+    def remove_survey(self, sid: str) -> None:
+        with self.lock:
+            gone = self.survey(sid)
+            self.d["surveys"] = [s for s in self.d["surveys"] if s["id"] != sid]
+            self.save()
+            used = {u.get("img") for s in self.d["surveys"] for u in s["units"]}
+            for u in gone["units"]:
+                if u.get("img") and u["img"] not in used:
+                    (self.dir / "pictures" / Path(u["img"]).name).unlink(missing_ok=True)
+
+    def remove_drive(self, place: str, day: str) -> None:
+        with self.lock:
+            self.d["drives"] = [d for d in self.d["drives"] if (d["place"], d["date"]) != (place, day)]
+            self.save()
 
     def put_on_map(self, spots: dict[str, str]) -> None:
         """Save where the places are, then fetch the streets around them if they are not on the map we have."""
@@ -210,7 +252,8 @@ class Project:
     # ---- the three answers
 
     def _brief(self, s: dict) -> dict:
-        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), vehicles=len(s["units"]),
+        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), small=self.small(s),
+                    vehicles=sum(u["count"]["driver"][0] for u in s["units"]) if s["kind"] == "hand" else len(s["units"]),  # by hand: one driver each
                     checked=sum(u.get("human") is not None for u in s["units"]),
                     rates={r: self.rate(s, r).dict() for r in ROLES})
 
@@ -219,11 +262,12 @@ class Project:
         for p in self.d["places"]:
             S = self.surveys(p["id"])
             places.append(p | self.flow(p) | dict(surveys=[self._brief(s) for s in S]))
-            if S and self.rate(S[-1]).people:
-                ready.append(dict(name=p["id"], rate=self.rate(S[-1]), flow=self.flow(p)["flow"], weight=p["weight"]))
+            s = self.newest(S)
+            if s and self.rate(s).people:
+                ready.append(dict(name=p["id"], rate=self.rate(s), flow=self.flow(p)["flow"], weight=p["weight"]))
         steps = plan(ready, drives) if ready else []
         for o in steps:
-            s = self.surveys(o["name"])[-1]
+            s = self.newest(self.surveys(o["name"]))
             d, q = self.rate(s, "driver"), self.rate(s, "passenger")
             o["survey"] = s["id"]
             if o["advice"] == "drive here next" and self.rate(s).method == "computer only":
@@ -236,8 +280,9 @@ class Project:
                     drives=[self.prove(d) for d in self.d["drives"]])
 
     def around(self, pid: str, day: str) -> tuple[dict | None, dict | None]:
+        """The last good count up to the day of the drive, and the first good one after it."""
         S = self.surveys(pid)
-        return ([s for s in S if s["date"] <= day] or [None])[-1], ([s for s in S if s["date"] > day] or [None])[0]
+        return self.newest([s for s in S if s["date"] <= day]), self.newest([s for s in S if s["date"] > day][::-1])
 
     def prove(self, d: dict, role: str = "all") -> dict:
         b, a = self.around(d["place"], d["date"])
@@ -245,11 +290,13 @@ class Project:
                    after=a and self._brief(a), other_rates=[])
         if not (a and b):
             return out
-        pairs = []
+        pairs, name = [], out["name"]
+        out["counts"] = [dict(name=name, survey=self._brief(b)), dict(name=name, survey=self._brief(a))]
         for o in d["others"]:
             ob, oa = self.around(o, d["date"])
             if ob and oa:
                 pairs.append((self.rate(ob, role), self.rate(oa, role)))
+                out["counts"] += [dict(name=self.place(o)["name"], survey=self._brief(s)) for s in (ob, oa)]
                 out["other_rates"].append(dict(name=self.place(o)["name"], before=pairs[-1][0].dict(), after=pairs[-1][1].dict()))
         out["result"] = compare(self.rate(b, role), self.rate(a, role), pairs)
         return out

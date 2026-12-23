@@ -15,6 +15,7 @@ from pydantic import BaseModel
 from .project import ROLES, Project, need
 
 WEB = Path(__file__).with_name("web")
+TALLY = Path(__file__).parents[2] / "tools" / "tally.html"  # the page for counting by hand
 CAN_SEE = all(importlib.util.find_spec(m) for m in ("torch", "ultralytics", "transformers"))
 
 
@@ -22,6 +23,11 @@ class Place(BaseModel):
     name: str
     flow: float
     weight: float = 1.0
+
+
+class Change(BaseModel):
+    name: str
+    flow: float
 
 
 class Spots(BaseModel):
@@ -88,6 +94,26 @@ def make_app(project: Project) -> FastAPI:
         if not p.name.strip():
             raise ValueError("Give the place a name.")
         return project.add_place(p.name, p.flow, p.weight)
+
+    @app.post("/api/places/{pid}")
+    def change_place(pid: str, p: Change):
+        find(project.change_place, pid, p.name, p.flow)
+        return dict(ok=True)
+
+    @app.delete("/api/places/{pid}")
+    def remove_place(pid: str):
+        find(project.remove_place, pid)
+        return dict(ok=True)
+
+    @app.delete("/api/counts/{sid}")
+    def remove_count(sid: str):
+        find(project.remove_survey, sid)
+        return dict(ok=True)
+
+    @app.delete("/api/drives/{pid}/{day}")
+    def remove_drive(pid: str, day: str):
+        project.remove_drive(pid, day)
+        return dict(ok=True)
 
     @app.post("/api/map")
     def put_on_map(s: Spots):
@@ -204,6 +230,12 @@ def make_app(project: Project) -> FastAPI:
     from .live import make_app as live_app
 
     app.mount("/live", live_app(lambda: watching["live"], keep))
+
+    @app.get("/tally.html")
+    def tally_page():
+        if not TALLY.is_file():
+            raise HTTPException(404, "The tally page is in the tools folder of the project's code.")
+        return FileResponse(TALLY)
 
     @app.get("/{name:path}")
     def page(name: str):
