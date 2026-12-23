@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import streets
 from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
 
 ROLES = ("all", "driver", "passenger")
@@ -129,6 +130,26 @@ class Project:
             self.save()
             return p
 
+    def put_on_map(self, spots: dict[str, str]) -> None:
+        """Save where the places are, then fetch the streets around them if they are not on the map we have."""
+        read = {pid: streets.read_spot(t) if t.strip() else None for pid, t in spots.items()}
+        with self.lock:
+            for pid, at in read.items():
+                self.place(pid)["spot"] = at
+            self.save()
+        known = [p["spot"] for p in self.d["places"] if p.get("spot")]
+        if known and not self.streets_fit():
+            text = json.dumps(streets.fetch(streets.area(known)), separators=(",", ":"))
+            (self.dir / "streets.json").write_text(text)
+
+    def streets_fit(self) -> bool:
+        """Is there a street map, and are all places on it?"""
+        f, known = self.dir / "streets.json", [p["spot"] for p in self.d["places"] if p.get("spot")]
+        if not f.is_file() or not known:
+            return False
+        s, w, n, e = json.loads(f.read_text())["box"]
+        return all(s < a < n and w < b < e for a, b in known)
+
     def add_survey(self, place: str, day: str, kind: str, units: list[dict], minutes: float = 0.0) -> dict:
         self.place(place)
         date.fromisoformat(day)
@@ -211,7 +232,7 @@ class Project:
             if d.people and q.people and abs(d.rate - q.rate) > 1.96 * (d.se**2 + q.se**2) ** .5:
                 o["focus"] = "passengers" if q.rate < d.rate else "drivers"
         return dict(name=self.d["name"], note=self.d.get("note", ""), example=bool(self.d.get("example")),
-                    credit=self.d.get("credit", ""), places=places, plan=steps,
+                    credit=self.d.get("credit", ""), on_map=self.streets_fit(), places=places, plan=steps,
                     drives=[self.prove(d) for d in self.d["drives"]])
 
     def around(self, pid: str, day: str) -> tuple[dict | None, dict | None]:

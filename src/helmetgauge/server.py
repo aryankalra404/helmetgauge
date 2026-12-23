@@ -24,6 +24,10 @@ class Place(BaseModel):
     weight: float = 1.0
 
 
+class Spots(BaseModel):
+    spots: dict[str, str]
+
+
 class Drive(BaseModel):
     place: str
     date: str
@@ -84,6 +88,18 @@ def make_app(project: Project) -> FastAPI:
         if not p.name.strip():
             raise ValueError("Give the place a name.")
         return project.add_place(p.name, p.flow, p.weight)
+
+    @app.post("/api/map")
+    def put_on_map(s: Spots):
+        find(project.put_on_map, s.spots)
+        return dict(ok=True)
+
+    @app.get("/api/streets")
+    def streets():
+        f = project.dir / "streets.json"
+        if not f.is_file():
+            raise HTTPException(404, "Not found")
+        return FileResponse(f, media_type="application/json", headers={"Cache-Control": "no-cache"})
 
     @app.post("/api/drives")
     def add_drive(d: Drive):
