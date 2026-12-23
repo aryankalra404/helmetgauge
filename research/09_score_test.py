@@ -92,4 +92,4 @@ for _ in range(200):
         i = np.concatenate([idx[f] for f in c]); r = survey(UF[i], UA[i], UH[i], 30); fw = float(UH[i, 0].sum()); pl.append(dict(name=j, rate=r, flow=fw)); tr.append(UH[i, 1].sum())
     o = [x["name"] for x in plan(pl, 2, draws=500)[:2]]; best = set(np.argsort(tr)[-2:]); ov += len(best & set(o)) / 2; ok += int(np.argmax(tr)) in o
 res["plan"] = dict(worst_place_in_top_two=round(100 * ok / 200, 1), overlap_top_two=round(100 * ov / 200, 1))
-json.dump(res, open("data/test2_results.json", "w"), indent=1); print(json.dumps(res, indent=1))
+s = json.dumps(res, indent=1, default=lambda x: x.item()); open("data/test2_results.json", "w").write(s); print(s)
