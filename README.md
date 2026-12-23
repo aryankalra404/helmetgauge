@@ -29,7 +29,7 @@ fines.**
 ```
 camera pictures -> two-wheelers -> driver and passenger -> chance of "no helmet" -> count
                                                                                     |
-              a person labels a small random sample, without seeing the answer  -> correction -> rate and range
+              a person labels a small sample, without seeing the answer  -> correction -> rate and range
                                                                                                   |
                                                                        plan the drive  <-  rank  -+-> before and after
 ```
@@ -37,8 +37,8 @@ camera pictures -> two-wheelers -> driver and passenger -> chance of "no helmet"
 1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic) and a pose model find riders.
 2. Two image models describe each head and each vehicle. Small models trained for this project turn that into chances: is
    it ridden, is there a second rider, can the head be read, is there no helmet.
-3. A person labels a random sample. The tool finds the computer's average mistake there and takes it out of the full
-   count. Statisticians call this double sampling, or prediction-powered inference.
+3. A person labels a sample picked by chance, with unsure riders picked more often. The sums allow for that. The tool
+   finds the computer's average mistake there and takes it out of the full count. Statisticians call this double sampling, or prediction-powered inference.
 4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
 5. Places are ranked by riders without helmets per hour, with the doubt included. Before and after are compared with a
    place that had no drive.
@@ -101,6 +101,7 @@ places, dates and traffic are made up.
 ## 6. Results
 
 <!-- results -->
+<!-- /results -->
 
 ## 7. Demo and pitch links
 
