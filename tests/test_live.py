@@ -8,6 +8,7 @@ cv2 = pytest.importorskip("cv2")
 pytest.importorskip("torch")
 
 from fastapi.testclient import TestClient  # noqa: E402
+from PIL import Image  # noqa: E402
 
 from helmetgauge.count import count  # noqa: E402
 from helmetgauge.live import Live, make_app  # noqa: E402
@@ -100,3 +101,26 @@ def test_the_app_only_watches_videos_and_cameras(tmp_path):
     assert web.get("/live/").status_code == 200 and web.get("/live/api/live").status_code == 404
     for source in ("", "/etc/passwd", "file:///etc/passwd"):
         assert web.post("/api/watch", data=dict(source=source)).status_code == 400
+
+
+def test_a_camera_the_computer_cannot_keep_up_with_says_so(monkeypatch):
+    import helmetgauge.live as L
+
+    class Eye:
+        class find:
+            wait = .5
+            @classmethod
+            def vehicles(cls, im, min_height):
+                time.sleep(cls.wait)
+                return []
+
+    def pictures(source, stop):
+        for i in range(9):
+            yield i / 8, Image.new("RGB", (320, 180), (i * 9, 90, 90))
+
+    monkeypatch.setattr(L, "camera_moments", pictures)
+    for wait, missing in ((.4, True), (0, False)):
+        Eye.find.wait = wait
+        live = L.Live("rtsp://camera", Eye())
+        live.run()
+        assert live.state["missing"] is missing

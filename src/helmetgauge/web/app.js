@@ -296,7 +296,7 @@ function editPlace(id) {
 function askWatch() {
   say(`<h2>Watch a road</h2><p style="margin-top:10px">See the riders being counted, then save the count to a place.</p>
   <form id="watch"><label>A video<input type="file" name="file" accept="video/*"></label>
-  <label>Or a camera<input name="source" placeholder="0, or rtsp://..." autocomplete="off"></label><p class="soft small">0 is the camera in this computer. A street camera has an address that starts with rtsp://. Everything stays on this computer.</p>
+  <label>Or a camera<input name="source" placeholder="0, or paste a camera link" autocomplete="off"></label><p class="soft small">0 is the camera in this computer. A street camera or a phone camera app has its own link, often starting with rtsp:// or ending in /video. YouTube links do not work. Everything stays on this computer.</p>
   ${S.can_see ? "" : `<p class="error">The camera reader is not installed. Run uv sync --extra vision first.</p>`}
   <p class="error" data-err hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main" ${S.can_see ? "" : "disabled"}>Start watching</button></div></form>`);
 }

@@ -18,6 +18,7 @@ from .vision import NO_HELMET_LINE, Vehicle
 WIDE = 1280  # the picture on the page
 ENOUGH = 10  # people, before a wearing rate is shown
 KEEP = 6000  # two-wheelers with a picture for the human check, about 200 MB
+SLOW = 3  # looks a second at a live camera. With fewer, riders pass between two looks and are missed
 LOOK_AGAIN = (1, 3, 5)  # a rider in view is judged again when this many looks are in
 
 
@@ -27,7 +28,9 @@ def camera_moments(source, stop: threading.Event):
 
     v = cv2.VideoCapture(source)
     if not v.isOpened():
-        raise ValueError(f"Could not open the camera {source!r}")
+        raise ValueError("No camera answered with that number. 0 is the camera in this computer." if isinstance(source, int) else
+                         "No video came from that link. It must be the camera's own video address, often starting with rtsp:// or ending in "
+                         "/video or .m3u8. A web page such as YouTube does not work.")
     new, start = deque(maxlen=1), time.time()
 
     def read():
@@ -66,7 +69,7 @@ class Live:
         self.saved = False
         self.stop, self.lock = threading.Event(), threading.Condition()
         self.picture, self.units, self.recent, self.turn = b"", [], deque(maxlen=8), 0
-        self.state = dict(status="Getting ready", error="", seconds=0.0, speed=None)
+        self.state = dict(status="Getting ready", error="", seconds=0.0, speed=None, missing=False)
 
     def start(self) -> Live:
         threading.Thread(target=self._safe, daemon=True).start()
@@ -91,6 +94,7 @@ class Live:
         else:
             raise ValueError(f"No video or camera called {self.source}")
         T, C, says, began = Tracker(), Camera(), {}, None
+        looks = None if p.is_file() else deque(maxlen=20)  # only a live camera can run ahead of us
         self.state["status"] = "Watching"
         for t, im in pictures:
             if self.stop.is_set():
@@ -102,6 +106,10 @@ class Live:
             self._judge([k for k in seen if k.looks and says.get(k.id, (0,))[0] < max((n for n in LOOK_AGAIN if n <= len(k.looks)), default=0)], says)
             self._count(done)
             self._show(im, [Vehicle(k.boxes[-1], k.confs[-1], says[k.id][1] if k.id in says else None) for k in seen])
+            if looks is not None:
+                looks.append(time.time())
+                if len(looks) >= 8:
+                    self.state["missing"] = (len(looks) - 1) / (looks[-1] - looks[0]) < SLOW
             self.state.update(seconds=round(t, 1), speed=round((t + .125) / max(time.time() - began, .125), 2))
         self._count(T.end())
         self.state["status"] = "Finished"
