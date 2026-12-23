@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from helmetgauge.count import find_files, mark, vehicle_picture
-from helmetgauge.project import Project, label_counts, pick_weights
+from helmetgauge.project import Project, label_counts, need, pick_weights
 from helmetgauge.riders import count_of, people
 from helmetgauge.server import make_app
 from helmetgauge.vision import Vehicle
@@ -146,3 +146,9 @@ def test_riders_per_hour_are_measured_when_the_count_is_long_enough(tmp_path):
     assert p.flow(q) == dict(flow=500, measured=0)
     p.add_survey(q["id"], "2026-01-06", "camera", units, minutes=30)
     assert p.flow(q)["flow"] == round(len(units) * 1.5 * 2) and p.state()["plan"][0]["name"] == q["id"]
+
+
+def test_the_planner_shows_what_the_computer_saves():
+    r = need(.6, .1)
+    assert r["checks"] < .85 * r["by_hand"] and r["film"] > r["by_hand"]
+    assert need(.6, .05)["by_hand"] > 3 * r["by_hand"]

@@ -1,0 +1,72 @@
+{
+ "india2": {
+  "wearing": 68.26156299840511,
+  "advice": {
+   "by_hand": 212,
+   "film": 848,
+   "checks": 176
+  },
+  "pictures_or_clips": 324,
+  "rise_seen": 91.35416666666667,
+  "false_alarms": 5.208333333333333,
+  "range_holds": 95.52083333333333,
+  "error": 3.3757628352464617,
+  "runs": 960
+ },
+ "india3": {
+  "wearing": 72.6027397260274,
+  "advice": {
+   "by_hand": 183,
+   "film": 732,
+   "checks": 152
+  },
+  "pictures_or_clips": 300,
+  "rise_seen": 79.27083333333333,
+  "false_alarms": 6.354166666666667,
+  "range_holds": 94.01041666666667,
+  "error": 4.2800710862745825,
+  "runs": 960
+ },
+ "Bago_urban": {
+  "wearing": 62.05357142857143,
+  "advice": {
+   "by_hand": 245,
+   "film": 980,
+   "checks": 204
+  },
+  "pictures_or_clips": 78,
+  "rise_seen": 98.95833333333333,
+  "false_alarms": 5.625,
+  "range_holds": 94.21875,
+  "error": 2.4775733077155557,
+  "runs": 960
+ },
+ "Pakokku_urban": {
+  "wearing": 33.6996336996337,
+  "advice": {
+   "by_hand": 281,
+   "film": 1124,
+   "checks": 234
+  },
+  "pictures_or_clips": 74,
+  "rise_seen": 92.1875,
+  "false_alarms": 7.1875,
+  "range_holds": 93.64583333333333,
+  "error": 3.013003340352772,
+  "runs": 960
+ },
+ "Bago_highway": {
+  "wearing": 52.86624203821656,
+  "advice": {
+   "by_hand": 278,
+   "film": 1112,
+   "checks": 231
+  },
+  "pictures_or_clips": 127,
+  "rise_seen": 99.375,
+  "false_alarms": 6.25,
+  "range_holds": 94.63541666666667,
+  "error": 2.3634816760710287,
+  "runs": 960
+ }
+}

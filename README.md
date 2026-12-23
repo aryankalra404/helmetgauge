@@ -38,7 +38,7 @@ video or pictures -> two-wheelers, each followed and counted once -> driver and 
    through the video, also behind a bus for a moment, so it is counted once. That also gives riders per hour.
 2. One small model, trained for this project, takes up to five good looks at each two-wheeler and gives chances: is it
    ridden, by how many, who has no helmet.
-3. A person labels a sample picked by chance, with unsure riders picked more often. The sums allow for that. The tool
+3. A person labels a sample picked by chance, with riders and unsure cases picked more often. The sums allow for that. The tool
    finds the computer's average mistake there and takes it out of the full count. Statisticians call this double sampling, or prediction-powered inference.
 4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
 5. Places are ranked by riders without helmets per hour, with the doubt included. Before and after are compared with a

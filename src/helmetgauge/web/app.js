@@ -140,7 +140,7 @@ async function needed() {
   const a = view.need.rate = +$("#n1").value; const b = view.need.change = Math.min(+$("#n2").value, 97 - a);
   $("#o1").textContent = a + "%"; $("#o2").textContent = b + " points";
   const r = await api(`need?rate=${a / 100}&change=${b / 100}`);
-  if ($("#needed")) $("#needed").innerHTML = `<b>${num(r.by_hand)} riders</b>checked before, and again after, at the drive place and at one comparison place.<p class="soft small" style="margin-top:10px">This gives an 80% chance to notice a real rise from ${a}% to ${a + b}%. A smaller rise needs many more riders.</p>`;
+  if ($("#needed")) $("#needed").innerHTML = `<b>${num(r.checks)} pictures</b>checked by a person, with about ${num(r.film)} riders on video. Without the computer, a person has to count ${num(r.by_hand)} riders at the road.<p class="soft small" style="margin-top:10px">Do this before, and again after, at the drive place and at one comparison place. It gives an 80% chance to notice a real rise from ${a}% to ${a + b}%. A smaller rise needs many more riders.</p>`;
 }
 
 /* ---------------- adding things */

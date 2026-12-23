@@ -234,5 +234,12 @@ class Project:
         return out
 
 
-def need(rate: float, change: float, comparison: bool = True, counted: int = 0, skill: float = .5) -> dict:
-    return riders_needed(rate, change, comparison=comparison, counted=counted, skill=skill)
+AGREES = .72  # how closely the computer's count for one vehicle follows a person's (0.72 to 0.83 on used-up data, see data/picking_rule.json)
+SPARE = 1.5  # checks to make for each rider needed: in many pictures no head can be read, or nobody is riding
+
+
+def need(rate: float, change: float, comparison: bool = True) -> dict:
+    """Riders to check in each count, by hand alone, or with the computer counting four times as many on video."""
+    hand = riders_needed(rate, change, comparison=comparison)["by_hand"]
+    m = riders_needed(rate, change, comparison=comparison, counted=4 * hand, skill=AGREES)["with_computer"]
+    return dict(by_hand=hand, film=4 * hand, checks=math.ceil(SPARE * m))
