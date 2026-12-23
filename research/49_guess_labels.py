@@ -15,7 +15,7 @@ def one(a):
 if __name__ == "__main__":
     if sys.argv[1] == "cut":
         os.makedirs("local/crops/more", exist_ok=True)
-        with ProcessPoolExecutor(5) as p: R = [r for x in p.map(one, json.load(open("local/sel_more.json")).items(), chunksize=16) for r in x]
+        with ProcessPoolExecutor(5) as p: R = [r for x in p.map(one, (json.load(open("local/sel_more.json")) | (json.load(open("local/sel_more2.json")) if os.path.exists("local/sel_more2.json") else {})).items(), chunksize=16) for r in x]
         json.dump(R, open("local/crops/more_boxes.json", "w")); print(len(R), "two-wheelers cut")
     else:
         from helmetgauge.riders import RiderModel, together

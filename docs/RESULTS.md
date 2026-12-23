@@ -89,6 +89,11 @@ The new way was tested on Myanmar clips (round 4, 4 of 5 marks met) and Indian p
 - **Computer alone in India: missed, 7.6 points too low, mark 5.** It got 91% of single riders right, so most of the gap is elsewhere: in
   one two-wheeler out of four or so the reader could not see the heads well, and there the computer guesses "57% wear one". Nobody knows the
   truth for those. After 100 checks the middle error was 2.2 points.
+- **Why India reads low, found after the test (practice, not a new score).** Two causes. First, the model took cycles and walkers for riders:
+  on 134 pictures it had never seen, of things that are not motorbike riders, it said "rider" for 43%, among them 43 of 92 cycles. They mostly
+  count as "no helmet". After learning from pictures of cycles, walkers and carts checked by eye, a newer model said it for 4%. Second, the
+  photos come with blurred faces. By eye (not measured), bare heads look blurred more often than helmets, so our reader marked more of them "cannot tell".
+  That would make the "true" rate of these photos a little too high.
 - **Real time passing.** Earlier clips of each Myanmar place against later ones: the range held the real change 99.5% of the time or more.
 - **The rises are made on the computer** from real pictures and clips. No real drive has been measured yet.
 - **Labels.** The Indian labels were read twice by the same AI assistant, with no second person for this round.

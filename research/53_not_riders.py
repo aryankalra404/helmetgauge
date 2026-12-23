@@ -1,5 +1,5 @@
 """Pictures of what is not a motorbike rider: cycles, and what the finder boxes by mistake (walkers, carts, autos). From the UVH-26 training photos.
-usage: 53_not_riders.py find     -> local/not_riders.json, the finder's boxes where the dataset has no two-wheeler
+usage: 53_not_riders.py find [PHOTOS.json] -> local/not_riders.json, the finder's boxes where the dataset has no two-wheeler
        53_not_riders.py cut      -> local/crops/not/*.jpg and not.json: the ones in data/not_riders.json, all checked by eye (some of the dataset's cycles are motorbikes)"""
 import importlib, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -21,13 +21,13 @@ if __name__ == "__main__":
     A = known()
     if sys.argv[1] == "find":
         from helmetgauge.vision import Finder
-        F = Finder(); t = time.time(); out = []; files = sorted(A); pool = ThreadPoolExecutor(4)
+        F = Finder(); t = time.time(); out = []; only = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else A; to = "local/not_riders2.json" if len(sys.argv) > 2 else "local/not_riders.json"; files = sorted(f for f in A if f in only); pool = ThreadPoolExecutor(4)
         for k, (f, im) in enumerate(zip(files, pool.map(lambda f: Image.open(D + f).convert("RGB"), files))):
             for v in F.vehicles(im, conf=.35, min_height=90):
                 near = {c: max((max(inside(v.box, b), inside(b, v.box)) for e, b in A[f] if e == c), default=0) for c in {e for e, _ in A[f]}}
                 if near.get(8, 0) < .25: out.append(dict(file=f, box=[round(float(x), 1) for x in v.box], conf=round(float(v.conf), 2), on=max(near, key=near.get) if near and max(near.values()) > .5 else 0))
-            if k % 250 == 249: json.dump(out, open("local/not_riders.json", "w")); print(k + 1, len(out), round(time.time() - t), "s", flush=True)
-        json.dump(out, open("local/not_riders.json", "w")); print("done", len(out))
+            if k % 250 == 249: json.dump(out, open(to, "w")); print(k + 1, len(out), round(time.time() - t), "s", flush=True)
+        json.dump(out, open(to, "w")); print("done", len(out))
     else:
         W = {}
         for r in json.load(open("data/not_riders.json")): W.setdefault(r["file"], []).append((r["box"], r["why"]))
