@@ -175,3 +175,15 @@ def test_places_can_be_changed_and_removed(project):
     assert not project.surveys(a) and all(a not in d["others"] for d in project.d["drives"])
     assert c.delete(f"/api/drives/{b}/2026-01-05").json()["ok"] and not [d for d in project.d["drives"] if d["place"] == b]
     assert "tally" in c.get("/tally.html").text.lower()
+
+
+def test_a_hand_count_of_every_second_rider_and_quiet_minutes(tmp_path):
+    p = Project(tmp_path / "road")
+    head = CSV.strip() + ",every\n"
+    rows = "".join(f'"Gate ""2""",2026-12-24 10:{m:02d},{0 if m % 3 else 9},{0 if m % 3 else 3},0,0,2\n' for m in range(30))
+    (s,) = p.import_tally(head + rows, "2026-12-24")
+    assert p.d["places"][0]["name"] == 'Gate "2"' and s["minutes"] == 30
+    assert p.flow(p.d["places"][0])["flow"] == 10 * 12 * 2 * 2 == 480
+    assert abs(p.rate(s).rate - .75) < 1e-9
+    with pytest.raises(ValueError):
+        p.import_tally(head + "Gate,1,1,1,0,0,7\n", "2026-12-24")

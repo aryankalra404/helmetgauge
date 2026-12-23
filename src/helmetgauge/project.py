@@ -115,7 +115,7 @@ class Project:
                 n = sum(u["riders"] if "riders" in u else sum(u["count"][r][0] for r in ("driver", "passenger")) if "count" in u else 0
                         for u in s["units"])
                 if n:
-                    return dict(flow=round(n / s["minutes"] * 60), measured=s["minutes"])
+                    return dict(flow=round(n * s.get("every", 1) / s["minutes"] * 60), measured=s["minutes"])
         return dict(flow=p["flow"], measured=0)
 
     def next_unit(self, s: dict) -> dict | None:
@@ -234,19 +234,25 @@ class Project:
                 a, b, c, d = (int(r[h] or 0) for h in CSV_HEAD[2:])
             except ValueError:
                 raise ValueError(f"Line {k + 2} has something that is not a whole number.") from None
+            if (r.get("every") or "1") not in ("1", "2"):
+                raise ValueError(f"Line {k + 2}: every must be 1 or 2.")
             if min(a, b, c, d) < 0:
                 raise ValueError(f"Line {k + 2} has a number below zero.")
             if not (r["place"] or "").strip():
                 raise ValueError(f"Line {k + 2} has no place name.")
             by.setdefault(r["place"].strip(), []).append(dict(
-                id=f"m{k}", frame=str(r["minute"]), count=dict(driver=[a + b, b], passenger=[c + d, d])))
+                id=f"m{k}", frame=str(r["minute"]), every=int(r.get("every") or 1), count=dict(driver=[a + b, b], passenger=[c + d, d])))
         out = []
         for name, units in by.items():
             p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
             riders = sum(u["count"]["driver"][0] + u["count"]["passenger"][0] for u in units)
-            minutes = len({u["frame"] for u in units})
-            p = p or self.add_place(name, round(riders / max(minutes, 1) * 60))
-            out.append(self.add_survey(p["id"], day, "hand", units, minutes))
+            minutes, every = len({u["frame"] for u in units}), max(u.pop("every") for u in units)  # every: 2 when only every second one was counted
+            p = p or self.add_place(name, round(riders * every / max(minutes, 1) * 60))
+            s = self.add_survey(p["id"], day, "hand", units, minutes)
+            if every > 1:
+                s["every"] = every
+                self.save()
+            out.append(s)
         return out
 
     # ---- the three answers
