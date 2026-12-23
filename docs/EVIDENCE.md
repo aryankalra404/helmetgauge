@@ -16,6 +16,18 @@ All from *Road Accidents in India 2025*, Ministry of Road Transport and Highways
 | A helmet cuts the risk of death in a crash by about 42% | [Cochrane review, Liu 2008](https://pubmed.ncbi.nlm.nih.gov/18254047/) |
 | A hand count of 98,021 two-wheelers in Bengaluru recommends routine helmet monitoring in the city | [2024 paper](https://www.tandfonline.com/doi/full/10.1080/17457300.2024.2394484), abstract only |
 
+## Odisha: the fines are counted, the helmets are not
+
+| Fact | Source |
+|---|---|
+| 33,061 fines for riding without a helmet in **one day**, 2 Sep 2026, during the state's "Zero Fatality Week" | State Transport Authority, in [OrissaPOST / PTI, 3 Sep 2026](https://www.orissapost.com/odisha-sta-issues-over-60000-e-challans-for-traffic-norm-violation-in-one-day/) |
+| 7,89,015 helmet violations caught in 2024. 1,696 riders without helmets died that year | Commerce and Transport department, in [OrissaPOST, 11 Sep 2025](https://www.orissapost.com/helmetless-riding-claimed-1696-lives-last-year-report/) |
+| 1,848 people without helmets died in 2025 | *Road Accidents in India 2025*, page 230 |
+
+A fine shows that one rider was caught. It does not show whether more people now wear helmets, or at which places. We searched
+on 24 Dec 2026 and found no published helmet-wearing rate for Bhubaneswar or Odisha for 2025 or 2026. One may exist that we did not find.
+The 2024 and 2025 deaths come from different reports, so do not quote the difference as a trend.
+
 **Sum, not a forecast.** If one in ten of the 59,161 had worn a helmet, a 42% lower risk means about 2,500 fewer deaths a
 year (59,161 × 0.10 × 0.42 = 2,485).
 

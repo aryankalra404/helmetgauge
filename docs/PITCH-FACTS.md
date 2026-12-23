@@ -13,6 +13,13 @@ Say "trained on" only after this line says the final model is in the app.
 - A helmet cuts the risk of death in a crash by about 42%.
 - If one in ten of them had worn one: about 2,500 fewer deaths a year. This is a sum, not a forecast.
 
+**Odisha, where the finale is held** (strong opening for the pitch):
+
+- **33,061 helmet fines in one day** (2 Sep 2026), and 7,89,015 helmet violations caught in 2024. 1,848 people without helmets still died in 2025.
+- We found no published helmet-wearing rate for Bhubaneswar or Odisha for 2025 or 2026. Police can count every fine and still not know if more people wear helmets.
+
+Sources in [EVIDENCE](EVIDENCE.md).
+
 ## The idea in three lines
 
 - **Find** where helmets are worn least, for drivers and passengers, with an honest error range.
