@@ -30,11 +30,12 @@
   <p class="error" id="err" hidden></p><div class="actions"><button type="button" id="cancel">Keep watching</button><button class="main" id="ok">Save and check</button></div></form></dialog>
 <script>
 const $ = i => document.getElementById(i), pc = x => x == null ? "–" : Math.round(100 * x) + "%";
-let shown = "", on = false, app = false;
+let shown = "", on = false, app = false, done = false;
 async function look() {
   let s; try { const r = await fetch("api/live"); if (r.status === 404) { $("home").href = "/"; $("nav").hidden = false; $("status").textContent = ""; $("screen").textContent = "Nothing is being watched. Go back and press Watch a road."; return; } s = await r.json(); } catch { $("status").textContent = "Lost contact with the app"; return setTimeout(look, 2000); }
   $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
   if (!on && s.seconds > 0) { on = true; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = "view"; $("screen").replaceChildren(i); }
+  if (s.status === "Finished" && s.seconds > 0 && !done) { done = true; const i = new Image(); i.alt = "The last picture of the video"; i.src = "last.jpg"; $("screen").replaceChildren(i); }
   if (s.error && !on) $("screen").textContent = s.error;
   if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("nav").hidden = false; $("kept").textContent = "Nothing is saved until you press Save."; }
   $("save").disabled = !s.two_wheelers;

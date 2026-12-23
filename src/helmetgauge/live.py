@@ -149,9 +149,8 @@ class Live:
             self.lock.notify_all()
 
     def frames(self):
-        last, first = None, True
-        while first or not self.stop.is_set():  # someone who opens a finished video still sees its last picture
-            first = False
+        last = None
+        while not self.stop.is_set():
             with self.lock:
                 self.lock.wait_for(lambda: self.picture is not last, timeout=1)
                 now = self.picture
@@ -213,6 +212,10 @@ def make_app(now, save=None):
     @app.get("/view")
     def view():
         return StreamingResponse(live().frames(), media_type="multipart/x-mixed-replace; boundary=frame")
+
+    @app.get("/last.jpg")
+    def last():
+        return Response(live().picture, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
 
     @app.get("/api/live")
     def state():

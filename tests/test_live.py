@@ -62,6 +62,7 @@ def test_live_and_recorded_counts_agree(video, tmp_path):
         assert a["driver"] == pytest.approx(b["ai"]["driver"], abs=1e-3)
     assert [r["driver"] for r in live.recent] == ["no helmet", "helmet"]
     web = TestClient(make_app(live))
+    assert web.get("/last.jpg").content[:2] == b"\xff\xd8"  # a finished video keeps its last picture
     s = web.get("/api/live").json()
     assert s["status"] == "Finished" and s["everyone"]["rate"] is None  # two people are too few for a rate
     assert web.get(f"/rider/{s['recent'][0]['id']}.jpg").headers["content-type"] == "image/jpeg"

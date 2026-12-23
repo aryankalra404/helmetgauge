@@ -23,6 +23,9 @@ function chart(rows, { max = 1, fmt = pc } = {}) {
   return `<div class="chart">${rows.map(r => { const T = r.id ? "button" : "div"; return `<${T} class="row ${r.cls || ""}" ${r.id ? `data-open="${esc(r.id)}" aria-pressed="${!!r.on}"` : ""} ${r.tip ? `data-tip="${esc(r.tip)}"` : ""}><span class="name">${esc(r.name)}</span><span class="plot"><i class="fill" style="width:${w(r.value)}"></i>${r.high > r.low ? `<i class="err" style="left:${w(r.low)};width:calc(${w(r.high)} - ${w(r.low)})"></i>` : ""}</span><b>${r.none ? "–" : fmt(r.value)}</b></${T}>`; }).join("")}
     <div class="row axis" aria-hidden="true"><span></span><span class="plot">${[0, 1, 2, 3, 4].map(i => `<span style="left:${i * 25}%">${fmt(max * i / 4)}</span>`).join("")}</span><b></b></div></div>`;
 }
+/* four colours, darker = fewer helmets. The same in the bars and on the map. */
+const LEVELS = [[.5, "l1", "Under 50%"], [.65, "l2", "50 to 64%"], [.8, "l3", "65 to 79%"], [2, "l4", "80% or more"]];
+const level = r => LEVELS.find(l => Math.round(r * 100) < l[0] * 100)[1];
 const rateRow = (name, r, more = {}) => ({ name, value: r.rate, low: r.low, high: r.high, none: !r.people, tip: r.people ? about(r) : "Nobody counted", cls: r.method === "computer only" ? "raw" : "", ...more });
 const latest = p => p.surveys[p.surveys.length - 1];
 const months = () => [...new Set(S.places.flatMap(p => p.surveys.map(x => x.date.slice(0, 7))))].sort();
@@ -114,16 +117,16 @@ const topBare = () => roundUp(Math.max(...S.places.flatMap(p => p.surveys.map(x 
 function mapStage(ranks) {
   if (!STREETS) return `<section class="stage"><div class="empty"><h2>See these places on a map</h2><p class="soft">Say once where each place is. The streets are saved with your project, so the map works without internet.</p><button class="main" data-do="spots">Put them on a map</button></div></section>`;
   const X = S.places.map(ranks ? latest : shown).filter(Boolean);
-  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length} places</b><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
-    <div class="float asof">${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}</div></section>`;
+  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length} places</b><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}<br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
+    <div class="float legend">${mapKey(ranks)}</div></section>`;
 }
-const mapKey = ranks => { const top = topBare(); return `<div class="box"><h3>Riders without a helmet, each hour</h3><div class="key">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked</span>${ranks ? `<span><i class="rest"></i>Can wait</span>` : ""}</div></div>`; };
+const mapKey = ranks => { const top = topBare(); return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>Size: riders without a helmet, each hour</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span></div>`; };
 function placeMap() {
   const stage = $("#stage"); if (!stage || !STREETS) return;
   const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topBare();
   $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), r = size(n, top), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id);
     const value = ranks ? `${num(n)} an hour` : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
-    return { r, html: `<g class="spot ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
+    return { r, html: `<g class="spot ${ranks ? "" : level(q.rate)} ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
       <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/><circle class="dot" r="${r}"/><g class="to-right"><text x="${r + 5}" y="-1">${esc(name)}</text><text class="val" x="${r + 5}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 5}" y="-1">${esc(name)}</text><text class="val" x="${-r - 5}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("");
   stage.prepend(mapBox); look(); words(true);
 }
@@ -145,15 +148,15 @@ function find() {
   if (!P.some(p => p.id === view.open)) view.open = P[0].id;
   return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>
     <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
-    <div class="box"><h3>Wearing a helmet</h3>${chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: raw(shown(p)) ? "raw" : "" })))}<p class="note">Black line: likely range (95%). Pale bar: not checked by a person yet.</p></div>
-    ${detail(P.find(p => p.id === view.open), P[0].id === view.open)}${STREETS ? mapKey() : ""}${foot()}</section>`;
+    <div class="box"><h3>Wearing a helmet</h3>${chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
+    ${detail(P.find(p => p.id === view.open), P[0].id === view.open)}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
 function detail(p, lowest) {
   const s = shown(p), q = s.rates;
   return `<div class="box" id="place"><div class="line"><h2>${esc(p.name)}</h2>${lowest ? `<span class="soft">Lowest</span>` : ""}</div>
     <p class="soft">${raw(s) ? `Counted ${day(s.date)}. Nobody has checked it yet, so check some riders before you act on it.` : s.kind === "hand" ? `Counted by hand, ${day(s.date)}.` : `Counted ${day(s.date)}. ${s.checked} of ${s.vehicles} two-wheelers checked by a person.`}</p>
     <dl class="facts"><dt>Drivers</dt><dd>${q.driver.people ? pc(q.driver.rate) : "None seen"}</dd><dt>Passengers</dt><dd>${q.passenger.people ? pc(q.passenger.rate) : "None seen"}</dd><dt>Riders in an hour${p.measured ? "" : " (your guess)"}</dt><dd>${num(p.flow)}</dd><dt>Without a helmet in an hour</dt><dd>${num(bare(p, s))}</dd></dl>
-    ${p.surveys.length > 1 ? `<h3>Each count</h3>${chart(p.surveys.map(x => rateRow(new Date(x.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }), x.rates[view.role])))}` : ""}
+    ${p.surveys.length > 1 ? `<h3>Each count</h3>${chart(p.surveys.map(x => rateRow(new Date(x.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }), x.rates[view.role], { cls: level(x.rates[view.role].rate) + (raw(x) ? " raw" : "") })))}` : ""}
     ${STREETS && view.placing === p.id ? `<p><b>Now click the map where ${esc(p.name)} is.</b></p>` : ""}
     <div class="acts">${STREETS && !p.spot ? `<button class="main" data-place="${esc(p.id)}">Put it on the map</button>` : ""}${s.kind === "camera" ? `<button class="${raw(s) ? "main" : ""}" data-check="${esc(s.id)}">${s.checked ? "Check more riders" : "Check riders"}</button>` : ""}<button data-plan="${esc(p.id)}">Plan a drive</button>${STREETS ? `<button class="link" data-do="spots">Edit map</button>` : ""}</div></div>`;
 }
@@ -176,7 +179,7 @@ function check() {
     ${C.unit ? `<div class="box"><h3>Passenger</h3>${pick("pas", view.passenger, [["", "None"], ["H", "Helmet"], ["N", "No helmet"], ["U", "Can't tell"]])}
       <h3>Driver</h3><div class="answers"><button data-label="H">Helmet <kbd>1</kbd></button><button data-label="N">No helmet <kbd>2</kbd></button><button data-label="U">Can't tell <kbd>3</kbd></button><button data-label="-">Nobody riding <kbd>4</kbd></button></div>
       <p class="note line"><span>Set the passenger first (P). The driver answer moves on.</span>${view.last ? `<button class="link" data-do="undo">Undo</button>` : ""}</p></div>` : ""}
-    <div class="box"><h3>Wearing a helmet at ${esc(named(s.place))}</h3>${chart([...(moved ? [rateRow("At the start", st, { cls: "past" })] : []), rateRow("Now", r)])}
+    <div class="box"><h3>Wearing a helmet at ${esc(named(s.place))}</h3>${chart([...(moved ? [rateRow("At the start", st, { cls: "past" })] : []), rateRow("Now", r, { cls: level(r.rate) + (r.method === "computer only" ? " raw" : "") })])}
       <p class="note">Black line: likely range (95%), ${pc(r.low)} to ${pc(r.high)}.</p>
       <p aria-live="polite">${left ? `<b>${s.checked}</b> checked. After ${left} more, the computer's mistakes get corrected for everyone.` : `<b>${s.checked}</b> checked. ${pc(st.rate) !== pc(r.rate) ? `Your answers moved the rate from ${pc(st.rate)} to <b>${pc(r.rate)}</b>. ` : ""}The count is good to about <b>${wide}</b> points either way${was > wide ? `, down from ${was}` : ""}.${C.unit ? more(r) : ""}`}</p></div>
     <p class="foot">Riders are picked by chance, unsure ones more often. That keeps the corrected count fair.</p>${foot()}</section>`;
@@ -206,13 +209,23 @@ function act() {
     <div class="box"><h2>${go.length ? "Go to " + go.map(o => esc(named(o.name))).join(" and ") + " next" : first ? `${esc(named(L[0].name))} looks worst, but check the count first` : "Too close to call. Count more first"}</h2>
       ${go.map(o => o.focus ? `<p>${esc(named(o.name))}: speak to ${o.focus} first.</p>` : "").join("")}
       ${first || go.length ? `<div class="acts noprint">${first ? `<button class="main" data-check="${esc(L[0].survey)}">Check it now</button>` : ""}${go.map(o => `<button class="${first ? "" : "main"}" data-plan="${esc(o.name)}" data-with="${esc(o.compare_with ?? "")}">${S.drives.some(d => d.place === o.name && !d.after) ? "Drive planned: " : "Plan "}${esc(named(o.name))}</button>`).join("")}</div>` : ""}</div>
-    <div class="box"><h3>Riders without a helmet, each hour${W ? ", times crash weight" : ""}</h3>${chart(L.map(o => ({ name: `${o.rank}. ${named(o.name)}`, value: o.need, low: o.low, high: o.high, id: o.name, on: view.open === o.name, cls: "bare " + (o.advice === "wait" ? "rest" : raw(latest(S.places.find(p => p.id === o.name))) ? "raw" : ""), tip: `About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}` })), { max: top, fmt: num })}<p class="note">Black line: likely range.</p></div>
+    <div class="box"><h3>Riders without a helmet, each hour${W ? ", times crash weight" : ""}</h3>${chart(L.map(o => ({ name: `${o.rank}. ${named(o.name)}`, value: o.need, low: o.low, high: o.high, id: o.name, on: view.open === o.name, cls: "bare " + (o.advice === "wait" ? "rest" : raw(latest(S.places.find(p => p.id === o.name))) ? "raw" : ""), tip: `About ${num(o.need)} riders without a helmet each hour\nLikely between ${num(o.low)} and ${num(o.high)}` })), { max: top, fmt: num })}<p class="note">Black line: likely range. Striped bar: not checked by a person yet.</p></div>
     <div class="box"><h3>What to do</h3><table><thead><tr><th>Place</th><th class="r">In top ${view.drives}</th><th>Advice</th></tr></thead><tbody>${L.map(o => `<tr><td>${esc(named(o.name))}</td><td class="r">${sure(o)}</td><td>${{ "check first": "Check first" }[o.advice] || WORDS[o.advice][1]}</td></tr>`).join("")}</tbody></table><p class="note">“In top ${view.drives}” is the chance that the place really belongs there. Traffic is ${S.places.every(p => p.measured) ? "measured from video or hand counts" : "your own guess until a video or hand count has measured it"}.</p></div>
-    ${STREETS ? mapKey(true) : ""}${foot()}</section>`;
+    ${STREETS ? `<div class="box phoneonly">${mapKey(true)}</div>` : ""}${foot()}</section>`;
 }
 
 /* ---------------- Prove */
 const VERDICT = { rose: ["yes", "Helmet use rose"], fell: ["no", "Helmet use fell"], "too small to tell": ["", "Too small to tell"] };
+/* the rise that the drive itself made, against a line at no change */
+function effect(r) {
+  const top = Math.max(20, Math.ceil(Math.max(Math.abs(r.low), Math.abs(r.high)) * 10) * 10), x = v => ((v * 100 / top + 1) * 50).toFixed(2) + "%", s = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+  const say = r.verdict === "too small to tell" ? "The line crosses “no change”, so the drive may have done nothing. It is too early to say." : `The whole line is ${r.verdict === "rose" ? "above" : "below"} “no change”, so this is very unlikely to be luck.`;
+  return `<div class="box"><h3>Change in helmet use, in points${r.others ? ", after taking off the change elsewhere" : ""}</h3><div class="effect"><i class="zero"></i><i class="err" style="left:${x(r.low)};width:calc(${x(r.high)} - ${x(r.low)})"></i><i class="mark" style="left:${x(r.net)}"></i>${[-1, -.5, 0, .5, 1].map(k => `<span style="left:${(k + 1) * 50}%">${k ? s(top * k) : "No change"}</span>`).join("")}</div><p>${say}</p></div>`;
+}
+function behind(d) {
+  const L = [d.place, ...d.others].flatMap(id => { const s = S.places.find(p => p.id === id)?.surveys ?? []; return [["Before", s.filter(x => x.date <= d.date).pop()], ["After", s.find(x => x.date > d.date)]].filter(q => q[1]).map(([w, x]) => [id, w, x]); });
+  return `<div class="box"><h3>The counts behind this</h3><div class="wide"><table class="full"><thead><tr><th>Place</th><th>Count</th><th>Day</th><th class="r">Two-wheelers</th><th class="r">Checked by a person</th><th class="r">Wearing a helmet</th><th class="r">Likely range</th></tr></thead><tbody>${L.map(([id, w, x]) => { const q = x.rates.all; return `<tr><td>${esc(named(id))}</td><td>${w}</td><td class="nowrap">${day(x.date)}</td><td class="r">${num(x.vehicles)}</td><td class="r">${x.kind === "hand" ? "By hand" : num(x.checked)}</td><td class="r">${pc(q.rate)}</td><td class="r">${pc(q.low)} to ${pc(q.high)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
 function proof(d) {
   const r = d.result, head = `<p class="soft">${S.example ? "Example data. " : ""}Drive on ${day(d.date)}</p>`;
   if (!r) return `<h1>${esc(d.name)}: waiting for a second count</h1>${head}<p class="lead">Count ${esc(d.name)}${d.others.length ? " and " + d.others.map(o => esc(named(o))).join(", ") : ""} again after the drive. Use the same hours and the same day of the week.</p>${d.before ? `<div class="box"><h3>Wearing a helmet at ${esc(d.name)}</h3>${chart([rateRow("Before", d.before.rates.all, { cls: "past" })])}</div>` : ""}`;
@@ -226,6 +239,7 @@ function proof(d) {
     ${r.needs_check ? `<p class="error">One of these counts was never checked by a person. Check it before you share this.</p>` : ""}${r.others ? "" : `<p class="soft">No comparison place was counted, so something else may have caused this.</p>`}
     <div class="nums"><div><b>${pc(b.rate)} to ${pc(a.rate)}</b><p>Wearing a helmet, before and after</p></div><div><b>${sign(r.net)} points</b><p>${r.others ? "After taking off the change elsewhere. " : ""}Likely ${sign(r.low)} to ${sign(r.high)}</p></div>${r.verdict === "rose" ? `<div><b>−${pc(r.deaths_cut)}</b><p>Rider deaths to expect on this road, if it lasts. Likely ${pc(r.deaths_cut_low)} to ${pc(r.deaths_cut_high)}</p></div>` : ""}</div>
     <div class="pair">${ba(esc(d.name) + ", with a drive", b, a)}${d.other_rates.map(o => ba(esc(o.name) + ", no drive", o.before, o.after)).join("")}</div>
+    ${effect(r)}${behind(d)}
     <p class="note">Black line: likely range (95%).${r.verdict === "rose" ? " Deaths: a helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008)." : ""}</p>`;
 }
 function prove() {
