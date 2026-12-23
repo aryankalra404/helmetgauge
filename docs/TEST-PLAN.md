@@ -129,3 +129,7 @@ and locked in `data/test4_labels.json` (sha256 starts `e3413d50`). By eye, 72.5%
 because the new model's chances were trained to be right at one half. A rider not found, or judged "nobody riding", counts as wrong.
 
 It is run once, with the final model. A missed mark is reported as missed.
+
+**Frozen for both round 3 tests (video and India photos), 23 Dec 2026, 17:12 IST:** `src/helmetgauge/riders.safetensors`, sha256 starts `4144a69a`,
+with the code of the commit that adds this line. On a practice town the earlier practice model reached 75.9% on single riders, so V5 may
+well be missed. The mark stays at 85%.
