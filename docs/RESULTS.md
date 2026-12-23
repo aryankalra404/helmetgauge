@@ -1,26 +1,89 @@
 # Results
 
-Both test rounds, with the marks that were missed. The marks were written first ([`TEST-PLAN.md`](TEST-PLAN.md)), each
-round ran once on pictures the tool had never seen. Every number comes from the result files in [`data/`](../data).
+All test rounds, with the marks that were missed. The marks were written first ([`TEST-PLAN.md`](TEST-PLAN.md)), each
+round ran once on pictures or video the tool had never seen. Every number comes from the result files in [`data/`](../data).
 
 <!-- results -->
-| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures |
-|---|---|---|---|---|
-| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** |
-| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** |
-| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** |
-| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** |
-| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** |
-| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** |
+**India, traffic pictures from Bengaluru**
 
-| Round 2 | By eye | Computer alone | Difference (95% range) |
+| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |
+|---|---|---|---|---|---|
+| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** | -4.6 points, **met** |
+| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** | 92.8%, **met** |
+| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** | 3.27 points, 99.1%, **missed** |
+| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** | 7.0%, **met** |
+| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** | 54.4%, **missed** |
+| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** | -1.4 points, **met** |
+
+**Myanmar, roadside video, 8 places in 5 towns the tool had never seen**
+
+| | Test | Pass mark | Round 3, 772 motorbikes |
+|---|---|---|---|
+| V1 | Two-wheelers counted once | within 10% | -3.0%, **met** |
+| V2 | Wearing rate, all places, computer alone | within 5 points | +8.2 points, **missed** |
+| V3 | Wearing rate of each place, computer alone, middle error | 5 points or less | 5.7 points, **missed** |
+| V4 | After up to 100 checks: middle error, and how often the range holds the truth | 4 points or less, 90% or more | 2.1 points, 98% or more, **met** |
+| V5 | Single riders judged right (balanced) | 85% or more | 82.2%, **missed** |
+| V6 | The two places with the lowest wearing are in the tool's lowest three | both | both, **met** |
+
+| Video, place | Motorbikes | Counted | Wearing, labelled | Computer alone | Middle error after up to 100 checks |
+|---|---|---|---|---|---|
+| Yangon II | 78 | 83 | 19% | 33% | 2.4 points |
+| Pakokku urban | 222 | 163 | 30% | 40% | 3.9 points |
+| Bago rural | 33 | 34 | 36% | 43% | 1.9 points |
+| Bago highway | 100 | 113 | 54% | 57% | 2.2 points |
+| Naypyitaw 1 | 55 | 54 | 61% | 64% | 0.9 points |
+| Bago urban | 138 | 159 | 63% | 66% | 2.6 points |
+| Naypyitaw 2 | 80 | 78 | 63% | 69% | 1.6 points |
+| Pathein rural | 66 | 64 | 64% | 69% | 1.2 points |
+
+| Round 3, India | By eye | Computer alone | Difference (95% range) |
+|---|---|---|---|
+| Everyone | 72.5% | 67.9% | -4.6 (-9.6 to -0.1) |
+| Drivers | 76.6% | 70.4% | -6.2 (-10.6 to -2.3) |
+| Passengers | 52.0% | 50.6% | -1.4 (-14.5 to +10.1) |
+
+| Round 2, India | By eye | Computer alone | Difference (95% range) |
 |---|---|---|---|
 | Everyone | 67.9% | 69.0% | +1.1 (-2.0 to +4.0) |
 | Drivers | 72.1% | 72.5% | +0.4 (-2.4 to +3.2) |
 | Passengers | 47.7% | 49.3% | +1.6 (-7.5 to +10.1) |
 <!-- /results -->
 
-**In short.** The count is close to the count by eye, for everyone, drivers and passengers. Two of the six marks were
+## Round 3 in short
+
+The new model met 4 of 6 marks in India and 3 of 6 on video from Myanmar.
+
+**What works**
+
+- **Single riders in India: 92.8% (95% range 87.8% to 97.5%), mark 85%.** Rounds 1 and 2 missed this mark. The tool got 88.9% of the 45 riders
+  without a helmet right and 96.6% of the 148 with one. Six riders were missed, and those count as wrong.
+- **The video count is close.** In 138 clips it counted 749 motorbikes where the labels have 772 (3% under). Part of that is
+  luck: 64 were never followed and 53 were followed twice, and these partly cancel out.
+- **It puts new places in the right order.** In 8 places in 5 towns it had never seen, its order and the true order of
+  helmet wearing agree almost fully (rank agreement 0.98). That is what choosing the next drive needs.
+- **The human check does its job.** The computer alone was up to 14 points off in Myanmar. After up to 100 checks the middle error was
+  0.9 to 3.9 points in every place.
+
+**What does not**
+
+- **Alone, the computer reads too high where few people wear helmets.** Yangon: 19% true, 33% by the computer. All places
+  together it was 8.2 points too high, passengers more (32% true, 43% by the computer). So a new place always needs a human check.
+  After this test the app was changed: the range it shows for an unchecked place now allows for a typical computer error of
+  7 points, not 5.
+- **Single riders in the Myanmar video: 82.2%, mark 85%.** It got 73.0% of bare heads and 91.5% of helmets right; 47 of 435 riders were missed.
+- **Busy streets.** In Pakokku it counted 163 of 222 motorbikes.
+- **T3, 100 checks in India: 3.27 points, mark 3.** The same 100 checks without the computer would give 4.48.
+- **T5, a 15-point rise seen: 54.4%, mark 80%.** The set was half as big as in round 2. Worked out after the test on older
+  pictures: with 240 pictures it is 66%, with 120 it is 59% (`data/set_size.json`). So fewer pictures explain part of it, not all.
+  To see a rise, count more pictures and check more riders. The tool never called a rise a fall.
+
+**Read V4 with care.** Five of the eight places had 100 vehicles or fewer, so there a person checked all of them. The fair
+evidence is the three bigger places: 2.2, 2.6 and 3.9 points.
+
+## Rounds 1 and 2 in short
+
+The count is close to the count by eye, for everyone, drivers and passengers. Two of the six marks were
 missed in round 2, and the same two were missed in round 1.
 
 - **T2, single riders: 84.9%, mark 85%.** A miss is a miss, even by 0.1. The tool got 84.7% of riders without a helmet and
@@ -40,7 +103,8 @@ helmets was in the tool's top two 72% of the time. By luck alone it would be 25%
 
 ## How good are the labels?
 
-The labels for both rounds were read by eye by an AI assistant before any model ran. That is a weak spot, so the author
+The Indian labels for all three rounds were read by eye by an AI assistant before any model ran. The Myanmar labels come from the
+makers of that dataset. That is a weak spot, so the author
 labelled 50 vehicles of round 2 on a phone without seeing the first answers: 40 drawn at random from vehicles the first
 reader could judge and 10 from those it could not.
 
@@ -52,7 +116,8 @@ reader could judge and 10 from those it could not.
 
 ## What these tests do not show
 
-- **Night, rain, villages, other cities.** All pictures are from Bengaluru city cameras, mostly in daylight.
+- **Night, rain, and Indian cities other than Bengaluru.** The Indian pictures are from Bengaluru city cameras, mostly in daylight.
+  The video is from Myanmar in 2016, also in daylight.
 - **New cameras.** Training and test pictures are different, but may come from the same cameras. A new city needs its own
   human check, which the tool asks for at every place.
 - **A real helmet drive.** The rises in T5 were made by leaving out vehicles from real pictures.

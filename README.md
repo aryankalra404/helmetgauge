@@ -108,28 +108,47 @@ places, dates and traffic are made up.
 ## 6. Results
 
 <!-- results -->
-| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures |
-|---|---|---|---|---|
-| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** |
-| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** |
-| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** |
-| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** |
-| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** |
-| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** |
+**India, traffic pictures from Bengaluru**
+
+| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |
+|---|---|---|---|---|---|
+| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** | -4.6 points, **met** |
+| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** | 92.8%, **met** |
+| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** | 3.27 points, 99.1%, **missed** |
+| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** | 7.0%, **met** |
+| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** | 54.4%, **missed** |
+| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** | -1.4 points, **met** |
+
+**Myanmar, roadside video, 8 places in 5 towns the tool had never seen**
+
+| | Test | Pass mark | Round 3, 772 motorbikes |
+|---|---|---|---|
+| V1 | Two-wheelers counted once | within 10% | -3.0%, **met** |
+| V2 | Wearing rate, all places, computer alone | within 5 points | +8.2 points, **missed** |
+| V3 | Wearing rate of each place, computer alone, middle error | 5 points or less | 5.7 points, **missed** |
+| V4 | After up to 100 checks: middle error, and how often the range holds the truth | 4 points or less, 90% or more | 2.1 points, 98% or more, **met** |
+| V5 | Single riders judged right (balanced) | 85% or more | 82.2%, **missed** |
+| V6 | The two places with the lowest wearing are in the tool's lowest three | both | both, **met** |
 <!-- /results -->
 
-**Conditions:** real Bengaluru traffic pictures, new to the tool, each round run once, pass marks written first
-([test plan](docs/TEST-PLAN.md)). Labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the round 2
-vehicles without seeing them, and agreed on 45 of the 46 heads both could judge.
+**Conditions:** real traffic, new to the tool, each round run once, pass marks written first
+([test plan](docs/TEST-PLAN.md)). The Indian labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the
+round 2 vehicles without seeing them, and agreed on 45 of the 46 heads both could judge. The Myanmar labels come with that dataset.
+
+**What this shows:** on single Indian riders the tool is 92.8% right (the average of bare heads found and helmets right). Its video
+count came out 3% under the true one. It put 8 new places in almost exactly the right order of helmet wearing.
 
 **Where it fails:**
 
-- Two marks are missed. Single riders are 84.9% right (mark 85%), and with 100 vehicles checked a 15-point rise is seen 74.6% of
-  the time (mark 80%). Worked out afterwards, checking 150 brings that to 83%, so the app asks for 150.
-- It misses about 15 in 100 single riders without helmets. **Use it for counting, never for fines.**
-- Night, rain, villages and other cities are untested. The rises were made from real pictures, not from a real drive.
+- **Alone, it reads too high where few people wear helmets:** 8.2 points over all Myanmar places, 14 in the worst one. That is why the
+  human check is part of the tool: after up to 100 checks the middle error was 0.9 to 3.9 points in every place.
+- **Small rises are hard to see.** With 120 pictures and 100 checks, a 15-point rise was seen 54% of the time (mark 80%). Use more
+  pictures and at least 150 checks. When it cannot tell, it says so.
+- It misses about 11 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
+  counting, never for fines.**
+- Night and rain are untested. The rises were made from real pictures, not from a real drive.
 
-![What the computer sees: a ring on each head, helmet or no helmet, driver and passenger](docs/pictures/look.jpg)
+![What the computer sees: a box on each two-wheeler, helmet or no helmet, driver and passenger, or "can't tell"](docs/pictures/look.jpg)
 
 *Made with `helmetgauge look`. Picture: UVH-26, IISc, CC BY 4.0.* More in [`docs/RESULTS.md`](docs/RESULTS.md).
 

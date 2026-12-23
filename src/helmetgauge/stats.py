@@ -68,6 +68,7 @@ def _floor(R: float, people: float) -> float:
 
 
 MIN_CHECKS = 30  # with fewer, a handful of odd vehicles would move the rate more than the computer is wrong
+COMPUTER_ERROR = .07  # typical error of the computer alone, over the 8 video places and 3 Indian tests (docs/RESULTS.md)
 CLEAR_CASES = .5  # how often a clear case is picked for checking, against an average one
 
 
@@ -95,7 +96,7 @@ def _picked(w: np.ndarray, m: int) -> np.ndarray:
     return np.clip(p, 1e-6, 1)
 
 
-def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = .05, weights=None) -> Rate:
+def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = COMPUTER_ERROR, weights=None) -> Rate:
     """Helmet-wearing rate with an error range.
 
     frame: one label per unit. ai: n x 2 array or None for a pure hand count. human: list of pairs or None.

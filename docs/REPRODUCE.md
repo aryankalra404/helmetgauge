@@ -12,6 +12,9 @@ Everything heavy goes to `local/`, which is not in the repo. Run from the repo f
 | Cut training pictures, train the rider model, pack it for the app | `26_make_crops.py`, `27_train_rider_model.py`, `28_pack_rider_model.py` |
 | Video test: watch the clips as the app does, then score | `24_watch_clips.py`, `25_score_video.py` |
 | New Indian test: draw pictures, lock labels, run once, score | `30` to `33` |
+| Example project | `34_demo_predictions.py`, `16_make_demo.py` |
+| Does the number of pictures explain T5? | `35_set_size.py` |
+| Copy all numbers into the docs | `19_write_results.py` |
 
 **To check the Indian score without any models or pictures:** `uv run python research/33_score_fresh_india_test.py`. It
 only needs the locked labels and the saved predictions in `data/`.
@@ -31,4 +34,3 @@ These scripts need the app as it was then. Get that version next to this one fir
 
 The training steps also use a few files from a first small study that is not in the repo, so retraining from zero gives
 slightly different weights. The weights that were tested in round 2 are in that version, in `src/helmetgauge/weights.npz`.
-The example project is made by `16_make_demo.py`.

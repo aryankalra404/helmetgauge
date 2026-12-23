@@ -1,7 +1,7 @@
-"""Copy the numbers of both test rounds from data/ into docs/RESULTS.md and README.md, so nobody retypes them.
+"""Copy the numbers of all test rounds from data/ into docs/RESULTS.md and README.md, so nobody retypes them.
 The text between <!-- results --> and <!-- /results --> is replaced."""
 import json, re
-A, B = (json.load(open(f"data/test{k}_results.json")) for k in (2, 3))
+A, B, I = (json.load(open(f"data/test{k}_results.json")) for k in (2, 3, 4)); V = json.load(open("data/video_test_results.json"))
 sg = lambda x: f"{x:+.1f}"
 rows = [("T1", "Wearing rate, computer alone", "within 5 points", lambda r: sg(r["T1"]["error"]) + " points"),
         ("T2", "Single riders judged right (balanced)", "85% or more", lambda r: f'{r["T2"]["balanced"]}%'),
@@ -10,10 +10,26 @@ rows = [("T1", "Wearing rate, computer alone", "within 5 points", lambda r: sg(r
         ("T5", "A real 15-point rise is seen", "80% or more", lambda r: f'{r["T5"]["seen"]}%'),
         ("T6", "Passenger rate, computer alone", "within 10 points", lambda r: sg(r["rate_passenger"]["error"]) + " points")]
 res = lambda r, k, f: f(r) + (", **" + ("met" if r[k]["passed"] else "missed") + "**" if k in r else " (no mark set)")
-main = "| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures |\n|---|---|---|---|---|\n" + "\n".join(f"| {k} | {n} | {m} | {res(A, k, f)} | {res(B, k, f)} |" for k, n, m, f in rows)
-who = "| Round 2 | By eye | Computer alone | Difference (95% range) |\n|---|---|---|---|\n" + "\n".join(
+main = "**India, traffic pictures from Bengaluru**\n\n| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |\n|---|---|---|---|---|---|\n" + "\n".join(f"| {k} | {n} | {m} | {res(A, k, f)} | {res(B, k, f)} | {res(I, k, f)} |" for k, n, m, f in rows)
+P = V["places"]; med = lambda x: (sorted(x)[len(x) // 2 - 1] + sorted(x)[len(x) // 2]) / 2; ok = lambda b: "**met**" if b else "**missed**"
+off = V["count"]["counted"] / V["count"]["labelled"] - 1; all_ = V["everyone"]["computer"] - V["everyone"]["labelled"]; e, h = med([q["error_checked"] for q in P.values()]), min(q["holds"] for q in P.values())
+low = sorted(P, key=lambda q: P[q]["labelled"])[:2]; said = sorted(P, key=lambda q: P[q]["computer"])[:3]; assert len(P) == 8
+video = f"""**Myanmar, roadside video, 8 places in 5 towns the tool had never seen**
+
+| | Test | Pass mark | Round 3, {V["count"]["labelled"]} motorbikes |
+|---|---|---|---|
+| V1 | Two-wheelers counted once | within 10% | {100 * off:+.1f}%, {ok(abs(off) <= .1)} |
+| V2 | Wearing rate, all places, computer alone | within 5 points | {all_:+.1f} points, {ok(abs(all_) <= 5)} |
+| V3 | Wearing rate of each place, computer alone, middle error | 5 points or less | {V["middle_place_error"]:.1f} points, {ok(V["middle_place_error"] <= 5)} |
+| V4 | After up to 100 checks: middle error, and how often the range holds the truth | 4 points or less, 90% or more | {e:.1f} points, {100 * h:.0f}% or more, {ok(e <= 4 and h >= .9)} |
+| V5 | Single riders judged right (balanced) | 85% or more | {100 * V["single"]["balanced"]:.1f}%, {ok(V["single"]["balanced"] >= .85)} |
+| V6 | The two places with the lowest wearing are in the tool's lowest three | both | {"both" if set(low) <= set(said) else "not both"}, {ok(set(low) <= set(said))} |"""
+def who(r, B): return f"| {r} | By eye | Computer alone | Difference (95% range) |\n|---|---|---|---|\n" + "\n".join(
     f'| {n} | {q["eye"]}% | {q["tool"]}% | {sg(q["error"])} ({sg(q["error_ci"][0])} to {sg(q["error_ci"][1])}) |' for n, q in (("Everyone", B["rate_all"]), ("Drivers", B["rate_driver"]), ("Passengers", B["rate_passenger"])))
+place = "| Video, place | Motorbikes | Counted | Wearing, labelled | Computer alone | Middle error after up to 100 checks |\n|---|---|---|---|---|---|\n" + "\n".join(
+    f'| {n.replace("_", " ")} | {q["motorbikes"]} | {q["counted"]:.0f} | {q["labelled"]:.0f}% | {q["computer"]:.0f}% | {q["error_checked"]:.1f} points |' for n, q in sorted(P.items(), key=lambda t: t[1]["labelled"]))
+main += "\n\n" + video; full = main + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
 for f in ("README.md", "docs/RESULTS.md"):
-    s = open(f).read(); t = main if f == "README.md" else main + "\n\n" + who
+    s = open(f).read(); t = main if f == "README.md" else full
     n = re.sub(r"<!-- results -->.*?<!-- /results -->", lambda _: f"<!-- results -->\n{t}\n<!-- /results -->", s, flags=re.S); assert "<!-- /results -->" in s, f; open(f, "w").write(n)
-print(main, who, sep="\n\n")
+print(full)
