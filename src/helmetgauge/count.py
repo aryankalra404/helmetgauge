@@ -69,7 +69,7 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
                 continue
             role = p.role if two else "driver"
             clear = p.p_read >= .5
-            word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if p.p_no > .5 else ("helmet", "#1f5fa8")
+            word, col = ("can't tell", "#6b7780") if not clear else ("no helmet", "#c2410c") if (p.p_no_behind if two and p.role == "passenger" and p.p_no_behind is not None else p.p_no) > NO_HELMET_LINE else ("helmet", "#1f5fa8")
             x, y, r = p.head[0], p.head[1], .62 * p.head[2]
             r *= .85 if two else 1
             d.ellipse((x - r, y - r, x + r, y + r), outline="white", width=round(7 * k))
@@ -86,7 +86,7 @@ def mark(im: Image.Image, vehicles) -> Image.Image:
 
 
 def count(files: list[Path], pictures: Path, prefix: str, every: float = 4.0, say=print, eye=None) -> list[dict]:
-    from .vision import Analyser, ai_count, to_json
+    from .vision import NO_HELMET_LINE, Analyser, ai_count, to_json
 
     eye = eye or Analyser()
     pictures.mkdir(parents=True, exist_ok=True)

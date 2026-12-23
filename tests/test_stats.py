@@ -87,3 +87,21 @@ def test_plan_prefers_many_unhelmeted_riders_and_admits_doubt():
 def test_a_short_hand_count_is_never_too_sure():
     r = wearing_rate([1, 2], None, [(13, 4), (11, 4)])  # two minutes that happen to look alike
     assert r.low < .5 and r.high > .8
+
+
+def test_asking_more_about_unsure_vehicles_stays_fair():
+    """Unsure vehicles are picked more often. The answer must still land on the truth and the range must still hold."""
+    from helmetgauge.stats import check_weights
+
+    rng, off, hit = np.random.default_rng(5), [], 0
+    for _ in range(300):
+        n = 400
+        chance = np.where(rng.random(n) < .3, .5, .08)  # three in ten vehicles are hard to judge
+        no = rng.random(n) < np.where(chance == .5, .7, .08)  # and the computer is wrong about them on average
+        w = check_weights(np.c_[np.ones(n), chance])
+        assert w[chance == .5].min() > w[chance < .5].max() and w.min() > 0
+        k = set(np.argsort(rng.exponential(size=n) / w)[:100].tolist())
+        r = wearing_rate(np.arange(n), np.c_[np.ones(n), chance], [(1, int(no[i])) if i in k else None for i in range(n)], weights=w)
+        off.append(r.rate - (1 - no.mean()))
+        hit += r.low <= 1 - no.mean() <= r.high
+    assert abs(np.mean(off)) < .01 and hit / 300 > .92

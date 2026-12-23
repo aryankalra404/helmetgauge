@@ -1,8 +1,8 @@
 """Score round 2 against docs/TEST-PLAN.md. Prints everything and writes data/test3_results.json."""
 import glob, json, sys
 import numpy as np
-from helmetgauge.stats import compare, plan, wearing_rate
-from helmetgauge.vision import ai_count
+from helmetgauge.stats import check_weights, compare, plan, wearing_rate
+from helmetgauge.vision import NO_HELMET_LINE, ai_count
 
 runs = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 lab = json.load(open("data/test3_labels.json")); out = {}
@@ -42,11 +42,11 @@ res["T6"] = dict(error=res["rate_passenger"]["error"], passed=abs(res["rate_pass
 
 # T2
 S = [r for r in lab if r["label"] in ("H", "N")]
-def say(r):
+def say(r, line=NO_HELMET_LINE):
     v = match.get(r["i"])
     if not v or not v["people"] or v["p_ridden"] < .5: return None  # not found, or "nobody is riding"
     p = next(p for p in v["people"] if p["main"])
-    return "N" if p["p_no"] > .5 else "H"
+    return "N" if p["p_no"] > line else "H"
 G = {r["i"]: say(r) for r in S}
 def ba(R):
     a = [G[r["i"]] == "N" for r in R if r["label"] == "N"]; b = [G[r["i"]] == "H" for r in R if r["label"] == "H"]
@@ -55,6 +55,7 @@ a, b = ba(S); sf = {f: [r for r in S if r["frame"] == f] for f in frames}
 bs = [np.mean(ba([r for f in rng.choice(frames, len(frames)) for r in sf[f]])) for _ in range(1000)]
 res["T2"] = dict(riders=len(S), bare=sum(r["label"] == "N" for r in S), finds_bare=round(100*a, 1), passes_helmet=round(100*b, 1), balanced=round(50*(a+b), 1),
                  ci=[round(100 * float(q), 1) for q in np.nanpercentile(bs, [2.5, 97.5])], missed=sum(v is None for v in G.values()), passed=bool((a+b)/2 >= .85))
+G0 = G; G = {r["i"]: say(r, .5) for r in S}; res["T2"]["for_information_line_at_half"] = [round(100 * float(x), 1) for x in ba(S)]; G = G0
 h = lambda r: r["box"][3]; cut = np.median([h(r) for r in S])
 res["by_size"] = {n: [round(100 * float(x), 1) for x in ba([r for r in S if c(h(r))])] for n, c in (("smaller half", lambda x: x < cut), ("bigger half", lambda x: x >= cut))}
 
@@ -63,7 +64,8 @@ U = [(r["frame"], ai_count(match[r["i"]]), hn(r["label"])) for r in lab if r["i"
 UF = np.array([u[0] for u in U]); UA = np.array([u[1] for u in U]); UH = np.array([u[2] for u in U], float)
 truth = 1 - UH[:, 1].sum() / UH[:, 0].sum(); res["units"] = dict(vehicles=len(U), truth=round(100*truth, 1))
 def survey(F, A, H, m):
-    k = set(rng.choice(len(F), min(m, len(F)), replace=False).tolist()); return wearing_rate(F, A, [tuple(H[i]) if i in k else None for i in range(len(F))])
+    w = check_weights(A); k = set(np.argsort(rng.exponential(size=len(F)) / w)[:m].tolist())  # the same picking rule as the app
+    return wearing_rate(F, A, [tuple(H[i]) if i in k else None for i in range(len(F))], weights=w)
 e, hit, hand = [], 0, []
 for _ in range(runs):
     r = survey(UF, UA, UH, 100); e.append(100 * abs(r.rate - truth)); hit += r.low <= truth <= r.high

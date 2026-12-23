@@ -52,8 +52,17 @@ for r in json.load(open("data/train_head_labels.json")):  # head labels made wit
     f, a, b = r["key"].split("|"); h0 = sel[f][0][int(a)].people[int(b)].head
     c = [(np.hypot(h0[0] - p.head[0], h0[1] - p.head[1]) / h0[2], at[i, k]) for i in where.get(f, []) for k, p in enumerate(V[i][2].people)]
     if c and min(c)[0] < .3 and min(c)[1] not in H: H[min(c)[1]] = r["label"]; moved += 1
+extra = set()
+if os.path.exists("local/unsure_labels.txt") and "--no-extra" not in sys.argv:  # heads the model was unsure about (13_pick_unsure_heads.py); only clear answers were written down
+    pick = {p["n"]: p for p in json.load(open("local/unsure_pick.json"))}; rec = []
+    U = [(int(x), l[0]) for l in open("local/unsure_labels.txt") for x in l.split()[1:]]; assert len({x for x, _ in U}) == len(U), "a head has two labels"
+    for x, l in U:
+        f, h = pick[x]["frame"], pick[x]["head"]; rec.append(dict(frame=f, head=[round(float(z), 1) for z in h], label=l))
+        q = min((np.hypot(h[0] - p.head[0], h[1] - p.head[1]), at[i, k]) for i in where[f] for k, p in enumerate(V[i][2].people)); assert q[0] < 1 and part[P[q[1]][0]] == "train"
+        if q[1] not in H: H[q[1]] = l; extra.add(q[1])
+    json.dump(rec, open("data/train_unsure_heads.json", "w"), indent=0)
 hi = np.array(sorted(H)); hy = np.array([H[k] for k in hi]); hv = np.array([P[k][0] for k in hi]); hf = frame[hv]; hr = part[hv] == "test1"
-print("heads", len(hi), {k: int((hy == k).sum()) for k in "HNU"}, "carried over", moved, "| random part", {k: int(((hy == k) & hr).sum()) for k in "HNU"})
+print("heads", len(hi), "of them picked as unsure", len(extra), {k: int((hy == k).sum()) for k in "HNU"}, "carried over", moved, "| random part", {k: int(((hy == k) & hr).sum()) for k in "HNU"})
 
 def linear(F, tags, y, C):
     """One straight-line model per picture model, trained on pictures and mirror images."""
@@ -79,16 +88,21 @@ def keep(what, W, coef):
 def platt(S, y):
     m = LogisticRegression(C=1e3).fit(S, y); c = [*m.coef_[0], m.intercept_[0]]; return c, lambda X: sig(X @ m.coef_[0] + m.intercept_[0])
 
-HF = {t: z[hi] for t, z in head.items()}; allH = np.arange(len(hi)); R = np.where(hy != "U")[0]; both = ("dino", "clip")
+HF = {t: z[hi] for t, z in head.items()}; allH = np.array([j for j, k in enumerate(hi) if k not in extra]); R = np.where(hy != "U")[0]; both = ("dino", "clip")
 def show(m, s, rows, y):
     a, b = (s[rows] > .5)[y[rows]].mean(), (s[rows] <= .5)[~y[rows]].mean(); print("  %-26s finds %.3f passes %.3f balanced %.3f AUC %.3f (n=%d/%d)" % (m, a, b, (a + b) / 2, auc(y[rows], s[rows]), y[rows].sum(), len(rows)))
 isN, isR = hy == "N", hy != "U"; best = {}
-for what, y, rows, grid in (("no", isN, R, [(1e-3, 1e-2), (1e-4, 1e-3), (1e-4, 1e-2)]), ("read", isR, allH, [(1e-4, 1e-4), (1e-3, 1e-3)])):
+for what, y, rows, grid in (("no", isN, R, [(1e-3, 1e-2), (1e-2, 1e-2)]), ("read", isR, allH, [(1e-4, 1e-4), (1e-3, 1e-3)])):
     for cd, cc in grid:
-        tr, sc = linear(HF, both, y, dict(dino=cd, clip=cc)); s = held(tr, sc, rows, hf); rr = np.intersect1d(rows, np.where(hr)[0]); c, f = platt(s[rr][:, None], y[rr]); p = f(s[:, None])
+        tr, sc = linear(HF, both, y, dict(dino=cd, clip=cc)); s = held(tr, sc, rows, hf); rr = np.intersect1d(rows, np.where(hr)[0]); c, f = platt(s[rr][:, None], y[rr]); p = f(s[:, None]); raw = s
         ll = -np.mean(np.log(np.where(y[rr], p[rr], 1 - p[rr]).clip(1e-6))); print(what, cd, cc, "loss %.4f" % ll); show("random part", p, rr, y)
-        if what not in best or ll < best[what][0]: best[what] = (ll, (cd, cc), p, c)
+        if what not in best or ll < best[what][0]: best[what] = (ll, (cd, cc), p, c, raw)
     cd, cc = best[what][1]; keep(what, linear(HF, both, y, dict(dino=cd, clip=cc))[0](rows), best[what][3])
+# passengers go without a helmet more often than drivers, so the same score means something else for them
+behind = np.array([P[h][1] == 1 and P[h][0] in lab and len(lab[P[h][0]].replace("-", "")) > 1 for h in hi]); raw = best["no"][4]
+dr, pa = np.array([k for k in R if hr[k] and not behind[k]]), np.array([k for k in R if behind[k]])
+(cd, fd), (cp, fp) = platt(raw[dr][:, None], isN[dr]), platt(raw[pa][:, None], isN[pa]); print("drivers"); show("held out", fd(raw[:, None]), dr, isN); print("passengers"); show("held out", fp(raw[:, None]), pa, isN)
+save["no_platt"], save["no_platt_passenger"] = np.float32(cd), np.float32(cp)
 mixed = [(k, k + 1) for k in range(len(hi) - 1) if hv[k] == hv[k + 1] and {hy[k], hy[k + 1]} == {"H", "N"}]
 print("mixed pairs: the bare one scores higher in %d of %d (checks who is driver and who is passenger)" % (sum((best["no"][2][a] > best["no"][2][b]) == (hy[a] == "N") for a, b in mixed), len(mixed)))
 
@@ -108,13 +122,16 @@ save.update(forest_root=np.int32(off), forest_feature=np.int16(np.concatenate([t
 np.savez_compressed("src/helmetgauge/weights.npz", **save)
 
 # whole count on the first test's frames with held-out chances (a training check, never to be quoted as a result)
-pn, pr = {k: best["no"][2][j] for j, k in enumerate(hi)}, {k: best["read"][2][j] for j, k in enumerate(hi)}
-from helmetgauge.vision import HeadModel
-Z = HeadModel("src/helmetgauge/weights.npz"); an, ar = Z.score(head, "no"), Z.score(head, "read")
+pr = {k: best["read"][2][j] for j, k in enumerate(hi)}
+from helmetgauge.vision import HeadModel, to_json
+Z = HeadModel("src/helmetgauge/weights.npz"); an, ab, ar = Z.score(head, "no"), Z.score(head, "no", coef="no_platt_passenger"), Z.score(head, "read")
+hd, hb, dev = {k: fd(raw[:, None])[j] for j, k in enumerate(hi)}, {k: fp(raw[:, None])[j] for j, k in enumerate(hi)}, {}
 tot, eye = np.zeros((3, 2)), np.zeros((3, 2)); hn = lambda l: np.array([l.count("H") + l.count("N"), l.count("N")])
 for j in np.where(vr)[0]:
     v = V[I[j]][2]; v.p_ridden, v.p_two = ridden[j], ptwo[j]
-    for k, p in enumerate(v.people): q = at[I[j], k]; p.p_no, p.p_read = pn.get(q, an[q]), pr.get(q, ar[q])
+    for k, p in enumerate(v.people): q = at[I[j], k]; p.p_no, p.p_no_behind, p.p_read = hd.get(q, an[q]), hb.get(q, ab[q]), pr.get(q, ar[q])
     for a, role in enumerate((None, "driver", "passenger")): tot[a] += ai_count(v, role)
+    dev.setdefault(frame[I[j]], []).extend(to_json([v]))
     l = L[j].replace("-", ""); eye += [hn(l), hn(l[:1]), hn(l[1:])]
 for a, r in enumerate(("everyone", "drivers", "passengers")): print("%-11s wearing: eye %.1f%% of %d, tool %.1f%% of %.0f" % (r, 100 - 100 * eye[a, 1] / eye[a, 0], eye[a, 0], 100 - 100 * tot[a, 1] / tot[a, 0], tot[a, 0]))
+json.dump(dev, open("local/dev_predictions.json", "w"))

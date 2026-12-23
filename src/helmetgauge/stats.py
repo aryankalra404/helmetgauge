@@ -67,11 +67,39 @@ def _floor(R: float, people: float) -> float:
     return q * (1 - q) / people
 
 
-def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = .05) -> Rate:
+CLEAR_CASES = .5  # how often a clear case is picked for checking, against an average one
+
+
+def check_weights(ai) -> np.ndarray:
+    """How often each unit should be picked for the human check. Unsure ones more often, but every one has a chance.
+
+    The computer says "a people, b without a helmet" as chances. The weight is how far the truth could be from that.
+    """
+    a, b = np.asarray(ai, float).reshape(-1, 2).T
+    R = b.sum() / max(a.sum(), 1e-9)
+    v = b * (1 - R) ** 2 + (a - b) * R**2 - (b - R * a) ** 2
+    w = np.sqrt(np.clip(v, 0, None))
+    return np.ones(len(w)) if w.sum() < 1e-9 else np.maximum(w / w.mean(), CLEAR_CASES)
+
+
+def _picked(w: np.ndarray, m: int) -> np.ndarray:
+    """Chance that each unit is among the m picked, when they are picked in proportion to w."""
+    p, sure = np.ones(len(w)), np.zeros(len(w), bool)
+    while m - sure.sum() > 0 and (~sure).any():
+        p[~sure] = (m - sure.sum()) * w[~sure] / w[~sure].sum()
+        if not (new := ~sure & (p >= 1)).any():
+            break
+        p[new] = 1.0
+        sure |= new
+    return np.clip(p, 1e-6, 1)
+
+
+def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: float = .05, weights=None) -> Rate:
     """Helmet-wearing rate with an error range.
 
     frame: one label per unit. ai: n x 2 array or None for a pure hand count. human: list of pairs or None.
     computer_error: extra margin (one standard error) added when nobody has checked the computer.
+    weights: from check_weights, if the checked units were picked that way. None means all were equally likely.
     """
     frame = np.asarray(frame)
     n = len(frame)
@@ -103,19 +131,20 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
         return out(R, (max(v, _floor(R, T)) + computer_error**2) ** .5, G - 1, T, "computer only")
 
     # start from the hand-checked part, then let the computer's counts sharpen it
-    R = H[seen, 1].sum() / H[seen, 0].sum()
+    k = 1 / _picked(np.ones(n) if weights is None else np.asarray(weights, float), m)[seen]  # each check stands for k units
+    K = k.sum()
+    R = (k @ H[seen, 1]) / (k @ H[seen, 0])
     for _ in range(3):
-        u = H[:, 1] - R * H[:, 0]
-        g = f[:, 1] - R * f[:, 0]
-        c = np.cov(u[seen], g[seen]) if m > 1 else np.zeros((2, 2))
-        lam = float(np.clip(c[0, 1] / c[1, 1], 0, 1)) if c[1, 1] > 1e-9 else 0.0
-        no = lam * f[:, 1].mean() + (H[seen, 1] - lam * f[seen, 1]).mean()
-        al = lam * f[:, 0].mean() + (H[seen, 0] - lam * f[seen, 0]).mean()
+        u, g = (H[:, 1] - R * H[:, 0])[seen], (f[:, 1] - R * f[:, 0])[seen]
+        du, dg = u - k @ u / K, g - k @ g / K
+        lam = float(np.clip((k * du) @ dg / ((k * dg) @ dg), 0, 1)) if (k * dg) @ dg > 1e-9 else 0.0
+        no = lam * f[:, 1].mean() + k @ (H[seen, 1] - lam * f[seen, 1]) / K
+        al = lam * f[:, 0].mean() + k @ (H[seen, 0] - lam * f[seen, 0]) / K
         R = float(np.clip(no / max(al, 1e-9), 0, 1))
     u, g = H[:, 1] - R * H[:, 0], f[:, 1] - R * f[:, 0]
     psi = lam * (g - g.mean()) / n
     e = u[seen] - lam * g[seen]
-    psi[seen] += (e - e.mean()) / m
+    psi[seen] += k * (e - k @ e / K) / K
     v, _ = _cluster_var(psi / al, frame)
     if R <= 0 or R >= 1 or v == 0:
         v = max(v, .25 / (m + 4) / m)

@@ -52,15 +52,29 @@ ran, and locked in `data/test3_labels.json` (sha256 starts `88cced27`). By eye, 
 history) had 22 vehicles between 700 and 909 typed in differently from the notes made while looking at the pictures. They
 were put back to the notes and the file was locked again. The rate by eye moved from 68.1% to 67.9%.
 
-**Marks.** T1 to T5 are the same tests with the same marks. One more, because passengers were the weak spot:
+**Marks.** T1 to T5 are the same tests with the same pass marks. One more, because passengers were the weak spot:
 
 | Test | What | Pass mark |
 |---|---|---|
 | **T6 Passengers** | Passenger wearing rate from the computer alone, against the eye labels | Within 10 points |
 
 How T2 is judged now: on a one-person vehicle the tool's answer is that of the clearest person it found, "no helmet" if that
-chance is above one half. If the vehicle was not found, has no person, or the tool thinks nobody is riding (chance under
+chance is above one quarter (see below). If the vehicle was not found, has no person, or the tool thinks nobody is riding (chance under
 one half), the rider counts as missed, and a miss counts as wrong. The scoring script is
 `research/15_score_fresh_test.py`, saved before the run.
+
+**Two rules changed on 23 Dec, still before any model ran on the new frames.** Both were chosen on used-up frames only.
+
+- *Yes/no line.* Round 1 said "no helmet" above one half. The line is now one quarter, because about one rider in four has no
+  helmet and T2 weighs both mistakes alike. The app's marked pictures use the same line. The wearing rate never uses a line:
+  it adds up chances. The score at one half is reported too.
+- *Which vehicles people check.* Round 1 picked the 100 checked vehicles all alike. The app now picks unsure vehicles more
+  often, and the sums allow for it. T3, T4 and T5 use the app's rule. On used-up frames, with 100 checks, this moved T5 from about
+  69% to 80%, right at the mark, so it may still fail.
+
+What the used-up frames suggest for T2 is about 82%, below the mark. The mark stays at 85%.
+
+The training labels had one mistake too: 32 of 302 newly labelled vehicles were saved differently from the notes made while
+looking at the pictures. They were put back to the notes and the models were trained again.
 
 The test runs once. Round 1 and round 2 are both reported.

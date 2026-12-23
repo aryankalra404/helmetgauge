@@ -10,13 +10,16 @@ import csv
 import io
 import json
 import os
+import math
 import random
 import re
 import threading
 from datetime import date
 from pathlib import Path
 
-from .stats import Rate, compare, plan, riders_needed, wearing_rate
+import numpy as np
+
+from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate
 
 ROLES = ("all", "driver", "passenger")
 LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
@@ -40,7 +43,12 @@ def survey_rate(s: dict, role: str = "all") -> Rate:
     if s["kind"] == "hand":
         return wearing_rate([u["frame"] for u in U], None, [_pair(u["count"], role) for u in U])
     human = [None if u.get("human") is None else label_counts(u["human"], role) for u in U]
-    return wearing_rate([u["frame"] for u in U], [_pair(u["ai"], role) for u in U], human)
+    return wearing_rate([u["frame"] for u in U], [_pair(u["ai"], role) for u in U], human, weights=pick_weights(s))
+
+
+def pick_weights(s: dict) -> np.ndarray | None:
+    """Camera counts ask people about unsure vehicles more often. Older projects picked all vehicles alike."""
+    return check_weights([_pair(u["ai"], "all") for u in s["units"]]) if s.get("pick") == "unsure more often" and s["units"] else None
 
 
 def _slug(name: str, taken) -> str:
@@ -85,9 +93,13 @@ class Project:
         return self._memo[key]
 
     def next_unit(self, s: dict) -> dict | None:
-        """Vehicles are checked in a fixed random order, so stopping early still leaves a fair sample."""
-        order = list(range(len(s["units"])))
-        random.Random(s["id"]).shuffle(order)
+        """Vehicles are checked in a fixed random order, unsure ones more often near the front.
+
+        The sums know how likely each vehicle was to be picked, so stopping early still gives a fair answer.
+        """
+        r, w = random.Random(s["id"]), pick_weights(s)
+        turn = [-math.log(1 - r.random()) / (1 if w is None else w[i]) for i in range(len(s["units"]))]
+        order = sorted(range(len(turn)), key=turn.__getitem__)
         return next((s["units"][i] for i in order if s["units"][i].get("human") is None), None)
 
     # ---- changing
@@ -106,6 +118,8 @@ class Project:
         with self.lock:
             s = dict(id=_slug(f"{place}-{day}", {s["id"] for s in self.d["surveys"]}), place=place, date=day,
                      kind=kind, units=units)
+            if kind == "camera":
+                s["pick"] = "unsure more often"
             self.d["surveys"].append(s)
             self.save()
             return s

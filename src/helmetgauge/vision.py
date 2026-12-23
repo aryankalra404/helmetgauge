@@ -19,6 +19,11 @@ TWO_WHEELER_URL = "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/Y
 MODEL_DIR = Path(os.environ.get("HELMETGAUGE_MODELS", Path.home() / ".cache" / "helmetgauge"))
 
 
+# For a plain yes or no about one rider. About 1 rider in 4 has no helmet, so this line treats both mistakes alike.
+# The wearing rate does not use it: that adds up the chances themselves.
+NO_HELMET_LINE = .25
+
+
 @dataclass
 class Person:
     head: tuple[float, float, float]  # centre x, centre y, size, in frame pixels
@@ -27,6 +32,7 @@ class Person:
     pose: list  # 17 x (x, y, confidence), in frame pixels
     role: str = "driver"
     p_no: float | None = None  # chance of no helmet
+    p_no_behind: float | None = None  # the same, if this person is a passenger
     p_read: float | None = None  # chance the head can be read at all
     main: bool = True  # the clearest person on this vehicle
 
@@ -242,8 +248,8 @@ class HeadModel:
             at = np.where(inner, np.where(yes, z["forest_left"][at], z["forest_right"][at]), at)
         return z["forest_value"][at].mean(1)
 
-    def score(self, f: dict[str, np.ndarray], what: str, *extra: np.ndarray) -> np.ndarray:
-        *k, c = self.z[f"{what}_platt"]
+    def score(self, f: dict[str, np.ndarray], what: str, *extra: np.ndarray, coef: str | None = None) -> np.ndarray:
+        *k, c = self.z[coef or f"{what}_platt"]
         return 1 / (1 + np.exp(-(sum(a * s for a, s in zip(k, (self.line(f, what), *extra))) + c)))
 
     def riders(self, veh: dict[str, np.ndarray], clues: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -266,8 +272,9 @@ class Analyser:
         people = [p for v in vs for p in v.people]
         if people:
             f = self.describe([head_crops(im, p) for p in people])
-            for p, a, b in zip(people, self.model.score(f, "no"), self.model.score(f, "read")):
-                p.p_no, p.p_read = float(a), float(b)
+            say = (self.model.score(f, "no"), self.model.score(f, "no", coef="no_platt_passenger"), self.model.score(f, "read"))
+            for p, a, b, c in zip(people, *say):
+                p.p_no, p.p_no_behind, p.p_read = float(a), float(b), float(c)
             r, two = self.model.riders(self.describe.vehicles([vehicle_crop(im, v) for v in vs]), np.array([v.clues for v in vs]))
             for v, a, b in zip(vs, r, two):
                 v.p_ridden, v.p_two = float(a), float(b) if len(v.people) > 1 else 0.0
@@ -291,7 +298,9 @@ def ai_count(v: Vehicle | dict, role: str | None = None) -> tuple[float, float]:
     if role in (None, "driver"):
         out += (1 - two) * seen(alone) + (two * seen(people[0]) if two else 0)
     if role in (None, "passenger") and two:
-        out += two * seen(people[1])
+        p = people[1]
+        behind = p["p_no"] if p.get("p_no_behind") is None else p["p_no_behind"]
+        out += two * np.array([p["p_read"], p["p_read"] * behind])
     return float(ridden * out[0]), float(ridden * out[1])
 
 
@@ -300,4 +309,5 @@ def to_json(vs: list[Vehicle]) -> list[dict]:
     return [dict(box=r(v.box), conf=round(v.conf, 3), p_ridden=round(v.p_ridden, 4), p_two=round(v.p_two, 4), people=[
         dict(role=p.role, main=p.main, head=r(p.head), conf=round(p.conf, 3),
              p_no=None if p.p_no is None else round(float(p.p_no), 4),
+             p_no_behind=None if p.p_no_behind is None else round(float(p.p_no_behind), 4),
              p_read=None if p.p_read is None else round(float(p.p_read), 4)) for p in v.people]) for v in vs]
