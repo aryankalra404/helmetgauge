@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate
+from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
 
 ROLES = ("all", "driver", "passenger")
 LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
@@ -49,9 +49,13 @@ def survey_rate(s: dict, role: str = "all") -> Rate:
     return wearing_rate([u["frame"] for u in U], [_pair(u["ai"], role) for u in U], human, weights=pick_weights(s))
 
 
+PICK_RULES = {"unsure more often": check_weights, "riders and unsure more often": who_to_check}  # none given: all alike
+
+
 def pick_weights(s: dict) -> np.ndarray | None:
-    """Camera counts ask people about unsure vehicles more often. Older projects picked all vehicles alike."""
-    return check_weights([_pair(u["ai"], "all") for u in s["units"]]) if s.get("pick") == "unsure more often" and s["units"] else None
+    """How often each vehicle comes up for checking. A count keeps the rule it started with, or its sums would be wrong."""
+    rule = PICK_RULES.get(s.get("pick"))
+    return rule([_pair(u["ai"], "all") for u in s["units"]]) if rule and s["units"] else None
 
 
 def _slug(name: str, taken) -> str:
@@ -132,7 +136,7 @@ class Project:
             s = dict(id=_slug(f"{place}-{day}", {s["id"] for s in self.d["surveys"]}), place=place, date=day,
                      kind=kind, units=units)
             if kind == "camera":
-                s["pick"] = "unsure more often"
+                s["pick"] = "riders and unsure more often"
             if minutes:
                 s["minutes"] = round(float(minutes), 2)
             self.d["surveys"].append(s)

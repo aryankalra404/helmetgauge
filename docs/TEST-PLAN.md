@@ -133,3 +133,38 @@ It is run once, with the final model. A missed mark is reported as missed.
 **Frozen for both round 3 tests (video and India photos), 23 Dec 2026, 17:12 IST:** `src/helmetgauge/riders.safetensors`, sha256 starts `4144a69a`,
 with the code of the commit that adds this line. On a practice town the earlier practice model reached 75.9% on single riders, so V5 may
 well be missed. The mark stays at 85%.
+
+---
+
+# Seeing a rise (round 4), written before its run
+
+Written 23 Dec 2026, while the clips were still downloading and before any of them was opened or run.
+
+**Why.** Round 3 saw a real 15-point rise only 54% of the time (mark 80%). Used-up data showed one clear cause we could fix: the
+older rule for *which vehicles a person checks* leaned too hard on the computer being right about clear cases. With the newer
+model it was no better than picking all vehicles alike (`research/36_picking_rule.py`, `data/picking_rule.json`). The other
+cause cannot be fixed by sums: with few pictures there are few riders, so more pictures or video are needed.
+
+**What changed.** Only the picking rule (`who_to_check` in `stats.py`), and advice in the app on whether more checks or
+more pictures would help. The helmet model, the tracker and the sums are the same as in round 3.
+
+**Test set.** All the clips from the eight Myanmar test places that round 3 did not use, about 240. Labels by the makers of the
+dataset. The places are the same as in round 3, so this is new footage but not new places.
+
+**How.** A "before" and an "after" count are drawn from the clips by chance, 120 clips each (20 minutes of video). In the
+"after" count, vehicles with a bare head are left out by chance until wearing is 15 points higher. In each count 100 vehicles are
+checked, using the makers' labels as the person's answers. 2,000 tries. Scoring: `research/37_score_rise_test.py`.
+
+| Test | What | Pass mark |
+|---|---|---|
+| **R1 Sees a rise** | A real 15-point rise is called "rose" | 80% or more |
+| **R2 No false alarm** | No change, but called "rose" or "fell" | 7.5% or less |
+| **R3 Range holds** | The 95% range of a single count holds the labelled rate | 92.5% or more |
+| **R4 Better than the older rule** | Typical error after 100 checks, new rule against the older one, same clips | At least 5% smaller |
+| **R5 Real time passing** | Each place's earlier clips against its later ones, as filmed: the range for the change holds the labelled change | 90% or more, all places together |
+
+V1, V2, V3 and V5 are also worked out again on the new clips and reported, with no new marks: nothing about them changed.
+
+On used-up clips R1 came out at 83%, so it can go either way. It is run once. A missed mark is reported as missed.
+
+**What it cannot show:** India, night, or a real drive. The rise is made on the computer.

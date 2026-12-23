@@ -54,7 +54,7 @@ async function openCheck(id) {
   view.survey = id; C = await api("check/" + id); view.start[id] ??= C.survey.rates.all; view.last = null;
 }
 function check() {
-  if (!C) return `<h1>Nothing to check yet</h1><p class="lead">When you add pictures, some of the riders show up here, picked by chance, the unsure ones more often. Your answers correct the computer.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
+  if (!C) return `<h1>Nothing to check yet</h1><p class="lead">When you add pictures, some of the riders show up here, picked by chance, riders and unsure ones more often. Your answers correct the computer.</p><p style="margin-top:24px"><button class="main" data-do="add">Add a count</button></p>`;
   const s = C.survey, r = s.rates.all, st = view.start[s.id], all = S.places.flatMap(p => p.surveys).filter(x => x.kind === "camera");
   const wide = Math.round((r.high - r.low) * 50), was = Math.round((st.high - st.low) * 50);
   const left = Math.max(0, 30 - s.checked);
@@ -72,9 +72,16 @@ function check() {
     <div class="tell"><div class="soft">Helmet wearing at ${esc(named(s.place))}</div>
       <p style="margin:8px 0 10px"><span class="hero">${pc(r.rate)}</span> <span class="soft">likely ${pc(r.low)} to ${pc(r.high)}</span></p>
       ${gauge(r, { ghost: st.low !== r.low || st.high !== r.high ? st : null })}${scale}
-      <p style="margin-top:12px" aria-live="polite">${left ? `<b>${s.checked}</b> checked. ${left} more and the computer's mistakes get corrected.` : `<b>${s.checked}</b> checked by a person. ${pc(st.rate) !== pc(r.rate) ? `That moved the rate from ${pc(st.rate)} to <b>${pc(r.rate)}</b>. ` : ""}It is good to about <b>${wide}</b> points either way${was > wide ? `, down from ${was}` : ""}.${s.checked < 150 ? " Check 150 before and after a drive to see its effect well." : ""}`}</p>
+      <p style="margin-top:12px" aria-live="polite">${left ? `<b>${s.checked}</b> checked. ${left} more and the computer's mistakes get corrected.` : `<b>${s.checked}</b> checked by a person. ${pc(st.rate) !== pc(r.rate) ? `That moved the rate from ${pc(st.rate)} to <b>${pc(r.rate)}</b>. ` : ""}It is good to about <b>${wide}</b> points either way${was > wide ? `, down from ${was}` : ""}.${C.unit ? more(r) : ""}`}</p>
       ${view.last ? `<button class="link" data-do="undo">Undo last answer</button>` : ""}</div>
   </div></div>`;
+}
+/* Which would help now: more checks, or more pictures? se_all is the doubt left if every vehicle were checked. */
+function more(r) {
+  if (r.se_all == null) return "";
+  const best = Math.max(1, Math.round((r.high - r.low) * 50 * Math.min(1, r.se_all / r.se)));
+  return r.se_all / r.se > .8 ? ` More checks will hardly help now. To be surer, add more pictures or video from here.`
+    : ` Checking them all would bring it to about ${best}.`;
 }
 async function answer(label) {
   if (!C?.unit) return;
@@ -107,7 +114,8 @@ function proof(d) {
     <div>${d.before ? `<div class="ba"><span class="soft">Before</span>${gauge(d.before.rates.all)}<b>${pc(d.before.rates.all.rate)}</b></div>` : ""}</div></section>`;
   const b = d.before.rates.all, a = d.after.rates.all;
   const text = r.verdict === "too small to tell"
-    ? `The change could be anything from ${r.low < 0 ? "a fall of " + pts(r.low) : "a rise of " + pts(r.low)} to a rise of ${pts(r.high)}. This count can only notice changes of about ${pts(r.smallest_seen)} or more.`
+    ? `The change could be anything from ${r.low < 0 ? "a fall of " + pts(r.low) : "a rise of " + pts(r.low)} to a rise of ${pts(r.high)}. This count can only notice changes of about ${pts(r.smallest_seen)} or more.${
+      r.needs_check || Math.round(r.smallest_if_all_checked * 100) >= Math.round(r.smallest_seen * 100) ? "" : r.smallest_if_all_checked / r.smallest_seen > .8 ? " More checks will hardly help. Next time, take more pictures or video." : ` Checking every two-wheeler you already have would bring that down to about ${pts(r.smallest_if_all_checked)}.`}`
     : `Wearing ${r.verdict} by about <b>${pts(r.net)}</b>${r.others ? " more than at the places with no drive" : ""}. The likely range is ${pts(r.verdict === "fell" ? r.high : r.low)} to ${pts(r.verdict === "fell" ? r.low : r.high)}.`;
   const good = r.verdict === "rose" ? `<p style="margin-top:12px">If it lasts, expect about <b>${pc(r.deaths_cut)}</b> fewer rider deaths on this road (${pc(r.deaths_cut_low)} to ${pc(r.deaths_cut_high)}). <span class="soft">Helmets cut a rider's risk of death by about 42% (Cochrane review).</span></p>` : "";
   const ba = (t, x, y) => `<div class="t">${t}</div><span class="soft">Before</span>${gauge(x)}<b>${pc(x.rate)}</b><span class="soft">After</span>${gauge(y)}<b>${pc(y.rate)}</b>`;

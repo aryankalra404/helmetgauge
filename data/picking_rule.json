@@ -1,0 +1,135 @@
+{
+ "india2 100 alike": {
+  "rise_seen": 66.35416666666667,
+  "false_alarms": 6.458333333333333,
+  "range_holds": 94.94791666666667,
+  "error": 4.826957661913844,
+  "runs": 960
+ },
+ "india2 100 older": {
+  "rise_seen": 64.79166666666667,
+  "false_alarms": 7.1875,
+  "range_holds": 94.21875,
+  "error": 4.914435888965498,
+  "runs": 960
+ },
+ "india2 100 new": {
+  "rise_seen": 73.95833333333333,
+  "false_alarms": 5.416666666666667,
+  "range_holds": 94.84375,
+  "error": 4.389659094350565,
+  "runs": 960
+ },
+ "india2 150 alike": {
+  "rise_seen": 79.89583333333333,
+  "false_alarms": 5.833333333333333,
+  "range_holds": 95.36458333333333,
+  "error": 4.055886583724657,
+  "runs": 960
+ },
+ "india2 150 older": {
+  "rise_seen": 76.14583333333333,
+  "false_alarms": 6.354166666666667,
+  "range_holds": 94.375,
+  "error": 4.18947895067982,
+  "runs": 960
+ },
+ "india2 150 new": {
+  "rise_seen": 85.20833333333333,
+  "false_alarms": 5.9375,
+  "range_holds": 95.15625,
+  "error": 3.7960725196116254,
+  "runs": 960
+ },
+ "india3 100 alike": {
+  "rise_seen": 47.083333333333336,
+  "false_alarms": 6.458333333333333,
+  "range_holds": 94.58333333333333,
+  "error": 6.21167673897868,
+  "runs": 960
+ },
+ "india3 100 older": {
+  "rise_seen": 51.25,
+  "false_alarms": 7.916666666666667,
+  "range_holds": 92.65625,
+  "error": 6.415060532548224,
+  "runs": 960
+ },
+ "india3 100 new": {
+  "rise_seen": 55.833333333333336,
+  "false_alarms": 6.25,
+  "range_holds": 94.21875,
+  "error": 5.594402072703188,
+  "runs": 960
+ },
+ "india3 150 alike": {
+  "rise_seen": 56.145833333333336,
+  "false_alarms": 6.041666666666667,
+  "range_holds": 93.85416666666667,
+  "error": 5.46465503301004,
+  "runs": 960
+ },
+ "india3 150 older": {
+  "rise_seen": 56.770833333333336,
+  "false_alarms": 7.083333333333333,
+  "range_holds": 92.8125,
+  "error": 5.738086336404544,
+  "runs": 960
+ },
+ "india3 150 new": {
+  "rise_seen": 64.6875,
+  "false_alarms": 6.041666666666667,
+  "range_holds": 94.6875,
+  "error": 4.9763013683042905,
+  "runs": 960
+ },
+ "myanmar 100 alike": {
+  "rise_seen": 79.16666666666667,
+  "false_alarms": 5.729166666666667,
+  "range_holds": 94.27083333333333,
+  "error": 3.6769757377773526,
+  "runs": 960
+ },
+ "myanmar 100 older": {
+  "rise_seen": 75.83333333333333,
+  "false_alarms": 6.979166666666667,
+  "range_holds": 93.4375,
+  "error": 4.121815683329886,
+  "runs": 960
+ },
+ "myanmar 100 new": {
+  "rise_seen": 83.02083333333333,
+  "false_alarms": 4.270833333333333,
+  "range_holds": 95.05208333333333,
+  "error": 3.5466268273293378,
+  "runs": 960
+ },
+ "myanmar 150 alike": {
+  "rise_seen": 87.1875,
+  "false_alarms": 4.6875,
+  "range_holds": 94.63541666666667,
+  "error": 3.219459363112461,
+  "runs": 960
+ },
+ "myanmar 150 older": {
+  "rise_seen": 85.625,
+  "false_alarms": 5.520833333333333,
+  "range_holds": 93.85416666666667,
+  "error": 3.5691891865803327,
+  "runs": 960
+ },
+ "myanmar 150 new": {
+  "rise_seen": 91.04166666666667,
+  "false_alarms": 5.0,
+  "range_holds": 94.01041666666667,
+  "error": 3.177185942883142,
+  "runs": 960
+ },
+ "myanmar 100 new, 120 clips": {
+  "rise_seen": 83.02083333333333,
+  "false_alarms": 4.895833333333333,
+  "range_holds": 94.21875,
+  "error": 3.648820842876116,
+  "runs": 960
+ }
+}

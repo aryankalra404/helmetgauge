@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from helmetgauge.count import find_files, mark, vehicle_picture
-from helmetgauge.project import Project, label_counts
+from helmetgauge.project import Project, label_counts, pick_weights
 from helmetgauge.riders import count_of, people
 from helmetgauge.server import make_app
 from helmetgauge.vision import Vehicle
@@ -51,6 +51,14 @@ def test_checking_moves_the_rate_to_the_truth_and_is_saved(project):
     assert Project(project.dir).rate(s).rate == after.rate  # read back from disk
     project.check(s["id"], u["id"], None)
     assert project.next_unit(s)["id"] == u["id"]  # undo puts it back in the same spot
+
+
+def test_a_count_keeps_the_picking_rule_it_started_with(project):
+    s = project.d["surveys"][0]
+    new = pick_weights(s)
+    old = pick_weights(dict(s, pick="unsure more often"))
+    assert not np.allclose(new / new.sum(), old / old.sum())
+    assert pick_weights({k: v for k, v in s.items() if k != "pick"}) is None
 
 
 def test_an_unchecked_place_is_never_sent_a_drive(project):

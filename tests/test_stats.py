@@ -1,5 +1,6 @@
 import numpy as np
-from helmetgauge.stats import Rate, compare, plan, riders_needed, wearing_rate
+import pytest
+from helmetgauge.stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
 
 
 def world(rng, rate, frames=60, sens=.75, spec=.93):
@@ -89,19 +90,32 @@ def test_a_short_hand_count_is_never_too_sure():
     assert r.low < .5 and r.high > .8
 
 
-def test_asking_more_about_unsure_vehicles_stays_fair():
+@pytest.mark.parametrize("rule", [check_weights, who_to_check])
+def test_asking_more_about_unsure_vehicles_stays_fair(rule):
     """Unsure vehicles are picked more often. The answer must still land on the truth and the range must still hold."""
-    from helmetgauge.stats import check_weights
-
     rng, off, hit = np.random.default_rng(5), [], 0
     for _ in range(300):
         n = 400
         chance = np.where(rng.random(n) < .3, .5, .08)  # three in ten vehicles are hard to judge
         no = rng.random(n) < np.where(chance == .5, .7, .08)  # and the computer is wrong about them on average
-        w = check_weights(np.c_[np.ones(n), chance])
+        w = rule(np.c_[np.ones(n), chance])
         assert w[chance == .5].min() > w[chance < .5].max() and w.min() > 0
         k = set(np.argsort(rng.exponential(size=n) / w)[:100].tolist())
         r = wearing_rate(np.arange(n), np.c_[np.ones(n), chance], [(1, int(no[i])) if i in k else None for i in range(n)], weights=w)
         off.append(r.rate - (1 - no.mean()))
         hit += r.low <= 1 - no.mean() <= r.high
     assert abs(np.mean(off)) < .01 and hit / 300 > .92
+
+
+def test_it_knows_how_sure_it_would_be_if_everybody_were_checked():
+    rng, n = np.random.default_rng(3), 600
+    no = rng.random(n) < .4
+    ai = np.c_[np.ones(n), np.clip(.4 + .4 * (no - .4) + rng.normal(0, .15, n), 0, 1)]
+    hand, frame, w = [(1, int(x)) for x in no], np.arange(n) // 4, who_to_check(ai)
+    full = wearing_rate(frame, ai, hand).se
+    some = []
+    for _ in range(60):
+        k = set(np.argsort(rng.exponential(size=n) / w)[:100].tolist())
+        some.append(wearing_rate(frame, ai, [hand[i] if i in k else None for i in range(n)], weights=w))
+    assert np.mean([r.se for r in some]) > 1.4 * full
+    assert abs(np.mean([r.se_all for r in some]) / full - 1) < .1

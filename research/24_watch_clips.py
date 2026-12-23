@@ -7,8 +7,8 @@ C = importlib.import_module("22_myanmar_clips"); pictures = importlib.import_mod
 
 if __name__ == "__main__":
     kind, a, n = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else 1
-    places = C.PRACTICE if kind == "practice" else C.TEST; W = C.D + os.environ.get("WATCHED", "watched"); os.makedirs(W, exist_ok=True); only = os.environ.get("ONLY", "")
-    todo = [c for c in sorted(os.listdir(C.D + "clips")) if c.rsplit("_", 1)[0] in places and c.startswith(only)][a::n]; A = Analyser()
+    places = C.PRACTICE if kind == "practice" else C.TEST; W = C.D + os.environ.get("WATCHED", "watched"); os.makedirs(W, exist_ok=True); only = os.environ.get("ONLY", ""); seen = {f[:-4] for f in os.listdir(C.D + os.environ["NOT_IN"])} if "NOT_IN" in os.environ else ()
+    todo = [c for c in sorted(os.listdir(C.D + "clips")) if c.rsplit("_", 1)[0] in places and c.startswith(only) and c not in seen][a::n]; A = Analyser()
     for c in todo:
         out = f"{W}/{c}.pkl"; t0 = time.time()
         if os.path.exists(out): continue

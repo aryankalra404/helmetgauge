@@ -30,6 +30,7 @@ class Rate:
     frames: int
     checked: int  # vehicles a person checked
     method: str  # "checked", "computer only" or "hand count"
+    se_all: float | None = None  # what the error would be if a person had checked every vehicle: only more pictures can beat this
 
     def dict(self):  # "nobody counted" gives no number, not a broken one
         return {k: None if isinstance(v, float) and not np.isfinite(v) else v for k, v in asdict(self).items()}
@@ -84,6 +85,18 @@ def check_weights(ai) -> np.ndarray:
     return np.ones(len(w)) if w.sum() < 1e-9 else np.maximum(w / w.mean(), CLEAR_CASES)
 
 
+def who_to_check(ai) -> np.ndarray:
+    """The newer picking rule, used for new counts: vehicles with riders on them, and unsure ones, come up more often.
+
+    check_weights trusts the computer too much on clear cases, where its rare mistakes are big. This rule was chosen on
+    used-up test data (research/36_picking_rule.py).
+    """
+    a, b = np.asarray(ai, float).reshape(-1, 2).T
+    R = b.sum() / max(a.sum(), 1e-9)
+    v = np.clip(b * (1 - R) ** 2 + (a - b) * R**2 - (b - R * a) ** 2, 0, None)
+    return np.sqrt(.01 + .6 * v + .06 * np.clip(a, 0, 1.5))
+
+
 def _picked(w: np.ndarray, m: int) -> np.ndarray:
     """Chance that each unit is among the m picked, when they are picked in proportion to w."""
     p, sure = np.ones(len(w)), np.zeros(len(w), bool)
@@ -111,10 +124,10 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
     f = np.zeros((n, 2)) if ai is None else np.asarray(ai, float).reshape(n, 2)
     m = int(seen.sum())
 
-    def out(p_no, se, df, people, method):
+    def out(p_no, se, df, people, method, se_all=None):
         p = float(np.clip(1 - p_no, 0, 1))
         lo, hi = _range(p, se, df, level)
-        return Rate(p, lo, hi, float(se), int(round(people)), n, len(np.unique(frame)), m, method)
+        return Rate(p, lo, hi, float(se), int(round(people)), n, len(np.unique(frame)), m, method, se_all)
 
     if ai is None:  # pure hand count: only units somebody counted
         T = H[seen, 0].sum()
@@ -150,7 +163,9 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
     v, _ = _cluster_var(psi / al, frame)
     if R <= 0 or R >= 1 or v == 0:
         v = max(v, .25 / (m + 4) / m)
-    return out(R, v**.5, len(np.unique(frame[seen])) - 1, T, "checked")
+    d = k * (e - k @ e / K) / K / al
+    by_checks = float((d**2 * (1 - 1 / k)).sum())  # the part of the doubt that more checking would remove
+    return out(R, v**.5, len(np.unique(frame[seen])) - 1, T, "checked", float(max(v - by_checks, _floor(R, T)) ** .5))
 
 
 # ---------------------------------------------------------------- Prove
@@ -166,12 +181,15 @@ def compare(before: Rate, after: Rate, others: list[tuple[Rate, Rate]] = (), lev
     net, se = d - drift, (v + drift_v) ** .5
     z = Z.inv_cdf(.5 + level / 2)
     lo, hi = net - z * se, net + z * se
+    full = lambda r: r.se if r.se_all is None else min(r.se, r.se_all)
+    se_all = (full(before)**2 + full(after)**2 + (sum(full(a)**2 + full(b)**2 for a, b in others) / len(others)**2 if others else 0)) ** .5
     word = "rose" if lo > 0 else "fell" if hi < 0 else "too small to tell"
     unsure = before.method == "computer only" or after.method == "computer only"
     risk = lambda p: 1 - RISK_CUT * p
     lower = lambda c: 1 - risk(min(max(before.rate + c, 0), 1)) / risk(before.rate)
     return dict(change=d, drift=drift, net=net, low=lo, high=hi, se=se, verdict=word, others=len(others),
                 needs_check=unsure, smallest_seen=(z + Z.inv_cdf(.8)) * se,
+                smallest_if_all_checked=float((z + Z.inv_cdf(.8)) * se_all),
                 deaths_cut=lower(net), deaths_cut_low=lower(lo), deaths_cut_high=lower(hi))
 
 

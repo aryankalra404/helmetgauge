@@ -162,7 +162,7 @@
      "id": "market-circle-10-05-007",
      "frame": "647138",
      "img": "market-circle-10-05-007.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.5227,
@@ -386,7 +386,7 @@
      "id": "market-circle-10-05-021",
      "frame": "953625",
      "img": "market-circle-10-05-021.jpg",
-     "human": null,
+     "human": "NN",
      "ai": {
       "driver": [
        0.7627,
@@ -642,7 +642,7 @@
      "id": "market-circle-10-05-037",
      "frame": "12879",
      "img": "market-circle-10-05-037.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8712,
@@ -850,7 +850,7 @@
      "id": "market-circle-10-05-050",
      "frame": "880281",
      "img": "market-circle-10-05-050.jpg",
-     "human": "HU",
+     "human": null,
      "ai": {
       "driver": [
        0.7814,
@@ -866,7 +866,7 @@
      "id": "market-circle-10-05-051",
      "frame": "880281",
      "img": "market-circle-10-05-051.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0002,
@@ -978,7 +978,7 @@
      "id": "market-circle-10-05-058",
      "frame": "956583",
      "img": "market-circle-10-05-058.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.7655,
@@ -1026,7 +1026,7 @@
      "id": "market-circle-10-05-061",
      "frame": "732728",
      "img": "market-circle-10-05-061.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0002,
@@ -1090,7 +1090,7 @@
      "id": "market-circle-10-05-065",
      "frame": "848486",
      "img": "market-circle-10-05-065.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.4113,
@@ -1106,7 +1106,7 @@
      "id": "market-circle-10-05-066",
      "frame": "738047",
      "img": "market-circle-10-05-066.jpg",
-     "human": null,
+     "human": "UN",
      "ai": {
       "driver": [
        0.8553,
@@ -1410,7 +1410,7 @@
      "id": "market-circle-10-05-085",
      "frame": "602287",
      "img": "market-circle-10-05-085.jpg",
-     "human": null,
+     "human": "U",
      "ai": {
       "driver": [
        0.8249,
@@ -1730,7 +1730,7 @@
      "id": "market-circle-10-05-105",
      "frame": "380321",
      "img": "market-circle-10-05-105.jpg",
-     "human": null,
+     "human": "N",
      "ai": {
       "driver": [
        0.8266,
@@ -1858,7 +1858,7 @@
      "id": "market-circle-10-05-113",
      "frame": "380321",
      "img": "market-circle-10-05-113.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.027,
@@ -2018,7 +2018,7 @@
      "id": "market-circle-10-05-123",
      "frame": "207659",
      "img": "market-circle-10-05-123.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.8659,
@@ -2610,7 +2610,7 @@
      "id": "market-circle-10-05-160",
      "frame": "154293",
      "img": "market-circle-10-05-160.jpg",
-     "human": null,
+     "human": "NU",
      "ai": {
       "driver": [
        0.881,
@@ -2706,7 +2706,7 @@
      "id": "market-circle-10-05-166",
      "frame": "453106",
      "img": "market-circle-10-05-166.jpg",
-     "human": null,
+     "human": "HH",
      "ai": {
       "driver": [
        0.8933,
@@ -3042,7 +3042,7 @@
      "id": "market-circle-10-05-187",
      "frame": "4278",
      "img": "market-circle-10-05-187.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0009,
@@ -3055,7 +3055,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "market-circle-2026-11-02",
@@ -3211,7 +3211,7 @@
      "id": "market-circle-11-02-009",
      "frame": "216010",
      "img": "market-circle-11-02-009.jpg",
-     "human": "H",
+     "human": null,
      "ai": {
       "driver": [
        0.5645,
@@ -3435,7 +3435,7 @@
      "id": "market-circle-11-02-023",
      "frame": "937740",
      "img": "market-circle-11-02-023.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8278,
@@ -3595,7 +3595,7 @@
      "id": "market-circle-11-02-033",
      "frame": "258350",
      "img": "market-circle-11-02-033.jpg",
-     "human": "N",
+     "human": null,
      "ai": {
       "driver": [
        0.3646,
@@ -3915,7 +3915,7 @@
      "id": "market-circle-11-02-053",
      "frame": "217500",
      "img": "market-circle-11-02-053.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.1155,
@@ -4363,7 +4363,7 @@
      "id": "market-circle-11-02-081",
      "frame": "716234",
      "img": "market-circle-11-02-081.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.7057,
@@ -4427,7 +4427,7 @@
      "id": "market-circle-11-02-085",
      "frame": "738656",
      "img": "market-circle-11-02-085.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.3014,
@@ -4603,7 +4603,7 @@
      "id": "market-circle-11-02-096",
      "frame": "967820",
      "img": "market-circle-11-02-096.jpg",
-     "human": null,
+     "human": "UU",
      "ai": {
       "driver": [
        0.7361,
@@ -4907,7 +4907,7 @@
      "id": "market-circle-11-02-115",
      "frame": "790200",
      "img": "market-circle-11-02-115.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.8136,
@@ -5035,7 +5035,7 @@
      "id": "market-circle-11-02-123",
      "frame": "790200",
      "img": "market-circle-11-02-123.jpg",
-     "human": "UU",
+     "human": null,
      "ai": {
       "driver": [
        0.2805,
@@ -5083,7 +5083,7 @@
      "id": "market-circle-11-02-126",
      "frame": "790200",
      "img": "market-circle-11-02-126.jpg",
-     "human": "H",
+     "human": null,
      "ai": {
       "driver": [
        0.2317,
@@ -5227,7 +5227,7 @@
      "id": "market-circle-11-02-135",
      "frame": "1518",
      "img": "market-circle-11-02-135.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8481,
@@ -5467,7 +5467,7 @@
      "id": "market-circle-11-02-150",
      "frame": "940409",
      "img": "market-circle-11-02-150.jpg",
-     "human": null,
+     "human": "HH",
      "ai": {
       "driver": [
        0.897,
@@ -5515,7 +5515,7 @@
      "id": "market-circle-11-02-153",
      "frame": "282663",
      "img": "market-circle-11-02-153.jpg",
-     "human": "N",
+     "human": null,
      "ai": {
       "driver": [
        0.373,
@@ -5707,7 +5707,7 @@
      "id": "market-circle-11-02-165",
      "frame": "809079",
      "img": "market-circle-11-02-165.jpg",
-     "human": null,
+     "human": "N",
      "ai": {
       "driver": [
        0.7809,
@@ -6011,7 +6011,7 @@
      "id": "market-circle-11-02-184",
      "frame": "442783",
      "img": "market-circle-11-02-184.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0002,
@@ -6155,7 +6155,7 @@
      "id": "market-circle-11-02-193",
      "frame": "722753",
      "img": "market-circle-11-02-193.jpg",
-     "human": null,
+     "human": "NN",
      "ai": {
       "driver": [
        0.7643,
@@ -6440,7 +6440,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "temple-street-2026-10-05",
@@ -6612,7 +6612,7 @@
      "id": "temple-street-10-05-010",
      "frame": "732903",
      "img": "temple-street-10-05-010.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.1552,
@@ -7188,7 +7188,7 @@
      "id": "temple-street-10-05-046",
      "frame": "55791",
      "img": "temple-street-10-05-046.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0129,
@@ -7236,7 +7236,7 @@
      "id": "temple-street-10-05-049",
      "frame": "27449",
      "img": "temple-street-10-05-049.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.361,
@@ -7428,7 +7428,7 @@
      "id": "temple-street-10-05-061",
      "frame": "629544",
      "img": "temple-street-10-05-061.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0328,
@@ -7908,7 +7908,7 @@
      "id": "temple-street-10-05-091",
      "frame": "890328",
      "img": "temple-street-10-05-091.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.4231,
@@ -8388,7 +8388,7 @@
      "id": "temple-street-10-05-121",
      "frame": "256108",
      "img": "temple-street-10-05-121.jpg",
-     "human": null,
+     "human": "UN",
      "ai": {
       "driver": [
        0.7013,
@@ -8436,7 +8436,7 @@
      "id": "temple-street-10-05-124",
      "frame": "320214",
      "img": "temple-street-10-05-124.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.2835,
@@ -8484,7 +8484,7 @@
      "id": "temple-street-10-05-127",
      "frame": "979706",
      "img": "temple-street-10-05-127.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8499,
@@ -8545,7 +8545,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "temple-street-2026-11-02",
@@ -9133,7 +9133,7 @@
      "id": "temple-street-11-02-036",
      "frame": "87326",
      "img": "temple-street-11-02-036.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.598,
@@ -9341,7 +9341,7 @@
      "id": "temple-street-11-02-049",
      "frame": "549341",
      "img": "temple-street-11-02-049.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.1872,
@@ -9421,7 +9421,7 @@
      "id": "temple-street-11-02-054",
      "frame": "702456",
      "img": "temple-street-11-02-054.jpg",
-     "human": null,
+     "human": "UN",
      "ai": {
       "driver": [
        0.8075,
@@ -9469,7 +9469,7 @@
      "id": "temple-street-11-02-057",
      "frame": "586874",
      "img": "temple-street-11-02-057.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.7359,
@@ -9949,7 +9949,7 @@
      "id": "temple-street-11-02-087",
      "frame": "897364",
      "img": "temple-street-11-02-087.jpg",
-     "human": "HHN",
+     "human": null,
      "ai": {
       "driver": [
        0.8618,
@@ -10413,7 +10413,7 @@
      "id": "temple-street-11-02-116",
      "frame": "282296",
      "img": "temple-street-11-02-116.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0001,
@@ -10493,7 +10493,7 @@
      "id": "temple-street-11-02-121",
      "frame": "347126",
      "img": "temple-street-11-02-121.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8376,
@@ -10525,7 +10525,7 @@
      "id": "temple-street-11-02-123",
      "frame": "938676",
      "img": "temple-street-11-02-123.jpg",
-     "human": null,
+     "human": "NN",
      "ai": {
       "driver": [
        0.7444,
@@ -10794,7 +10794,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "college-gate-2026-10-06",
@@ -10998,7 +10998,7 @@
      "id": "college-gate-10-06-012",
      "frame": "713605",
      "img": "college-gate-10-06-012.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0004,
@@ -11174,7 +11174,7 @@
      "id": "college-gate-10-06-023",
      "frame": "394027",
      "img": "college-gate-10-06-023.jpg",
-     "human": null,
+     "human": "HH",
      "ai": {
       "driver": [
        0.8938,
@@ -11350,7 +11350,7 @@
      "id": "college-gate-10-06-034",
      "frame": "957919",
      "img": "college-gate-10-06-034.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0002,
@@ -11798,7 +11798,7 @@
      "id": "college-gate-10-06-062",
      "frame": "359123",
      "img": "college-gate-10-06-062.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.8798,
@@ -11974,7 +11974,7 @@
      "id": "college-gate-10-06-073",
      "frame": "83804",
      "img": "college-gate-10-06-073.jpg",
-     "human": null,
+     "human": "NN",
      "ai": {
       "driver": [
        0.7615,
@@ -12086,7 +12086,7 @@
      "id": "college-gate-10-06-080",
      "frame": "25922",
      "img": "college-gate-10-06-080.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0005,
@@ -12099,7 +12099,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "college-gate-2026-11-03",
@@ -12255,7 +12255,7 @@
      "id": "college-gate-11-03-009",
      "frame": "498563",
      "img": "college-gate-11-03-009.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0001,
@@ -12639,7 +12639,7 @@
      "id": "college-gate-11-03-033",
      "frame": "654597",
      "img": "college-gate-11-03-033.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0002,
@@ -12991,7 +12991,7 @@
      "id": "college-gate-11-03-055",
      "frame": "387289",
      "img": "college-gate-11-03-055.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.6188,
@@ -13007,7 +13007,7 @@
      "id": "college-gate-11-03-056",
      "frame": "833713",
      "img": "college-gate-11-03-056.jpg",
-     "human": "N",
+     "human": null,
      "ai": {
       "driver": [
        0.8546,
@@ -13087,7 +13087,7 @@
      "id": "college-gate-11-03-061",
      "frame": "440535",
      "img": "college-gate-11-03-061.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0007,
@@ -13135,7 +13135,7 @@
      "id": "college-gate-11-03-064",
      "frame": "29354",
      "img": "college-gate-11-03-064.jpg",
-     "human": "H",
+     "human": null,
      "ai": {
       "driver": [
        0.816,
@@ -13583,7 +13583,7 @@
      "id": "college-gate-11-03-092",
      "frame": "930027",
      "img": "college-gate-11-03-092.jpg",
-     "human": null,
+     "human": "NN",
      "ai": {
       "driver": [
        0.8055,
@@ -13823,7 +13823,7 @@
      "id": "college-gate-11-03-107",
      "frame": "826130",
      "img": "college-gate-11-03-107.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.4657,
@@ -13836,7 +13836,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "station-road-2026-11-04",
@@ -17413,7 +17413,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "ring-road-junction-2026-11-05",
@@ -17809,7 +17809,7 @@
      "id": "ring-road-junction-11-05-024",
      "frame": "934646",
      "img": "ring-road-junction-11-05-024.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8675,
@@ -17825,7 +17825,7 @@
      "id": "ring-road-junction-11-05-025",
      "frame": "934646",
      "img": "ring-road-junction-11-05-025.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.794,
@@ -18017,7 +18017,7 @@
      "id": "ring-road-junction-11-05-037",
      "frame": "867211",
      "img": "ring-road-junction-11-05-037.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.1037,
@@ -18305,7 +18305,7 @@
      "id": "ring-road-junction-11-05-055",
      "frame": "35599",
      "img": "ring-road-junction-11-05-055.jpg",
-     "human": "N",
+     "human": null,
      "ai": {
       "driver": [
        0.029,
@@ -18401,7 +18401,7 @@
      "id": "ring-road-junction-11-05-061",
      "frame": "428073",
      "img": "ring-road-junction-11-05-061.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.0342,
@@ -18561,7 +18561,7 @@
      "id": "ring-road-junction-11-05-071",
      "frame": "318528",
      "img": "ring-road-junction-11-05-071.jpg",
-     "human": "N",
+     "human": null,
      "ai": {
       "driver": [
        0.8498,
@@ -18769,7 +18769,7 @@
      "id": "ring-road-junction-11-05-084",
      "frame": "463625",
      "img": "ring-road-junction-11-05-084.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8231,
@@ -18801,7 +18801,7 @@
      "id": "ring-road-junction-11-05-086",
      "frame": "463625",
      "img": "ring-road-junction-11-05-086.jpg",
-     "human": null,
+     "human": "H",
      "ai": {
       "driver": [
        0.8151,
@@ -19086,7 +19086,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   },
   {
    "id": "hospital-cross-2026-11-06",
@@ -19466,7 +19466,7 @@
      "id": "hospital-cross-11-06-023",
      "frame": "313974",
      "img": "hospital-cross-11-06-023.jpg",
-     "human": "U",
+     "human": null,
      "ai": {
       "driver": [
        0.4825,
@@ -21034,7 +21034,7 @@
      "id": "hospital-cross-11-06-121",
      "frame": "971813",
      "img": "hospital-cross-11-06-121.jpg",
-     "human": "-",
+     "human": null,
      "ai": {
       "driver": [
        0.1364,
@@ -21130,7 +21130,7 @@
      "id": "hospital-cross-11-06-127",
      "frame": "758539",
      "img": "hospital-cross-11-06-127.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0002,
@@ -21178,7 +21178,7 @@
      "id": "hospital-cross-11-06-130",
      "frame": "758539",
      "img": "hospital-cross-11-06-130.jpg",
-     "human": null,
+     "human": "-",
      "ai": {
       "driver": [
        0.0004,
@@ -21271,7 +21271,7 @@
      }
     }
    ],
-   "pick": "unsure more often"
+   "pick": "riders and unsure more often"
   }
  ],
  "drives": [
