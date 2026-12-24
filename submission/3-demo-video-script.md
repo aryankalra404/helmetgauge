@@ -1,19 +1,19 @@
 # Demo video: what to say
 
-Length 1:50 (limit 2:00). Silent video: `submission/draft-demo-silent.mp4`. The same with a computer voice, only to hear the timing: `submission/draft-demo-guide-voice.mp4`.
+Length 1:56 (limit 2:00). Silent video: `submission/draft-demo-silent.mp4`. The same with a computer voice, only to hear the timing: `submission/draft-demo-guide-voice.mp4`.
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 to 0:18 | Riders being detected live | Every nine minutes, a rider without a helmet dies in India. Police run helmet drives to stop this. But which road needs a drive most? And did the last one work? There is no regular count to tell them. HelmetGauge gives them that count, from an ordinary street video. |
-| 0:18 to 0:33 | India map, then north Delhi | Start with the whole country: fifty-nine thousand people killed without a helmet in 2025, from police records. Zoom in, and these are real accident spots in north Delhi, ready to be counted. |
-| 0:33 to 0:47 | Uploading a road video | Pick a road, and give it a video. This is Bengaluru, filmed from above. The tool follows each two-wheeler, counts it once, and judges the driver and the passenger separately. It reads no number plates. |
-| 0:47 to 1:00 | A person checks riders | AI makes mistakes, so a person checks some riders, without seeing its answers. The tool learns the average mistake, and corrects the full count. This part uses example data. |
-| 1:00 to 1:06 | Roads ranked on the map | Then it ranks roads by the lives a helmet drive could save, so police know where to go first. |
-| 1:06 to 1:21 | Did the drive work? | After the drive, count again. In this example, helmet use rose from 51 to 84 percent, much more than on a similar road. On this other road, the change is too small to tell, and the tool says so. |
-| 1:21 to 1:34 | Night, rain, village road | We tested it by day, at night, in rain, and on village roads. It judged 89 to 97 percent of riders correctly. Caps and scarves are still hard, so a person checks. |
-| 1:34 to 1:51 | India map, then the name | If one in ten people killed without a helmet had worn one, about 2,500 lives could have been saved in one year. Next, we want to try it on ten roads, for six weeks. HelmetGauge. Every helmet counts. |
+| 0:00 to 0:18 | Riders being detected live | Every nine minutes, a rider without a helmet dies in India. Each one was somebody's son or daughter. Police run helmet drives to stop this. But which road needs one first? Did the last one work? There is no regular count to tell them. HelmetGauge changes that. |
+| 0:18 to 0:33 | India map, then north Delhi | In 2025, fifty-nine thousand people were killed without a helmet. Every dot here is twenty of them. Now zoom in. These are real accident spots in north Delhi, waiting to be counted. |
+| 0:33 to 0:47 | Adding a road video | All it needs is an ordinary street video. This is a real road in Bengaluru. It follows each two-wheeler, and checks the driver and the passenger. No number plates. No names. Just a count. |
+| 0:47 to 1:01 | A person checks riders | AI makes mistakes. We don't hide them, we measure them. A person checks some riders, without seeing the AI's answer, and the whole count is corrected. That makes it a number you can trust. |
+| 1:01 to 1:07 | Roads ranked on the map | Then it shows police where a helmet drive could save the most lives. |
+| 1:07 to 1:22 | Did the drive work? | Then, the big question: did it work? In this example, helmet use rose from 51 to 84 percent, far more than on a road with no drive. But here, the change is too small to tell. And it says so. |
+| 1:22 to 1:39 | Night, rain, village road | Crashes don't stop for night or rain. So we tested there too, and on village roads. Across our tests, it judged 89 to 97 percent of riders right. Caps and scarves can still fool it, so a person always checks. |
+| 1:39 to 1:56 | India map, then the name | Remember those fifty-nine thousand people? If just one in ten had worn a helmet, about 2,500 of them could still be alive. Give us ten roads and six weeks, and we'll find out what works. HelmetGauge. Every helmet counts. |
 
-**Recording:** phone voice recorder, quiet room, phone about 20 cm from your mouth. One file for the whole video, or one for each part. Speak slowly. If a part runs a little long, the video can wait for you.
+**Recording:** speak as if you are telling one person, not reading. Stop for a moment after "dies in India", "did it work?" and "still be alive". Quiet room, slow voice.
 
 **Facts:** 59,161 deaths: Road Accidents in India 2025, MoRTH. 2,500 lives: 59,161 x 10% x 42% (Cochrane review, 2008). 89 to 97%: `docs/RESULTS.md`. The checking, ranking and proof parts use the example city: places and dates are made up, rider photos are real.
 
