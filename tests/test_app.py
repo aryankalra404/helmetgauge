@@ -274,5 +274,7 @@ def test_the_india_page_adds_up_to_the_government_total():
     d = json.loads((Path(helmetgauge.__file__).parent / "web" / "india.json").read_text())
     assert len(d["states"]) == 36
     assert (sum(s["drivers"] for s in d["states"]), sum(s["passengers"] for s in d["states"])) == (43236, 15925)
+    assert sum(s["riders"] for s in d["states"]) == 88070
     for s in d["states"]:
+        assert s["drivers"] + s["passengers"] <= s["riders"]
         assert [len(a) // 2 for a in s["dots"]] == [round(s[k] / d["each"]) for k in ("drivers", "passengers")]

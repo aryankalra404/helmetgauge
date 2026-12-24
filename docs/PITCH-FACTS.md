@@ -98,6 +98,10 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 **India page (real numbers):** "Each dot is 20 people killed without a helmet in 2025, from the government's own report. 59,161 in one year, most in Tamil Nadu: 8,160." Dots are spread inside each state and are not crash spots. Do not say Tamil Nadu wears helmets least; it means most deaths.
 
+Colour: darker red means more of the riders killed there had no helmet (Chhattisgarh 97%, Kerala 11%, all of India 67%). States may not all record this the same way, so say "in police records".
+
+**How the pages fit:** "59,161 people died without a helmet in one year. Nobody can say which roads to act on. HelmetGauge counts it." The India page shows deaths (the problem). Find shows riders on the road now without a helmet (what our tool counts).
+
 **City map:** "The helmet numbers on this example city are made up, to show how the map works. The danger spots on the Delhi map are real, from the police's 2025 list as reported in the news, and are waiting to be counted. In real use, each count from a camera video, or by hand, updates its place on the map."
 
 - One dot stands for a few riders without a helmet each hour (the key on the map says how many). Dots are spread around the place where they were counted, so a dot is not one rider's exact position.
