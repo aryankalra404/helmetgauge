@@ -293,3 +293,29 @@ def test_the_map_has_all_its_own_parts():
     for font in ("Noto Sans Regular", "Noto Sans Bold"):  # the letters for the map without internet
         assert c.get(f"/{font}-0-255.pbf").status_code == 200
     assert c.get("/Noto Sans Bold-256-511.pbf").status_code == 404
+
+
+def test_parked_bikes_are_not_counted_as_two_wheelers_on_the_road(tmp_path):
+    j = Project(tmp_path)
+    p = j.add_place("A", None)
+    assert j.state()["places"][0]["unknown"]
+    unit = lambda k, ridden, human=None: dict(id=f"u{k}", frame=str(k), img="", human=human, ai=dict(driver=[ridden, 0], passenger=[0, 0]), seen=dict(ridden=ridden), riders=ridden)
+    j.add_survey(p["id"], "2026-12-24", "camera", [unit(1, 1.0), unit(2, 1.0), unit(3, 0.0), unit(4, 1.0, "-"), unit(5, 0.0, "H")], 2)
+    a = j.state()["places"][0]
+    assert a["surveys"][0]["vehicles"] == 3 and a["surveys"][0]["checked"] == 2  # two seen, one put right by a person
+    assert a["flow"] == 90 and a["measured"] == 0 and a["rough"] == 2 and not a["unknown"]  # 3 riders in 2 minutes: rough
+    j.change_place(p["id"], "A", 500)
+    a = j.state()["places"][0]
+    assert a["flow"] == 500 and "rough" not in a  # a person's own number beats a short video
+
+
+def test_checks_on_a_very_short_video_are_explained_not_hidden(tmp_path):
+    j = Project(tmp_path)
+    a, b = j.add_place("A", 500), j.add_place("B", None)
+    unit = lambda p, k, frame, human: dict(id=f"{p}{k}", frame=str(frame), img="", human=human, ai=dict(driver=[1, k % 3 == 0], passenger=[0, 0]))
+    j.add_survey(a["id"], "2026-12-24", "camera", [unit("a", k, k % 3, "N" if k % 3 == 0 else "H") for k in range(40)])  # 3 moments only
+    j.add_survey(b["id"], "2026-12-24", "camera", [unit("b", k, k % 20, "N" if k % 3 == 0 else "H") for k in range(40)])
+    s = j.state()
+    assert [p["surveys"][0]["short"] for p in s["places"]] == [True, False]
+    says = {o["name"]: o["advice"] for o in s["plan"]}
+    assert says["b"] == "say traffic" and says["a"] in ("film longer", "wait", "count more first")

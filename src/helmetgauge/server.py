@@ -22,13 +22,13 @@ CAN_SEE = all(importlib.util.find_spec(m) for m in ("torch", "ultralytics", "tra
 
 class Place(BaseModel):
     name: str
-    flow: float
+    flow: float | None = None  # riders in an hour, if somebody knows
     deaths: int | None = None
 
 
 class Change(BaseModel):
     name: str
-    flow: float
+    flow: float | None = None
     deaths: int | None = None
 
 
@@ -241,6 +241,14 @@ def make_app(project: Project) -> FastAPI:
         live = Live(source, watching["eye"], name=name, keep=True)
         live.place = place
         watching.update(live=live.start(), folder=folder)
+        return dict(ok=True)
+
+    @app.delete("/api/watch")
+    def stop_watching():
+        """Stop, and keep nothing."""
+        if watching["live"]:
+            watching["eye"] = watching["live"].eye
+        leave()
         return dict(ok=True)
 
     def keep(live, place: str, day: str):

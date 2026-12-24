@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from . import streets
-from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
+from .stats import MIN_CHECKS, Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
 
 ROLES = ("all", "driver", "passenger")
 LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
@@ -30,6 +30,7 @@ CSV_HEAD = ["place", "minute", "driver_helmet", "driver_none", "passenger_helmet
 
 MIN_PEOPLE = 30  # a smaller count is kept, but never used in place of a bigger one
 MIN_MINUTES = 5  # shorter counts say too little about how many riders pass in an hour
+ROUGH_MINUTES = 1  # good enough when nobody has even guessed the traffic
 
 
 def label_counts(label: str, role: str) -> tuple[int, int]:
@@ -59,6 +60,13 @@ def pick_weights(s: dict) -> np.ndarray | None:
     """How often each vehicle comes up for checking. A count keeps the rule it started with, or its sums would be wrong."""
     rule = PICK_RULES.get(s.get("pick"))
     return rule([_pair(u["ai"], "all") for u in s["units"]]) if rule and s["units"] else None
+
+
+def _on_road(u: dict) -> float:
+    """1 for a two-wheeler with a rider, less when it may be a parked bike. A person's answer settles it."""
+    if u.get("human") is not None:
+        return float(u["human"] != "-")
+    return u.get("seen", {}).get("ridden", 1.0)
 
 
 def _slug(name: str, taken) -> str:
@@ -109,18 +117,28 @@ class Project:
     def small(self, s: dict) -> bool:
         return self.rate(s).people < MIN_PEOPLE
 
+    def short(self, s: dict) -> bool:
+        """Enough riders were checked, but the video is too short for the checks to correct the count."""
+        return self.rate(s).method == "computer only" and self.rate(s).checked >= MIN_CHECKS
+
+    def unsaid(self, p: dict) -> bool:
+        """Nobody has said how many riders pass here, and no video shows it."""
+        return bool(self.flow(p).get("unknown", p.get("unknown")))
+
     def newest(self, S: list[dict]) -> dict | None:
         """The newest count that is big enough, or the newest one if all are small."""
         return next((s for s in reversed(S) if not self.small(s)), S[-1] if S else None)
 
     def flow(self, p: dict) -> dict:
-        """Riders passing in an hour: measured by the newest long enough video or hand count, or else the typed guess."""
+        """Riders passing in an hour: measured by the newest long enough video or hand count, or else the typed guess.
+        If nobody typed one, a video of a minute or more gives a rough number (measured stays 0)."""
         for s in reversed(self.surveys(p["id"])):
-            if s.get("minutes", 0) >= MIN_MINUTES:
+            if s.get("minutes", 0) >= (ROUGH_MINUTES if p.get("unknown") else MIN_MINUTES):
                 n = sum(u["riders"] if "riders" in u else sum(u["count"][r][0] for r in ("driver", "passenger")) if "count" in u else 0
                         for u in s["units"])
                 if n:
-                    return dict(flow=round(n * s.get("every", 1) / s["minutes"] * 60), measured=s["minutes"])
+                    long = s["minutes"] >= MIN_MINUTES
+                    return dict(flow=max(round(n * s.get("every", 1) / s["minutes"] * 60), 1), unknown=False, measured=s["minutes"] if long else 0, rough=0 if long else s["minutes"])
         return dict(flow=p["flow"], measured=0)
 
     def next_unit(self, s: dict) -> dict | None:
@@ -135,23 +153,27 @@ class Project:
 
     # ---- changing
 
-    def add_place(self, name: str, flow: float, deaths: int | None = None) -> dict:
+    def add_place(self, name: str, flow: float | None, deaths: int | None = None) -> dict:
         with self.lock:
             p = dict(id=_slug(name, {p["id"] for p in self.d["places"]}), name=name.strip()[:80],
-                     flow=max(float(flow), 1), deaths=_deaths(deaths))
+                     flow=max(float(flow or 100), 1), deaths=_deaths(deaths))
+            if not flow:
+                p["unknown"] = True  # nobody has said how many riders pass here
             self.d["places"].append(p)
             self.save()
             return p
 
-    def change_place(self, pid: str, name: str, flow: float, deaths: int | None = None) -> None:
+    def change_place(self, pid: str, name: str, flow: float | None, deaths: int | None = None) -> None:
         if not name.strip():
             raise ValueError("Give the place a name.")
-        if not flow >= 1:
+        if flow is not None and not flow >= 1:
             raise ValueError("Riders in an hour must be 1 or more.")
         with self.lock:
             p = self.place(pid)
-            p.update(name=name.strip()[:80], flow=float(flow), deaths=_deaths(deaths))
-            p.pop("unknown", None)
+            p.update(name=name.strip()[:80], deaths=_deaths(deaths))
+            if flow is not None:  # None: still not known, so nothing changes
+                p["flow"] = float(flow)
+                p.pop("unknown", None)
             self.save()
 
     def remove_place(self, pid: str) -> None:
@@ -289,8 +311,7 @@ class Project:
             for name, spot, killed, why in ready:  # nothing is saved unless every line could be read
                 p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
                 if not p:
-                    p, new = self.add_place(name, 100), new + 1
-                    p["unknown"] = True  # nobody has said how many riders pass here
+                    p, new = self.add_place(name, None), new + 1
                 p.update({k: v for k, v in dict(spot=spot, deaths=killed, why=why).items() if v not in (None, "")})
             self.save()
         return dict(new=new, known=len(ready) - new)
@@ -298,8 +319,8 @@ class Project:
     # ---- the three answers
 
     def _brief(self, s: dict) -> dict:
-        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), small=self.small(s), dark=in_the_dark(s),
-                    vehicles=sum(u["count"]["driver"][0] for u in s["units"]) if s["kind"] == "hand" else len(s["units"]),  # by hand: one driver each
+        return dict(id=s["id"], place=s["place"], date=s["date"], kind=s["kind"], own=bool(s.get("own")), small=self.small(s), short=self.short(s), dark=in_the_dark(s),
+                    vehicles=sum(u["count"]["driver"][0] for u in s["units"]) if s["kind"] == "hand" else round(sum(map(_on_road, s["units"]))),  # by hand: one driver each
                     checked=sum(u.get("human") is not None for u in s["units"]),
                     rates={r: self.rate(s, r).dict() for r in ROLES})
 
@@ -317,7 +338,9 @@ class Project:
             d, q = self.rate(s, "driver"), self.rate(s, "passenger")
             o["survey"] = s["id"]
             if o["advice"] == "drive here next" and self.rate(s).method == "computer only":
-                o["advice"], o["compare_with"] = "check first", None  # never send police out on an unchecked count
+                o["advice"], o["compare_with"] = "film longer" if self.short(s) else "check first", None  # never send police out on an unchecked count
+            elif self.unsaid(self.place(o["name"])):
+                o["advice"], o["compare_with"] = "say traffic", None  # its rank rests on a number nobody gave
             o["focus"] = None  # only name a group when the gap is clearly bigger than its error
             if d.people and q.people and abs(d.rate - q.rate) > 1.96 * (d.se**2 + q.se**2) ** .5:
                 o["focus"] = "passengers" if q.rate < d.rate else "drivers"
