@@ -415,3 +415,27 @@ On the practice side (102 two-wheelers), the model in the app got 43 of 43 helme
 **24 Dec, 17:18, a second part, before any model answered and before its riders were seen:** the search found more openly licensed Commons photos after the first part was locked (`data/clear_later.json`), so the test would no longer rest mostly on one author. They are read the same way and locked as `data/clear_labels2.json`.
 The marks stay the same and use both parts together. The result is also given for each part alone.
 Locked 24 Dec, 17:19, before any model answered: 40 more two-wheelers by 26 authors (`data/clear_labels2.json`, sha256 starts `8a224a70ee2957c1`): 18 helmets, 25 bare heads, 5 covered heads. Unclear heads and repeats of the same rider were left out.
+
+# Results of rounds 10 and 11, 24 Dec
+
+**Round 10: not passed, 2 of 4 marks. The model in the app stays** (`data/test10_results.json`).
+
+| | In the app | New one | Mark | |
+|---|---|---|---|---|
+| S1 Covered heads | 23 of 45 (51%) | 28 of 45 (62%), 7 fixed and 2 broken (chance of luck 9%) | 85%, and luck below 5% | missed |
+| S2 Ordinary riders, balanced | 96.6% | 98.1% | not 2 lower | met |
+| S3 Ordinary riders, helmets | 82 of 84 | 82 of 84 | not 2 lower | met |
+| S4 Rounds 6, 7, 8 again, balanced | 89.0, 95.9, 89.3% | 93.5, 91.7, 88.4% | none 2 lower | missed on round 7 |
+
+Without the heads only the second person decided: 17 against 20 of 26. Round 7 is made of the kind of clips the old model learned from and the new one did not see, as written before the test. The mark was written anyway, so it counts.
+
+**Round 11: passed for the model in the app** (`data/clear_results.json`). 201 two-wheelers, clear daytime photos by authors no model had seen.
+
+| | In the app | New one, not used |
+|---|---|---|
+| Helmets | 72 of 72 | 72 of 72 |
+| Bare hair | 113 of 118 (96%) | 114 of 118 |
+| Caps, scarves, turbans | 23 of 40 (58%) | 33 of 40 |
+| C1 balanced, mark 85% | **93.0%** | 96.5% |
+
+The new one is better on clear photos and worse on the round 7 clips. Its marks were written first and it missed two, so it is not used.

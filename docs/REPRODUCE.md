@@ -36,6 +36,8 @@ Everything heavy goes to `local/`, which is not in the repo. Run from the repo f
 | The tests, once each | `52_run_india_video.py final`, `66_run_weather.py final`, `66_run_weather.py stills`, `69_police_cameras.py final`, `71_rain_test.py final` |
 | After the tests: caps, scarves and turbans | `76_caps_look.py` |
 | One try at caps, scarves and turbans (round 9, not used) | `77_cap_photos.py` to `84_jodhpur_covers.py`, `81_cover_test.py final` |
+| Second try at caps (round 10, not used) | `85_*.py` to `98_choose_closer.py`, `87_cover_test2.py final` |
+| Clear daytime photos (round 11) | `93_clear_riders.py final` |
 | Write the tables | `19_write_results.py`, `67_pitch_facts.py` |
 
 The scripts of rounds 3 to 5 used the finder as IISc made it. To repeat those counts exactly: `git worktree add ../helmetgauge-round-5 round-5`.

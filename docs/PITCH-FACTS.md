@@ -12,8 +12,9 @@ Numbers and lines that are safe to use in the slides, report, video and pitch. T
 - "On real police cameras at night in Kerala it judged 89% of single people right."
 - "By day in Bengaluru it judged 91% right, and after a person checks 100 vehicles the helmet rate is about 2 points off." (round 5, the model before the final one)
 - "The mark it missed: on video from several Indian cities the computer alone was 7.2 points off, and our mark was 7. That is why a person checks a small sample."
-- "Its weak spot is caps, scarves and turbans: 62% right, against 93% for bare hair." (on fresh, clear pictures 26 of 33, or 79%)
-- "We tried to fix it. The new copy looked better on practice pictures, 72% to 87%, but not on fresh people, so we did not use it. We only switch when a locked test says so."
+- "Its weak spot is caps, scarves and turbans: 62% right, against 93% for bare hair." (on three fresh sets 72 of 118, about 6 in 10)
+- "On clear daytime photos from India by people whose pictures it had never seen, it judged 93% right: all 72 helmets and 113 of 118 bare heads."
+- "We tried to fix it twice. The second copy got 28 of 45 caps right instead of 23, but our mark was 85% and it got worse on night, rain and village clips, so we did not use it. We only switch when a locked test says so."
 
 "Judged right" is always the average of bare heads right and helmets right.
 
@@ -75,6 +76,8 @@ A person checks a small sample at each place, and that corrects the computer's c
 | Round 8, police cameras at night, Kerala | 341 photos, 490 heads | 3 of 3 marks met. Found 98 in 100, single people judged right 89%, rate -2.3 points off |
 | Caps, scarves, turbans (looked at after the tests) | 45 people | 62% seen as no helmet, against 93% of people with bare hair |
 | Round 9, one try at caps, scarves and turbans | 33 covered heads, fresh | 26 right with the app's model, 25 with the copy taught for it, so the copy was not used |
+| Round 10, second try at caps | 45 covered heads, fresh | 23 right with the app's model, 28 with the new copy. It missed 2 of 4 marks, so it was not used |
+| Round 11, clear daytime photos from India | 201 two-wheelers by new authors | mark met. Single people judged right 93%: helmets 72 of 72, bare hair 113 of 118, caps, scarves and turbans 23 of 40 |
 <!-- counted: end -->
 
 ## Say this honestly
