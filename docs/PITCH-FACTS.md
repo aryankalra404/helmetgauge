@@ -93,3 +93,10 @@ A person checks a small sample at each place, and that corrects the computer's c
 - A helmet rate for the real Delhi spots. We have not counted there. The crash numbers there are of all road users, not riders.
 - Practice scores as if they were test scores.
 - "90% at night" as if it were helmets judged right. It is riders found.
+
+## What to say about the map
+
+"The helmet numbers on this example city are made up, to show how the map works. The danger spots on the Delhi map are real, from the police's 2025 list as reported in the news, and are waiting to be counted. In real use, each count from a camera video, or by hand, updates its place on the map."
+
+- One dot stands for a few riders without a helmet each hour (the key on the map says how many). Dots are spread around the place where they were counted, so a dot is not one rider's exact position.
+- Do not say that many cameras already update the map by themselves. Today it watches one camera or video at a time, and a person saves the count to its place. A real street camera address has not been tried yet.

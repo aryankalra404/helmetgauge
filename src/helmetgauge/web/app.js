@@ -4,7 +4,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const pc = x => Math.round(x * 100) + "%", pts = x => { const v = Math.abs(Math.round(x * 100)); return v + (v === 1 ? " point" : " points"); };
 const day = d => new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const num = x => Math.round(x).toLocaleString("en-IN");
-const view = { role: "all", month: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
+const view = { look: "dots", role: "all", month: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
 let S = null, STREETS = null;
 
 async function api(path, body) {
@@ -115,6 +115,13 @@ function zoom(k, dx = 0, dy = 0) { cam.auto = false; if (!k) { cam = null; retur
 const roundUp = n => { const k = 10 ** Math.floor(Math.log10(Math.max(n, 1))); return [1, 2, 4, 6, 8, 10].map(x => x * k).find(x => x >= n * .999); };
 const size = (n, top) => 4 + 10 * Math.sqrt(Math.max(n, 0) / top);
 const topBare = () => roundUp(Math.max(...S.places.flatMap(p => p.surveys.map(x => bare(p, x))), 1)); /* the same for every month, so dots can be compared */
+/* the same circle, drawn as people: one small dot for every few riders without a helmet each hour, spread around the place. Not where each rider was. */
+const each = top => [1, 2, 5, 10, 20, 50, 100].find(k => top / k <= 160) ?? 200, dotty = ranks => !ranks && view.look === "dots";
+function crowd(n, top) {
+  const k = Math.round(n / each(top)), m = innerWidth < 600 ? .62 : 1, r = m * (4.6 * Math.sqrt(k) + 3); let d = "";
+  for (let i = 0; i < k; i++) { const a = i * 2.39996 + Math.sin(i * 12.9898) * .5, q = m * (4.6 * Math.sqrt(i + .5) + Math.sin(i * 78.233) * 1.3); d += `<circle class="dot" cx="${(q * Math.cos(a)).toFixed(1)}" cy="${(q * Math.sin(a)).toFixed(1)}" r="${m < 1 ? 1.8 : 2.6}"/>`; }
+  return { r: Math.max(r, 5), d };
+}
 const waiting = () => S.places.filter(p => !p.surveys.length).sort((a, b) => (b.deaths ?? -1) - (a.deaths ?? -1)); /* places nobody has counted yet */
 /* the stage of Find and Act. The map itself is kept between pages, so it stays where you left it. */
 function mapStage(ranks) {
@@ -125,14 +132,14 @@ function mapStage(ranks) {
 }
 const needs = n => n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : num(n), needText = o => S.by_deaths ? `${needs(o.need)} in 10 years` : `${num(o.need)} an hour`;
 const topNeed = ranks => ranks && S.by_deaths ? roundUp(Math.max(...S.plan.map(o => o.need), .1) * 10) / 10 : topBare();
-const mapKey = ranks => { const wait = !ranks && waiting().length ? `<span><i class="wait"></i>Not counted yet</span>` : ""; if (wait && !S.places.some(latest)) return `<div class="key">${wait}</div>`; const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span>${wait}</div>`; };
+const mapKey = ranks => { const wait = !ranks && waiting().length ? `<span><i class="wait"></i>Not counted yet</span>` : ""; if (wait && !S.places.some(latest)) return `<div class="key">${wait}</div>`; const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}${dotty(ranks) ? `<h3>One dot: ${each(top)} riders without a helmet, each hour</h3><div class="key"><span><i class="open"></i>Not checked yet</span>${wait}</div><p class="note">Dots are spread around the place where they were counted.</p>` : `<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span>${wait}</div>`}`; };
 function placeMap() {
   const stage = $("#stage"); if (!stage || !STREETS) return;
   const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topNeed(ranks);
-  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), r = size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
+  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), C = dotty(ranks) && crowd(n, top), r = C ? C.r : size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
     const value = ranks && o ? needText(o) : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
     return { r, html: `<g class="spot ${ranks ? "" : level(q.rate)} ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
-      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/><circle class="dot" r="${r}"/><g class="to-right"><text x="${r + 5}" y="-1">${esc(name)}</text><text class="val" x="${r + 5}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 5}" y="-1">${esc(name)}</text><text class="val" x="${-r - 5}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("") + (ranks ? "" : waiting().filter(p => p.spot).map(p => { const [X, Y] = STREETS.at(p.spot);
+      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/>${C ? C.d : `<circle class="dot" r="${r}"/>`}<g class="to-right"><text x="${r + 8}" y="-1">${esc(name)}</text><text class="val" x="${r + 8}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 8}" y="-1">${esc(name)}</text><text class="val" x="${-r - 8}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("") + (ranks ? "" : waiting().filter(p => p.spot).map(p => { const [X, Y] = STREETS.at(p.spot);
     return `<g class="spot wait ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${p.name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)}. Not counted yet" data-tip="${esc(`${p.name}\nNot counted yet${p.why ? "\n" + p.why : ""}`)}"><circle class="hit" r="16"/><circle class="halo" r="11"/><circle class="dot" r="7"/><g class="to-right"><text x="12" y="4">${esc(p.name)}</text></g><g class="to-left"><text x="-12" y="4">${esc(p.name)}</text></g></g>`; }).join(""));
   stage.prepend(mapBox); look(); words(true);
 }
@@ -156,7 +163,7 @@ function find() {
   const now = P.find(p => p.id === view.open), soon = W.length ? `<div class="box"><h3>Not counted yet</h3><div class="todo">${W.map(p => `<button data-open="${esc(p.id)}" aria-pressed="${p.id === view.open}"><span>${esc(p.name)}</span>${p.deaths ? `<span class="soft">${p.deaths} killed</span>` : ""}</button>`).join("")}</div></div>` : "";
   if (!P.length) return mapStage(false) + `<section class="panel"><h1>Places to count</h1>${soon}${uncounted(W.find(p => p.id === view.open))}${foot()}</section>`;
   return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>
-    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
+    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${STREETS ? pick("look", view.look, [["dots", "Dots on the map"], ["circles", "Circles"]]) : ""}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
     <div class="box"><h3>Wearing a helmet</h3>${chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
     ${now ? detail(now, P[0].id === view.open) + soon : soon + uncounted(W.find(p => p.id === view.open))}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
@@ -380,6 +387,7 @@ document.addEventListener("click", async e => {
   if (d.open) { const map = b.matches("g"); view.open = d.open; draw(); if (map && innerWidth > 820) $("#place")?.scrollIntoView({ block: "nearest" }); }
   if (d.place) { view.placing = d.place; draw(); mapBox.classList.add("placing"); }
   if (d.month) { view.month = d.month; draw(); }
+  if (d.look) { view.look = d.look; draw(); }
   if (d.role) { view.role = d.role; draw(); }
   if (d.drive) { view.drive = +d.drive; draw(); }
   if (d.do === "print") print();
