@@ -118,6 +118,7 @@ is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIR
 | [Indian Road Dataset](https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset), Delhi night, dusk and rain photos, ThirdEye Labs | CC BY 4.0 |
 | [Police camera photos](https://doi.org/10.6084/m9.figshare.32310867), Kozhikode, Arun Natarajan and others, NIT Calicut | CC BY 4.0 |
 | [HELMET](https://osf.io/4pwj8) labelled traffic video, Myanmar, Lin and others 2020 | CC BY 4.0 |
+| Night, rain and village clips from [Pexels](https://www.pexels.com), about 50 to teach the rider model and others to test it. Every author and page is in `data/weather_sources.json` | Pexels License. The clips are not in this folder |
 | DINOv2-small, Meta: the starting point of the rider model | Apache 2.0 |
 | Ultralytics, runs the finder | AGPL-3.0 |
 | Helmet labels in `data/`, made for this project | CC BY 4.0 |
