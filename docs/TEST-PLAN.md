@@ -314,3 +314,14 @@ then read by eye with no model answers in view. (b) *Ordinary riders:* two-wheel
 
 R4 is only a check that nothing broke. Those pictures have been used once, so the new model's numbers on them are not test scores.
 If any mark is missed, the app keeps the old model and this is written down as a try that did not work.
+
+**Test set, locked 24 Dec before any model answered on it** (`data/test9_labels.json`, sha256 `668947624e244396bc8e23abb21b5254b2855076b3d6fc4e84ab9a9186bec414`):
+
+| | Caps, scarves, turbans | Other bare heads | Helmets |
+|---|---|---|---|
+| Covered heads (put forward by SigLIP 2) | 33 (21 Bengaluru, 12 Jodhpur), these count for R1 | not part of a mark | not part of a mark |
+| Ordinary riders (random) | counted as bare heads | 71 bare heads in all (8 of them covered) | 244 |
+
+How it was read: small pictures first, then bigger views of everything unclear. A head that stayed unclear is marked "?" and is not scored, so the test is on heads a person can tell.
+Several riders came up in both groups; both readings agreed every time. In Jodhpur a rider stays in view for a while, so each is kept once. Two random draws were taken from Bengaluru (240 and 360) to get enough riders.
+A bare head in a pair is asked of the right seat: driver or passenger.
