@@ -19,10 +19,10 @@ def zoom(name, nums, out, C=6, L=5, W=310):
         for j, i in enumerate(nums[a:a + C * L]):
             r = R[o[i]]; x, y, w, h = r["box"]; e = max(.5 * h, .8 * w); X, Y = j % C * W, j // C * (W + 14); G.paste(Image.open(N + r["file"]).convert("RGB").crop((int(x + w / 2 - e / 2), int(y - .1 * h), int(x + w / 2 + e / 2), int(y - .1 * h + e))).resize((W - 3, W - 3), Image.LANCZOS), (X, Y + 13)); d.text((X + 2, Y), str(i), fill="black", font_size=12)
         G.save(f"{D}{out}_{a // (C * L)}.jpg", quality=88)
-def read(name):
+def read(name, f=None):
     """My reading of a sheet: N = no helmet, H = helmet, ? = cannot tell; first the driver, then the passenger; * = cap, scarf, veil or turban."""
     o = json.load(open(f"{D}{name}.json")); out = []
-    for i, a in re.findall(r"(\d+) ([NH?]\*?[NH?]?\*?)(?=[,\n])", open(f"{D}ans_{name}.txt").read()): q = re.findall(r"[NH?]\*?", a); out.append(dict(who=o[int(i)], driver=q[0][0], behind=q[1][0] if len(q) > 1 else "?", cover=[w for w, h in zip(("driver", "behind"), q) if "*" in h]))
+    for i, a in re.findall(r"(\d+) ([NH?]\*?[NH?]?\*?)(?=[,\n])", open(D + (f or f"ans_{name}.txt")).read()): q = re.findall(r"[NH?]\*?", a); out.append(dict(who=o[int(i)], driver=q[0][0], behind=q[1][0] if len(q) > 1 else "?", cover=[w for w, h in zip(("driver", "behind"), q) if "*" in h]))
     return out
 def luck(fixed, broken):
     """Chance of at least this many fixed if fixing and breaking were equally likely."""
@@ -46,7 +46,8 @@ if __name__ == "__main__":
     if do == "zoom": zoom(sys.argv[2], [int(v) for v in sys.argv[3].split(",")], sys.argv[4])
     if do == "lock":
         if os.path.exists(OUT): sys.exit("already tested")
-        Q = [dict(q, group=g) for n, g in (("t2c", "covered"), ("t2d", "covered"), ("t2r", "ordinary")) for q in read(n)]; assert len({(q["group"], q["who"]) for q in Q}) == len(Q); json.dump(Q, open(LAB, "w"), indent=0)
+        Q = [dict(q, group=g) for n, g in (("t2c", "covered"), ("t2d", "covered"), ("t2r", "ordinary")) for q in read(n)]; assert len({(q["group"], q["who"]) for q in Q}) == len(Q)
+        F = {q["who"]: q for q in read("t2c", "first_t2c.txt")}; [q.update(second=[w for w in ("driver", "behind") if q[w] != "?" and F.get(q["who"], {}).get(w, "?") == "?"]) for q in Q if q["who"] in set(json.load(open(D + "t2c.json"))) and q["group"] == "covered"]; json.dump(Q, open(LAB, "w"), indent=0); print("covered heads only the second person decided:", sum(w in q["cover"] for q in Q for w in q.get("second", [])))
         for g in ("covered", "ordinary"): print(g, {k: sum((q[w] + "*" * (w in q["cover"])) == k for q in Q if q["group"] == g for w in ("driver", "behind")) for k in ("N*", "N", "H")})
         print(len(Q), "two-wheelers, sha256", hashlib.sha256(open(LAB, "rb").read()).hexdigest())
     if do == "final":
@@ -55,6 +56,7 @@ if __name__ == "__main__":
         E = S81.earlier(); Y = [(Image.open(f).convert("RGB"), b) for _, f, b, _ in E]; Z = {n: S81.score_earlier(S81.ask(n, Y), E) for n in P}; o, n = T[old], T[new]; pc = lambda t, k: 100 * t[k]["right"] / t[k]["of"]
         ok = [[P[m][i]["no_" + w] >= .5 for m in (old, new)] for i, q in enumerate(Q) if q["group"] == "covered" for w in q["cover"]]; fixed, broken = sum(b and not a for a, b in ok), sum(a and not b for a, b in ok); p = luck(fixed, broken); enough = o["covered"]["of"] >= 40
         marks = {"S1 covered heads": bool(enough and pc(n, "covered") >= 85 and pc(n, "covered") - pc(o, "covered") >= 6 and p < .05), "S2 ordinary riders, balanced": n["balanced"] >= o["balanced"] - 2, "S3 ordinary riders, helmets": bool(pc(n, "helmets") >= pc(o, "helmets") - 2), "S4 rounds 6, 7 and 8": all(Z[new][t]["balanced"] >= Z[old][t]["balanced"] - 2 for t in "678")}
-        json.dump(dict(old=old, new=new, fresh=T, fixed=fixed, broken=broken, luck=round(p, 4), enough=enough, earlier=Z, marks=marks, replace=all(marks.values()), answers=[dict(who=q["who"], group=q["group"], **{m: [round(P[m][i]["no_driver"], 3), round(P[m][i]["no_behind"], 3)] for m in P}) for i, q in enumerate(Q)]), open(OUT, "w"), indent=1)
+        both = [(P[old][i]["no_" + w] >= .5, P[new][i]["no_" + w] >= .5) for i, q in enumerate(Q) if q["group"] == "covered" for w in q["cover"] if w not in q.get("second", [])]; sure = dict(of=len(both), old=sum(a for a, _ in both), new=sum(b for _, b in both)); print("without the heads only the second person decided:", sure)
+        json.dump(dict(old=old, new=new, sure=sure, fresh=T, fixed=fixed, broken=broken, luck=round(p, 4), enough=enough, earlier=Z, marks=marks, replace=all(marks.values()), answers=[dict(who=q["who"], group=q["group"], **{m: [round(P[m][i]["no_driver"], 3), round(P[m][i]["no_behind"], 3)] for m in P}) for i, q in enumerate(Q)]), open(OUT, "w"), indent=1)
         for m in (old, new): print(m, json.dumps(T[m])); print("  earlier", json.dumps(Z[m]))
         print("covered heads fixed", fixed, "broken", broken, "chance of luck", round(p, 4)); print(marks, "-> replace" if all(marks.values()) else "-> keep the old model")

@@ -370,4 +370,6 @@ At least 40 covered heads are needed, or the test does not count.
 In the first 720, 82 heads the first reader was unsure about were answered by a second person, who said they were not always sure. The result is therefore also given without the heads only that person decided; the marks use all heads.
 
 The third part of S1 is there because this is a second try, and two tries make a lucky pass easier. There is no third try before the entry closes.
+
+**Locked 24 Dec, before any model answered:** 45 covered heads and 151 heads of ordinary riders in `data/test10_labels.json` (sha256 starts `b90925adef79ee77`).
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
