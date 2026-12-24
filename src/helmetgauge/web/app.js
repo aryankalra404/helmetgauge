@@ -22,7 +22,7 @@ const about = r => `${pc(r.rate)} wear a helmet\nLikely between ${pc(r.low)} and
 function chart(rows, { max = 1, fmt = pc } = {}) {
   const w = v => Math.max(0, Math.min(100, v / max * 100)).toFixed(2) + "%";
   return `<div class="chart">${rows.map(r => { const T = r.id ? "button" : "div"; return `<${T} class="row ${r.cls || ""}" ${r.id ? `data-${r.key || "open"}="${esc(r.id)}" aria-pressed="${!!r.on}"` : ""} ${r.tip ? `data-tip="${esc(r.tip)}"` : ""}><span class="name">${esc(r.name)}</span><span class="plot"><i class="fill" style="width:${w(r.value)}"></i>${r.high > r.low ? `<i class="err" style="left:${w(r.low)};width:calc(${w(r.high)} - ${w(r.low)})"></i>` : ""}</span><b>${r.none ? "–" : fmt(r.value)}</b></${T}>`; }).join("")}
-    <div class="row axis" aria-hidden="true"><span></span><span class="plot">${[0, 1, 2, 3, 4].map(i => `<span style="left:${i * 25}%">${fmt(max * i / 4)}</span>`).join("")}</span><b></b></div></div>`;
+    <div class="row axis${max >= 1000 ? " long" : ""}" aria-hidden="true"><span></span><span class="plot">${[0, 1, 2, 3, 4].map(i => `<span style="left:${i * 25}%">${fmt(max * i / 4)}</span>`).join("")}</span><b></b></div></div>`;
 }
 /* four colours, darker = fewer helmets. The same in the bars and on the map. */
 const LEVELS = [[.5, "l1", "Under 50%"], [.65, "l2", "50 to 64%"], [.8, "l3", "65 to 79%"], [2, "l4", "80% or more"]];
