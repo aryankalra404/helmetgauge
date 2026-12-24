@@ -2,7 +2,7 @@
 A quarter of the heads read by eye (80) was kept out of training (46 --hold-covers). Each copy is also mixed with the old model: keep = share of the old one.
 Rule, fixed before the first copy was trained: helmets kept out not more than 2 points below the old model, police, clip and rain pictures (balanced) not more than 1 point below, then the most covered heads right; on a tie, more of the old model.
 Round 10 (--ten): the used-up pictures of round 9 and the held-out quarter of the new labels are the practice. Same rule, but helmets not more than 1 point below the old model.
---clean: the copies never saw a Pexels picture, so they are mixed with small_r (also never) and not with the old model, and the Pexels clips are no practice pictures.
+--clean: the copies never saw a Pexels picture, so they are mixed with clean_r (also never) and not with the old model, and the Pexels clips are no practice pictures.
 usage: 82_choose_caps.py choose OLD NAME...     -> local/pass/caps_choice.json
        82_choose_caps.py mix OLD NAME KEEP OUT  -> local/rider/OUT.pt and OUT.safetensors, with the old model's chance setting"""
 import importlib, json, sys, zlib
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     print("kept out:", sum(t[3] for t in la), "covered,", sum(t[2] == "N" and not t[3] for t in la), "bare,", sum(t[2] == "H" for t in la), "helmets; earlier pictures:", len(le), "heads", flush=True); T = {}
     for n, k in [(old, 1)] + [(n, k) for n in names for k in KEEP]:
         f = old if k == 1 else f"{n}_k{int(100 * k)}"
-        if k != 1: mix("small_r" if clean else old, n, k, f)
+        if k != 1: mix("clean_r" if clean else old, n, k, f)
         p, e = heads(f, A), heads(f, E); T[f] = t = dict(name=n, keep=k, covered=right(p, [t[:3] for t in la if t[3]]), bare=right(p, [t[:3] for t in la if t[2] == "N" and not t[3]]), helmets=right(p, [t[:3] for t in la if t[2] == "H"]), earlier=round((right(e, [t for t in le if t[2] == "N"]) + right(e, [t for t in le if t[2] == "H"])) / 2, 1)); print(f, t, flush=True)
     o = T[old]; ok = [t for f, t in T.items() if f != old and t["helmets"] >= o["helmets"] - (1 if ten else 2) and t["earlier"] >= o["earlier"] - 1]; best = max(ok, key=lambda t: (t["covered"], t["keep"])) if ok else None
     json.dump(dict(table=T, best=best), open(f"local/pass/caps_choice{10 if ten else str()}.json", "w"), indent=1); print("best:", best)

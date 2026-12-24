@@ -377,6 +377,6 @@ The third part of S1 is there because this is a second try, and two tries make a
 Longer training did worse, so the copies need more different people, not more steps. More training riders are read by eye and clear daytime pictures may be added, then a copy is chosen on practice pictures again.
 The marks and the locked labels do not change, and the test is still run once, on one new model.
 
-**24 Dec, before the second set of copies was trained:** the app's model learned from about 50 Pexels clips. Pexels does not allow automatic collecting for machine learning, so the new copies start from the last copy made before those clips and see none of them.
+**24 Dec, before the second set of copies was trained:** the app's model learned from about 50 Pexels clips. Pexels does not allow automatic collecting for machine learning, so the new copies start from an earlier copy made before those clips and see none of them.
 Practice therefore leaves the Pexels clips out. Heads are also blurred at random in training, because the Bengaluru photos have blurred faces and clear city video does not. Round 7 is made of Pexels clips too; S4 stays as written, although the old model learned from that kind of clip and the new one did not.
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
