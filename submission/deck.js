@@ -103,16 +103,13 @@ const slide = (masterName, sectionTitle, title, lead, source, notes) => { const 
     s.addTable([[cell(""), ...[1, 2, 3, 4, 5, 6].map(n => cell("Week " + n, { fontSize: 14, align: "center", color: GREY }))], ...R.map(([t, a, n, c]) => [cell(t), ...[0, 1, 2, 3, 4, 5].map(k => cell("", k >= a && k < a + n ? { fill: { color: c } } : {}))])], { x: .6, y: 1.75, w: 12.13, colW: [3.13, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5], rowH: [.4, .5, .5, .5, .5, .5], margin: 0 }); }
   [["10.5 hours", "of work a month for ten roads"], ["\u20B90", "for software. Needs one laptop and a phone"], ["1 officer", "can run it. A college group can help"], ["Then it grows", "One more district with its own copy, then a city\u2019s own cameras"]].forEach(([a, b], i) => { const x = .6 + i * 3.08; text(s, a, x, 5.1, 2.9, .6, { fontSize: 28, bold: true, color: BLUE, valign: "middle" }); text(s, b, x, 5.75, 2.7, .8, { fontSize: 15 }); });
 
-  // 10. Team and roadmap
+  // 10. Roadmap
   s = slide("Dark", "Next", "We are ready for our first city", "The app works today. The next step is a real helmet drive.", "Code licence: AGPL-3.0. Every dataset and model we used is credited in docs/DATA.md.",
     "Support needed: camera video from ten roads, a few hours of one officer's time each week, and advice from the IIT Madras road safety team. We will publish the pilot result whichever way it goes.");
   s.addShape(pres.ShapeType.line, { x: .75, y: 2.2, w: 11.95, h: 0, line: { color: BLUE, width: 3, endArrowType: "triangle" } });
   [["Today", "Working app, tested on pictures and video from several Indian cities"], ["January 2027", "Find one city or district partner. Try a real street camera"], ["February to March", "Six-week pilot on ten roads: count, drive, count again"], ["April", "Publish the result, whichever way it goes"], ["After that", "Link city cameras. Train on more caps, scarves and turbans"]].forEach(([a, b], i) => { const x = .6 + i * 2.47; s.addShape(pres.ShapeType.ellipse, { x, y: 2.05, w: .3, h: .3, fill: { color: i ? BLUE : RED }, line: { color: WHITE, width: 2 } }); text(s, [{ text: a, options: { bold: true, fontSize: 16, breakLine: true } }, { text: b, options: { fontSize: 13 } }], x, 2.52, 2.25, 1.25, { color: WHITE }); });
-  text(s, "What we ask for", .6, 4.1, 6, .4, { fontSize: 20, bold: true, color: WHITE });
-  ["Camera video from ten roads", "A few hours of one officer\u2019s time each week", "Advice from the IIT Madras road safety team"].forEach((t, i) => text(s, t, .6, 4.68 + i * .5, 6, .4, { fontSize: 16, color: WHITE, valign: "middle" }));
-  text(s, "Team", 8.01, 4.1, 4.7, .4, { fontSize: 20, bold: true, color: WHITE });
-  text(s, "Aryan Kalra", 8.01, 4.68, 4.7, .4, { fontSize: 16, bold: true, color: WHITE, valign: "middle" });
-  text(s, "The idea, the choices, the direction of the app and a second reading of the labels", 8.01, 5.12, 4.7, .55, { fontSize: 14, color: WHITE }); text(s, "Built with the help of an AI assistant (Claude): code, first labels and drafts", 8.01, 5.8, 4.7, .5, { fontSize: 13, color: PALE });
+  text(s, "What we ask for", .6, 4.35, 6, .4, { fontSize: 20, bold: true, color: WHITE });
+  [["Video", "from cameras on ten roads"], ["A few hours", "of one officer\u2019s time each week"], ["Advice", "from the IIT Madras road safety team"]].forEach(([a, b], i) => text(s, [{ text: a, options: { bold: true, fontSize: 28, breakLine: true } }, { text: b, options: { fontSize: 16 } }], .6 + i * 4.11, 5.0, 3.8, 1.2, { color: WHITE }));
 
   await pres.writeFile({ fileName: OUT }); await applyTheme(OUT, THEME); console.log("saved", OUT);
 })();
