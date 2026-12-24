@@ -2,9 +2,12 @@
 Sides, fixed before any rider was looked at: practice = EdgeVision (Gujarat) and IMVTD (Chennai campus); test = DATS_2022 (another author and state) and the Wikimedia Commons files. No author is on both sides.
 Riders are proposed by the public finders with a low bar, never by the helmet model. Helmets are read by eye. No helmet rate may be quoted from these pictures: many were found by searching for helmets.
 usage: 93_clear_riders.py propose test|practice [PART PARTS]   -> local/clear/SIDE_PART.json
-       93_clear_riders.py sheets test|practice [MOST]          -> local/clear/SIDE_riders.json and SIDE_N.jpg"""
-import glob, importlib, json, os, random, sys
-import cv2
+       93_clear_riders.py sheets test|practice [MOST]          -> local/clear/SIDE_riders.json and SIDE_N.jpg
+       93_clear_riders.py lock                                 -> data/clear_labels.json, before any model answers
+       93_clear_riders.py ask NAME...                          -> practice side only, as often as wanted
+       93_clear_riders.py final OLD NEW                        -> test side, once"""
+import glob, hashlib, importlib, json, os, random, re, sys
+import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageOps
 P = importlib.import_module("65_weather_riders"); W, N = 236, 8
 def side(s): return "test" if s["side"] == "test" or s["author"].startswith("Bhakti") else "practice"
@@ -15,8 +18,27 @@ def moments(s):
     for t in range(3, int(v.get(7) / fps), 8):
         v.set(cv2.CAP_PROP_POS_FRAMES, int(t * fps)); ok, a = v.read()
         if ok: yield t, Image.fromarray(a[..., ::-1])
+def read(name):
+    """Answers read by eye: number, driver, passenger. H helmet, N none, N* a cap, scarf, hood or turban, ? unclear."""
+    K = {r["i"]: r for r in json.load(open(f"local/clear/{name}_riders.json"))}; out = []
+    for t in open(f"local/clear/ans_{name}.txt").read().replace("\n", " ").split(","):
+        if t.strip(): i, l = t.split(); q = re.findall(r"H|N\*|N|\?", l); assert "".join(q) == l and len(q) < 3, t; out.append({k: K[int(i)][k] for k in ("frame", "box", "clip", "author")} | dict(driver=q[0], behind=(q + ["-"])[1]))
+    return out
+def ask(name, R):
+    """Heads right, by kind."""
+    from helmetgauge.riders import RiderModel, together; m = RiderModel(name if "/" in name else f"local/rider/{name}.safetensors"); P = [together([z], m.fit) for z in m([(Image.open("local/clear/frames/" + r["frame"]).convert("RGB"), tuple(r["box"])) for r in R])]
+    V = [(r[q], (p["no_" + q] >= .5) == r[q].startswith("N")) for r, p in zip(R, P) for q in ("driver", "behind") if r[q][0] in "HN"]; c = lambda f: [ok for l, ok in V if f(l)]; T = {k: c(f) for k, f in dict(helmet=lambda l: l == "H", none=lambda l: l != "H", bare=lambda l: l == "N", covered=lambda l: l == "N*").items()}
+    return {k: [int(sum(v)), len(v)] for k, v in T.items()} | dict(balanced=round(50 * float(np.mean(T["helmet"]) + np.mean(T["none"])), 1)), [ok for _, ok in V]
 if __name__ == "__main__":
-    what, name = sys.argv[1:3]
+    what, name = (sys.argv[1:3] + ["test"])[:2]
+    if what == "lock":
+        assert not os.path.exists("data/clear_labels.json"), "already locked"; R = read("test"); json.dump(R, open("data/clear_labels.json", "w"), indent=0); L = [r[q] for r in R for q in ("driver", "behind")]
+        print(len(R), "two-wheelers from", len({r["clip"] for r in R}), "pictures by", len({r["author"] for r in R}), "authors;", {k: L.count(k) for k in ("H", "N", "N*")}, hashlib.sha256(open("data/clear_labels.json", "rb").read()).hexdigest()[:16]); sys.exit()
+    if what == "ask":
+        for n in sys.argv[2:]: print(n, ask(n, read("practice"))[0], flush=True)
+        sys.exit()
+    if what == "final":
+        assert not os.path.exists("data/clear_results.json"), "this test was already run"; R = json.load(open("data/clear_labels.json")); (a, x), (b, y) = (ask(n, R) for n in sys.argv[2:4]); out = dict(old=[sys.argv[2], a], new=[sys.argv[3], b], fixed=sum(q and not p for p, q in zip(x, y)), broken=sum(p and not q for p, q in zip(x, y))); json.dump(out, open("data/clear_results.json", "w"), indent=1); print(json.dumps(out, indent=1)); sys.exit()
     if what == "propose":
         from ultralytics import YOLO; from helmetgauge.vision import _weights, device
         F, J = importlib.import_module("62_train_finder"), importlib.import_module("57_night_photos"); part, parts = (int(v) for v in sys.argv[3:5]) if len(sys.argv) > 3 else (0, 1); R, dev = [], device(); U, C = YOLO(_weights("UVH-26-MV-YOLOv11-S.pt")), YOLO("local/models/yolo11m.pt"); os.makedirs("local/clear/frames", exist_ok=True)

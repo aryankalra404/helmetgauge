@@ -1,0 +1,2095 @@
+[
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172138_0.jpg",
+"box": [
+1,
+878,
+390,
+455
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172138.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220126_115522_0.jpg",
+"box": [
+172,
+1305,
+161,
+297
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220126_115522.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172813_0.jpg",
+"box": [
+44,
+717,
+303,
+336
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172813.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211226_101852_0.jpg",
+"box": [
+1481,
+1099,
+414,
+683
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211226_101852.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_393_0.jpg",
+"box": [
+1543,
+1539,
+278,
+304
+],
+"clip": "train/mendeley_nfc34n8svj_393.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170056_0.jpg",
+"box": [
+581,
+1313,
+130,
+275
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170056.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172719_0.jpg",
+"box": [
+832,
+1476,
+90,
+209
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172719.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_268_0.jpg",
+"box": [
+1142,
+1138,
+98,
+184
+],
+"clip": "train/mendeley_nfc34n8svj_268.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N*"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_468_0.jpg",
+"box": [
+1254,
+1472,
+238,
+390
+],
+"clip": "train/mendeley_nfc34n8svj_D_468.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201228_102801_0.jpg",
+"box": [
+424,
+1084,
+76,
+159
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201228_102801.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220104_143333_0.jpg",
+"box": [
+1605,
+1169,
+251,
+428
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220104_143333.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_462_0.jpg",
+"box": [
+844,
+1526,
+161,
+280
+],
+"clip": "train/mendeley_nfc34n8svj_D_462.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_1037_0.jpg",
+"box": [
+103,
+1938,
+103,
+228
+],
+"clip": "train/mendeley_nfc34n8svj_D_1037.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634016299534_0.jpg",
+"box": [
+360,
+1563,
+479,
+875
+],
+"clip": "train/mendeley_nfc34n8svj_1634016299534.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1639368491635_0.jpg",
+"box": [
+1266,
+1126,
+152,
+239
+],
+"clip": "train/mendeley_nfc34n8svj_1639368491635.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_310_0.jpg",
+"box": [
+2184,
+950,
+152,
+256
+],
+"clip": "train/mendeley_nfc34n8svj_310.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211205_082155_0.jpg",
+"box": [
+1603,
+852,
+348,
+390
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211205_082155.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211230_130704_0.jpg",
+"box": [
+1464,
+1174,
+200,
+203
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211230_130704.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634020997481_0.jpg",
+"box": [
+881,
+1275,
+193,
+382
+],
+"clip": "train/mendeley_nfc34n8svj_1634020997481.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_410_0.jpg",
+"box": [
+2264,
+1106,
+335,
+536
+],
+"clip": "train/mendeley_nfc34n8svj_410.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_474_0.jpg",
+"box": [
+1061,
+1405,
+259,
+554
+],
+"clip": "train/mendeley_nfc34n8svj_D_474.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201228_103320_0.jpg",
+"box": [
+114,
+1118,
+329,
+739
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201228_103320.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220108_140205_0.jpg",
+"box": [
+794,
+1231,
+162,
+256
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220108_140205.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1635137342494_0.jpg",
+"box": [
+653,
+1152,
+252,
+467
+],
+"clip": "train/mendeley_nfc34n8svj_1635137342494.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_081114_0.jpg",
+"box": [
+1399,
+1206,
+220,
+391
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_081114.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_477_0.jpg",
+"box": [
+735,
+897,
+78,
+208
+],
+"clip": "train/mendeley_nfc34n8svj_477.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "commons_7b39500f_0.jpg",
+"box": [
+1255,
+71,
+339,
+332
+],
+"clip": "test/commons_7b39500f.jpg",
+"author": "Jakub Ha\u0142un",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170106_0.jpg",
+"box": [
+223,
+1179,
+117,
+254
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170106.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1635137342494_0.jpg",
+"box": [
+1042,
+1178,
+168,
+333
+],
+"clip": "train/mendeley_nfc34n8svj_1635137342494.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170335_0.jpg",
+"box": [
+869,
+1242,
+141,
+191
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170335.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_413_0.jpg",
+"box": [
+1130,
+1513,
+370,
+681
+],
+"clip": "train/mendeley_nfc34n8svj_D_413.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_344_0.jpg",
+"box": [
+459,
+1248,
+192,
+395
+],
+"clip": "train/mendeley_nfc34n8svj_344.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_142_0.jpg",
+"box": [
+1194,
+1572,
+157,
+270
+],
+"clip": "train/mendeley_nfc34n8svj_D_142.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_258_0.jpg",
+"box": [
+770,
+1467,
+174,
+359
+],
+"clip": "train/mendeley_nfc34n8svj_D_258.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_524_0.jpg",
+"box": [
+41,
+1577,
+160,
+303
+],
+"clip": "train/mendeley_nfc34n8svj_D_524.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_474_0.jpg",
+"box": [
+585,
+1358,
+241,
+518
+],
+"clip": "train/mendeley_nfc34n8svj_D_474.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_083110_0.jpg",
+"box": [
+454,
+1072,
+130,
+246
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_083110.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "commons_2d4aaedb_0.jpg",
+"box": [
+1092,
+46,
+384,
+625
+],
+"clip": "test/commons_2d4aaedb.jpg",
+"author": "Amityadav8",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_425_0.jpg",
+"box": [
+1123,
+777,
+317,
+278
+],
+"clip": "train/mendeley_nfc34n8svj_425.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_434_0.jpg",
+"box": [
+966,
+899,
+254,
+460
+],
+"clip": "train/mendeley_nfc34n8svj_434.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_247_0.jpg",
+"box": [
+1361,
+1085,
+132,
+276
+],
+"clip": "train/mendeley_nfc34n8svj_247.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_525_0.jpg",
+"box": [
+355,
+624,
+370,
+485
+],
+"clip": "train/mendeley_nfc34n8svj_525.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_725_0.jpg",
+"box": [
+830,
+726,
+137,
+263
+],
+"clip": "train/mendeley_nfc34n8svj_D_725.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_327_0.jpg",
+"box": [
+29,
+895,
+1115,
+1049
+],
+"clip": "train/mendeley_nfc34n8svj_327.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_376_0.jpg",
+"box": [
+1200,
+1528,
+275,
+304
+],
+"clip": "train/mendeley_nfc34n8svj_D_376.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_275_0.jpg",
+"box": [
+329,
+1605,
+129,
+246
+],
+"clip": "train/mendeley_nfc34n8svj_D_275.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_541_0.jpg",
+"box": [
+939,
+480,
+254,
+539
+],
+"clip": "train/mendeley_nfc34n8svj_541.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "commons_7d8bb213_11.jpg",
+"box": [
+1137,
+672,
+102,
+190
+],
+"clip": "test/commons_7d8bb213.webm",
+"author": "Gpkp",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_644_0.jpg",
+"box": [
+1432,
+615,
+424,
+732
+],
+"clip": "train/mendeley_nfc34n8svj_D_644.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634027270294_0.jpg",
+"box": [
+307,
+1024,
+154,
+243
+],
+"clip": "train/mendeley_nfc34n8svj_1634027270294.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_468_0.jpg",
+"box": [
+846,
+1391,
+339,
+740
+],
+"clip": "train/mendeley_nfc34n8svj_D_468.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211205_081359_0.jpg",
+"box": [
+334,
+1166,
+363,
+621
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211205_081359.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201231_120041_0.jpg",
+"box": [
+0,
+1420,
+781,
+1179
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201231_120041.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "commons_7d8bb213_3.jpg",
+"box": [
+1197,
+788,
+128,
+217
+],
+"clip": "test/commons_7d8bb213.webm",
+"author": "Gpkp",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_296_0.jpg",
+"box": [
+1204,
+1232,
+179,
+303
+],
+"clip": "train/mendeley_nfc34n8svj_296.png",
+"author": "Bhakti Paranjape",
+"driver": "?",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220126_115522_0.jpg",
+"box": [
+851,
+1268,
+133,
+235
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220126_115522.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_280_0.jpg",
+"box": [
+1044,
+1026,
+222,
+398
+],
+"clip": "train/mendeley_nfc34n8svj_280.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_306_0.jpg",
+"box": [
+958,
+1054,
+174,
+309
+],
+"clip": "train/mendeley_nfc34n8svj_306.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220104_085111_0.jpg",
+"box": [
+677,
+1033,
+422,
+711
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220104_085111.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_172627_0.jpg",
+"box": [
+1664,
+1127,
+116,
+178
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_172627.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_424_0.jpg",
+"box": [
+167,
+594,
+268,
+227
+],
+"clip": "train/mendeley_nfc34n8svj_424.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_256_0.jpg",
+"box": [
+1267,
+747,
+188,
+429
+],
+"clip": "train/mendeley_nfc34n8svj_256.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634016299534_0.jpg",
+"box": [
+1620,
+1632,
+194,
+310
+],
+"clip": "train/mendeley_nfc34n8svj_1634016299534.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_286_0.jpg",
+"box": [
+339,
+895,
+96,
+165
+],
+"clip": "train/mendeley_nfc34n8svj_286.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201228_103424_0.jpg",
+"box": [
+267,
+1349,
+239,
+583
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201228_103424.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_424_0.jpg",
+"box": [
+710,
+614,
+208,
+210
+],
+"clip": "train/mendeley_nfc34n8svj_424.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211220_165821_0.jpg",
+"box": [
+0,
+1120,
+106,
+345
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211220_165821.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_172358_0.jpg",
+"box": [
+1,
+933,
+191,
+441
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_172358.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201226_105022_0.jpg",
+"box": [
+1006,
+1376,
+185,
+173
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201226_105022.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_524_0.jpg",
+"box": [
+1057,
+1575,
+84,
+207
+],
+"clip": "train/mendeley_nfc34n8svj_D_524.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_301_0.jpg",
+"box": [
+427,
+832,
+217,
+384
+],
+"clip": "train/mendeley_nfc34n8svj_301.png",
+"author": "Bhakti Paranjape",
+"driver": "?",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220126_122943_0.jpg",
+"box": [
+1374,
+1288,
+137,
+242
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220126_122943.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201226_104438_0.jpg",
+"box": [
+100,
+1063,
+405,
+780
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201226_104438.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_381_0.jpg",
+"box": [
+1148,
+1188,
+367,
+1018
+],
+"clip": "train/mendeley_nfc34n8svj_D_381.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_115039_0.jpg",
+"box": [
+477,
+951,
+207,
+431
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_115039.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_541_0.jpg",
+"box": [
+435,
+503,
+303,
+519
+],
+"clip": "train/mendeley_nfc34n8svj_541.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211205_082351_0.jpg",
+"box": [
+67,
+711,
+1311,
+1403
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211205_082351.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_410_0.jpg",
+"box": [
+769,
+1083,
+115,
+211
+],
+"clip": "train/mendeley_nfc34n8svj_410.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_549_0.jpg",
+"box": [
+1125,
+553,
+137,
+312
+],
+"clip": "train/mendeley_nfc34n8svj_549.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_417_0.jpg",
+"box": [
+272,
+994,
+129,
+264
+],
+"clip": "train/mendeley_nfc34n8svj_417.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_363_0.jpg",
+"box": [
+1587,
+1025,
+308,
+259
+],
+"clip": "train/mendeley_nfc34n8svj_363.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1639368491635_0.jpg",
+"box": [
+1167,
+1124,
+105,
+208
+],
+"clip": "train/mendeley_nfc34n8svj_1639368491635.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_1041_0.jpg",
+"box": [
+296,
+1786,
+180,
+284
+],
+"clip": "train/mendeley_nfc34n8svj_D_1041.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_520_0.jpg",
+"box": [
+219,
+1480,
+318,
+577
+],
+"clip": "train/mendeley_nfc34n8svj_520.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_452_0.jpg",
+"box": [
+302,
+1013,
+329,
+346
+],
+"clip": "train/mendeley_nfc34n8svj_452.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_085938_0.jpg",
+"box": [
+1553,
+1099,
+318,
+478
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_085938.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N*"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_415_0.jpg",
+"box": [
+287,
+1246,
+409,
+827
+],
+"clip": "train/mendeley_nfc34n8svj_D_415.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "commons_93eb87e8_0.jpg",
+"box": [
+1670,
+345,
+197,
+509
+],
+"clip": "test/commons_93eb87e8.jpg",
+"author": "Jakub Ha\u0142un",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_268_0.jpg",
+"box": [
+859,
+1108,
+252,
+542
+],
+"clip": "train/mendeley_nfc34n8svj_268.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_365_0.jpg",
+"box": [
+1,
+1095,
+368,
+275
+],
+"clip": "train/mendeley_nfc34n8svj_365.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170335_0.jpg",
+"box": [
+627,
+1227,
+177,
+387
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170335.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_172358_0.jpg",
+"box": [
+1179,
+923,
+409,
+443
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_172358.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "N"
+},
+{
+"frame": "commons_7d8bb213_3.jpg",
+"box": [
+1044,
+673,
+85,
+195
+],
+"clip": "test/commons_7d8bb213.webm",
+"author": "Gpkp",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_510_0.jpg",
+"box": [
+1276,
+1186,
+177,
+324
+],
+"clip": "train/mendeley_nfc34n8svj_510.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_527_0.jpg",
+"box": [
+1456,
+1419,
+362,
+781
+],
+"clip": "train/mendeley_nfc34n8svj_D_527.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_344_0.jpg",
+"box": [
+630,
+1229,
+276,
+365
+],
+"clip": "train/mendeley_nfc34n8svj_344.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_487_0.jpg",
+"box": [
+1752,
+1290,
+287,
+587
+],
+"clip": "train/mendeley_nfc34n8svj_487.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634020390655_0.jpg",
+"box": [
+1607,
+1421,
+345,
+389
+],
+"clip": "train/mendeley_nfc34n8svj_1634020390655.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_448_0.jpg",
+"box": [
+1045,
+693,
+168,
+334
+],
+"clip": "train/mendeley_nfc34n8svj_448.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_530_0.jpg",
+"box": [
+519,
+679,
+337,
+322
+],
+"clip": "train/mendeley_nfc34n8svj_530.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_520_0.jpg",
+"box": [
+974,
+1515,
+131,
+360
+],
+"clip": "train/mendeley_nfc34n8svj_520.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_482_0.jpg",
+"box": [
+129,
+1168,
+344,
+558
+],
+"clip": "train/mendeley_nfc34n8svj_482.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_174033_0.jpg",
+"box": [
+533,
+550,
+1384,
+1664
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_174033.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_083110_0.jpg",
+"box": [
+242,
+1029,
+271,
+531
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_083110.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_121603_0.jpg",
+"box": [
+474,
+838,
+144,
+310
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_121603.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "commons_7d8bb213_11.jpg",
+"box": [
+1226,
+610,
+108,
+201
+],
+"clip": "test/commons_7d8bb213.webm",
+"author": "Gpkp",
+"driver": "H",
+"behind": "H"
+},
+{
+"frame": "mendeley_nfc34n8svj_474_0.jpg",
+"box": [
+936,
+1152,
+128,
+283
+],
+"clip": "train/mendeley_nfc34n8svj_474.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_090911_0.jpg",
+"box": [
+1631,
+774,
+281,
+526
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_090911.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "N*"
+},
+{
+"frame": "mendeley_nfc34n8svj_520_0.jpg",
+"box": [
+1679,
+1503,
+273,
+386
+],
+"clip": "train/mendeley_nfc34n8svj_520.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "N*"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_258_0.jpg",
+"box": [
+111,
+1419,
+283,
+567
+],
+"clip": "train/mendeley_nfc34n8svj_D_258.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20220211_092349_0.jpg",
+"box": [
+418,
+984,
+207,
+195
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20220211_092349.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_474_0.jpg",
+"box": [
+828,
+1420,
+110,
+221
+],
+"clip": "train/mendeley_nfc34n8svj_D_474.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_731_0.jpg",
+"box": [
+1135,
+1316,
+179,
+379
+],
+"clip": "train/mendeley_nfc34n8svj_D_731.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_468_0.jpg",
+"box": [
+989,
+1494,
+364,
+583
+],
+"clip": "train/mendeley_nfc34n8svj_D_468.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211230_130704_0.jpg",
+"box": [
+526,
+1184,
+118,
+255
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211230_130704.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201228_102801_0.jpg",
+"box": [
+783,
+1073,
+119,
+212
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201228_102801.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_234_0.jpg",
+"box": [
+1504,
+1464,
+216,
+280
+],
+"clip": "train/mendeley_nfc34n8svj_D_234.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_474_0.jpg",
+"box": [
+1900,
+1150,
+311,
+390
+],
+"clip": "train/mendeley_nfc34n8svj_474.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170335_0.jpg",
+"box": [
+965,
+1250,
+173,
+319
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170335.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_074200_0.jpg",
+"box": [
+359,
+1192,
+163,
+342
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_074200.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_539_0.jpg",
+"box": [
+2254,
+625,
+248,
+442
+],
+"clip": "train/mendeley_nfc34n8svj_539.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1639368491635_0.jpg",
+"box": [
+1857,
+1140,
+95,
+228
+],
+"clip": "train/mendeley_nfc34n8svj_1639368491635.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_393_0.jpg",
+"box": [
+43,
+1565,
+178,
+355
+],
+"clip": "train/mendeley_nfc34n8svj_393.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172138_0.jpg",
+"box": [
+1280,
+916,
+606,
+519
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172138.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_306_0.jpg",
+"box": [
+734,
+1031,
+249,
+417
+],
+"clip": "train/mendeley_nfc34n8svj_306.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_075317_0.jpg",
+"box": [
+19,
+1295,
+287,
+508
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_075317.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "commons_2d4aaedb_0.jpg",
+"box": [
+453,
+55,
+264,
+561
+],
+"clip": "test/commons_2d4aaedb.jpg",
+"author": "Amityadav8",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_082952_0.jpg",
+"box": [
+1591,
+1181,
+208,
+280
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_082952.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211205_082617_0.jpg",
+"box": [
+688,
+1205,
+133,
+234
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211205_082617.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "commons_fe6c0bbc_0.jpg",
+"box": [
+359,
+1384,
+794,
+1176
+],
+"clip": "test/commons_fe6c0bbc.jpg",
+"author": "Nitin Maletha",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_365_0.jpg",
+"box": [
+509,
+1150,
+132,
+164
+],
+"clip": "train/mendeley_nfc34n8svj_365.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_524_0.jpg",
+"box": [
+1120,
+1526,
+218,
+419
+],
+"clip": "train/mendeley_nfc34n8svj_D_524.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_549_0.jpg",
+"box": [
+1274,
+565,
+90,
+179
+],
+"clip": "train/mendeley_nfc34n8svj_549.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_357_0.jpg",
+"box": [
+1007,
+1013,
+342,
+253
+],
+"clip": "train/mendeley_nfc34n8svj_357.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172719_0.jpg",
+"box": [
+1587,
+1498,
+207,
+343
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172719.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_256_0.jpg",
+"box": [
+561,
+718,
+404,
+666
+],
+"clip": "train/mendeley_nfc34n8svj_256.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_1046_0.jpg",
+"box": [
+104,
+1654,
+218,
+426
+],
+"clip": "train/mendeley_nfc34n8svj_D_1046.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211220_165602_0.jpg",
+"box": [
+862,
+1349,
+199,
+444
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211220_165602.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170406_0.jpg",
+"box": [
+874,
+1221,
+89,
+197
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170406.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "commons_ce08e506_0.jpg",
+"box": [
+456,
+296,
+846,
+903
+],
+"clip": "test/commons_ce08e506.jpg",
+"author": "Yann",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211128_090911_0.jpg",
+"box": [
+1332,
+784,
+88,
+179
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211128_090911.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211228_074946_0.jpg",
+"box": [
+1355,
+1214,
+552,
+508
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211228_074946.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_280_0.jpg",
+"box": [
+585,
+1029,
+230,
+334
+],
+"clip": "train/mendeley_nfc34n8svj_280.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211210_065728_0.jpg",
+"box": [
+790,
+1164,
+154,
+253
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211210_065728.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_D_307_0.jpg",
+"box": [
+899,
+1373,
+77,
+156
+],
+"clip": "train/mendeley_nfc34n8svj_D_307.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211214_172719_0.jpg",
+"box": [
+1080,
+1495,
+305,
+612
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211214_172719.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_310_0.jpg",
+"box": [
+732,
+950,
+102,
+192
+],
+"clip": "train/mendeley_nfc34n8svj_310.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20211230_130627_0.jpg",
+"box": [
+1319,
+1188,
+393,
+495
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20211230_130627.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201226_105022_0.jpg",
+"box": [
+64,
+1389,
+150,
+302
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201226_105022.jpg",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_320_0.jpg",
+"box": [
+1,
+1616,
+165,
+403
+],
+"clip": "train/mendeley_nfc34n8svj_320.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_452_0.jpg",
+"box": [
+1009,
+1080,
+84,
+178
+],
+"clip": "train/mendeley_nfc34n8svj_452.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_539_0.jpg",
+"box": [
+1074,
+598,
+268,
+407
+],
+"clip": "train/mendeley_nfc34n8svj_539.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_474_0.jpg",
+"box": [
+1021,
+1141,
+214,
+399
+],
+"clip": "train/mendeley_nfc34n8svj_474.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_434_0.jpg",
+"box": [
+1139,
+865,
+345,
+495
+],
+"clip": "train/mendeley_nfc34n8svj_434.png",
+"author": "Bhakti Paranjape",
+"driver": "N*",
+"behind": "-"
+},
+{
+"frame": "commons_0442ce8e_0.jpg",
+"box": [
+2209,
+1002,
+198,
+320
+],
+"clip": "test/commons_0442ce8e.jpg",
+"author": "N. Vivekananthamoorthy",
+"driver": "H",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_525_0.jpg",
+"box": [
+1078,
+626,
+351,
+427
+],
+"clip": "train/mendeley_nfc34n8svj_525.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_320_0.jpg",
+"box": [
+1614,
+1704,
+244,
+425
+],
+"clip": "train/mendeley_nfc34n8svj_320.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_1634020997481_0.jpg",
+"box": [
+527,
+1263,
+268,
+456
+],
+"clip": "train/mendeley_nfc34n8svj_1634020997481.jpg",
+"author": "Bhakti Paranjape",
+"driver": "?",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_347_0.jpg",
+"box": [
+596,
+1543,
+399,
+474
+],
+"clip": "train/mendeley_nfc34n8svj_347.png",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "-"
+},
+{
+"frame": "mendeley_nfc34n8svj_438_0.jpg",
+"box": [
+1703,
+575,
+382,
+325
+],
+"clip": "train/mendeley_nfc34n8svj_438.png",
+"author": "Bhakti Paranjape",
+"driver": "H",
+"behind": "N"
+},
+{
+"frame": "mendeley_nfc34n8svj_IMG_20201225_170818_0.jpg",
+"box": [
+952,
+1246,
+139,
+243
+],
+"clip": "train/mendeley_nfc34n8svj_IMG_20201225_170818.jpg",
+"author": "Bhakti Paranjape",
+"driver": "N",
+"behind": "N"
+}
+]
