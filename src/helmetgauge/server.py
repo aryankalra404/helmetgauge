@@ -67,7 +67,7 @@ def make_app(project: Project) -> FastAPI:
 
     @app.get("/api/state")
     def state(drives: int = 2):
-        return project.state(max(1, min(drives, 20))) | dict(can_see=CAN_SEE, today=date.today().isoformat(), job=job)
+        return project.state(max(1, min(drives, 20))) | dict(can_see=CAN_SEE, live=bool(watching["live"] and watching["live"].place), today=date.today().isoformat(), job=job)
 
     @app.get("/api/check/{sid}")
     def check(sid: str):
@@ -211,12 +211,14 @@ def make_app(project: Project) -> FastAPI:
         watching.update(live=None, folder=None)
 
     @app.post("/api/watch")
-    async def watch(source: str = Form(""), file: UploadFile | None = File(None)):
+    async def watch(source: str = Form(""), file: UploadFile | None = File(None), place: str = Form("")):
         from .live import Live
 
         if not CAN_SEE:
             raise ValueError("The camera reader is not installed. Run: uv sync --extra vision")
         source, folder, name = source.strip(), None, "live"
+        if place:
+            find(project.place, place)
         if file is not None and file.filename:
             folder = Path(tempfile.mkdtemp(prefix="helmetgauge-"))
             t = folder / f"video{Path(file.filename).suffix.lower()[:6]}"
@@ -229,7 +231,9 @@ def make_app(project: Project) -> FastAPI:
         leave()
         if watching["eye"] is None and old is not None:
             watching["eye"] = old.eye  # the models are loaded only once
-        watching.update(live=Live(source, watching["eye"], name=name, keep=True).start(), folder=folder)
+        live = Live(source, watching["eye"], name=name, keep=True)
+        live.place = place
+        watching.update(live=live.start(), folder=folder)
         return dict(ok=True)
 
     def keep(live, place: str, day: str):

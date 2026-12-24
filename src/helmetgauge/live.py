@@ -78,6 +78,7 @@ def still_there(k, p: dict) -> dict:
 class Live:
     def __init__(self, source: str, eye=None, name: str = "live", keep: bool = False):
         self.source, self.eye, self.name, self.keep = source, eye, name, keep  # keep: hold a picture of each, so the count can be saved
+        self.place = ""  # where the camera stands, if it was said at the start: the map shows the count there as it grows
         self.saved, self.dark = False, [0, 0]  # dark: pictures too dark, pictures in all
         self.stop, self.lock = threading.Event(), threading.Condition()
         self.picture, self.units, self.recent, self.turn = b"", [], deque(maxlen=8), 0
@@ -209,6 +210,7 @@ class Live:
             n = sum(u[key][0] for u in U)
             r = wearing_rate([u["frame"] for u in U], [u[key] for u in U]) if n >= ENOUGH else None
             out[name] = dict(people=round(n), rate=None if r is None else r.rate, low=None if r is None else r.low, high=None if r is None else r.high)
+        out["place"], out["without"] = self.place, round(sum(u["ai"][1] for u in U))
         out["dark"] = self.dark[0] >= .3 * max(self.dark[1], 1) and self.dark[1] >= 8
         out["can_save"] = self.keep and not self.saved
         out["recent"] = [{a: b for a, b in r.items() if a != "picture"} for r in list(self.recent)]

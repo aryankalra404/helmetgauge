@@ -72,7 +72,7 @@ answers correct the computer. `uv run helmetgauge demo --fresh` starts over.
 ([sources](docs/EVIDENCE.md)). They say *not counted yet*, because we have not counted helmets there. A district starts the same
 way: **Add a list of places** takes its own list as a CSV file.
 
-**See all of India:** the India page shows the people killed without a helmet in 2025, state by state, from the ministry's report
+**See all of India:** press All India on the Find page, or zoom out of the city. It shows the people killed without a helmet in 2025, state by state, from the ministry's report
 (59,161 in all). It shows how big the problem is. Which road to act on comes from your own counts.
 
 **Count helmets in your own pictures or video:**
@@ -95,7 +95,7 @@ uv run helmetgauge live road.mp4       # or 0 for the built-in camera, or rtsp:/
 ```
 
 Or press **Watch a road** inside the app. It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred.
-In the app you can save the count to a place, check some riders and put the place on the map. The command above saves nothing.
+In the app, say which place the camera is at and the map shows it live: a new dot for each rider without a helmet. Then save the count and check some riders, and the map uses the corrected number. The command above saves nothing.
 On a laptop (Apple M4) it kept up with a busy street at normal speed. A street camera address has not been tried yet.
 
 **No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:

@@ -32,7 +32,7 @@
   <p class="error" id="err" hidden></p><div class="actions"><button type="button" id="cancel">Keep watching</button><button class="main" id="ok">Save and check</button></div></form></dialog>
 <script>
 const $ = i => document.getElementById(i), pc = x => x == null ? "–" : Math.round(100 * x) + "%";
-let shown = "", on = false, app = false, done = false;
+let where = "", ask = new URLSearchParams(location.search).has("save"), shown = "", on = false, app = false, done = false;
 async function look() {
   let s; try { const r = await fetch("api/live"); if (r.status === 404) { $("home").href = "/"; $("nav").hidden = false; $("status").textContent = ""; $("screen").textContent = "Nothing is being watched. Go back and press Watch a road."; return; } s = await r.json(); } catch { $("status").textContent = "Lost contact with the app"; return setTimeout(look, 2000); }
   $("status").textContent = s.error ? "Stopped: " + s.error : s.status + (s.status === "Watching" && s.speed && s.speed < .9 ? `, at ${s.speed}× normal speed` : "");
@@ -41,7 +41,7 @@ async function look() {
   if (s.error && !on) $("screen").textContent = s.error;
   if (s.can_save && !app) { app = true; $("save").hidden = false; $("home").href = "/"; $("nav").hidden = false; $("kept").textContent = "Nothing is saved until you press Save."; }
   $("slow").hidden = !s.missing; $("dark").hidden = !s.dark;
-  $("save").disabled = !s.two_wheelers;
+  where = s.place; $("save").disabled = !s.two_wheelers; if (ask && app && s.two_wheelers) { ask = false; $("save").click(); }
   const e = s.everyone; $("rate").textContent = pc(e.rate); const sure = e.rate != null && e.high - e.low < .6; $("bar").hidden = !sure;
   if (e.rate != null && !sure) $("range").textContent = `From ${e.people} people so far. The error range comes with more riders.`;
   if (sure) { const f = $("bar").querySelector(".fill"), r = $("bar").querySelector(".err"); f.style.width = 100 * e.rate + "%"; r.style.left = 100 * e.low + "%"; r.style.width = 100 * (e.high - e.low) + "%"; $("range").textContent = `Likely between ${pc(e.low)} and ${pc(e.high)}, from ${e.people} people`; }
@@ -53,7 +53,7 @@ async function look() {
 }
 const post = async (u, b) => { const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(typeof j.detail === "string" ? j.detail : "That did not work. Check the boxes and try again."); return j; };
 $("save").onclick = async () => {
-  const S = await (await fetch("/api/state")).json(); $("place").replaceChildren(...S.places.map(p => new Option(p.name, p.id)), new Option("A new place", "+")); $("day").value = S.today; $("err").hidden = true;
+  const S = await (await fetch("/api/state")).json(); $("place").replaceChildren(...S.places.map(p => new Option(p.name, p.id)), new Option("A new place", "+")); $("day").value = S.today; if (where) $("place").value = where; $("err").hidden = true;
   $("place").onchange = () => { $("new").hidden = $("place").value !== "+"; }; $("place").onchange(); $("box").showModal();
 };
 $("cancel").onclick = () => $("box").close();

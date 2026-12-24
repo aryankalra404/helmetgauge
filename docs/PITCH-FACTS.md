@@ -100,9 +100,10 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 Colour: darker red means more of the riders killed there had no helmet (Chhattisgarh 97%, Kerala 11%, all of India 67%). States may not all record this the same way, so say "in police records".
 
-**How the pages fit:** "59,161 people died without a helmet in one year. Nobody can say which roads to act on. HelmetGauge counts it." The India page shows deaths (the problem). Find shows riders on the road now without a helmet (what our tool counts).
+**How the pages fit:** "59,161 people died without a helmet in one year. Nobody can say which roads to act on. HelmetGauge counts it." All India (the big map in Find) shows deaths, the problem. The city map shows riders on the road now without a helmet (what our tool counts).
 
 **City map:** "The helmet numbers on this example city are made up, to show how the map works. The danger spots on the Delhi map are real, from the police's 2025 list as reported in the news, and are waiting to be counted. In real use, each count from a camera video, or by hand, updates its place on the map."
 
 - One dot stands for a few riders without a helmet each hour (the key on the map says how many). Dots are spread around the place where they were counted, so a dot is not one rider's exact position.
+- **Live dots (works today):** press Watch a road, choose a video or camera and its place. A new dot appears at that place for each rider counted without a helmet. Then a person saves the count, checks some riders, and the map uses the corrected number.
 - Do not say that many cameras already update the map by themselves. Today it watches one camera or video at a time, and a person saves the count to its place. A real street camera address has not been tried yet.

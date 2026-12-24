@@ -82,7 +82,10 @@ def test_a_watched_road_can_be_saved_and_checked(video, tmp_path):
     j = Project(tmp_path / "town")
     p = j.add_place("Market", 500)
     live = Live(str(video), Eye(), name="road", keep=True)
+    live.place = p["id"]
     live.run()
+    now = live.summary()  # the map draws a dot at this place for each rider without a helmet
+    assert now["place"] == p["id"] and now["without"] == 1
     web = TestClient(make_app(live, lambda q, place, day: q.save(j, place, day)))
     assert web.get("/api/live").json()["can_save"]
     s = web.post("/save", json=dict(place=p["id"], day="2026-12-23")).json()
@@ -99,6 +102,8 @@ def test_the_app_only_watches_videos_and_cameras(tmp_path):
 
     web = TestClient(whole_app(Project(tmp_path)))
     assert web.get("/live/").status_code == 200 and web.get("/live/api/live").status_code == 404
+    assert web.get("/api/state").json()["live"] is False
+    assert web.post("/api/watch", data=dict(source="0", place="no-such-place")).status_code == 404
     for source in ("", "/etc/passwd", "file:///etc/passwd"):
         assert web.post("/api/watch", data=dict(source=source)).status_code == 400
 

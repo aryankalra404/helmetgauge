@@ -4,7 +4,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const pc = x => Math.round(x * 100) + "%", pts = x => { const v = Math.abs(Math.round(x * 100)); return v + (v === 1 ? " point" : " points"); };
 const day = d => new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const num = x => Math.round(x).toLocaleString("en-IN");
-const view = { look: "dots", role: "all", month: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
+const view = { look: "dots", role: "all", from: null, to: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
 let S = null, STREETS = null;
 
 async function api(path, body) {
@@ -31,8 +31,7 @@ const rateRow = (name, r, more = {}) => ({ name, value: r.rate, low: r.low, high
 const newest = L => L.filter(x => !x.small).pop() ?? L[L.length - 1]; /* a tiny count never replaces a good one */
 const latest = p => newest(p.surveys);
 const months = () => [...new Set(S.places.flatMap(p => p.surveys.map(x => x.date.slice(0, 7))))].sort();
-const monthName = m => new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "long", year: "numeric" });
-const shown = p => newest(view.month ? p.surveys.filter(x => x.date.slice(0, 7) <= view.month) : p.surveys); /* the count to show for the chosen month */
+const shown = p => newest(view.from ? p.surveys.filter(x => x.date >= view.from && x.date <= view.to) : p.surveys); /* the count to show for the chosen dates */
 const raw = x => x.rates.all.method === "computer only", bare = (p, x) => p.flow * (1 - x.rates.all.rate); /* riders without a helmet in an hour */
 const named = id => S.places.find(p => p.id === id)?.name ?? id;
 
@@ -111,7 +110,7 @@ function look() {
   $$(".spot", g).forEach(s => s.classList.toggle("left", (+s.dataset.x - cam.x) / cam.u > W / 2 - 60 - s.dataset.w * 6.6));
   words();
 }
-function zoom(k, dx = 0, dy = 0) { cam.auto = false; if (!k) { cam = null; return look(); } const u = cam.u; cam.u = Math.max(.12, Math.min(u * k, MAP_W / mapBox.clientWidth, STREETS.h / mapBox.clientHeight)); cam.x += dx * (u - cam.u); cam.y += dy * (u - cam.u); look(); }
+function zoom(k, dx = 0, dy = 0) { if (k > 1 && page() === "find" && cam.u >= Math.min(MAP_W / mapBox.clientWidth, STREETS.h / mapBox.clientHeight) * .999) return (zoom.far = (zoom.far ?? 0) + Math.log(k)) > .34 ? (zoom.far = 0, go("india")) : 0; zoom.far = 0; cam.auto = false; if (!k) { cam = null; return look(); } const u = cam.u; cam.u = Math.max(.12, Math.min(u * k, MAP_W / mapBox.clientWidth, STREETS.h / mapBox.clientHeight)); cam.x += dx * (u - cam.u); cam.y += dy * (u - cam.u); look(); }
 const roundUp = n => { const k = 10 ** Math.floor(Math.log10(Math.max(n, 1))); return [1, 2, 4, 6, 8, 10].map(x => x * k).find(x => x >= n * .999); };
 const size = (n, top) => 4 + 10 * Math.sqrt(Math.max(n, 0) / top);
 const topBare = () => roundUp(Math.max(...S.places.flatMap(p => p.surveys.map(x => bare(p, x))), 1)); /* the same for every month, so dots can be compared */
@@ -127,20 +126,44 @@ const waiting = () => S.places.filter(p => !p.surveys.length).sort((a, b) => (b.
 function mapStage(ranks) {
   if (!STREETS) return `<section class="stage"><div class="empty"><h2>See these places on a map</h2><p class="soft">Say once where each place is. The streets are saved with your project, so the map works without internet.</p><button class="main" data-do="spots">Put them on a map</button></div></section>`;
   const at = ranks ? latest : shown, Q = S.places.filter(at), X = Q.map(at), all = Q.reduce((n, p) => n + p.flow, 0), without = Q.reduce((n, p) => n + bare(p, at(p)), 0);
-  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length || waiting().length} places</b><br>${X.length ? "" : "No helmet counts added yet."}<span ${X.length ? "" : "hidden"}>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}</span>${X.length && waiting().length ? `<br>Not counted yet: ${waiting().length}` : ""}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
+  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length || waiting().length} places</b><br>${X.length ? "" : "No helmet counts added yet."}<span ${X.length ? "" : "hidden"}>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.from ? "Latest counts" : `Counted ${day(view.from)} to ${day(view.to)}`}</span>${X.length && waiting().length ? `<br>Not counted yet: ${waiting().length}` : ""}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
     <div class="float legend">${mapKey(ranks)}</div></section>`;
 }
 const needs = n => n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : num(n), needText = o => S.by_deaths ? `${needs(o.need)} in 10 years` : `${num(o.need)} an hour`;
 const topNeed = ranks => ranks && S.by_deaths ? roundUp(Math.max(...S.plan.map(o => o.need), .1) * 10) / 10 : topBare();
 const mapKey = ranks => { const wait = !ranks && waiting().length ? `<span><i class="wait"></i>Not counted yet</span>` : ""; if (wait && !S.places.some(latest)) return `<div class="key">${wait}</div>`; const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}${dotty(ranks) ? `<h3>One dot: ${each(top)} riders without a helmet, each hour</h3><div class="key"><span><i class="open"></i>Not checked yet</span>${wait}</div><p class="note">Dots are spread around the place where they were counted.</p>` : `<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span>${wait}</div>`}`; };
+/* a camera that is counting now: its picture in a corner, and a dot at its place for every rider without a helmet, as they are counted */
+let LIVE = null, liveBox = null;
+const here = p => LIVE && LIVE.place === p.id;
+let soon = 0;
+async function follow() {
+  clearTimeout(soon); if (!S.live) { LIVE = liveBox = null; return; }
+  let s; try { const r = await fetch("/live/api/live"); if (r.status === 404) { S.live = false; LIVE = null; liveBox?.remove(); liveBox = null; return draw(); } s = await r.json(); } catch { soon = setTimeout(follow, 2000); return; }
+  const was = LIVE; LIVE = s;
+  if (!liveBox) {
+    const p = S.places.find(here); if (p?.spot && STREETS && mapBox) { const [X, Y] = STREETS.at(p.spot), wide = innerWidth > 820; if (!cam && mapBox.clientWidth) look(); if (cam) { cam.auto = false; cam.u = Math.min(cam.u, cam.home * .45); cam.x = X + (wide ? 190 : 0) * cam.u; cam.y = Y + (wide ? 0 : 150) * cam.u; if (mapBox.isConnected) look(); } }
+    liveBox = document.createElement("div"); liveBox.className = "float livebox noprint";
+    liveBox.innerHTML = `<div class="line"><b><i class="pulse"></i>${esc(named(s.place))}</b><span class="soft" data-l="status"></span></div><div class="cam"><p class="soft">Loading the helmet model. This takes a few seconds.</p></div><dl class="facts"><dt>Two-wheelers counted</dt><dd data-l="n"></dd><dt>Without a helmet</dt><dd data-l="without"></dd></dl><p class="note">On the map, <span data-l="each"></span> without a helmet so far. This is the computer's own count, so check some riders to correct it.</p><div class="acts"><a class="button main" href="/live/?save=1">Save and check</a><a class="button" href="/live/">Bigger picture</a></div>`;
+  }
+  const at = k => $(`[data-l=${k}]`, liveBox), t = Math.floor(s.seconds), over = s.status === "Finished" || s.status === "Stopped";
+  at("status").textContent = s.error || (s.status === "Watching" ? `Live, ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}` : s.status); at("each").textContent = (k => k === 1 ? "one dot is one rider" : `one dot is ${k} riders`)(each(Math.max(160, s.without))); at("n").textContent = num(s.two_wheelers); at("without").textContent = num(s.without); liveBox.classList.toggle("over", over);
+  const src = s.seconds > 0 ? over ? "/live/last.jpg" : "/live/view" : "", shot = $(".cam", liveBox); if (src && shot.dataset.src !== src) { shot.dataset.src = src; const i = new Image(); i.alt = "The road, with a box on each two-wheeler"; i.src = src; shot.replaceChildren(i); }
+  if ($("#stage") && page() === "find") { if (!liveBox.isConnected) $("#stage").append(liveBox); if (!was || was.without !== s.without || was.status !== s.status) { liveSpot.from = (was ?? s).without; placeMap(); } }
+  if (!over) soon = setTimeout(follow, 700);
+}
+function liveSpot(p) {
+  const [X, Y] = STREETS.at(p.spot), { r, d } = crowd(LIVE.without, Math.max(160, LIVE.without)), e = LIVE.everyone, c = e.rate == null ? "l2" : level(e.rate), from = liveSpot.from ?? 0; let i = 0;
+  return `<g class="spot raw live ${c} ${LIVE.status === "Watching" ? "" : "over"} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${p.name.length + 8}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)}. Counting now"><circle class="hit" r="${Math.max(r + 6, 18)}"/><circle class="ring" r="${r + 7}"/><circle class="halo" r="${r + 4}"/>${d.replace(/class="dot"/g, m => i++ >= from ? 'class="dot fresh"' : m)}<g class="to-right"><text x="${r + 12}" y="-1">${esc(p.name)}</text><text class="val" x="${r + 12}" y="12">${LIVE.status === "Watching" ? "Live: " : ""}${num(LIVE.without)} without a helmet</text></g><g class="to-left"><text x="${-r - 12}" y="-1">${esc(p.name)}</text><text class="val" x="${-r - 12}" y="12">${LIVE.status === "Watching" ? "Live: " : ""}${num(LIVE.without)} without a helmet</text></g></g>`;
+}
 function placeMap() {
   const stage = $("#stage"); if (!stage || !STREETS) return;
   const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topNeed(ranks);
-  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), C = dotty(ranks) && crowd(n, top), r = C ? C.r : size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
+  $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p) && (ranks || !here(p))).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), C = dotty(ranks) && crowd(n, top), r = C ? C.r : size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
     const value = ranks && o ? needText(o) : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
     return { r, html: `<g class="spot ${ranks ? "" : level(q.rate)} ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
-      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/>${C ? C.d : `<circle class="dot" r="${r}"/>`}<g class="to-right"><text x="${r + 8}" y="-1">${esc(name)}</text><text class="val" x="${r + 8}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 8}" y="-1">${esc(name)}</text><text class="val" x="${-r - 8}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("") + (ranks ? "" : waiting().filter(p => p.spot).map(p => { const [X, Y] = STREETS.at(p.spot);
-    return `<g class="spot wait ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${p.name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)}. Not counted yet" data-tip="${esc(`${p.name}\nNot counted yet${p.why ? "\n" + p.why : ""}`)}"><circle class="hit" r="16"/><circle class="halo" r="11"/><circle class="dot" r="7"/><g class="to-right"><text x="12" y="4">${esc(p.name)}</text></g><g class="to-left"><text x="-12" y="4">${esc(p.name)}</text></g></g>`; }).join(""));
+      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/>${C ? C.d : `<circle class="dot" r="${r}"/>`}<g class="to-right"><text x="${r + 8}" y="-1">${esc(name)}</text><text class="val" x="${r + 8}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 8}" y="-1">${esc(name)}</text><text class="val" x="${-r - 8}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("") + (ranks ? "" : waiting().filter(p => p.spot && !here(p)).map(p => { const [X, Y] = STREETS.at(p.spot);
+    return `<g class="spot wait ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${p.name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)}. Not counted yet" data-tip="${esc(`${p.name}\nNot counted yet${p.why ? "\n" + p.why : ""}`)}"><circle class="hit" r="16"/><circle class="halo" r="11"/><circle class="dot" r="7"/><g class="to-right"><text x="12" y="4">${esc(p.name)}</text></g><g class="to-left"><text x="-12" y="4">${esc(p.name)}</text></g></g>`; }).join("") + S.places.filter(p => p.spot && here(p)).map(liveSpot).join(""));
+  if (liveBox && !ranks && !liveBox.isConnected) stage.append(liveBox);
   stage.prepend(mapBox); look(); words(true);
 }
 function askSpots() {
@@ -151,21 +174,23 @@ function askSpots() {
 }
 
 /* ---------------- Find */
+/* one map at two sizes: all of India, and your own places. Zooming out past the city opens India; the pin on India opens the city. */
+const levels = now => pick("level", now, [["india", "All India"], ["city", S.name]]);
 const pick = (name, now, L) => `<div class="seg" role="group">${L.map(([v, t]) => `<button data-${name}="${esc(v)}" aria-pressed="${now === v}">${t}</button>`).join("")}</div>`;
 const foot = () => `<p class="foot">${S.note ? esc(S.note) + "<br>" : ""}It counts. It reads no number plates, names nobody and fines nobody. Everything stays on this computer.</p>`;
 const blank = (h, t, b) => `<section class="stage"><div class="empty"><h2>${h}</h2><p class="soft">${t}</p>${b}</div></section><section class="panel"></section>`;
 function find() {
-  const M = months(), k = view.role; if (!M.includes(view.month)) view.month = M[M.length - 1] ?? null;
+  const M = months(), k = view.role, all = S.places.flatMap(p => p.surveys.map(x => x.date)).sort(), none = S.places.filter(p => p.surveys.length && !shown(p));
   const P = S.places.filter(shown).sort((a, b) => shown(a).rates[k].rate - shown(b).rates[k].rate);
   const W = waiting();
-  if (!P.length && !W.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand.", `<ol class="steps"><li><b>Find</b>See where riders go without helmets</li><li><b>Check</b>Correct the computer on a few riders</li><li><b>Act</b>Choose where the next drive goes</li><li><b>Prove</b>Count again and see if it worked</li></ol><button class="main" data-do="add">Add a count</button> <button data-do="list">Add a list of places</button><p class="soft small">To look around first, run <code>helmetgauge demo</code>. It opens an example city.</p>`);
-  if (![...P, ...W].some(p => p.id === view.open)) view.open = (P[0] ?? W[0]).id;
+  if (!all.length && !W.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand.", `<ol class="steps"><li><b>Find</b>See where riders go without helmets</li><li><b>Check</b>Correct the computer on a few riders</li><li><b>Act</b>Choose where the next drive goes</li><li><b>Prove</b>Count again and see if it worked</li></ol><button class="main" data-do="add">Add a count</button> <button data-do="list">Add a list of places</button><p class="soft small">To look around first, run <code>helmetgauge demo</code>. It opens an example city.</p>`);
+  if (![...P, ...W].some(p => p.id === view.open)) view.open = (P[0] ?? W[0])?.id ?? null;
   const now = P.find(p => p.id === view.open), soon = W.length ? `<div class="box"><h3>Not counted yet</h3><div class="todo">${W.map(p => `<button data-open="${esc(p.id)}" aria-pressed="${p.id === view.open}"><span>${esc(p.name)}</span>${p.deaths ? `<span class="soft">${p.deaths} killed</span>` : ""}</button>`).join("")}</div></div>` : "";
-  if (!P.length) return mapStage(false) + `<section class="panel"><h1>Places to count</h1>${soon}${uncounted(W.find(p => p.id === view.open))}${foot()}</section>`;
-  return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>
-    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${STREETS ? pick("look", view.look, [["dots", "Dots on the map"], ["circles", "Circles"]]) : ""}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
-    <div class="box"><h3>Wearing a helmet</h3>${chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
-    ${now ? detail(now, P[0].id === view.open) + soon : soon + uncounted(W.find(p => p.id === view.open))}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
+  if (!all.length) return mapStage(false) + `<section class="panel"><h1>Places to count</h1>${levels("city")}${soon}${uncounted(W.find(p => p.id === view.open))}${foot()}</section>`;
+  return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>${levels("city")}
+    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${STREETS ? pick("look", view.look, [["dots", "Dots on the map"], ["circles", "Circles"]]) : ""}${all.length ? `<div class="dates"><label>From<input type="date" id="from" value="${view.from ?? all[0]}"></label><label>To<input type="date" id="to" value="${view.to ?? all[all.length - 1]}"></label></div>${M.length > 1 && M.length < 5 ? pick("month", view.from ? view.from.slice(0, 7) + view.to.slice(0, 7) : "", [["", "All dates"], ...M.map(m => [m + m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])]) : view.from ? `<button class="link" data-month="">All dates</button>` : ""}` : ""}</div>
+    <div class="box"><h3>Wearing a helmet</h3>${P.length ? "" : `<p>No counts on these dates.</p>`}${none.length && P.length ? `<p class="note">No count on these dates: ${esc(none.map(p => p.name).join(", "))}.</p>` : ""}${!P.length ? "" : chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
+    ${now ? detail(now, P[0].id === view.open) + soon : soon + (W.length && view.open ? uncounted(W.find(p => p.id === view.open)) : "")}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
 const uncounted = p => `<div class="box" id="place"><h2>${esc(p.name)}</h2>${p.why ? `<p class="soft">${esc(p.why)}</p>` : ""}
     <p>No helmet count here yet. A 30 minute hand count, or a video, gives the first answer.</p>${p.deaths != null ? `<dl class="facts"><dt>Riders killed here in 3 years</dt><dd>${p.deaths}</dd></dl>` : ""}
@@ -325,7 +350,8 @@ function editPlace(id) {
 function askWatch() {
   say(`<h2>Watch a road</h2><p style="margin-top:10px">See the riders being counted, then save the count to a place.</p>
   <form id="watch"><label>A video<input type="file" name="file" accept="video/*"></label>
-  <label>Or a camera<input name="source" placeholder="0, or paste a camera link" autocomplete="off"></label><p class="soft small">0 is the camera in this computer. A street camera or a phone camera app has its own link, often starting with rtsp:// or ending in /video. YouTube links do not work. Everything stays on this computer.</p>
+  <label>Or a camera<input name="source" placeholder="0, or paste a camera link" autocomplete="off"></label>
+  <label>Where is it?<select name="place">${S.places.map(p => `<option value="${esc(p.id)}" ${p.id === view.open ? "selected" : ""}>${esc(p.name)}</option>`).join("")}<option value="" ${S.places.length ? "" : "selected"}>I will say later</option></select></label><p class="soft small">0 is the camera in this computer. A street camera or a phone camera app has its own link, often starting with rtsp:// or ending in /video. YouTube links do not work. Everything stays on this computer.</p>
   ${S.can_see ? "" : `<p class="error">The camera reader is not installed. Run uv sync --extra vision first.</p>`}
   <p class="error" data-err hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main" ${S.can_see ? "" : "disabled"}>Start watching</button></div></form>`);
 }
@@ -347,7 +373,8 @@ box.addEventListener("submit", async e => {
     if (f.id === "watch") {
       if (!d.get("file")?.size) d.delete("file");
       if (!d.get("file") && !d.get("source").trim()) throw Error("Choose a video or a camera.");
-      await api("watch", d); location.href = "/live/"; return;
+      await api("watch", d); const p = S.places.find(p => p.id === d.get("place")); if (!STREETS || !p?.spot) { location.href = "/live/"; return; }
+      await load(); LIVE = null; liveBox?.remove(); liveBox = null; liveSpot.from = 0; view.open = p.id; close(); if (page() === "find") draw(); go("find"); follow();
     }
     if (f.id === "spots") {
       const b = $(".main", f); b.disabled = true; b.textContent = "Getting the streets...";
@@ -374,6 +401,11 @@ async function watch() {
 /* ---------------- India: people killed without a helmet, state by state. Real numbers from the ministry's report (research/99). */
 let INDIA = null;
 const HEAT = [[.8, "l1", "80% or more"], [.6, "l2", "60 to 79%"], [.4, "l3", "40 to 59%"], [0, "l4", "Under 40%"]], shareOf = o => o.riders ? (o.drivers + o.passengers) / o.riders : 0, heat = o => HEAT.find(l => Math.round(shareOf(o) * 100) >= l[0] * 100)[1];
+/* where your own places are, on the map of India */
+function pin() {
+  const Q = S.places.filter(p => p.spot); if (!Q.length) return ""; const [x0, y1, kx, ky] = INDIA.geo, mid = i => Q.reduce((n, p) => n + p.spot[i], 0) / Q.length, x = (mid(1) - x0) * kx, y = (y1 - mid(0)) * ky;
+  return `<g class="pin" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" data-level="city" tabindex="0" role="button" aria-label="Open ${esc(S.name)}" data-tip="${esc(`${S.name}, ${Q.length} places\nClick to open its streets`)}"><path d="M0 0c-4-9-13-16-13-27a13 13 0 0 1 26 0c0 11-9 18-13 27z"/><circle cy="-27" r="5"/><text x="18" y="-22">${esc(S.name)}</text></g>`;
+}
 function india() {
   if (!INDIA) { fetch("india.json").then(r => r.json()).then(j => { INDIA = j; if (page() === "india") draw(); }); return `<section class="stage"></section><section class="panel"><h1>Killed without a helmet</h1></section>`; }
   const k = view.role, of = o => k === "driver" ? o.drivers : k === "passenger" ? o.passengers : o.drivers + o.passengers, sum = f => INDIA.states.reduce((n, o) => n + f(o), 0);
@@ -383,10 +415,11 @@ function india() {
   return `<section class="stage india"><svg viewBox="-20 -14 ${W + 40} ${H + 28}" role="group" aria-label="Map of India"><path class="land" d="${INDIA.outline}"/>
       ${INDIA.states.map(o => `<path class="state ${on(o)}" d="${o.path}" data-state="${esc(o.name)}" data-tip="${esc(`${o.name}\n${num(o.drivers + o.passengers)} killed without a helmet\n${o.riders ? `${pc(shareOf(o))} of the ${num(o.riders)} riders killed` : "No riders killed"}`)}"/>`).join("")}
       <path class="border" d="${INDIA.borders}"/><path class="edge" d="${INDIA.outline}"/>${HEAT.map(l => `<path class="dead ${l[1]}" d="${INDIA.states.filter(o => heat(o) === l[1]).map(dots).join("")}"/>`).join("")}
-      ${big.map(o => `<text class="${on(o)}" x="${o.at[0]}" y="${o.at[1]}">${esc(o.name)}<tspan x="${o.at[0]}" dy="1.15em">${num(of(o))}</tspan></text>`).join("")}</svg>
+      ${big.map(o => `<text class="${on(o)}" x="${o.at[0]}" y="${o.at[1]}">${esc(o.name)}<tspan x="${o.at[0]}" dy="1.15em">${num(of(o))}</tspan></text>`).join("")}${pin()}</svg>
+    <div class="float zoom noprint"><button data-level="city" aria-label="Zoom in to ${esc(S.name)}" data-tip="Go to ${esc(S.name)}">+</button></div>
     <div class="float info"><b>India, ${INDIA.year}</b><br>Killed without a helmet: ${num(sum(o => o.drivers + o.passengers))}<br>Drivers: ${num(sum(o => o.drivers))}<br>Passengers: ${num(sum(o => o.passengers))}<br><span class="soft">Government data</span></div>
     <div class="float legend"><h3>One dot: ${INDIA.each} people killed without a helmet</h3><h3>Colour: how many of the riders killed had no helmet</h3><div class="key">${HEAT.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div><p class="note">Dots are spread inside each state. They are not crash spots.</p></div><span class="osm">${esc(INDIA.credit)}</span></section>
-  <section class="panel"><h1>Killed without a helmet</h1><div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}</div>
+  <section class="panel"><h1>Killed without a helmet</h1>${levels("india")}<div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}</div>
     <div class="box"><h3>People killed in ${INDIA.year}</h3>${chart((view.states ? L : L.slice(0, 10)).map(o => ({ name: o.name, value: of(o), key: "state", id: o.name, on: o === now, cls: heat(o) })), { max: roundUp(of(L[0])), fmt: num })}<button class="link" data-do="states">${view.states ? "Show the top 10" : `Show all ${L.length} states and territories`}</button><p class="note phoneonly">On the map, one dot is ${INDIA.each} people killed without a helmet. Darker red: more of the riders killed there had no helmet. Dots are spread inside each state. They are not crash spots.</p></div>
     <div class="box" id="place"><h2>${esc(now.name)}</h2><dl class="facts"><dt>Drivers</dt><dd>${num(now.drivers)}</dd><dt>Passengers</dt><dd>${num(now.passengers)}</dd><dt>Out of all riders killed</dt><dd>${now.riders ? `${pc(shareOf(now))} of ${num(now.riders)}` : "None"}</dd>${less ? `<dt>Fewer deaths if 1 in 10 of them had worn one</dt><dd>about ${num(less)}</dd>` : ""}</dl>${less ? `<p class="note">A sum, not a forecast: a helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008).</p>` : ""}
       <p>These numbers say how big the problem is, not which roads to act on. For that, count at your own places.</p><div class="acts"><button class="main" data-do="find">Find the places</button></div></div>
@@ -396,21 +429,22 @@ const VIEWS = { india, find, check, act, prove };
 const page = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "find";
 const go = p => location.hash.slice(1) === p ? draw() : location.hash = p;
 function draw() {
-  const p = page(), at = $(".panel")?.dataset.page === p ? $(".panel").scrollTop : 0; $$("#nav a").forEach(a => a.hash === "#" + p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const p = page(), at = $(".panel")?.dataset.page === p ? $(".panel").scrollTop : 0; $$("#nav a").forEach(a => a.hash === "#" + (p === "india" ? "find" : p) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#main").innerHTML = VIEWS[p](); $("#print").hidden = p !== "act" && p !== "prove"; $("#tip").hidden = true;
   if ($(".panel")) { $(".panel").dataset.page = p; $(".panel").scrollTop = at; }
   placeMap(); if (p === "prove") needed();
 }
 addEventListener("hashchange", async () => { await load(); if (page() === "check" && (!C || C.survey.id !== view.survey)) await openCheck(); draw(); scrollTo(0, 0); });
 document.addEventListener("click", async e => {
-  const b = e.target.closest("button,[data-check],[data-open],[data-state]"); if (!b || mapBox?.dataset.dragged) return; const d = b.dataset;
+  const b = e.target.closest("button,[data-check],[data-open],[data-state],[data-level]"); if (!b || mapBox?.dataset.dragged) return; const d = b.dataset;
   if (d.zoom !== undefined) return zoom(+d.zoom);
   if (d.open) { const map = b.matches("g"); view.open = d.open; draw(); if (map && innerWidth > 820) $("#place")?.scrollIntoView({ block: "nearest" }); }
   if (d.place) { view.placing = d.place; draw(); mapBox.classList.add("placing"); }
-  if (d.month) { view.month = d.month; draw(); }
+  if (d.month !== undefined) { const [a, b] = [d.month.slice(0, 7), d.month.slice(7)]; view.from = a ? a + "-01" : null; view.to = b ? b + "-31" : null; if (b) { const [y, m] = b.split("-"); view.to = `${b}-${new Date(+y, +m, 0).getDate()}`; } draw(); }
   if (d.state) { view.state = d.state; draw(); }
   if (d.do === "states") { view.states = !view.states; draw(); }
   if (d.do === "find") go("find");
+  if (d.level) return go(d.level === "india" ? "india" : "find");
   if (d.look) { view.look = d.look; draw(); }
   if (d.role) { view.role = d.role; draw(); }
   if (d.drive) { view.drive = +d.drive; draw(); }
@@ -434,10 +468,10 @@ document.addEventListener("click", async e => {
   if (d.plan) addDrive(d.plan, d.with);
   if (d.tab) { $("#cam").hidden = d.tab !== "cam"; $("#hand").hidden = d.tab !== "hand"; $$("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
 });
-document.addEventListener("change", async e => { if (e.target.id === "month") { view.month = e.target.value; draw(); } if (e.target.id === "pick") { await openCheck(e.target.value); draw(); } });
+document.addEventListener("change", async e => { if (e.target.id === "from" || e.target.id === "to") { const [a, b] = [$("#from").value, $("#to").value]; if (a && b) { [view.from, view.to] = a <= b ? [a, b] : [b, a]; draw(); } } if (e.target.id === "pick") { await openCheck(e.target.value); draw(); } });
 document.addEventListener("input", e => { if (e.target.id === "n1" || e.target.id === "n2") needed(); });
 document.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("g[data-open]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("g[data-open], g[data-level]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
   if (page() !== "check" || box.open || e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return;
   const l = { 1: "H", 2: "N", 3: "U", 4: "-" }[e.key]; if (l && !e.repeat) answer(l);
   if (e.key.toLowerCase() === "p") { const o = ["", "H", "N", "U"]; view.passenger = o[(o.indexOf(view.passenger) + 1) % 4]; draw(); }
@@ -451,4 +485,4 @@ function hint(e) {
 }
 document.addEventListener("pointermove", hint); document.addEventListener("focusin", hint); addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 
-(async () => { try { await load(); if (page() === "check") await openCheck(new URLSearchParams(location.search).get("count")); draw(); if (S.job.busy) watch(); } catch (x) { $("#main").innerHTML = `<section class="stage"><div class="empty"><h2>Can't reach HelmetGauge</h2><p class="soft">${esc(x.message)} Is it still running in the terminal?</p></div></section>`; } })();
+(async () => { try { await load(); if (page() === "check") await openCheck(new URLSearchParams(location.search).get("count")); draw(); follow(); if (S.job.busy) watch(); } catch (x) { $("#main").innerHTML = `<section class="stage"><div class="empty"><h2>Can't reach HelmetGauge</h2><p class="soft">${esc(x.message)} Is it still running in the terminal?</p></div></section>`; } })();
