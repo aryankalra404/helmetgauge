@@ -283,3 +283,6 @@ Rounds 6, 7, 7b, 7c and 8 had not been run, and their pictures had not been used
 
 - New finder and rider model, trained on night, dusk, rain and police camera photos as well.
 - A new way to tell if the camera moves. Bright cars at night made a still camera look like a moving one, so parked bikes could count as riders. Found on a demo clip, checked on practice clips (`research/75_camera_still.py`).
+
+**Frozen for rounds 6a, 7, 7b, 7c and 8, 24 Dec 2026, 10:25 IST:** `src/helmetgauge/riders.safetensors`, sha256 starts `c862c3dd`, and
+`src/helmetgauge/finder.pt`, sha256 starts `1ddc3404`. All label files match the fingerprints above and no test clip or photo is in the training data. No model changes after this.
