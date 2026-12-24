@@ -1,0 +1,92 @@
+{
+ "name": "North Delhi",
+ "note": "Real places, from the accident spots Delhi Traffic Police listed for 2025. No helmets have been counted here with this tool. The crashes are of all road users. We placed the spots on the map by hand, so some are approximate.",
+ "places": [
+  {
+   "id": "swaroop-nagar",
+   "name": "Swaroop Nagar",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.75746,
+    77.1479
+   ],
+   "why": "13 fatal crashes in 2025, the most of the 153 accident spots Delhi Traffic Police listed. Grand Trunk Road."
+  },
+  {
+   "id": "isbt-kashmere-gate",
+   "name": "ISBT Kashmere Gate",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.66952,
+    77.23217
+   ],
+   "why": "8 fatal crashes in 2025. Ring Road."
+  },
+  {
+   "id": "mukarba-chowk",
+   "name": "Mukarba Chowk",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.7349,
+    77.15589
+   ],
+   "why": "7 fatal crashes in 2025. Grand Trunk Road."
+  },
+  {
+   "id": "libaspur-bus-stand",
+   "name": "Libaspur bus stand",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.7534,
+    77.1504
+   ],
+   "why": "7 fatal crashes in 2025. Grand Trunk Road."
+  },
+  {
+   "id": "bhalswa-chowk",
+   "name": "Bhalswa Chowk",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.7373,
+    77.1682
+   ],
+   "why": "7 fatal crashes in 2025. Outer Ring Road."
+  },
+  {
+   "id": "haiderpur-metro-station",
+   "name": "Haiderpur metro station",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.72994,
+    77.1491
+   ],
+   "why": "7 fatal crashes in 2025. Outer Ring Road."
+  },
+  {
+   "id": "azadpur-chowk",
+   "name": "Azadpur Chowk",
+   "flow": 100.0,
+   "deaths": null,
+   "unknown": true,
+   "spot": [
+    28.7081,
+    77.1782
+   ],
+   "why": "6 fatal crashes in 2025. Ring Road."
+  }
+ ],
+ "surveys": [],
+ "drives": []
+}

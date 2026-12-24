@@ -90,5 +90,6 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 - "Better than other teams" or "works everywhere".
 - A helmet rate for Bengaluru, Ahmedabad or any place seen in a demo clip.
+- A helmet rate for the real Delhi spots. We have not counted there. The crash numbers there are of all road users, not riders.
 - Practice scores as if they were test scores.
 - "90% at night" as if it were helmets judged right. It is riders found.

@@ -120,7 +120,7 @@ const waiting = () => S.places.filter(p => !p.surveys.length).sort((a, b) => (b.
 function mapStage(ranks) {
   if (!STREETS) return `<section class="stage"><div class="empty"><h2>See these places on a map</h2><p class="soft">Say once where each place is. The streets are saved with your project, so the map works without internet.</p><button class="main" data-do="spots">Put them on a map</button></div></section>`;
   const at = ranks ? latest : shown, Q = S.places.filter(at), X = Q.map(at), all = Q.reduce((n, p) => n + p.flow, 0), without = Q.reduce((n, p) => n + bare(p, at(p)), 0);
-  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length || waiting().length} places</b><br>${X.length ? "" : "Nobody has counted helmets here yet."}<span ${X.length ? "" : "hidden"}>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}</span>${X.length && waiting().length ? `<br>Not counted yet: ${waiting().length}` : ""}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
+  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length || waiting().length} places</b><br>${X.length ? "" : "No helmet counts added yet."}<span ${X.length ? "" : "hidden"}>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}</span>${X.length && waiting().length ? `<br>Not counted yet: ${waiting().length}` : ""}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
     <div class="float legend">${mapKey(ranks)}</div></section>`;
 }
 const needs = n => n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : num(n), needText = o => S.by_deaths ? `${needs(o.need)} in 10 years` : `${num(o.need)} an hour`;
@@ -161,7 +161,7 @@ function find() {
     ${now ? detail(now, P[0].id === view.open) + soon : soon + uncounted(W.find(p => p.id === view.open))}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
 const uncounted = p => `<div class="box" id="place"><h2>${esc(p.name)}</h2>${p.why ? `<p class="soft">${esc(p.why)}</p>` : ""}
-    <p>Nobody has counted helmets here yet. A 30 minute hand count, or a video, gives the first answer.</p>${p.deaths != null ? `<dl class="facts"><dt>Riders killed here in 3 years</dt><dd>${p.deaths}</dd></dl>` : ""}
+    <p>No helmet count here yet. A 30 minute hand count, or a video, gives the first answer.</p>${p.deaths != null ? `<dl class="facts"><dt>Riders killed here in 3 years</dt><dd>${p.deaths}</dd></dl>` : ""}
     <div class="acts"><button class="main" data-count="${esc(p.id)}">Add a count</button>${STREETS && !p.spot ? `<button data-place="${esc(p.id)}">Put it on the map</button>` : ""}<button class="link" data-edit="${esc(p.id)}">Edit</button></div></div>`;
 function detail(p, lowest) {
   const s = shown(p), q = s.rates;

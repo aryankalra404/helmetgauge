@@ -33,3 +33,14 @@ year (59,161 × 0.10 × 0.42 = 2,485).
 
 **Careful with two things.** 59,161 out of 88,070 is about two in three, but both are police records. And the worst hours
 are partly after dark. The tool has now been tested on night clips and night police cameras ([results](RESULTS.md)), but it still works best by day.
+
+## Real accident spots, north Delhi
+
+Used in the real-places project (`uv run helmetgauge demo delhi`). Delhi Traffic Police listed 153 accident spots. Fatal crashes in
+2025: Swaroop Nagar 13, ISBT Kashmere Gate 8, Mukarba Chowk 7, Libaspur bus stand 7, Bhalswa Chowk 7, Haiderpur metro
+station 7, Azadpur Chowk 6. Singhu Border (7) is left out because it is too far for the same map.
+Sources, both quoting the police: [The Hans India, 22 Oct 2026](https://www.thehansindia.com/news/cities/new-delhi/mathura-road-orr-among-most-dangerous-gt-road-stretches-1134340),
+[Construction World, 27 Oct 2026](https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/delhi-identifies-153-accident-black-spots-across-capital/99384). We did not find the police list itself.
+
+These are crashes of **all road users**, so the tool shows them as words and does not use them in its sums. We have not
+counted helmets there, and we make no claim about helmet use there. We placed the spots by hand from OpenStreetMap, so some are approximate.

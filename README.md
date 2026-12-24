@@ -68,6 +68,10 @@ uv run helmetgauge demo
 Your browser opens with six example places. Open **Check** and label 30 riders at Station Road to watch your
 answers correct the computer. `uv run helmetgauge demo --fresh` starts over.
 
+**See real places:** `uv run helmetgauge demo delhi` opens seven accident spots that Delhi Traffic Police listed for 2025
+([sources](docs/EVIDENCE.md)). They say *not counted yet*, because we have not counted helmets there. A district starts the same
+way: **Add a list of places** takes its own list as a CSV file.
+
 **Count helmets in your own pictures or video:**
 
 ```bash

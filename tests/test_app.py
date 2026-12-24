@@ -256,3 +256,11 @@ def test_the_web_app_takes_a_list_even_without_internet(tmp_path, monkeypatch):
     assert r["new"] == 1 and "saved" in r["no_map"]
     assert c.get("/api/state").json()["places"][0]["surveys"] == []
     assert c.post("/api/list", files=dict(file=("spots.csv", "name\nA\n"))).status_code == 400
+
+
+def test_the_real_delhi_places_carry_no_helmet_numbers():
+    from helmetgauge.cli import DEMO
+
+    j = Project(DEMO.with_name("delhi"))
+    assert len(j.d["places"]) == 7 and j.streets_fit() and not j.d.get("example")
+    assert j.d["surveys"] == [] and all(p["deaths"] is None and p["why"] for p in j.d["places"])

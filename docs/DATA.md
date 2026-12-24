@@ -55,4 +55,6 @@ Second: Pexels video 15328413, a bridge in Ahmedabad, Pexels licence.
 
 ## Street map in the example
 
+The real Delhi project (`src/helmetgauge/delhi/`) uses the same source, fetched 24 Dec 2026.
+
 Streets, street and area names, parks and water around the made-up places: OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), fetched 23 Dec 2026 through the Overpass API and kept in `src/helmetgauge/demo/streets.json`. For your own project the app fetches the streets once, when you say where the places are. Only the edges of the area are sent.
