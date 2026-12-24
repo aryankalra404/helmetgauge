@@ -49,6 +49,7 @@ def pictures():
     look = Image.open(ROOT / "docs/pictures/look.jpg").convert("RGB")
     look.crop((1362, 285, 1721, 706)).resize((920, 1080), Image.LANCZOS).save(OUT / "day.jpg", quality=90)
     look.crop((880, 172, 1370, 704)).resize((920, 1000), Image.LANCZOS).save(OUT / "street.jpg", quality=90)
+    look.crop((620, 172, 1690, 642)).resize((1926, 846), Image.LANCZOS).save(OUT / "boxes.jpg", quality=92)
     im, vs = frame("night_0"); hide(im, vs[0]); tile(im, vs[:1], (840, 640, 1215, 1080), "night")
     im, vs = frame("rain_2"); hide(im, vs[0], [(.49, .06), (.66, .1)], (.72, .5, 1, .9)); tile(im, vs[:1], (1250, 390, 1838, 1080), "rain")
     im, vs = frame("vil_0"); hide(im, vs[0]); tile(im, vs[:1], (870, 270, 1370, 857), "village")
@@ -82,7 +83,7 @@ def app(b):
             p.screenshot(path=str(OUT / f"app_{n}.png"), clip=dict(x=box[0], y=box[1], width=box[2], height=min(box[3], 761 - box[1]))); print(n, box)
         p.close(); p = b.new_page(viewport=dict(width=1240, height=800), device_scale_factor=2)
         p.goto(f"http://127.0.0.1:{port}/?wide#find"); p.wait_for_timeout(4500); p.screenshot(path=str(OUT / "app_wide.png")); p.close()
-        for n, box in (("check", (85, 120, 975, 740)), ("act", (60, 420, 1010, 1082)), ("prove", (30, 20, 1030, 562))):  # the part that matters, for the small pictures
+        for n, box in (("act", (60, 420, 1010, 1082)), ("prove", (30, 20, 1030, 562))):  # the part that matters, for the small pictures
             part = Image.open(OUT / f"app_{n}.png").convert("RGB").crop(box); im = Image.new("RGB", (part.width, round(part.width * .697)), "white"); im.paste(part, (0, (im.height - part.height) // 2)); im.save(OUT / f"small_{n}.jpg", quality=92)
     finally: srv.terminate(); shutil.rmtree(t)
 
