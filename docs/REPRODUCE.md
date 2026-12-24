@@ -33,7 +33,9 @@ Everything heavy goes to `local/`, which is not in the repo. Run from the repo f
 | Train the rider model further and score it on practice pictures | `46_train_further.py`, `72_weather_practice.py` |
 | Choose the finder by what the whole app counts | `74_choose_finder.py` |
 | Does the tool know when its camera stands still? | `75_camera_still.py` |
-| The tests, once each | `66_run_weather.py final`, `69_police_cameras.py final`, `71_rain_test.py final` |
+| The tests, once each | `52_run_india_video.py final`, `66_run_weather.py final`, `66_run_weather.py stills`, `69_police_cameras.py final`, `71_rain_test.py final` |
+| After the tests: caps, scarves and turbans | `76_caps_look.py` |
+| Write the tables | `19_write_results.py`, `67_pitch_facts.py` |
 
 The scripts of rounds 3 to 5 used the finder as IISc made it. To repeat those counts exactly: `git worktree add ../helmetgauge-round-5 round-5`.
 

@@ -3,8 +3,18 @@
 Numbers and lines that are safe to use in the slides, report, video and pitch. The counted part is written by
 `research/67_pitch_facts.py`, so run it again after any change. Details are in [RESULTS](RESULTS.md), [DATA](DATA.md) and [EVIDENCE](EVIDENCE.md).
 
-**Status, 24 Dec 2026:** the final models are in the app, so "trained on" is right for the counts below.
-The last tests (rounds 6 to 8) have not been run yet, so there is no night or rain score to quote.
+**Status, 24 Dec 2026:** the final models are in the app and all tests are done. The models do not change any more, so these numbers are final.
+
+## Lines for the pitch
+
+- "We tested it on cameras and clips it had never seen: several Indian cities, night, rain, village roads and police cameras. It met 8 of 9 pass marks we wrote down first."
+- "At night it found 90 in 100 riders, in rain 93, on village roads 96." (close enough to the camera; the village number is from only 22)
+- "On real police cameras at night in Kerala it judged 89% of single people right."
+- "By day in Bengaluru it judged 91% right, and after a person checks 100 vehicles the helmet rate is about 2 points off." (round 5, the model before the final one)
+- "The mark it missed: on video from several Indian cities the computer alone was 7.2 points off, and our mark was 7. That is why a person checks a small sample."
+- "Its weak spot is caps, scarves and turbans: 62% right, against 93% for bare hair."
+
+"Judged right" is always the average of bare heads right and helmets right.
 
 ## The problem
 
@@ -57,17 +67,19 @@ A person checks a small sample at each place, and that corrects the computer's c
 |---|---|---|
 | Round 4 | 238 new Myanmar clips | 4 of 5 marks met |
 | Round 5 | 240 new Bengaluru photos | 7 of 8 marks met. Single riders judged right: 91.3%. After 100 checks the rate was typically 2.2 points off |
-| Round 6 | 182 two-wheelers in short clips from Indian cities | labels locked, not run yet |
-| Round 7 | 48 night, rain and village clips, 247 two-wheelers | labels locked, not run yet |
-| Round 7b | 175 two-wheelers in 66 more night, rain and village sources | labels locked, not run yet |
-| Round 7c | later part of the Jodhpur rain drive, 29 two-wheelers | labels locked, not run yet |
-| Round 8 | 341 night photos from Kerala police cameras kept out of training | labels locked, not run yet |
+| Round 6, several Indian cities | 154 two-wheelers in short clips from fixed cameras | 2 of 3 marks met. Found 86 in 100, single people judged right 91%, rate +7.2 points off (mark 7) |
+| Round 7, night, rain, village roads | 168 two-wheelers in 44 clips | 3 of 3 marks met. Found at night 90, in rain 93, on village roads 96 in 100. Single people judged right 94%, rate -1.2 points off |
+| Round 7b, clear night, rain and village photos | 120 two-wheelers | no mark set. Found 92 in 100, helmets right 97%, only 9 bare heads |
+| Round 7c, real rain drive, Jodhpur | 29 two-wheelers | no mark set. 14 of 17 bare heads and 17 of 17 helmets right |
+| Round 8, police cameras at night, Kerala | 341 photos, 490 heads | 3 of 3 marks met. Found 98 in 100, single people judged right 89%, rate -2.3 points off |
+| Caps, scarves, turbans (looked at after the tests) | 45 people | 62% seen as no helmet, against 93% of people with bare hair |
 <!-- counted: end -->
 
 ## Say this honestly
 
 - The computer alone was 7.6 points too low in round 5 (mark: 5). That is why a person checks a sample.
 - The first study failed its test: 3 of 4 marks met, all were needed.
+- Far-off riders are often missed: 61 in 100 found when small in the picture. Most of the last tests are short clips, not hours of video.
 - Night is still harder than day. On practice photos from moving cars in Delhi, the app now counts 59% of the bigger two-wheelers at night (43% with the old finder), against 79% by day. The app warns when a video is dark.
 - It counts, it does not fine. It misses some riders without helmets.
 - Automatic helmet counting is published science. We did not invent it.
@@ -77,3 +89,4 @@ A person checks a small sample at each place, and that corrects the computer's c
 - "Better than other teams" or "works everywhere".
 - A helmet rate for Bengaluru, Ahmedabad or any place seen in a demo clip.
 - Practice scores as if they were test scores.
+- "90% at night" as if it were helmets judged right. It is riders found.

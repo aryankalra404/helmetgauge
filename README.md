@@ -124,6 +124,16 @@ places, dates, traffic and deaths are made up.
 ## 6. Results
 
 <!-- results -->
+**The last tests, final models: several Indian cities, night, rain, village roads**
+
+| Test | Pass mark | Round 6, video from fixed cameras in Indian cities, 154 two-wheelers | Round 7, night, rain and village clips, 168 two-wheelers | Round 8, police cameras at night in Kerala, 341 photos |
+|---|---|---|---|---|
+| Riders found | 85 in 100 (round 7: night 75, rain 80, village 85) | 86.4, **met** | night 89.9, rain 93.0, village 95.5, **met** | 98.2, **met** |
+| Single people judged right (balanced) | 85% or more | 90.6%, **met** | 94.4%, **met** | 88.6%, **met** |
+| Its 95% range | | 85 to 95 | 90 to 98 | 85 to 92 |
+| Bare heads right, helmets right | no mark set | 81.2%, 100.0% | 91.7%, 97.0% | 84.0%, 93.1% |
+| Wearing rate, computer alone | within 7 points | +7.2 points, **missed** | -1.2 points, **met** | -2.3 points, **met** |
+
 **Seeing a rise, after changing which vehicles a person checks**
 
 | Test | Pass mark | Round 4, Myanmar, 238 new clips | Round 5, India, 240 new pictures |
@@ -165,7 +175,9 @@ places, dates, traffic and deaths are made up.
 ([test plan](docs/TEST-PLAN.md)). The Indian labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the
 round 2 vehicles without seeing them, and agreed on 45 of the 46 heads both could judge. The Myanmar labels come with that dataset.
 
-**What this shows:** on new Indian pictures the tool saw a 15-point rise 90% of the time with 100 human checks, and gave a false alarm 5% of
+**What this shows:** the last tests used cameras and clips the tool had never seen: several Indian cities, night, rain, village roads and police
+cameras. It found 86 to 98 in 100 of the riders and judged 89% to 94% of single people right (the average of bare heads found and helmets
+right), and met 8 of 9 marks. On new Indian pictures the tool saw a 15-point rise 90% of the time with 100 human checks, and gave a false alarm 5% of
 the time. It judged 91% to 93% of single Indian riders right (the average of bare heads found and helmets right). It put 8 new places
 in almost exactly the right order of helmet wearing.
 
@@ -178,7 +190,12 @@ in almost exactly the right order of helmet wearing.
   cannot tell, it says so.
 - It misses about 12 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
   counting, never for fines.**
-- Night and rain are untested. The rises were made from real pictures, not from a real drive.
+- **Caps, scarves and turbans.** Looked at after the last tests: it saw "no helmet" on 176 of 190 people with bare hair (93%), but on only
+  28 of 45 people with a cap, scarf or turban (62%). The rest it took for helmets.
+- **Video from several Indian cities, computer alone: 7.2 points too high, mark 7, so missed.** It took 19 in 100 bare heads for helmets there.
+- **Night, rain and village roads** work for riders that are close enough. At night it found 90 in 100, in rain 93, on village roads 96. Of
+  smaller, far-off riders it found 61 in 100. Only 12 bare heads could be read in the night clips. The police cameras had 119, and it got 84% right.
+- The rises were made from real pictures, not from a real drive.
 
 ![What the computer sees: a box on each two-wheeler, helmet or no helmet, driver and passenger, or "can't tell"](docs/pictures/look.jpg)
 

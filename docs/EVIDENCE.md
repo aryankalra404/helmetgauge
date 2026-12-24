@@ -32,4 +32,4 @@ The 2024 and 2025 deaths come from different reports, so do not quote the differ
 year (59,161 × 0.10 × 0.42 = 2,485).
 
 **Careful with two things.** 59,161 out of 88,070 is about two in three, but both are police records. And the worst hours
-are partly after dark, while this tool has only been tested in daylight.
+are partly after dark. The tool has now been tested on night clips and night police cameras ([results](RESULTS.md)), but it still works best by day.

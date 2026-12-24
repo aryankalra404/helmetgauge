@@ -4,6 +4,32 @@ All test rounds, with the marks that were missed. The marks were written first (
 round ran once on pictures or video the tool had never seen. Every number comes from the result files in [`data/`](../data).
 
 <!-- results -->
+**The last tests, final models: several Indian cities, night, rain, village roads**
+
+| Test | Pass mark | Round 6, video from fixed cameras in Indian cities, 154 two-wheelers | Round 7, night, rain and village clips, 168 two-wheelers | Round 8, police cameras at night in Kerala, 341 photos |
+|---|---|---|---|---|
+| Riders found | 85 in 100 (round 7: night 75, rain 80, village 85) | 86.4, **met** | night 89.9, rain 93.0, village 95.5, **met** | 98.2, **met** |
+| Single people judged right (balanced) | 85% or more | 90.6%, **met** | 94.4%, **met** | 88.6%, **met** |
+| Its 95% range | | 85 to 95 | 90 to 98 | 85 to 92 |
+| Bare heads right, helmets right | no mark set | 81.2%, 100.0% | 91.7%, 97.0% | 84.0%, 93.1% |
+| Wearing rate, computer alone | within 7 points | +7.2 points, **missed** | -1.2 points, **met** | -2.3 points, **met** |
+
+| Round 7, by kind | Two-wheelers | Found | Bare heads right | Helmets right |
+|---|---|---|---|---|
+| Night | 109 | 90 in 100 | 92% of 12 | 97% of 105 |
+| Rain | 43 | 93 in 100 | 89% of 28 | 95% of 19 |
+| Village roads | 22 | 96 in 100 | 93% of 15 | 100% of 11 |
+| Smaller ones, 110 to 140 pixels | 28 | 61 in 100 | 100% of 1 | 95% of 19 |
+
+| Looked at after the tests, all five rounds together | Seen as "no helmet" |
+|---|---|
+| Bare hair | 176 of 190 (93%) |
+| Any cap, scarf or turban | 28 of 45 (62%) |
+| of these: cap | 7 of 12 (58%) |
+| of these: scarf | 19 of 30 (63%) |
+| of these: turban | 2 of 3 (67%) |
+| Cannot tell what is on the head | 17 of 27 (63%) |
+
 **Seeing a rise, after changing which vehicles a person checks**
 
 | Test | Pass mark | Round 4, Myanmar, 238 new clips | Round 5, India, 240 new pictures |
@@ -73,6 +99,27 @@ round ran once on pictures or video the tool had never seen. Every number comes 
 | Drivers | 72.1% | 72.5% | +0.4 (-2.4 to +3.2) |
 | Passengers | 47.7% | 49.3% | +1.6 (-7.5 to +10.1) |
 <!-- /results -->
+
+## The last tests in short (rounds 6 to 8, 24 Dec)
+
+The final models, locked before the run, on clips and photos they had never seen. **8 of 9 marks met.**
+
+- **Missed: the wearing rate from the computer alone on video from several Indian cities, 7.2 points too high, mark 7.** It got every helmet right there, but took 19 in 100
+  bare heads for helmets, so the rate reads too high. A miss is a miss, even by 0.2. It is the reason a person checks a sample at each place.
+- **Night.** On clips it found 90 in 100 riders. Only 12 bare heads could be read there, too few to say much. The Kerala police cameras had 119, and it got
+  84.0% of them right and 93.1% of helmets. On whole camera pictures alone, without the cut-outs, it was 78.9% and 93.0%.
+- **Rain.** It found 93 in 100 and got 89% of 28 bare heads right. In a separate drive through real rain in Jodhpur (round 7c, no mark set) it got 14 of 17 bare
+  heads and 17 of 17 helmets right.
+- **Village roads.** Only 22 two-wheelers. It found 21 of them.
+- **Single photos (round 7b, no mark set).** Mostly clear stock photos. It found 92.5 in 100 of 120 two-wheelers and got 97.4% of helmets right. Only 9 bare heads, 7 of them right.
+- **Far-off riders.** Of two-wheelers 110 to 140 pixels high it found 61 in 100. Put the camera close to the road.
+- **Caps, scarves and turbans are the clearest weakness.** After the tests, every bare head on a rider the tool had found was sorted by eye, without seeing its
+  answers (`research/76_caps_look.py`). Bare hair: 93% right. Cap, scarf or turban: 62% right. Some people appear twice, so read it as a rough number.
+- **One restart.** Round 6 stopped at a badly named picture before it scored anything, and was started again with only that fixed
+  ([test plan](TEST-PLAN.md)).
+- **How new were they?** Round 6 has cameras in Bengaluru and around Delhi, and the tool learned from other photos of those cities. For round 8, a few training
+  pictures may come from one of the test cameras, with other riders.
+- **Labels.** Rounds 6 and 7 were read by eye by an AI assistant before any model ran, with no second person. Round 8 has the labels of the dataset's own makers.
 
 ## Rounds 4 and 5 in short: seeing a rise
 
@@ -167,8 +214,8 @@ reader could judge and 10 from those it could not.
 
 ## What these tests do not show
 
-- **Night, rain, and Indian cities other than Bengaluru.** The Indian pictures are from Bengaluru city cameras, mostly in daylight.
-  The video is from Myanmar in 2016, also in daylight.
+- **A rise at night, in rain or outside Bengaluru.** Seeing a rise was tested on daylight pictures from Bengaluru and Myanmar only.
+- **Long night videos.** The night and rain tests are short clips and single photos, so riders per hour at night is not tested.
 - **New cameras.** Training and test pictures are different, but may come from the same cameras. A new city needs its own
   human check, which the tool asks for at every place.
 - **A real helmet drive.** The rises in T5 were made by leaving out vehicles from real pictures.

@@ -46,7 +46,21 @@ rise = f"""**Seeing a rise, after changing which vehicles a person checks**
 | 100 vehicles checked: middle error | 3 points or less | not tested | {m5(f'{N["after 100 checks"]["middle_error"]:.1f} points', N["after 100 checks"]["middle_error"] <= 3)} |"""
 span = lambda a, k: (lambda q: f"{min(q):.0f}% to {max(q):.0f}%")([x[k] for x in D5 if x["start"] == a])
 start = "| Wearing before the drive | Seen with 100 checks, 240 pictures | The app advises, per count | Seen when following that |\n|---|---|---|---|\n" + "\n".join(f'| {a}% | {span(a, "seen_100_checks_240_pictures")} | {next(x["checks"] for x in D5 if x["start"] == a)} checks, {next(x["riders"] for x in D5 if x["start"] == a)} riders | {span(a, "seen")} |' for a in (40, 50, 60, 70, 80))
-main = rise + "\n\n" + main + "\n\n" + video; full = main + "\n\n**Worked out after round 5, so not a test: a 15-point rise from different starting rates**\n\n" + start + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
+L6, L7, L7b, L7c, L8 = (json.load(open(f"data/test{k}_results.json"))["score"] for k in ("6", "7", "7b", "7c", "8")); cl = json.load(open("data/caps_look_result.json"))["all"]
+a6, a7, a8 = L6["all"], L7["all"], L8["all"]; w1 = [(L7[q]["found"], m) for q, m in (("night", 75), ("rain", 80), ("rural", 85))]; r3 = lambda r, k: f'{r["range"][k][0]:.0f} to {r["range"][k][1]:.0f}'
+last = f"""**The last tests, final models: several Indian cities, night, rain, village roads**
+
+| Test | Pass mark | Round 6, video from fixed cameras in Indian cities, {a6["two_wheelers"]:.0f} two-wheelers | Round 7, night, rain and village clips, {a7["two_wheelers"]:.0f} two-wheelers | Round 8, police cameras at night in Kerala, {a8["photos"]} photos |
+|---|---|---|---|---|
+| Riders found | 85 in 100 (round 7: night 75, rain 80, village 85) | {m5(f'{a6["found"]:.1f}', a6["found"] >= 85)} | {m5(f'night {w1[0][0]:.1f}, rain {w1[1][0]:.1f}, village {w1[2][0]:.1f}', all(v >= m for v, m in w1))} | {m5(f'{a8["found"]:.1f}', a8["found"] >= 85)} |
+| Single people judged right (balanced) | 85% or more | {m5(f'{a6["average"]:.1f}%', a6["average"] >= 85)} | {m5(f'{a7["average"]:.1f}%', a7["average"] >= 85)} | {m5(f'{a8["average"]:.1f}%', a8["average"] >= 85)} |
+| Its 95% range | | {r3(L6 | dict(range=L6["range"]), "average")} | {r3(a7, "average")} | {r3(a8, "average")} |
+| Bare heads right, helmets right | no mark set | {a6["bare"]:.1f}%, {a6["helmets"]:.1f}% | {a7["bare"]:.1f}%, {a7["helmets"]:.1f}% | {a8["bare"]:.1f}%, {a8["helmets"]:.1f}% |
+| Wearing rate, computer alone | within 7 points | {m5(f'{a6["off"]:+.1f} points', abs(a6["off"]) <= 7)} | {m5(f'{a7["off"]:+.1f} points', abs(a7["off"]) <= 7)} | {m5(f'{a8["off"]:+.1f} points', abs(a8["off"]) <= 7)} |"""
+kinds = "| Round 7, by kind | Two-wheelers | Found | Bare heads right | Helmets right |\n|---|---|---|---|---|\n" + "\n".join(f'| {n} | {q["two_wheelers"]:.0f} | {q["found"]:.0f} in 100 | {q["bare"]:.0f}% of {q["bare_heads"]:.0f} | {q["helmets"]:.0f}% of {q["people"] - q["bare_heads"]:.0f} |' for n, q in (("Night", L7["night"]), ("Rain", L7["rain"]), ("Village roads", L7["rural"]), ("Smaller ones, 110 to 140 pixels", L7["smaller, 110 to 140 pixels"])))
+g = lambda k: f'{cl[k]["right"]} of {cl[k]["people"]} ({100 * cl[k]["right"] / cl[k]["people"]:.0f}%)'
+capt = "| Looked at after the tests, all five rounds together | Seen as \"no helmet\" |\n|---|---|\n" + "\n".join(f"| {n} | {g(k)} |" for n, k in (("Bare hair", "hair"), ("Any cap, scarf or turban", "any head cover"), ("of these: cap", "cap"), ("of these: scarf", "scarf"), ("of these: turban", "turban"), ("Cannot tell what is on the head", "?")))
+main = last + "\n\n" + rise + "\n\n" + main + "\n\n" + video; full = main.replace(last, last + "\n\n" + kinds + "\n\n" + capt) + "\n\n**Worked out after round 5, so not a test: a 15-point rise from different starting rates**\n\n" + start + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
 for f in ("README.md", "docs/RESULTS.md"):
     s = open(f).read(); t = main if f == "README.md" else full
     n = re.sub(r"<!-- results -->.*?<!-- /results -->", lambda _: f"<!-- results -->\n{t}\n<!-- /results -->", s, flags=re.S); assert "<!-- /results -->" in s, f; open(f, "w").write(n)
