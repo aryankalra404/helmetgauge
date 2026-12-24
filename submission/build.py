@@ -17,7 +17,7 @@ table = "<table><tr><th>Test</th><th>Pass mark</th><th>Round 1, 160 pictures</th
     f"<tr><td>{n}</td><td>{m}</td>" + (cell(A, k, f(A)) if k in A else f"<td>{f(A)} (no mark set)</td>") + cell(B, k, f(B)) + "</tr>" for n, m, k, f in rows) + "</table>"
 text = dict(json.load(open(HERE / "src/words.json")), results_table=table, ex_rate="60", ex_need=f'{round(need(.6, .1, True)["by_hand"], -1):,}')
 chrome = next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome") or "", shutil.which("chromium") or "") if c and Path(c).exists()), None) or sys.exit("Google Chrome was not found")
-for src, out in (("idea", "1-HelmetGauge-idea"), ("deck", "4-HelmetGauge-pitch-deck")):
+for src, out in (("idea", "1-HelmetGauge-idea"),):  # the deck is made by deck.js
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: str(text[m[1]]), (HERE / f"src/{src}.html").read_text())
     f = HERE / f"src/_{src}.html"; f.write_text(page)
     with tempfile.TemporaryDirectory() as t:
