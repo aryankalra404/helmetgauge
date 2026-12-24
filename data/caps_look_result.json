@@ -1,0 +1,76 @@
+{
+ "all": {
+  "?": {
+   "people": 27,
+   "right": 17
+  },
+  "any head cover": {
+   "people": 45,
+   "right": 28
+  },
+  "cap": {
+   "people": 12,
+   "right": 7
+  },
+  "hair": {
+   "people": 190,
+   "right": 176
+  },
+  "scarf": {
+   "people": 30,
+   "right": 19
+  },
+  "turban": {
+   "people": 3,
+   "right": 2
+  }
+ },
+ "rounds 6a, 7, 7b and 7c": {
+  "?": {
+   "people": 15,
+   "right": 9
+  },
+  "any head cover": {
+   "people": 25,
+   "right": 12
+  },
+  "cap": {
+   "people": 8,
+   "right": 4
+  },
+  "hair": {
+   "people": 103,
+   "right": 100
+  },
+  "scarf": {
+   "people": 14,
+   "right": 6
+  },
+  "turban": {
+   "people": 3,
+   "right": 2
+  }
+ },
+ "police cameras, round 8": {
+  "?": {
+   "people": 12,
+   "right": 8
+  },
+  "any head cover": {
+   "people": 20,
+   "right": 16
+  },
+  "cap": {
+   "people": 4,
+   "right": 3
+  },
+  "hair": {
+   "people": 87,
+   "right": 76
+  },
+  "scarf": {
+   "people": 16,
+   "right": 13
+  }
+ }
+}
