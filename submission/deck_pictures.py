@@ -67,8 +67,8 @@ def india(b):
         p.set_content(f'<style>body{{margin:0}}</style><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">{body}</svg>'); p.screenshot(path=str(OUT / f"{name}.png"), omit_background=True); p.close()
 
 
-def app(b):
-    t = Path(tempfile.mkdtemp()); shutil.copytree(ROOT / "src/helmetgauge/demo", t / "p")
+def app(b):  # the real Delhi project: all India, then the accident spots
+    t = Path(tempfile.mkdtemp()); shutil.copytree(ROOT / "src/helmetgauge/delhi", t / "p")
     with socket.socket() as s: s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]
     srv = subprocess.Popen([str(Path.home() / ".venvs/helmetgauge/bin/helmetgauge"), "open", str(t / "p"), "--port", str(port), "--no-browser"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -76,16 +76,12 @@ def app(b):
             with socket.socket() as s:
                 if not s.connect_ex(("127.0.0.1", port)): break
             time.sleep(.25)
-        p = b.new_page(viewport=dict(width=860, height=761), device_scale_factor=2)
-        for n in ("find", "check", "act", "prove"):
-            p.goto(f"http://127.0.0.1:{port}/?{n}#{n}"); p.wait_for_timeout(4500)
-            p.add_style_tag(content=".info,.key,.legend,.tools{display:none!important}")
-            box = p.evaluate("(() => { const e = [...document.querySelectorAll('.stage')].find(e => e.offsetWidth) || document.querySelector('#map'); const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
-            p.screenshot(path=str(OUT / f"app_{n}.png"), clip=dict(x=box[0], y=box[1], width=box[2], height=min(box[3], 761 - box[1]))); print(n, box)
-        p.close(); p = b.new_page(viewport=dict(width=1240, height=800), device_scale_factor=2)
-        p.goto(f"http://127.0.0.1:{port}/?wide#find"); p.wait_for_timeout(4500); p.screenshot(path=str(OUT / "app_wide.png")); p.close()
-        for n, box in (("act", (60, 420, 1010, 1082)), ("prove", (30, 20, 1030, 562))):  # the part that matters, for the small pictures
-            part = Image.open(OUT / f"app_{n}.png").convert("RGB").crop(box); im = Image.new("RGB", (part.width, round(part.width * .697)), "white"); im.paste(part, (0, (im.height - part.height) // 2)); im.save(OUT / f"small_{n}.jpg", quality=92)
+        p = b.new_page(viewport=dict(width=1100, height=710), device_scale_factor=2); q = b.new_page(viewport=dict(width=1240, height=800), device_scale_factor=3)
+        for g in (p, q): g.goto(f"http://127.0.0.1:{port}/")
+        q.wait_for_timeout(4000); q.add_style_tag(content=".info,.key,.legend,.tools{display:none!important}"); q.wait_for_timeout(400)
+        q.screenshot(path=str(OUT / "app_delhi.jpg"), type="jpeg", quality=92, clip=dict(x=404, y=97, width=560, height=223))
+        p.get_by_text("All India", exact=True).first.click(); p.add_style_tag(content=".key,.legend{display:none!important}"); p.wait_for_timeout(3000)
+        p.screenshot(path=str(OUT / "app_india.png"))
     finally: srv.terminate(); shutil.rmtree(t)
 
 
