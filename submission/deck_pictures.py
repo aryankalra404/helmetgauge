@@ -82,6 +82,8 @@ def app(b):  # the real Delhi project: all India, then the accident spots
         q.screenshot(path=str(OUT / "app_delhi.jpg"), type="jpeg", quality=92, clip=dict(x=404, y=97, width=560, height=223))
         p.get_by_text("All India", exact=True).first.click(); p.add_style_tag(content=".key,.legend{display:none!important}"); p.wait_for_timeout(3000)
         p.screenshot(path=str(OUT / "app_india.png"))
+        r = b.new_page(viewport=dict(width=960, height=620), device_scale_factor=2.4); r.goto(f"http://127.0.0.1:{port}/"); r.wait_for_timeout(2000)  # for the idea document
+        r.get_by_text("All India", exact=True).first.click(); r.add_style_tag(content=".info,.key,.legend{display:none!important}"); r.wait_for_timeout(3000); r.screenshot(path=str(OUT / "app_report.png"))
     finally: srv.terminate(); shutil.rmtree(t)
 
 

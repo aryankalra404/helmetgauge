@@ -1,0 +1,138 @@
+#let d = json("_facts.json")
+#let navy = rgb("#14294A")
+#let soft = rgb("#55606D")
+#let red = rgb("#C2410C")
+#set document(title: "HelmetGauge: Counting Helmets Road by Road to Guide and Test Helmet Drives", author: "Aryan Kalra")
+#set text(font: "Libertinus Serif", size: 10.4pt, fill: rgb("#1B2430"), lang: "en", region: "GB")
+#set par(justify: true, leading: .6em, spacing: .85em)
+#set page(paper: "a4", margin: (x: 20mm, top: 20mm, bottom: 17mm),
+  header: context if here().page() > 1 [#set text(8pt, font: "Arial", fill: soft)
+    #text(style: "italic")[HelmetGauge: counting helmets road by road] #h(1fr) Road Safety Hackathon 2027 #v(-1.6mm) #line(length: 100%, stroke: .4pt + rgb("#B9C3CF"))],
+  footer: context [#set text(8pt, font: "Arial", fill: soft); #h(1fr) Page #counter(page).display() of #counter(page).final().first() #h(1fr)])
+#set heading(numbering: "1")
+#show heading: it => block(above: 1.25em, below: .7em, sticky: true, width: 100%)[#set text(11pt, font: "Arial", fill: navy, weight: "bold")
+  #if it.numbering != none [#counter(heading).display()#h(2.2mm)]#upper(it.body) #v(-2.6mm) #line(length: 100%, stroke: .5pt + rgb("#B9C3CF"))]
+#set figure(gap: 2mm)
+#show figure: set block(above: 1.25em, below: 1.25em)
+#set figure.caption(separator: [. ])
+#show figure.caption: it => block(width: 100%)[#set text(9pt); #set par(leading: .5em, justify: true); #align(left)[#text(font: "Arial", size: 8.4pt, weight: "bold", fill: navy)[#it.supplement #context it.counter.display().] #it.body]]
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.where(kind: image): set figure(supplement: "Fig.")
+#show table: set text(8.8pt, font: "Arial")
+#show table: set par(justify: false, leading: .45em)
+#show math.equation.where(block: true): set block(above: .85em, below: .85em)
+#set enum(indent: 0mm, body-indent: 1.6mm, spacing: .6em)
+#let rule = table.hline(stroke: .7pt + navy)
+#let thin = table.hline(stroke: .35pt + rgb("#CBD3DC"))
+
+#align(center)[
+  #text(8pt, font: "Arial", fill: soft, tracking: .4pt)[ROAD SAFETY HACKATHON 2027, IIT MADRAS #h(2mm)|#h(2mm) IDEA DOCUMENT #h(2mm)|#h(2mm) THEME 2]
+  #v(1mm)
+  #text(19pt, weight: "bold", fill: navy)[HelmetGauge: Counting Helmets Road by Road\ to Guide and Test Helmet Drives]
+  #v(.2mm)
+  #text(10.4pt)[Aryan Kalra] #h(2mm) #text(9.4pt, fill: soft)[| #h(2mm) Working software, tested on Indian roads #h(2mm) | #h(2mm) December 2026]
+  #v(1mm)
+  #block(width: 100%, fill: rgb("#EEF3F9"), stroke: .5pt + rgb("#B9C8DA"), inset: (x: 4mm, y: 3mm))[#set align(left); #set par(justify: true)
+    #text(font: "Arial", size: 9.6pt, weight: "bold", fill: navy)[SUMMARY.] Every nine minutes, a rider without a helmet dies in India: 59,161 people in 2025 [1]. Police run helmet drives to prevent this, but they have no regular count of how many riders wear a helmet on each road. HelmetGauge gives them that count from an ordinary street video. AI counts the riders, a person checks a small sample to correct the result, and the tool shows which road needs a drive most and whether helmet use rose afterwards. On Indian roads by day, at night, in rain and in villages, it met *8 of the 9 pass marks* we set before testing. On Bengaluru photos, with 100 human checks, its helmet rate was typically *#d.checked points* from the truth. We propose a six-week pilot on ten roads.]
+  #v(1mm)
+  #figure(grid(columns: 2, column-gutter: 3.5mm, box(stroke: .4pt + rgb("#B9C3CF"), image("deck/app_report.png", height: 51.6mm)), image("deck/boxes_report.jpg", height: 51.6mm)),
+    caption: [*The problem and the tool.* Left: the India page of our app, with people killed without a helmet in 2025, from police records [1]. One dot is 20 people, spread inside the state. Darker red means that more of the riders killed there had no helmet. Right: HelmetGauge at work on a Bengaluru street photo [6]. It judges the driver and the passenger one by one, and says so when it can't tell. Faces and number plates are blurred.]) <see>
+]
+
+= Theme
+Theme 2, protecting two-wheeler riders. This idea is about one habit: wearing a helmet on every trip.
+
+= Problem definition
+Police and road safety committees have no regular way to know what share of riders wear a helmet on each road. Fines show how much work the police do, such as 33,061 helmet fines in Odisha in a single day [2], but not how many riders pass with or without a helmet. So it is hard to choose the right road for the next drive, and hard to tell if the last one worked.
+
+= Road users and place
+*Who.* Two-wheeler drivers and their passengers. India lost 88,070 of them in 2025, and two in three were not wearing a helmet. Of the 59,161 without one, 15,925 were passengers [1].
+
+*Where.* Almost every state (@see). Tamil Nadu (8,160), Maharashtra (7,485) and Madhya Pradesh (6,793) recorded the most. The tool works on single roads and junctions in cities, towns and villages, because that is where a drive takes place.
+
+*When.* 6 pm to 9 pm is the most dangerous time, with 21% of all road accidents [1]. Part of it is after dark, so we tested at night too.
+
+
+
+= Proposed solution
+HelmetGauge turns a street video into a helmet rate, and the rate into a decision, in four steps (@flow).
+
++ *Find.* One AI model finds each two-wheeler and follows it, so it is counted once. A second model, trained on 36,542 two-wheelers, judges if the driver and the passenger wear a helmet.
++ *Check.* A person looks at about 100 vehicles without seeing the AI's answers. The tool picks unsure ones more often, and allows for that.
++ *Act.* Roads are ranked by the lives a drive could save, from traffic, helmet use and past deaths. The tool also picks a similar road that gets no drive, for a fair comparison.
++ *Prove.* Both roads are counted again. The tool says helmet use rose, fell, or that the change is too small to tell.
+
+#figure(image("_flow.svg", width: 100%), caption: [How HelmetGauge works. The computer counts, and people check the count and make the decisions.]) <flow>
+
+The check is what makes the number trustworthy. The tool compares the person's answers with the AI's on the same vehicles, works out the AI's average mistake, and corrects the full count by it. The result comes with a 95% range, so police can see how sure it is.
+
+The tool runs on one laptop and the videos stay on it. It reads no number plates and recognises no faces. It is made for counting, not for fining. A road without a camera can use a phone video or a hand count.
+
+= Novelty
+Helmet detection by AI [4] and correction with a small human sample [5] are published methods. HelmetGauge joins them into one path that ends in a police decision (@today). Three things are new in what police get:
+
++ *a rate for each road*, for drivers and for passengers, with a range that says how sure it is;
++ *a ranking* of where the next drive could save most lives;
++ *a test of the drive itself* against a similar road.
+
+#figure(table(columns: (1.05fr, 1fr, 1.2fr), stroke: none, inset: (x: 1mm, y: 1.25mm), align: left, rule,
+  table.header([*Question*], [*Today*], [*With HelmetGauge*]), table.hline(stroke: .45pt + navy),
+  [Which road needs a drive most?], [No regular count for each road], [Roads ranked by lives a drive could save], thin,
+  [How many wear a helmet?], [Number of fines], [A rate with a range], thin,
+  [Did the drive work?], [Hard to measure], [Rose, fell or unclear, against a similar road], rule),
+  caption: [What police can know today, and with HelmetGauge.]) <today>
+
+= Road safety impact
+*Target.* In the pilot, we aim to raise helmet use by 15 percentage points on five roads that get a drive, compared with five similar roads that do not. A helmet lowers a rider's risk of dying in a crash by about 42% [3]. So if helmet use on a road goes from 60% to 75% and traffic stays the same, rider deaths there would fall by about 8%.
+
+*Scale.* If one in ten of the people killed without a helmet in 2025 had worn one, *about 2,500 lives* could have been saved (59,161 #sym.times 10% #sym.times 42%). This shows the size of the problem and is not a forecast.
+
+*How we measure it.* Each road is counted before and after, at the same hour and on the same weekday. In 2,000 trial runs on the 240 photos of @res\b, the tool saw a 15-point rise #d.rise% of the time and gave a false alarm about #d.false% of the time. Where fewer riders wear helmets, it asks for more checks.
+
+
+
+= Evidence
+*The need.* The deaths come from the government's own yearly report [1]. A 2024 study counted 98,021 two-wheelers in Bengaluru by hand and recommends regular helmet monitoring [7].
+
+*The tool.* We wrote down the pass marks before each test. In the last three tests it met 8 of 9 (@marks), and it judged 89% to 97% of riders correctly in every condition (@res\a).
+
+#let mark(c) = if c.at(1) [#c.at(0)] else [#text(fill: red, weight: "bold")[#c.at(0), missed]]
+#figure(table(columns: (1.2fr, 1fr, 1.1fr, 1.2fr, 1fr), stroke: none, inset: (x: .8mm, y: 1.25mm), align: (left, left, right, right, right), rule,
+  table.header([*Measure*], [*Pass mark*], [*City video*], [*Night, rain, village*], [*Police cameras*]), table.hline(stroke: .45pt + navy),
+  ..d.marks.map(r => ([#r.at(0)], [#r.at(1)], mark(r.at(2)), mark(r.at(3)), mark(r.at(4)))).intersperse((thin,)).flatten(), rule),
+  caption: [Pass marks set before testing, and results. \*In the second test: 75 at night, 80 in rain, 85 in villages.]) <marks>
+
+#figure(image("_charts.svg", width: 100%), caption: [Test results. (a) Final models on pictures and video they had never seen. Average is the mean of helmet and no helmet; Found is how many riders the tool found. The night clips had only 12 riders without a helmet, and the village test is small. (b) Typical error of the helmet rate on 240 Bengaluru photos with 692 riders, 1,000 random samples for each point, model just before the final one.]) <res>
+
+*Why people stay in the loop.* The AI alone was #d.alone points off on Bengaluru photos. After 100 checks the error fell to #d.checked points, better than 200 checks by people without the AI (#d.hand200 points, @res\b). The 95% range held the true rate in #d.holds% of trial runs.
+
+*Where it is weak.* It was right for only 61% of riders in caps, scarves and turbans, and it found 61 in 100 riders far from the camera. The human check is there to correct these mistakes.
+
+*Who set the right answers.* For the police cameras, the makers of that dataset. For the other tests, they were read from enlarged pictures with an AI assistant before our models ran.
+
+= Feasibility
+*Who runs it.* The district road safety committee owns the results, and one traffic police officer or city staff member runs the counts.
+
+*Cost.* One ordinary laptop, a phone or an existing camera, and permission to film. The software is free and open source, with no server and no monthly fee. The main cost is time: we estimate 10.5 hours for one count of ten roads, without travel (5 to film, 1 to start the counts, 3.5 to check, 1 to read the ranking).
+
+#let bar(a, b, c, s, ink: white) = grid.cell(colspan: b, fill: rgb(c), inset: (y: 1.2mm))[#text(fill: ink, s)]
+#figure({set text(8.6pt, font: "Arial"); set par(justify: false, leading: .4em)
+  grid(columns: (1fr,) * 6, column-gutter: .6mm, row-gutter: .8mm, align: center + horizon,
+  ..range(1, 7).map(i => text(fill: soft)[Week #i]),
+  bar(1, 1, "#DCE5F0", ink: navy)[Choose ten roads], bar(2, 1, "#1F5FA8")[First count], bar(3, 1, "#C2410C")[Drive on five], bar(4, 2, "#1F5FA8")[Count all ten again], bar(6, 1, "#14294A")[Decide])},
+  kind: image, caption: [Pilot plan. Five roads get a drive and five similar roads do not.]) <pilot>
+
+*Pilot.* @pilot shows the plan. It succeeds if every road gets a count, the work takes no longer than we estimate, and the committee uses the ranking for at least one real decision.
+
+*Growth.* A new road needs only filming and checking time, and a new district runs its own copy. The next step is one city or district partner for the pilot.
+
+#heading(numbering: none)[References]
+#[#set text(8.6pt); #set par(leading: .45em, justify: false, spacing: .5em); #set enum(numbering: "[1]", spacing: .5em)
++ Ministry of Road Transport and Highways, _Road Accidents in India 2025_, pp. 81, 104 to 107, 144, 230. States may record it differently.
++ State Transport Authority, Odisha, reported by OrissaPOST and PTI, 3 September 2026.
++ B. Liu and others, "Helmets for preventing injury in motorcycle riders," _Cochrane Database Syst. Rev._, 2008.
++ F. Siebert and H. Lin, "Detecting motorcycle helmet use with deep learning," _Accid. Anal. Prev._, 2020.
++ A. Angelopoulos and others, "Prediction-powered inference," _Science_, 2023.
++ UVH-26 dataset, Indian Institute of Science, Bengaluru, CC BY 4.0. Boxes and answers added by our model. Map: OpenFreeMap, OpenMapTiles, OpenStreetMap, Natural Earth.
++ "Helmet use in Bengaluru," _Int. J. Inj. Control Saf. Promot._, 2024, doi 10.1080/17457300.2024.2394484 (abstract).
+]
