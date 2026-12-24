@@ -1,9 +1,10 @@
 """Round 10 (docs/TEST-PLAN.md): second and last try at caps, scarves and turbans, on photos nobody has opened.
 usage: 87_cover_test2.py twins            -> test riders that look the same as a training picture (needs local/capr/big_*.npz) -> local/capr/twins.json
        87_cover_test2.py pick N M         -> sheets t2c (N put forward from text only, best first) and t2r (M drawn at random), no model answers on them
+       87_cover_test2.py more 720 480     -> sheets t2d: the next candidates on the same list
        87_cover_test2.py train N [SKIP]   -> sheets n2c: riders of the training part, most covered-looking first
        87_cover_test2.py zoom NAME 1,2 OUT
-       87_cover_test2.py lock             -> reads local/capr/ans_t2c.txt and ans_t2r.txt, writes data/test10_labels.json
+       87_cover_test2.py lock             -> reads local/capr/ans_t2c.txt, ans_t2d.txt and ans_t2r.txt, writes data/test10_labels.json
        87_cover_test2.py final OLD NEW    -> both answer once, then rounds 6, 7 and 8 again; refuses to run twice"""
 import glob, hashlib, importlib, json, math, os, re, sys
 import numpy as np
@@ -38,12 +39,14 @@ if __name__ == "__main__":
     if do == "pick":
         R, tw = riders(), json.load(open(D + "twins.json")); cut = float(os.environ.get("TWIN", .95)); ok = lambda w: tw[w][0] < cut; n, m = int(sys.argv[2]), int(sys.argv[3]); C = [w for w, _ in json.load(open(D + "new_test_rank.json")) if ok(w)][:n]; A = sorted(w for w, r in R.items() if r["side"] == "test" and ok(w))
         S78.sheet([dict(R[w], file="../crops/new/" + R[w]["file"]) for w in C], D, "t2c"); S78.sheet([dict(R[A[i]], file="../crops/new/" + R[A[i]]["file"]) for i in np.random.default_rng(1010).choice(len(A), m, replace=False)], D, "t2r")
+    if do == "more":
+        R, tw = riders(), json.load(open(D + "twins.json")); a, n = int(sys.argv[2]), int(sys.argv[3]); C = [w for w, _ in json.load(open(D + "new_test_rank.json")) if tw[w][0] < .95]; assert C[:a] == json.load(open(D + "t2c.json"))[:a]; C = C[a:a + n]; S78.sheet([dict(R[w], file="../crops/new/" + R[w]["file"]) for w in C], D, "t2d"); print(len(C))
     if do == "train":
         R = riders(); a = int(sys.argv[3]) if len(sys.argv) > 3 else 0; C = [w for w, _ in json.load(open(D + "new_train_rank.json"))][a:a + int(sys.argv[2])]; S78.sheet([dict(R[w], file="../crops/new/" + R[w]["file"]) for w in C], D, "n2c" + (str(a) if a else ""))
     if do == "zoom": zoom(sys.argv[2], [int(v) for v in sys.argv[3].split(",")], sys.argv[4])
     if do == "lock":
         if os.path.exists(OUT): sys.exit("already tested")
-        Q = [dict(q, group=g) for n, g in (("t2c", "covered"), ("t2r", "ordinary")) for q in read(n)]; assert len({(q["group"], q["who"]) for q in Q}) == len(Q); json.dump(Q, open(LAB, "w"), indent=0)
+        Q = [dict(q, group=g) for n, g in (("t2c", "covered"), ("t2d", "covered"), ("t2r", "ordinary")) for q in read(n)]; assert len({(q["group"], q["who"]) for q in Q}) == len(Q); json.dump(Q, open(LAB, "w"), indent=0)
         for g in ("covered", "ordinary"): print(g, {k: sum((q[w] + "*" * (w in q["cover"])) == k for q in Q if q["group"] == g for w in ("driver", "behind")) for k in ("N*", "N", "H")})
         print(len(Q), "two-wheelers, sha256", hashlib.sha256(open(LAB, "rb").read()).hexdigest())
     if do == "final":

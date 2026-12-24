@@ -366,5 +366,8 @@ At least 40 covered heads are needed, or the test does not count.
 | S3 Ordinary riders, helmets right | not more than 2 points below the old model |
 | S4 The pictures of rounds 6, 7 and 8 again, balanced | not more than 2 points below the old model in any of the three |
 
+**More candidates (added 24 Dec, before any model answered):** the first 720 candidates gave 37 clear covered heads, 3 short. So the next 480 on the same list are read too, all of them, whatever they show. The first reader reads them alone and leaves out unclear heads.
+In the first 720, 82 heads the first reader was unsure about were answered by a second person, who said they were not always sure. The result is therefore also given without the heads only that person decided; the marks use all heads.
+
 The third part of S1 is there because this is a second try, and two tries make a lucky pass easier. There is no third try before the entry closes.
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
