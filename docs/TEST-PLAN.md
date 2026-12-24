@@ -381,6 +381,9 @@ The marks and the locked labels do not change, and the test is still run once, o
 Practice therefore leaves the Pexels clips out. Heads are also blurred at random in training, because the Bengaluru photos have blurred faces and clear city video does not. Round 7 is made of Pexels clips too; S4 stays as written, although the old model learned from that kind of clip and the new one did not.
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
 
+**24 Dec, a third set of copies, before any of them was trained:** 314 sharp daytime two-wheelers (102 covered heads, from the practice side of round 11) are added to the lessons (`research/94`, `research/95`). 104 others, by the same photographers but not the same people, join the practice pictures.
+The choosing rule stays the same and covers the second and third set together. Only the one chosen copy meets the locked test, once.
+
 # Round 11: sharp, clear daytime pictures. Written 24 Dec before any of its riders were seen
 
 **Why:** the Bengaluru and Delhi photos have faces blurred by their makers. A normal road camera is sharp. The model must work there too.

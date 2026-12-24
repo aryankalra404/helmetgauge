@@ -1,0 +1,3142 @@
+[
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02058.jpg",
+"box": [
+63,
+0,
+359,
+571
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02130.jpg",
+"box": [
+1473,
+101,
+1034,
+906
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01142.jpg",
+"box": [
+223,
+1126,
+530,
+483
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00126.jpg",
+"box": [
+1320,
+86,
+296,
+572
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00194.jpg",
+"box": [
+706,
+224,
+118,
+214
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01590.jpg",
+"box": [
+1760,
+185,
+367,
+714
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00437.jpg",
+"box": [
+81,
+63,
+292,
+500
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00260.jpg",
+"box": [
+100,
+69,
+299,
+547
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00958.jpg",
+"box": [
+387,
+1014,
+482,
+923
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00565.jpg",
+"box": [
+78,
+75,
+201,
+352
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01294.jpg",
+"box": [
+897,
+1090,
+340,
+340
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1369_mp4-0026.jpg",
+"box": [
+942,
+404,
+1021,
+1045
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01367.jpg",
+"box": [
+497,
+1564,
+411,
+354
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00236.jpg",
+"box": [
+84,
+87,
+307,
+410
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00166.jpg",
+"box": [
+278,
+173,
+1155,
+1400
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02262.jpg",
+"box": [
+70,
+79,
+895,
+1277
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912103415_mp4-0011.jpg",
+"box": [
+600,
+304,
+621,
+689
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01252.jpg",
+"box": [
+136,
+1224,
+926,
+885
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02130.jpg",
+"box": [
+0,
+70,
+346,
+650
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01358.jpg",
+"box": [
+635,
+1096,
+785,
+685
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01302.jpg",
+"box": [
+294,
+966,
+721,
+631
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00549.jpg",
+"box": [
+81,
+67,
+249,
+426
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00126.jpg",
+"box": [
+142,
+66,
+490,
+833
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01750.jpg",
+"box": [
+97,
+98,
+747,
+690
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01015.jpg",
+"box": [
+571,
+827,
+597,
+1137
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01079.jpg",
+"box": [
+421,
+0,
+1384,
+1382
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01190.jpg",
+"box": [
+1,
+1107,
+508,
+591
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01365.jpg",
+"box": [
+273,
+990,
+848,
+902
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00631.jpg",
+"box": [
+58,
+81,
+149,
+280
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02349.jpg",
+"box": [
+52,
+63,
+228,
+311
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00744.jpg",
+"box": [
+1193,
+52,
+675,
+907
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00715.jpg",
+"box": [
+146,
+93,
+308,
+630
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00530.jpg",
+"box": [
+327,
+106,
+304,
+479
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01191.jpg",
+"box": [
+836,
+1470,
+906,
+1129
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02011.jpg",
+"box": [
+153,
+87,
+700,
+983
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00600.jpg",
+"box": [
+51,
+51,
+243,
+499
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01239.jpg",
+"box": [
+725,
+1518,
+454,
+487
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01423.jpg",
+"box": [
+520,
+707,
+216,
+290
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01531.jpg",
+"box": [
+130,
+312,
+307,
+327
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01655.jpg",
+"box": [
+53,
+132,
+438,
+681
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01487.jpg",
+"box": [
+66,
+558,
+256,
+232
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01436.jpg",
+"box": [
+53,
+86,
+769,
+906
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132509_mp4-0028.jpg",
+"box": [
+902,
+239,
+1006,
+832
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00932.jpg",
+"box": [
+924,
+36,
+927,
+1332
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00056.jpg",
+"box": [
+521,
+261,
+1068,
+1545
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01800.jpg",
+"box": [
+469,
+253,
+346,
+586
+],
+"label": "N*N"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912130557_mp4-0036.jpg",
+"box": [
+497,
+212,
+665,
+857
+],
+"label": "NH"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02145.jpg",
+"box": [
+881,
+108,
+221,
+423
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00493.jpg",
+"box": [
+77,
+66,
+294,
+478
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00097.jpg",
+"box": [
+143,
+120,
+539,
+888
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00249.jpg",
+"box": [
+70,
+77,
+192,
+377
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00169.jpg",
+"box": [
+55,
+65,
+304,
+493
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00932.jpg",
+"box": [
+50,
+100,
+387,
+698
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00584.jpg",
+"box": [
+86,
+74,
+118,
+283
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00249.jpg",
+"box": [
+361,
+58,
+105,
+234
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00547.jpg",
+"box": [
+460,
+28,
+128,
+316
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01379.jpg",
+"box": [
+527,
+740,
+932,
+1857
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01423.jpg",
+"box": [
+892,
+693,
+293,
+303
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01310.jpg",
+"box": [
+389,
+853,
+373,
+524
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02181.jpg",
+"box": [
+88,
+71,
+260,
+400
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00501.jpg",
+"box": [
+78,
+57,
+254,
+436
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01058.jpg",
+"box": [
+851,
+1170,
+576,
+830
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01135.jpg",
+"box": [
+561,
+1459,
+592,
+529
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02324.jpg",
+"box": [
+222,
+78,
+555,
+596
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00194.jpg",
+"box": [
+1056,
+84,
+814,
+1577
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02275.jpg",
+"box": [
+84,
+319,
+338,
+648
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00097.jpg",
+"box": [
+1236,
+182,
+311,
+579
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02320.jpg",
+"box": [
+116,
+142,
+661,
+839
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00756.jpg",
+"box": [
+573,
+83,
+392,
+776
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01378.jpg",
+"box": [
+1233,
+1087,
+716,
+1331
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01983.jpg",
+"box": [
+45,
+53,
+246,
+317
+],
+"label": "N*N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02301.jpg",
+"box": [
+163,
+80,
+488,
+478
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01699.jpg",
+"box": [
+55,
+58,
+434,
+504
+],
+"label": "NN"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132246_mp4-0012.jpg",
+"box": [
+976,
+349,
+857,
+723
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02293.jpg",
+"box": [
+77,
+79,
+183,
+267
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01121.jpg",
+"box": [
+58,
+114,
+361,
+705
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00522.jpg",
+"box": [
+43,
+59,
+347,
+568
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00245.jpg",
+"box": [
+91,
+65,
+281,
+390
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01099.jpg",
+"box": [
+802,
+1483,
+238,
+315
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00332.jpg",
+"box": [
+71,
+63,
+155,
+287
+],
+"label": "N*N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02145.jpg",
+"box": [
+1504,
+100,
+161,
+195
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00485.jpg",
+"box": [
+65,
+42,
+325,
+464
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00941.jpg",
+"box": [
+107,
+75,
+197,
+195
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00647.jpg",
+"box": [
+134,
+115,
+279,
+360
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01092.jpg",
+"box": [
+705,
+1053,
+406,
+413
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1373_mp4-0032.jpg",
+"box": [
+1257,
+364,
+1254,
+1060
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00522.jpg",
+"box": [
+748,
+85,
+344,
+603
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00147.jpg",
+"box": [
+139,
+55,
+359,
+579
+],
+"label": "?N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02138.jpg",
+"box": [
+710,
+99,
+167,
+375
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02250.jpg",
+"box": [
+173,
+200,
+808,
+1101
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00881.jpg",
+"box": [
+73,
+62,
+88,
+207
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02331.jpg",
+"box": [
+32,
+68,
+191,
+405
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01492.jpg",
+"box": [
+294,
+533,
+190,
+255
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00979.jpg",
+"box": [
+867,
+1107,
+176,
+291
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01228.jpg",
+"box": [
+675,
+1275,
+697,
+587
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01507.jpg",
+"box": [
+234,
+416,
+485,
+403
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01271.jpg",
+"box": [
+258,
+1075,
+729,
+741
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00023.jpg",
+"box": [
+43,
+80,
+599,
+734
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01197.jpg",
+"box": [
+342,
+1198,
+556,
+535
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132739_mp4-0005.jpg",
+"box": [
+567,
+296,
+134,
+250
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01528.jpg",
+"box": [
+5,
+248,
+454,
+478
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00756.jpg",
+"box": [
+107,
+559,
+547,
+1071
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00942.jpg",
+"box": [
+292,
+884,
+701,
+852
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01464.jpg",
+"box": [
+340,
+367,
+553,
+596
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00407.jpg",
+"box": [
+83,
+74,
+340,
+496
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00471.jpg",
+"box": [
+1,
+89,
+117,
+429
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00344.jpg",
+"box": [
+57,
+95,
+141,
+242
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00584.jpg",
+"box": [
+69,
+124,
+207,
+173
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00099.jpg",
+"box": [
+140,
+127,
+200,
+187
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01276.jpg",
+"box": [
+89,
+6,
+568,
+713
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00754.jpg",
+"box": [
+870,
+55,
+254,
+614
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00744.jpg",
+"box": [
+50,
+135,
+389,
+743
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00447.jpg",
+"box": [
+72,
+58,
+79,
+170
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00424.jpg",
+"box": [
+60,
+55,
+115,
+231
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01346.jpg",
+"box": [
+964,
+1134,
+262,
+510
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132739_mp4-0005.jpg",
+"box": [
+775,
+322,
+354,
+584
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00403.jpg",
+"box": [
+81,
+65,
+137,
+271
+],
+"label": "N"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912131532_mp4-0054.jpg",
+"box": [
+637,
+162,
+954,
+909
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01120.jpg",
+"box": [
+377,
+1186,
+669,
+597
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01009.jpg",
+"box": [
+1,
+323,
+422,
+651
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02138.jpg",
+"box": [
+57,
+68,
+341,
+750
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00403.jpg",
+"box": [
+338,
+79,
+119,
+245
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02138.jpg",
+"box": [
+584,
+107,
+124,
+196
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00579.jpg",
+"box": [
+73,
+66,
+193,
+342
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00652.jpg",
+"box": [
+819,
+85,
+448,
+1003
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01349.jpg",
+"box": [
+333,
+1291,
+1165,
+1308
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02377.jpg",
+"box": [
+206,
+159,
+428,
+595
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01030.jpg",
+"box": [
+428,
+1305,
+424,
+580
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00754.jpg",
+"box": [
+99,
+696,
+368,
+608
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01184.jpg",
+"box": [
+1236,
+1289,
+435,
+366
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01416.jpg",
+"box": [
+334,
+728,
+328,
+433
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00600.jpg",
+"box": [
+1154,
+64,
+558,
+959
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01380.jpg",
+"box": [
+1078,
+779,
+424,
+817
+],
+"label": "HN"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912131245_mp4-0043.jpg",
+"box": [
+1132,
+256,
+784,
+817
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02019.jpg",
+"box": [
+55,
+55,
+352,
+493
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01186.jpg",
+"box": [
+779,
+1074,
+324,
+323
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01030.jpg",
+"box": [
+116,
+1341,
+189,
+223
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132739_mp4-0017.jpg",
+"box": [
+195,
+208,
+975,
+863
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01121.jpg",
+"box": [
+1137,
+49,
+603,
+1112
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02130.jpg",
+"box": [
+525,
+100,
+543,
+702
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00361.jpg",
+"box": [
+106,
+131,
+459,
+683
+],
+"label": "NN*"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912131245_mp4-0043.jpg",
+"box": [
+197,
+257,
+415,
+582
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00332.jpg",
+"box": [
+216,
+25,
+82,
+194
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00154.jpg",
+"box": [
+93,
+98,
+519,
+688
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01275.jpg",
+"box": [
+965,
+836,
+644,
+1058
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00652.jpg",
+"box": [
+114,
+183,
+422,
+913
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00075.jpg",
+"box": [
+142,
+379,
+780,
+1392
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01460.jpg",
+"box": [
+293,
+554,
+127,
+197
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00984.jpg",
+"box": [
+120,
+991,
+778,
+704
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02137.jpg",
+"box": [
+0,
+100,
+626,
+696
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01004.jpg",
+"box": [
+628,
+1238,
+187,
+223
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01306.jpg",
+"box": [
+0,
+541,
+1033,
+1048
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00007.jpg",
+"box": [
+131,
+90,
+318,
+543
+],
+"label": "N"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1377_mp4-0018.jpg",
+"box": [
+655,
+395,
+779,
+671
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01386.jpg",
+"box": [
+804,
+533,
+731,
+1100
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01731.jpg",
+"box": [
+382,
+57,
+1001,
+1117
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00169.jpg",
+"box": [
+773,
+60,
+219,
+496
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00142.jpg",
+"box": [
+144,
+82,
+382,
+559
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01310.jpg",
+"box": [
+43,
+913,
+385,
+528
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01046.jpg",
+"box": [
+21,
+731,
+1138,
+1215
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00662.jpg",
+"box": [
+105,
+99,
+320,
+562
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01816.jpg",
+"box": [
+99,
+49,
+381,
+460
+],
+"label": "HN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01125.jpg",
+"box": [
+565,
+782,
+136,
+273
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01574.jpg",
+"box": [
+135,
+69,
+646,
+904
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00350.jpg",
+"box": [
+81,
+94,
+337,
+492
+],
+"label": "NN"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1372_mp4-0003.jpg",
+"box": [
+1423,
+367,
+943,
+1088
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02112.jpg",
+"box": [
+0,
+39,
+379,
+538
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01068.jpg",
+"box": [
+153,
+843,
+225,
+313
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00293.jpg",
+"box": [
+83,
+69,
+239,
+406
+],
+"label": "N"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132349_mp4-0042.jpg",
+"box": [
+442,
+312,
+793,
+640
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01566.jpg",
+"box": [
+47,
+137,
+553,
+730
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01252.jpg",
+"box": [
+1453,
+1286,
+496,
+566
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00126.jpg",
+"box": [
+1589,
+124,
+105,
+204
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01678.jpg",
+"box": [
+131,
+62,
+562,
+727
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00436.jpg",
+"box": [
+37,
+81,
+391,
+615
+],
+"label": "N*N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01806.jpg",
+"box": [
+410,
+0,
+117,
+287
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00630.jpg",
+"box": [
+445,
+756,
+204,
+454
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02146.jpg",
+"box": [
+1126,
+210,
+646,
+649
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01687.jpg",
+"box": [
+55,
+88,
+432,
+557
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00367.jpg",
+"box": [
+458,
+80,
+220,
+327
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01610.jpg",
+"box": [
+52,
+82,
+210,
+358
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00128.jpg",
+"box": [
+306,
+99,
+571,
+652
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00364.jpg",
+"box": [
+57,
+160,
+455,
+653
+],
+"label": "N*N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01808.jpg",
+"box": [
+52,
+52,
+325,
+685
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00748.jpg",
+"box": [
+120,
+92,
+299,
+684
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00528.jpg",
+"box": [
+1251,
+60,
+145,
+280
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00498.jpg",
+"box": [
+79,
+70,
+254,
+373
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01026.jpg",
+"box": [
+797,
+1009,
+231,
+359
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01336.jpg",
+"box": [
+1047,
+1298,
+874,
+1224
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00045.jpg",
+"box": [
+1053,
+136,
+270,
+564
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00359.jpg",
+"box": [
+84,
+98,
+247,
+509
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01037.jpg",
+"box": [
+525,
+418,
+496,
+392
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02125.jpg",
+"box": [
+52,
+206,
+191,
+372
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01261.jpg",
+"box": [
+1253,
+842,
+697,
+870
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00432.jpg",
+"box": [
+98,
+63,
+193,
+387
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00699.jpg",
+"box": [
+1469,
+92,
+273,
+561
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01572.jpg",
+"box": [
+97,
+77,
+530,
+898
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01988.jpg",
+"box": [
+196,
+58,
+104,
+294
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00699.jpg",
+"box": [
+146,
+675,
+339,
+866
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00528.jpg",
+"box": [
+0,
+118,
+386,
+600
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00032.jpg",
+"box": [
+91,
+84,
+913,
+995
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01241.jpg",
+"box": [
+1239,
+1436,
+646,
+551
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02220.jpg",
+"box": [
+163,
+88,
+633,
+938
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00382.jpg",
+"box": [
+55,
+63,
+117,
+165
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01260.jpg",
+"box": [
+857,
+1232,
+1024,
+1332
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01542.jpg",
+"box": [
+225,
+342,
+142,
+184
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01268.jpg",
+"box": [
+1170,
+1237,
+590,
+1023
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01636.jpg",
+"box": [
+224,
+89,
+740,
+880
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01129.jpg",
+"box": [
+961,
+1120,
+360,
+430
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00669.jpg",
+"box": [
+90,
+812,
+339,
+681
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01870.jpg",
+"box": [
+64,
+48,
+229,
+381
+],
+"label": "HH"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00057.jpg",
+"box": [
+754,
+89,
+170,
+375
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00314.jpg",
+"box": [
+77,
+71,
+259,
+445
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00213.jpg",
+"box": [
+697,
+168,
+95,
+214
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01161.jpg",
+"box": [
+494,
+1515,
+656,
+587
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01171.jpg",
+"box": [
+1014,
+1330,
+144,
+154
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1375_mp4-0021.jpg",
+"box": [
+1633,
+486,
+630,
+823
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00069.jpg",
+"box": [
+44,
+90,
+396,
+899
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00265.jpg",
+"box": [
+80,
+64,
+167,
+308
+],
+"label": "N*N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01637.jpg",
+"box": [
+103,
+13,
+904,
+897
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01235.jpg",
+"box": [
+800,
+1124,
+1054,
+1290
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00352.jpg",
+"box": [
+88,
+0,
+281,
+554
+],
+"label": "N"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912104814_mp4-0030.jpg",
+"box": [
+454,
+337,
+838,
+733
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01232.jpg",
+"box": [
+308,
+53,
+477,
+419
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00461.jpg",
+"box": [
+80,
+59,
+180,
+342
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01242.jpg",
+"box": [
+0,
+1295,
+346,
+1006
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01208.jpg",
+"box": [
+739,
+1212,
+813,
+643
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00125.jpg",
+"box": [
+54,
+84,
+148,
+243
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01166.jpg",
+"box": [
+55,
+1440,
+694,
+622
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01295.jpg",
+"box": [
+461,
+1151,
+643,
+493
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912103014_mp4-0005.jpg",
+"box": [
+0,
+109,
+950,
+918
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01587.jpg",
+"box": [
+327,
+58,
+317,
+665
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02254.jpg",
+"box": [
+1553,
+108,
+401,
+819
+],
+"label": "HN"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912104601_mp4-0026.jpg",
+"box": [
+985,
+312,
+474,
+759
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01430.jpg",
+"box": [
+0,
+379,
+713,
+779
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01440.jpg",
+"box": [
+947,
+669,
+158,
+319
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01327.jpg",
+"box": [
+1881,
+53,
+185,
+246
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00850.jpg",
+"box": [
+48,
+26,
+108,
+200
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00680.jpg",
+"box": [
+383,
+79,
+261,
+590
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02379.jpg",
+"box": [
+190,
+143,
+332,
+465
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912131532_mp4-0021.jpg",
+"box": [
+619,
+153,
+941,
+921
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01435.jpg",
+"box": [
+20,
+51,
+194,
+283
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02236.jpg",
+"box": [
+914,
+106,
+149,
+326
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00490.jpg",
+"box": [
+598,
+66,
+244,
+417
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02182.jpg",
+"box": [
+117,
+73,
+370,
+509
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00071.jpg",
+"box": [
+101,
+410,
+860,
+1226
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01671.jpg",
+"box": [
+64,
+52,
+339,
+521
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01752.jpg",
+"box": [
+64,
+218,
+429,
+695
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02021.jpg",
+"box": [
+1,
+57,
+990,
+1301
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00689.jpg",
+"box": [
+1237,
+59,
+332,
+642
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00719.jpg",
+"box": [
+0,
+534,
+196,
+734
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00719.jpg",
+"box": [
+395,
+98,
+258,
+518
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00100.jpg",
+"box": [
+351,
+113,
+334,
+369
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00520.jpg",
+"box": [
+277,
+57,
+175,
+369
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01609.jpg",
+"box": [
+775,
+16,
+227,
+410
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01465.jpg",
+"box": [
+52,
+537,
+97,
+179
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01596.jpg",
+"box": [
+94,
+123,
+532,
+881
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00229.jpg",
+"box": [
+74,
+67,
+94,
+160
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00041.jpg",
+"box": [
+116,
+143,
+646,
+1098
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01796.jpg",
+"box": [
+159,
+76,
+556,
+722
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00520.jpg",
+"box": [
+61,
+61,
+171,
+340
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00327.jpg",
+"box": [
+115,
+76,
+268,
+396
+],
+"label": "N*N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00689.jpg",
+"box": [
+48,
+78,
+477,
+702
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01722.jpg",
+"box": [
+1274,
+105,
+559,
+686
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00546.jpg",
+"box": [
+68,
+84,
+234,
+211
+],
+"label": "NN"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00299.jpg",
+"box": [
+63,
+72,
+232,
+350
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00107.jpg",
+"box": [
+715,
+124,
+259,
+513
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00028.jpg",
+"box": [
+0,
+84,
+615,
+908
+],
+"label": "N*N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01425.jpg",
+"box": [
+121,
+150,
+303,
+688
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02285.jpg",
+"box": [
+1780,
+204,
+240,
+410
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00968.jpg",
+"box": [
+169,
+1331,
+291,
+428
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01338.jpg",
+"box": [
+1083,
+1255,
+453,
+550
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01727.jpg",
+"box": [
+72,
+57,
+307,
+474
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00028.jpg",
+"box": [
+1362,
+107,
+439,
+687
+],
+"label": "N*N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00568.jpg",
+"box": [
+888,
+37,
+189,
+373
+],
+"label": "N"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912132349_mp4-0037.jpg",
+"box": [
+554,
+317,
+510,
+537
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00100.jpg",
+"box": [
+406,
+188,
+695,
+828
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00276.jpg",
+"box": [
+87,
+69,
+268,
+534
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00294.jpg",
+"box": [
+384,
+23,
+176,
+378
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00954.jpg",
+"box": [
+859,
+133,
+349,
+676
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01465.jpg",
+"box": [
+424,
+538,
+125,
+211
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00366.jpg",
+"box": [
+113,
+166,
+427,
+688
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00107.jpg",
+"box": [
+66,
+99,
+213,
+434
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01652.jpg",
+"box": [
+217,
+20,
+737,
+1013
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00954.jpg",
+"box": [
+43,
+187,
+259,
+500
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00641.jpg",
+"box": [
+82,
+62,
+166,
+177
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01074.jpg",
+"box": [
+230,
+431,
+841,
+952
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912103909_mp4-0045.jpg",
+"box": [
+735,
+87,
+495,
+705
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02231.jpg",
+"box": [
+84,
+70,
+377,
+562
+],
+"label": "?N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01332.jpg",
+"box": [
+271,
+1457,
+357,
+351
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02386.jpg",
+"box": [
+200,
+190,
+470,
+478
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01659.jpg",
+"box": [
+0,
+142,
+813,
+1180
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01738.jpg",
+"box": [
+374,
+116,
+722,
+688
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02271.jpg",
+"box": [
+822,
+109,
+207,
+323
+],
+"label": "HN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02077.jpg",
+"box": [
+248,
+75,
+715,
+1032
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02296.jpg",
+"box": [
+117,
+86,
+320,
+513
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00789.jpg",
+"box": [
+736,
+57,
+440,
+848
+],
+"label": "NN*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02201.jpg",
+"box": [
+256,
+85,
+798,
+923
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01479.jpg",
+"box": [
+1505,
+261,
+379,
+756
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01815.jpg",
+"box": [
+78,
+66,
+379,
+352
+],
+"label": "N*N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01253.jpg",
+"box": [
+511,
+1412,
+396,
+426
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01244.jpg",
+"box": [
+840,
+1656,
+193,
+374
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01338.jpg",
+"box": [
+533,
+1222,
+451,
+555
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_02021.jpg",
+"box": [
+2058,
+112,
+221,
+479
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01479.jpg",
+"box": [
+1175,
+236,
+285,
+621
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01752.jpg",
+"box": [
+602,
+48,
+1289,
+1259
+],
+"label": "N*"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01970.jpg",
+"box": [
+54,
+54,
+279,
+389
+],
+"label": "NN*"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912103909_mp4-0044.jpg",
+"box": [
+770,
+97,
+577,
+772
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01444.jpg",
+"box": [
+260,
+701,
+229,
+307
+],
+"label": "H"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_00042.jpg",
+"box": [
+289,
+103,
+777,
+1261
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_IMG_1375_mp4-0018.jpg",
+"box": [
+1806,
+500,
+430,
+643
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01411.jpg",
+"box": [
+304,
+359,
+169,
+301
+],
+"label": "H"
+},
+{
+"clip": "train/zenodo_19144726_VID20250912104541_mp4-0024.jpg",
+"box": [
+523,
+329,
+459,
+682
+],
+"label": "N"
+},
+{
+"clip": "train/mendeley_j82bnw7gsr_Image_01548.jpg",
+"box": [
+234,
+289,
+117,
+166
+],
+"label": "H"
+}
+]

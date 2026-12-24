@@ -5,7 +5,7 @@ Round 10 (--ten): the used-up pictures of round 9 and the held-out quarter of th
 --clean: the copies never saw a Pexels picture, so they are mixed with clean_r (also never) and not with the old model, and the Pexels clips are no practice pictures.
 usage: 82_choose_caps.py choose OLD NAME...     -> local/pass/caps_choice.json
        82_choose_caps.py mix OLD NAME KEEP OUT  -> local/rider/OUT.pt and OUT.safetensors, with the old model's chance setting"""
-import importlib, json, sys, zlib
+import importlib, json, os, sys, zlib
 import numpy as np, torch
 from PIL import Image
 from safetensors import safe_open
@@ -32,6 +32,8 @@ if __name__ == "__main__":
         if F46.kept_out(m["group"]): l = (m["label"].rstrip("?") + "U")[:2].replace("U", "?"); C[m["who"]] = dict(driver=l[0], behind=l[1], cover=m["cover"]); A.append(m)
     if ten:
         for r in [r for r in F46.fresh() if F46.kept_out(r["group"])] + F46.used_up(): C[r["who"]] = dict(driver=r["label"][0].replace("U", "?"), behind=r["label"][1], cover=r["cover"]); A.append(r)
+    if ten and os.path.exists("local/crops/clearp.json"):  # sharp daytime riders (93, practice side)
+        for r in J("clearp"): C[r["who"]] = dict(driver=r["label"][0].replace("U", "?"), behind=(r["label"] + "?")[1].replace("U", "?"), cover=r["cover"]); A.append(r)
     E = [r for f in (("police", "rainy") if clean else ("police", "clips", "rainy")) for r in J(f) if set(r["label"]) & set("NH") and len(r["label"]) <= 2 and (f != "police" or zlib.crc32(r["who"].encode()) % 3 == 0)]
     la = [(i, q, c[q], q in c["cover"]) for i, m in enumerate(A) for c in [C[m["who"]]] for q in ("driver", "behind") if c[q] != "?"]; le = [(i, q, l) for i, r in enumerate(E) for q, l in zip(("driver", "behind"), r["label"]) if l in "NH"]
     print("kept out:", sum(t[3] for t in la), "covered,", sum(t[2] == "N" and not t[3] for t in la), "bare,", sum(t[2] == "H" for t in la), "helmets; earlier pictures:", len(le), "heads", flush=True); T = {}
