@@ -276,3 +276,10 @@ IDS-JODHA rain drive, filmed from a car, CC BY 4.0. Minutes 0 to 4:30 may be use
 We first planned to split at 45% of the time. Nearly all riders came in the first ten minutes, so the split was moved before anything was labelled or run.
 29 two-wheelers, each scored once from up to five of its pictures: 34 readable people, 17 with helmets and 17 without (`data/test7c_rain_labels.json`, sha256 starts `09ac6f1b`, read by eye by an AI assistant).
 **No pass mark: too few people for one.** It is the same drive and camera as the training part, with other riders. Scoring: `research/71_rain_test.py final`.
+
+# Changes to the app before the last tests, 24 Dec
+
+Rounds 6, 7, 7b, 7c and 8 had not been run, and their pictures had not been used, when these were made.
+
+- New finder and rider model, trained on night, dusk, rain and police camera photos as well.
+- A new way to tell if the camera moves. Bright cars at night made a still camera look like a moving one, so parked bikes could count as riders. Found on a demo clip, checked on practice clips (`research/75_camera_still.py`).
