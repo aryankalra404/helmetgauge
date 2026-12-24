@@ -1,9 +1,20 @@
 """Round 10: a page for a second person. It shows the test heads that were hard to read, one at a time and in mixed order, with no model answer and no first reading on it.
 usage: 88_second_eye.py 19d,20p,...   -> local/second_eye.html (d = driver, p = passenger; numbers of sheet t2c)
-       the copied line goes into local/capr/ans_second.txt"""
+       88_second_eye.py join            -> the copied line, saved in local/capr/ans_second.txt, joined with the first reading (first_t2c.txt) into ans_t2c.txt
+Joining, fixed before the second person answered: where the first reader was unsure, the second person decides. Where both read a head and do not agree, it is left out."""
 import base64, importlib, io, json, random, sys
 from PIL import Image
-S = importlib.import_module("87_cover_test2"); o, R = json.load(open(S.D + "t2c.json")), S.riders(); I = sys.argv[1].split(","); assert len(set(I)) == len(I); random.Random(10).shuffle(I); V = []
+S = importlib.import_module("87_cover_test2")
+if sys.argv[1] == "join":
+    import re
+    A = {int(i): (re.findall(r"[NH?]\*?", a) + ["?"])[:2] for i, a in re.findall(r"(\d+) ([NH?]\*?[NH?]?\*?)(?=[,\n])", open(S.D + "first_t2c.txt").read())}; both = same = 0; out = []
+    for i, q, v in re.findall(r"(\d+)([dp])([hcnu])", open(S.D + "ans_second.txt").read()):
+        a, k, new = A.setdefault(int(i), ["?", "?"]), "dp".index(q), {"h": "H", "c": "N*", "n": "N", "u": "?"}[v]
+        if a[k] != "?" and new != "?": both += 1; same += a[k][0] == new[0]; out += [f"{i}{q} {a[k]} {new}"] * (a[k] != new); new = a[k] if a[k] == new else "N" if a[k][0] == new[0] else "?"
+        elif a[k] != "?": new = "?"
+        a[k] = new
+    open(S.D + "ans_t2c.txt", "w").write("".join(f"{i} {''.join(a)},\n" for i, a in sorted(A.items()) if a != ["?", "?"])); print("read by both", both, "same helmet answer", same, out); H = [h for a in A.values() for h in a]; print({k: H.count(k) for k in ("N*", "N", "H")}); sys.exit()
+o, R = json.load(open(S.D + "t2c.json")), S.riders(); I = sys.argv[1].split(","); assert len(set(I)) == len(I); random.Random(10).shuffle(I); V = []
 def pic(im): b = io.BytesIO(); im.save(b, "JPEG", quality=86); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 for k in I:
     r = R[o[int(k[:-1])]]; x, y, w, h = r["box"]; im = Image.open(S.N + r["file"]).convert("RGB"); e = max(1.12 * h, 1.12 * w); a = im.crop((int(x + w / 2 - e / 2), int(y - .06 * h), int(x + w / 2 + e / 2), int(y - .06 * h + e))).resize((300, 300), Image.LANCZOS); e = max(.5 * h, 1.02 * w); b = im.crop((int(x + w / 2 - e / 2), int(y - .08 * h), int(x + w / 2 + e / 2), int(y - .08 * h + e))).resize((460, 460), Image.LANCZOS); V.append([k, pic(a), pic(b)])
