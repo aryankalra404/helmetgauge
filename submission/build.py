@@ -12,75 +12,47 @@ HERE, ROOT = Path(__file__).parent, Path(__file__).parents[1]
 SRC, load = HERE / "src", lambda f: json.load(open(ROOT / "data" / f))
 r5, curve = load("test5_results.json"), load("checks_curve.json")
 s6, s7, s8 = (load(f"test{k}_results.json")["score"] for k in (6, 7, 8))
-INK, SOFT, LINE, NAVY, BLUE, RED, PALE = "#1B2430", "#55606D", "#D5DBE2", "#14294A", "#1F5FA8", "#C2410C", "#EAF0F8"
+INK, SOFT, LINE, BLUE, RED = "#1B2430", "#55606D", "#D5DBE2", "#1F5FA8", "#C2410C"
 MM = 1 / 25.4
 
 
-def flow():
-    """Figure 2: what the computer does, what people do, and the way back after a drive."""
-    W, H, out = 180, 56, []
-    t = lambda x, y, s, size=2.5, w=400, c=INK, a="middle": out.append(f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="{size}" font-weight="{w}" fill="{c}">{s}</text>')
-    def box(x, y, w, h, head, lines, fill="#fff", edge=NAVY, ink=NAVY, sub=INK):
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{fill}" stroke="{edge}" stroke-width=".3"/>')
-        top = y + h / 2 - (len(lines) * 3.1) / 2 + .9
-        t(x + w / 2, top, head, 2.85, 700, ink)
-        for i, s in enumerate(lines): t(x + w / 2, top + 3.4 + 3.05 * i, s, 2.35, c=sub)
-    def arrow(pts, c=NAVY, dash=""):
-        (x0, y0), (x1, y1) = pts[-2:]; dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
-        P = pts[:-1] + [(x1 - 1.6 * dx, y1 - 1.6 * dy)]
-        out.append(f'<path d="M{" L".join(f"{a} {b}" for a, b in P)}" fill="none" stroke="{c}" stroke-width=".38"{dash and " stroke-dasharray=" + chr(34) + dash + chr(34)}/>')
-        out.append(f'<path d="M{x1} {y1} L{x1 - 2 * dx - 1.05 * dy} {y1 - 2 * dy - 1.05 * dx} L{x1 - 2 * dx + 1.05 * dy} {y1 - 2 * dy + 1.05 * dx}Z" fill="{c}"/>')
-    out.append(f'<rect x="0" y="6.5" width="{W}" height="22" fill="{PALE}"/><rect x="0" y="31.5" width="{W}" height="17.5" fill="#F6F3EE"/>')
-    t(1.6, 10.2, "COMPUTER", 2.1, 700, SOFT, "start"); t(1.6, 47, "PEOPLE", 2.1, 700, SOFT, "start")
-    X = [3, 29, 55, 81, 107.5, 134, 158.5]; w, y, h = 21, 12, 14
-    for x0, x1, s in ((29, 102, "1  FIND"), (107.5, 128.5, "2  CHECK"), (134, 153, "3  ACT"), (158.5, 178.5, "4  PROVE")):
-        out.append(f'<path d="M{x0} 5.6V4.3H{x1}V5.6" fill="none" stroke="{NAVY}" stroke-width=".3"/>'); t((x0 + x1) / 2, 3, s, 2.6, 700, NAVY)
-    box(X[0], y, 21, h, "Street video", ["phone or camera"])
-    box(X[1], y, 21, h, "Find", ["YOLO11 marks", "two-wheelers"])
-    box(X[2], y, 21, h, "Follow", ["each one is", "counted once"])
-    box(X[3], y, 21, h, "Judge", ["DINOv2: driver", "and passenger"])
-    box(X[4], y, 21, h, "Correct", ["helmet rate", "with a range"], NAVY, ink="#fff", sub="#fff")
-    box(X[5], y, 19, h, "Rank roads", ["lives a drive", "could save"])
-    box(X[6], y, 20, h, "Compare", ["with a road that", "had no drive"])
-    for a, b, wa in ((0, 1, 21), (1, 2, 21), (2, 3, 21), (3, 4, 21), (4, 5, 21), (5, 6, 19)): arrow([(X[a] + wa, y + h / 2), (X[b], y + h / 2)])
-    box(X[0], 34, 21, 10, "Film", ["about 30 minutes"], edge="#8A7A5C")
-    box(X[4] - 2, 34, 25, 10, "Check a sample", ["AI answers hidden"], edge="#8A7A5C")
-    box(X[5], 34, 19, 10, "Helmet drive", ["by the police"], edge="#8A7A5C")
-    box(X[6], 34, 20, 10, "Decide", ["keep, move, stop"], edge="#8A7A5C")
-    arrow([(X[0] + 10.5, 34), (X[0] + 10.5, y + h)]); arrow([(X[4] + 10.5, 34), (X[4] + 10.5, y + h)]); arrow([(X[5] + 9.5, y + h), (X[5] + 9.5, 34)]); arrow([(X[6] + 10, y + h), (X[6] + 10, 34)])
-    arrow([(X[5] + 9.5, 44), (X[5] + 9.5, 53), (X[0] + 10.5, 53), (X[0] + 10.5, 44)], SOFT, "1.3 .9")
-    out.append('<rect x="55" y="51" width="50" height="4" fill="#fff"/>'); t(80, 54, "count the same road again after the drive", 2.5, c=SOFT)
-    (SRC / "_flow.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Arial">{"".join(out)}</svg>')
+def save(f, name): f.savefig(SRC / name, transparent=True); plt.close(f)
 
 
-def charts():
-    """Figure 3: single riders by condition, and the rate error against the number of human checks."""
-    plt.rcParams.update({"font.family": "Arial", "font.size": 7.2, "text.color": INK, "axes.edgecolor": LINE, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK, "svg.fonttype": "path", "axes.linewidth": .6, "xtick.major.width": .6, "ytick.major.width": 0})
-    f = plt.figure(figsize=(170 * MM, 52 * MM))
-    a, b = f.add_axes([.125, .17, .235, .65]), f.add_axes([.7, .17, .295, .7])
-    R = [("City roads, day", s6["all"], "154 vehicles"), ("Night", s7["night"], "109 vehicles"), ("Rain", s7["rain"], "43 vehicles"), ("Village roads", s7["rural"], "22 vehicles"), ("Police cameras,\nnight, Kerala", s8["all"], "341 photos")]
-    for i, (n, v, size) in enumerate(R):
-        y = len(R) - 1 - i
-        a.plot([v["bare"], v["helmets"]], [y, y], color="#AEB8C4", lw=1.6, solid_capstyle="round", zorder=1)
-        a.scatter([v["bare"]], [y], s=34, color=RED, zorder=3, lw=0); a.scatter([v["helmets"]], [y], s=34, color=BLUE, zorder=3, lw=0)
-        a.text(v["bare"] - 1.4, y, f'{v["bare"]:.0f}', ha="right", va="center", fontsize=7); a.text(v["helmets"] + 1.4, y, f'{v["helmets"]:.0f}', ha="left", va="center", fontsize=7)
-        for x, s, w in ((1.27, f'{v["average"]:.0f}%', "bold"), (1.63, f'{v["found"]:.0f} in 100', "normal"), (1.71, size, "normal")):
-            a.text(x, y, s, transform=a.get_yaxis_transform(), ha="left" if x == 1.71 else "right", va="center", fontsize=7, fontweight=w, color=SOFT if x == 1.71 else INK)
-    for x, s, ha in ((1.27, "Average", "right"), (1.63, "Found", "right"), (1.71, "Test size", "left")): a.text(x, 1.03, s, transform=a.transAxes, ha=ha, va="bottom", fontsize=6.6, color=SOFT)
-    a.set(ylim=(-.6, 4.6), xlim=(72, 104), yticks=range(5), yticklabels=[r[0] for r in R][::-1], xticks=(80, 90, 100), xticklabels=("80%", "90%", "100%"))
-    a.scatter([.02], [1.075], s=22, color=RED, transform=a.transAxes, clip_on=False, lw=0); a.text(.06, 1.03, "no helmet", transform=a.transAxes, fontsize=6.6, va="bottom")
-    a.scatter([.45], [1.075], s=22, color=BLUE, transform=a.transAxes, clip_on=False, lw=0); a.text(.49, 1.03, "helmet", transform=a.transAxes, fontsize=6.6, va="bottom")
-    a.grid(axis="x", color=LINE, lw=.5); a.set_axisbelow(True)
-    m = [s["checks"] for s in curve["steps"]]; ai, hand = ([s[k]["middle"] for s in curve["steps"]] for k in ("with_ai", "by_hand_only"))
-    alone = abs(r5["everyone"]["error"])
-    b.axhline(alone, color=SOFT, lw=1, ls=(0, (3, 2))); b.text(303, alone + .18, f"AI with no human check: {alone:.1f}", ha="right", va="bottom", fontsize=7)
-    b.plot(m, hand, color="#8A7A5C", lw=1.5, marker="o", ms=3.6, mew=0); b.plot(m, ai, color=BLUE, lw=2, marker="o", ms=4.2, mew=0)
-    b.text(112, 4.25, "people only", fontsize=7); b.text(112, .32, "AI and people", fontsize=7, fontweight="bold")
-    k = m.index(100); b.annotate(f"{ai[k]:.1f} after\n100 checks", (100, ai[k]), (26, .3), fontsize=7, va="bottom", arrowprops=dict(arrowstyle="-", color=SOFT, lw=.6, shrinkB=3))
-    b.set(xlim=(20, 306), ylim=(0, 8.9), xticks=(50, 100, 200, 300), yticks=(0, 2, 4, 6)); b.set_xlabel("vehicles checked by a person", fontsize=7, labelpad=2); b.set_ylabel("points off the true rate", fontsize=7, labelpad=3); b.grid(axis="y", color=LINE, lw=.5); b.set_axisbelow(True); b.tick_params(axis="y", colors=SOFT)
-    for x in (a, b): x.spines[["top", "right", "left"]].set_visible(False)
-    f.text(0, .945, "(a)  Riders judged correctly", fontsize=7.8, fontweight="bold", color=NAVY); f.text(.655, .945, "(b)  A small check fixes the count", fontsize=7.8, fontweight="bold", color=NAVY)
-    f.savefig(SRC / "_charts.svg", transparent=True); plt.close(f)
+def prove():
+    """Step 4 of Figure 2: an example of a drive that worked. No numbers, because no drive has been counted yet."""
+    f = plt.figure(figsize=(39 * MM, 30 * MM)); a = f.add_axes([.05, .15, .9, .72])
+    for x, (b, c), k, n in ((0, (.42, .68), BLUE, "Road with\na drive"), (1.25, (.45, .48), "#8A7A5C", "Similar road,\nno drive")):
+        a.plot([x, x + .62], [b, c], color=k, lw=1.6)
+        for i, v in enumerate((b, c)): a.plot([x + .62 * i] * 2, [v - .075, v + .075], color=k, lw=.9); a.plot(x + .62 * i, v, "o", color=k if i else "white", mec=k, mew=1.2, ms=5)
+        a.text(x + .31, .97, n, ha="center", va="top", fontsize=6.4, color=INK, linespacing=1.15)
+        for i, t in enumerate(("before", "after")): a.text(x + .62 * i, .2, t, ha="center", va="center", fontsize=5.8, color=SOFT)
+    a.set(xlim=(-.28, 2.15), ylim=(.12, 1)); a.axis("off"); f.text(.5, .055, "example", ha="center", fontsize=5.8, color=SOFT, style="italic"); save(f, "_prove.svg")
+
+
+def checks():
+    """Figure 3: the rate error against the number of human checks."""
+    f = plt.figure(figsize=(76 * MM, 47 * MM)); b = f.add_axes([.105, .175, .875, .79])
+    m = [s["checks"] for s in curve["steps"]]; ai, hand = ([s[k]["middle"] for s in curve["steps"]] for k in ("with_ai", "by_hand_only")); alone = abs(r5["everyone"]["error"])
+    b.axhline(alone, color=SOFT, lw=1, ls=(0, (3, 2))); b.text(303, alone + .16, f"AI with no human check: {alone:.1f}", ha="right", va="bottom")
+    b.plot(m, hand, color="#8A7A5C", lw=1.5, marker="o", ms=3.8, mew=0); b.plot(m, ai, color=BLUE, lw=2.2, marker="o", ms=4.6, mew=0)
+    k, j = m.index(100), m.index(200); b.text(107, 4.2, "people only"); b.text(212, .32, "AI and people", fontweight="bold", color=BLUE)
+    b.annotate(f"{ai[k]:.1f}", (100, ai[k]), (100, ai[k] - .35), ha="center", va="top", fontweight="bold"); b.annotate(f"{hand[j]:.1f}", (200, hand[j]), (200, hand[j] + .3), ha="center", va="bottom")
+    b.set(xlim=(18, 306), ylim=(0, 8.8), xticks=(50, 100, 200, 300), yticks=(0, 2, 4, 6)); b.set_xlabel("vehicles checked by a person", labelpad=2); b.set_ylabel("points off the true rate", labelpad=3); b.grid(axis="y", color=LINE, lw=.5); b.set_axisbelow(True); b.tick_params(axis="y", colors=SOFT); b.spines[["top", "right", "left"]].set_visible(False); save(f, "_checks.svg")
+
+
+def conditions():
+    """Figure 4: single riders judged right, by condition."""
+    f = plt.figure(figsize=(170 * MM, 47 * MM)); a = f.add_axes([.17, .11, .32, .74])
+    R = [("City roads, day", s6["all"], s6["range"], "154 vehicles"), *((n, s7[k], s7[k]["range"], f'{s7[k]["two_wheelers"]:.0f} vehicles') for n, k in (("Night", "night"), ("Rain", "rain"), ("Village roads", "rural"))), ("Police cameras, night", s8["all"], s8["all"]["range"], "341 photos")]
+    T, far = a.get_yaxis_transform(), ((1.14, "center", "Average"), (1.51, "center", "Likely range (95%)"), (1.97, "center", "Riders found"), (2.24, "left", "Test size"))
+    for i, (n, v, r, size) in enumerate(R):
+        y = len(R) - 1 - i; a.plot([v["bare"], v["helmets"]], [y, y], color="#AEB8C4", lw=1.8, zorder=1)
+        for k, c, d, ha in (("bare", RED, -1.1, "right"), ("helmets", BLUE, 1.1, "left")): a.scatter([v[k]], [y], s=40, color=c, zorder=3, lw=0); a.text(v[k] + d, y, f"{v[k]:.0f}", ha=ha, va="center")
+        for (x, ha, _), t in zip(far, (f'{v["average"]:.0f}%', "{:.0f} to {:.0f}%".format(*r["average"]), f'{v["found"]:.0f} in 100', size)): a.text(x, y, t, transform=T, ha=ha, va="center", fontweight="bold" if x == 1.14 else "normal")
+    for x, ha, t in far: a.text(x, 4.95, t, transform=T, ha=ha, va="center", color=SOFT)
+    for x, c, t in ((.03, RED, "no helmet"), (.36, BLUE, "helmet")): a.scatter([x], [4.95], s=26, color=c, transform=T, clip_on=False, lw=0); a.text(x + .035, 4.95, t, transform=T, va="center", color=SOFT)
+    a.set(ylim=(-.55, 4.5), xlim=(74, 103.5), yticks=range(5), yticklabels=[r[0] for r in R][::-1], xticks=(80, 90, 100), xticklabels=("80%", "90%", "100%")); a.grid(axis="x", color=LINE, lw=.5); a.set_axisbelow(True); a.spines[["top", "right", "left"]].set_visible(False); save(f, "_conditions.svg")
 
 
 ok = lambda v: abs(v["off"]) <= 7
@@ -90,7 +62,8 @@ facts = dict(marks=[["Riders found", "85 in 100*", cell(f'{s6["all"]["found"]:.0
     ["Rate, AI alone", "7 points", *(cell(f'{abs(v["off"]):.1f} off', ok(v)) for v in (s6["all"], s7["all"], s8["all"]))]],
     alone=f'{abs(r5["everyone"]["error"]):.1f}', checked=f'{r5["after 100 checks"]["middle_error"]:.1f}', rise=f'{r5["new"]["rise_seen"]:.0f}', false=f'{r5["following the advice"]["false_alarms"]:.0f}',
     holds=f'{r5["new"]["range_holds"]:.0f}', hand200=f'{next(s for s in curve["steps"] if s["checks"] == 200)["by_hand_only"]["middle"]:.1f}')
-flow(); charts(); (SRC / "_facts.json").write_text(json.dumps(facts))
+plt.rcParams.update({"font.family": "Arial", "font.size": 7.6, "text.color": INK, "axes.edgecolor": LINE, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK, "svg.fonttype": "path", "axes.linewidth": .6, "xtick.major.width": .6, "ytick.major.width": 0})
+prove(); checks(); conditions(); (SRC / "_facts.json").write_text(json.dumps(facts))
 out = HERE / "1-HelmetGauge-idea.pdf"; typst.compile(str(SRC / "idea.typ"), output=str(out), root=str(HERE))
 for p in SRC.glob("_*"): p.unlink()
 print(out.name, round(out.stat().st_size / 1e6, 2), "MB")

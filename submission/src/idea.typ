@@ -57,16 +57,29 @@ Police and road safety committees have no regular way to know what share of ride
 = Proposed solution
 HelmetGauge turns a street video into a helmet rate, and the rate into a decision, in four steps (@flow).
 
-+ *Find.* One AI model finds each two-wheeler and follows it, so it is counted once. A second model, trained on 36,542 two-wheelers, judges if the driver and the passenger wear a helmet.
-+ *Check.* A person looks at about 100 vehicles without seeing the AI's answers. The tool picks unsure ones more often, and allows for that.
-+ *Act.* Roads are ranked by the lives a drive could save, from traffic, helmet use and past deaths. The tool also picks a similar road that gets no drive, for a fair comparison.
-+ *Prove.* Both roads are counted again. The tool says helmet use rose, fell, or that the change is too small to tell.
+#let pic(f) = box(stroke: .4pt + rgb("#B9C3CF"), image(f, width: 39mm, height: 30mm))
+#let ans(t, on: false) = box(width: 100%, inset: (y: 1.1mm), radius: .6mm, stroke: .4pt + rgb("#9FB0C3"), fill: if on { rgb("#1F5FA8") } else { white }, align(center, text(6.4pt, font: "Arial", fill: if on { white } else { navy }, t)))
+#let step(n, name, body) = [#set par(justify: false, leading: .5em); #text(font: "Arial", size: 9.2pt, weight: "bold", fill: navy)[#n #h(.6mm) #name] #v(-1.3mm) #text(9.2pt, body)]
+#let go = align(center + horizon, text(12pt, font: "Arial", fill: rgb("#8A97A6"), sym.arrow.r))
+#figure(block(breakable: false, grid(columns: (39mm, 4.6mm, 39mm, 4.6mm, 39mm, 4.6mm, 39mm), row-gutter: 2.2mm, align: left,
+  pic("deck/step_find.jpg"), go,
+  box(width: 39mm, height: 30mm, stroke: .4pt + rgb("#B9C3CF"))[#image("deck/step_check.jpg", width: 39mm) #v(-2.6mm) #pad(x: 1mm, grid(columns: (1fr, 1.2fr, 1fr), column-gutter: .8mm, ans("Helmet"), ans("No helmet"), ans("Can't tell")))], go,
+  pic("deck/step_act.jpg"), go, box(width: 39mm, height: 30mm, stroke: .4pt + rgb("#B9C3CF"), image("_prove.svg", width: 39mm)),
+  step(1, "Find")[AI finds each two-wheeler in the video, counts it once, and judges the driver and the passenger.], [],
+  step(2, "Check")[A person checks about 100 vehicles without seeing the AI's answers. This corrects the count.], [],
+  step(3, "Act")[Roads are ranked by the lives a drive could save, from traffic, helmet use and past deaths.], [],
+  step(4, "Prove")[After the drive, both roads are counted again: helmet use rose, fell, or it is too early to tell.])) + v(1.2mm),
+  caption: [The four steps. Step 3 shows real accident spots in north Delhi [8], waiting for a first helmet count. Step 4 is an example.]) <flow>
 
-#figure(image("_flow.svg", width: 100%), caption: [How HelmetGauge works. The computer counts, and people check the count and make the decisions.]) <flow>
+#grid(columns: (1fr, 76mm), column-gutter: 7mm, [
+*The human check is the key step.* The AI is fast, but it makes mistakes. The tool compares the person's answers with the AI's on the same vehicles, works out the average mistake, and corrects the full count by it.
 
-The check is what makes the number trustworthy. The tool compares the person's answers with the AI's on the same vehicles, works out the AI's average mistake, and corrects the full count by it. The result comes with a 95% range, so police can see how sure it is.
+On Bengaluru photos the AI alone was #d.alone points off. After 100 checks the error fell to *#d.checked points*, better than 200 checks by people without the AI (#d.hand200, @curve).
 
-The tool runs on one laptop and the videos stay on it. It reads no number plates and recognises no faces. It is made for counting, not for fining. A road without a camera can use a phone video or a hand count.
+Every result comes with a 95% range, so police can see how sure it is. In trial runs, this range held the true rate #d.holds% of the time.
+], [#figure(image("_checks.svg", width: 76mm), caption: [Typical error of the helmet rate. 240 photos, 692 riders, 1,000 random samples for each point; model just before the final one.]) <curve>])
+
+*The models.* A YOLO11 model finds the two-wheelers. A DINOv2 model, trained on 36,542 of them, judges each rider. The tool runs on one laptop and the videos stay on it. It reads no number plates and recognises no faces. It is made for counting, not for fining. A road without a camera can use a phone video or a hand count.
 
 = Novelty
 Helmet detection by AI [4] and correction with a small human sample [5] are published methods. HelmetGauge joins them into one path that ends in a police decision (@today). Three things are new in what police get:
@@ -87,14 +100,14 @@ Helmet detection by AI [4] and correction with a small human sample [5] are publ
 
 *Scale.* If one in ten of the people killed without a helmet in 2025 had worn one, *about 2,500 lives* could have been saved (59,161 #sym.times 10% #sym.times 42%). This shows the size of the problem and is not a forecast.
 
-*How we measure it.* Each road is counted before and after, at the same hour and on the same weekday. In 2,000 trial runs on the 240 photos of @res\b, the tool saw a 15-point rise #d.rise% of the time and gave a false alarm about #d.false% of the time. Where fewer riders wear helmets, it asks for more checks.
+*How we measure it.* Each road is counted before and after, at the same hour and on the same weekday. In 2,000 trial runs on the 240 photos of @curve, the tool saw a 15-point rise #d.rise% of the time and gave a false alarm about #d.false% of the time. Where fewer riders wear helmets, it asks for more checks.
 
 
 
 = Evidence
 *The need.* The deaths come from the government's own yearly report [1]. A 2024 study counted 98,021 two-wheelers in Bengaluru by hand and recommends regular helmet monitoring [7].
 
-*The tool.* We wrote down the pass marks before each test. In the last three tests it met 8 of 9 (@marks), and it judged 89% to 97% of riders correctly in every condition (@res\a).
+*The tool.* We wrote down the pass marks before each test. In the last three tests it met 8 of 9 (@marks), and it judged 89% to 97% of riders correctly in every condition (@res).
 
 #let mark(c) = if c.at(1) [#c.at(0)] else [#text(fill: red, weight: "bold")[#c.at(0), missed]]
 #figure(table(columns: (1.2fr, 1fr, 1.1fr, 1.2fr, 1fr), stroke: none, inset: (x: .8mm, y: 1.25mm), align: (left, left, right, right, right), rule,
@@ -102,9 +115,7 @@ Helmet detection by AI [4] and correction with a small human sample [5] are publ
   ..d.marks.map(r => ([#r.at(0)], [#r.at(1)], mark(r.at(2)), mark(r.at(3)), mark(r.at(4)))).intersperse((thin,)).flatten(), rule),
   caption: [Pass marks set before testing, and results. \*In the second test: 75 at night, 80 in rain, 85 in villages.]) <marks>
 
-#figure(image("_charts.svg", width: 100%), caption: [Test results. (a) Final models on pictures and video they had never seen. Average is the mean of helmet and no helmet; Found is how many riders the tool found. The night clips had only 12 riders without a helmet, and the village test is small. (b) Typical error of the helmet rate on 240 Bengaluru photos with 692 riders, 1,000 random samples for each point, model just before the final one.]) <res>
-
-*Why people stay in the loop.* The AI alone was #d.alone points off on Bengaluru photos. After 100 checks the error fell to #d.checked points, better than 200 checks by people without the AI (#d.hand200 points, @res\b). The 95% range held the true rate in #d.holds% of trial runs.
+#figure(image("_conditions.svg", width: 100%), caption: [Riders judged correctly, by the final models on pictures and video they had never seen. Average is the mean of helmet and no helmet. The night clips had only 12 riders without a helmet, and the village test is small.]) <res>
 
 *Where it is weak.* It was right for only 61% of riders in caps, scarves and turbans, and it found 61 in 100 riders far from the camera. The human check is there to correct these mistakes.
 
@@ -133,6 +144,7 @@ Helmet detection by AI [4] and correction with a small human sample [5] are publ
 + B. Liu and others, "Helmets for preventing injury in motorcycle riders," _Cochrane Database Syst. Rev._, 2008.
 + F. Siebert and H. Lin, "Detecting motorcycle helmet use with deep learning," _Accid. Anal. Prev._, 2020.
 + A. Angelopoulos and others, "Prediction-powered inference," _Science_, 2023.
-+ UVH-26 dataset, Indian Institute of Science, Bengaluru, CC BY 4.0. Boxes and answers added by our model. Map: OpenFreeMap, OpenMapTiles, OpenStreetMap, Natural Earth.
++ UVH-26 dataset, Indian Institute of Science, Bengaluru, CC BY 4.0. Boxes and answers added by our model.
 + "Helmet use in Bengaluru," _Int. J. Inj. Control Saf. Promot._, 2024, doi 10.1080/17457300.2024.2394484 (abstract).
++ Delhi Traffic Police list for 2025, reported by The Hans India, 22 October 2026. Crashes of all road users; spots placed by hand. Maps: OpenFreeMap, OpenMapTiles, OpenStreetMap, Natural Earth.
 ]
