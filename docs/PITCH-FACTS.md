@@ -96,7 +96,9 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 ## What to say about the map
 
-**India page (real numbers):** "Each dot is 20 people killed without a helmet in 2025, from the government's own report. 59,161 in one year, most in Tamil Nadu: 8,160." Dots are spread inside each state and are not crash spots. Do not say Tamil Nadu wears helmets least; it means most deaths.
+**One map:** zoom from all of India down to a street, like any map app. Far out, a dot is people killed without a helmet (real, government). Close in, a dot is riders counted without a helmet at your places. It works without internet too, with the saved streets.
+
+**All of India (real numbers):** "Each dot is 20 people killed without a helmet in 2025, from the government's own report. 59,161 in one year, most in Tamil Nadu: 8,160." Dots are spread inside each state and are not crash spots. Do not say Tamil Nadu wears helmets least; it means most deaths.
 
 Colour: darker red means more of the riders killed there had no helmet (Chhattisgarh 97%, Kerala 11%, all of India 67%). States may not all record this the same way, so say "in police records".
 

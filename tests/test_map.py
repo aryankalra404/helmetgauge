@@ -33,12 +33,15 @@ def test_streets_are_fetched_once_and_only_for_the_area(tmp_path, monkeypatch):
     j = Project(tmp_path)
     a, b = j.add_place("A", 100), j.add_place("B", 100)
     assert not j.state()["on_map"]
-    j.put_on_map({a["id"]: "12.93, 77.58", b["id"]: "12.94, 77.59"})
+    j.put_spots({a["id"]: "12.93, 77.58", b["id"]: "12.94, 77.59"})
+    j.save_streets()
     m = json.loads((tmp_path / "streets.json").read_text())
     assert j.state()["on_map"] and len(m["roads"]["3"]) == 1 and len(m["parks"]) == 1 and not m["roads"]["1"]
-    j.put_on_map({a["id"]: "12.931, 77.581"})  # still inside: nothing to fetch
+    j.put_spots({a["id"]: "12.931, 77.581"})  # still inside: nothing to fetch
+    j.save_streets()
     assert len(asked) == 1
-    j.put_on_map({a["id"]: "12.99, 77.70"})  # outside: a new map
+    j.put_spots({a["id"]: "12.99, 77.70"})  # outside: a new map
+    j.save_streets()
     assert len(asked) == 2 and j.state()["on_map"]
 
 
@@ -48,8 +51,9 @@ def test_places_stay_saved_when_the_streets_cannot_be_fetched(tmp_path, monkeypa
     monkeypatch.setattr(streets, "fetch", fail)
     j = Project(tmp_path)
     a = j.add_place("A", 100)
+    j.put_spots({a["id"]: "12.93, 77.58"})
     with pytest.raises(ValueError):
-        j.put_on_map({a["id"]: "12.93, 77.58"})
+        j.save_streets()
     assert Project(tmp_path).place(a["id"])["spot"] == [12.93, 77.58] and not j.state()["on_map"]
 
 

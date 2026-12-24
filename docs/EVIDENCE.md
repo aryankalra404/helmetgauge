@@ -36,7 +36,7 @@ are partly after dark. The tool has now been tested on night clips and night pol
 
 ## By state
 
-People killed without a helmet in 2025 (Annexure 37 of the same report): Tamil Nadu 8,160, Maharashtra 7,485, Madhya Pradesh 6,793, Uttar Pradesh 5,934, Chhattisgarh 4,406. All 36 states and territories are on the India page of the app, and they add up to 59,161.
+People killed without a helmet in 2025 (Annexure 37 of the same report): Tamil Nadu 8,160, Maharashtra 7,485, Madhya Pradesh 6,793, Uttar Pradesh 5,934, Chhattisgarh 4,406. All 36 states and territories are on the map in the app, zoomed out to India, and they add up to 59,161.
 These are police records of deaths. They do not say where helmets are worn least: states with more riders have more deaths.
 
 The dot colour on that page is the share of all two-wheeler riders killed (Annexure 29(c), 88,070 in all) who had no helmet: Chhattisgarh 97%, Maharashtra 83%, Gujarat 83%, Andhra Pradesh 82%, Tamil Nadu 69%, Delhi 13%, Kerala 11%.

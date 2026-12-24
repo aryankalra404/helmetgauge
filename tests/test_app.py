@@ -253,7 +253,7 @@ def test_the_web_app_takes_a_list_even_without_internet(tmp_path, monkeypatch):
     monkeypatch.setattr(streets, "fetch", offline)
     c = TestClient(make_app(Project(tmp_path)))
     r = c.post("/api/list", files=dict(file=("spots.csv", 'place,spot\nNorth Gate,"20.2577, 85.7867"\n'))).json()
-    assert r["new"] == 1 and "saved" in r["no_map"]
+    assert r == dict(new=1, known=0)
     assert c.get("/api/state").json()["places"][0]["surveys"] == []
     assert c.post("/api/list", files=dict(file=("spots.csv", "name\nA\n"))).status_code == 400
 
@@ -278,3 +278,18 @@ def test_the_india_page_adds_up_to_the_government_total():
     for s in d["states"]:
         assert s["drivers"] + s["passengers"] <= s["riders"]
         assert [len(a) // 2 for a in s["dots"]] == [round(s[k] / d["each"]) for k in ("drivers", "passengers")]
+
+
+def test_the_map_has_all_its_own_parts():
+    from helmetgauge.cli import DEMO
+
+    c = TestClient(make_app(Project(DEMO)))
+    page = c.get("/").text
+    for f in ("maplibre-gl.js", "maplibre-gl.css", "map.js", "app.js"):
+        assert f in page and c.get("/" + f).status_code == 200 and "<!doctype" not in c.get("/" + f).text[:200].lower()
+    style = c.get("/map-style.json").json()
+    ids = {x["id"] for x in style["layers"]}
+    assert "highway_minor" in ids and not ids & {"boundary_disputed", "label_state"}  # borders as India draws them
+    for font in ("Noto Sans Regular", "Noto Sans Bold"):  # the letters for the map without internet
+        assert c.get(f"/{font}-0-255.pbf").status_code == 200
+    assert c.get("/Noto Sans Bold-256-511.pbf").status_code == 404

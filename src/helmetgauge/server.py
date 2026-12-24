@@ -1,4 +1,4 @@
-"""The local web app. Runs on your own computer; nothing is sent anywhere."""
+"""The local web app. Runs on your own computer. Pictures and counts are sent nowhere; the browser only fetches the background of the map."""
 from __future__ import annotations
 
 import asyncio
@@ -117,9 +117,19 @@ def make_app(project: Project) -> FastAPI:
         project.remove_drive(pid, day)
         return dict(ok=True)
 
+    def keep_streets():
+        """In the background: the online map does not wait for it, and without internet it tries again next time."""
+        def run():
+            try:
+                project.save_streets()
+            except Exception:
+                pass
+        threading.Thread(target=run, daemon=True).start()
+
     @app.post("/api/map")
     def put_on_map(s: Spots):
-        find(project.put_on_map, s.spots)
+        find(project.put_spots, s.spots)
+        keep_streets()
         return dict(ok=True)
 
     @app.get("/api/streets")
@@ -154,10 +164,7 @@ def make_app(project: Project) -> FastAPI:
     @app.post("/api/list")
     async def place_list(file: UploadFile = File(...)):
         out = project.import_list((await file.read(2_000_000)).decode("utf-8", "replace"))
-        try:
-            await asyncio.to_thread(project.put_on_map, {})
-        except Exception as e:
-            out["no_map"] = str(e) if isinstance(e, ValueError) else "The places are saved, but the streets could not be fetched. Try Change map later."
+        keep_streets()
         return out
 
     @app.post("/api/count")
@@ -257,6 +264,8 @@ def make_app(project: Project) -> FastAPI:
         if name.startswith("api/"):
             raise HTTPException(404, "Not found")
         f = WEB / (Path(name).name or "index.html")
+        if name.endswith(".pbf") and not f.is_file():
+            raise HTTPException(404, "Not found")
         return FileResponse(f if f.is_file() else WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
     return app

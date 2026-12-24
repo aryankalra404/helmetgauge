@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Where it runs | On your own laptop. Videos and pictures are not sent anywhere |
-| What leaves the laptop | Only when you put places on the map: the edges of the area, to fetch its streets from OpenStreetMap |
+| What leaves the laptop | Only for the map: which part of the map you look at (to OpenFreeMap), and the edges of the area around your places (to save its streets from OpenStreetMap). No pictures and no counts. It also works without internet |
 | Number plates | Never read. Blurred on the pictures it shows for checking |
 | Faces | Not recognised. **Not blurred**, since a person must see if there is a helmet |
 | What it keeps | Small pictures of riders for the human check, and the counts. Delete a count, and its pictures go too |

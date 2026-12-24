@@ -12,6 +12,6 @@ if __name__ == "__main__":
         "The crashes are of all road users. We placed the spots on the map by hand, so some are approximate.")
     print(j.import_list((OUT / "places.csv").read_text()))
     for k in range(int(sys.argv[1]) if len(sys.argv) > 1 else 1):
-        try: j.put_on_map({}); break
+        try: j.save_streets(); break
         except Exception as e: print(type(e).__name__, str(e)[:90], flush=True); time.sleep(25)
     print("streets", j.streets_fit(), (OUT / "streets.json").stat().st_size if (OUT / "streets.json").exists() else 0)

@@ -179,13 +179,16 @@ class Project:
             self.d["drives"] = [d for d in self.d["drives"] if (d["place"], d["date"]) != (place, day)]
             self.save()
 
-    def put_on_map(self, spots: dict[str, str]) -> None:
-        """Save where the places are, then fetch the streets around them if they are not on the map we have."""
+    def put_spots(self, spots: dict[str, str]) -> None:
+        """Save where the places are."""
         read = {pid: streets.read_spot(t) if t.strip() else None for pid, t in spots.items()}
         with self.lock:
             for pid, at in read.items():
                 self.place(pid)["spot"] = at
             self.save()
+
+    def save_streets(self) -> None:
+        """Keep the streets around the places in the project folder, so the map also works there without internet."""
         known = [p["spot"] for p in self.d["places"] if p.get("spot")]
         if known and not self.streets_fit():
             text = json.dumps(streets.fetch(streets.area(known)), separators=(",", ":"))

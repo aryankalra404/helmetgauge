@@ -64,11 +64,10 @@ table { border-collapse: collapse; width: 100%; } th, td { text-align: left; pad
 
 /* the map */
 .map { position: absolute; inset: 0; }
-.map > svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; } .map > svg.drag { cursor: grabbing; } .placing > svg, .placing .spot { cursor: crosshair !important; }
-.map path { fill: none; stroke: #fff; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.map .park { fill: #dde2da; stroke: none; } .map .water { fill: #c6cbd4; stroke: none; }
-.map .r1 { stroke: #f7f7f7; stroke-width: calc(.9px * var(--z)); } .map .r2 { stroke-width: calc(2.1px * var(--z)); } .map .r3 { stroke-width: calc(3.8px * var(--z)); } .map .c3 { stroke: #d2d2d4; stroke-width: calc(5px * var(--z)); }
-#words text { text-anchor: middle; font-size: 10.5px; fill: #83888e; paint-order: stroke; stroke: #f3f3f3; stroke-width: 2.5px; stroke-linejoin: round; } #words .st3 { font-size: 11px; fill: #6b7177; } #words .area { font-size: 12px; fill: #8b9096; letter-spacing: .06em; stroke: #ebebeb; }
+.map .canvas, .map .maplibregl-canvas-container { position: absolute; inset: 0; font: inherit; } .map .maplibregl-canvas { outline: none; }
+#spots { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; user-select: none; } #spots .spot, #spots .pin { pointer-events: auto; } #spots.one .spot, #spots:not(.one) .pin { display: none; }
+.placing .maplibregl-canvas-container { cursor: crosshair !important; } .placing #spots > * { pointer-events: none !important; }
+.nothing { left: 50%; top: 12px; transform: translateX(-50%); padding: 7px 12px; z-index: 2; } .nothing[hidden] { display: none; } @media (max-width: 820px) { .nothing { top: auto; bottom: 26px; width: max-content; max-width: 92%; } }
 .spot { cursor: pointer; outline: none; } .spot .hit { fill: transparent; } .spot .halo { fill: none; }
 .spot .dot { fill: var(--no); fill-opacity: .85; stroke: #fff; stroke-width: 1; } .spot .dot { stroke: rgb(60 20 5 / .55); } .spot.l1 .dot { fill: var(--l1); } .spot.l2 .dot { fill: var(--l2); } .spot.l3 .dot { fill: var(--l3); } .spot.l4 .dot { fill: var(--l4); } .spot .dot { fill-opacity: 1; } .spot.rest .dot { fill: var(--rest); stroke: #fff; } .spot.raw .dot { fill: #fff; stroke: var(--no); stroke-width: 3.5; } .spot.raw.l1 .dot { stroke: var(--l1); } .spot.raw.l3 .dot { stroke: var(--l3); } .spot.raw.l4 .dot { stroke: #b98a1c; }
 .spot.on .halo, .spot:focus-visible .halo { stroke: var(--ink); stroke-width: 1.5; } .spot:hover .halo { stroke: var(--soft); stroke-width: 1; }
@@ -142,13 +141,11 @@ a.button { display: inline-flex; align-items: center; min-height: 30px; padding:
 @media (max-width: 820px) { .stage:has(.livebox) { height: 640px; } .livebox { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; } .livebox .cam { aspect-ratio: 16 / 8; } .livebox .note { display: none; } }
 
 /* India */
-.india { background: #e3e7ec; } .india svg { position: absolute; inset: 0; width: 100%; height: 100%; } .india path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.india .land { fill: #fafafa; } .india .state { fill: transparent; cursor: pointer; } .india .state:hover { fill: #e9edf2; } .india .state.on { fill: #dbe7f3; } .india .border { fill: none; stroke: #c3c8ce; stroke-width: 1; pointer-events: none; } .india .edge { fill: none; stroke: #858c94; stroke-width: 1.2; pointer-events: none; }
-.india .dead.l1 { stroke: var(--l1); } .india .dead.l2 { stroke: var(--l2); } .india .dead.l3 { stroke: var(--l3); } .india .dead.l4 { stroke: #d39f1f; } .key i.l1 { background: var(--l1); } .key i.l2 { background: var(--l2); } .key i.l3 { background: var(--l3); } .key i.l4 { background: var(--l4); }
-.india .dead { fill: none; stroke-width: 3.6px; stroke-linecap: round; pointer-events: none; }
-.india text { font-size: 19px; font-weight: 700; text-anchor: middle; fill: #1c1f22; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; } .india tspan { font-weight: 400; }
+.key i.l1 { background: var(--l1); } .key i.l2 { background: var(--l2); } .key i.l3 { background: var(--l3); } .key i.l4 { background: var(--l4); }
+.pin { cursor: pointer; outline: none; } .pin path { fill: var(--blue); stroke: #fff; stroke-width: 2; } .pin circle { fill: #fff; } .pin:hover path, .pin:focus-visible path { fill: var(--blue-dark); }
+.pin text { font-size: 13.5px; font-weight: 700; fill: #1c1f22; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; } .pin .val { font-size: 12.5px; font-weight: 400; }
 .facts dd { padding-left: 12px; }
 .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .dates label { font-size: 12px; font-weight: 400; color: var(--soft); display: grid; gap: 2px; } .dates input { min-width: 0; padding: 3px 6px; }
-.india .pin { cursor: pointer; outline: none; } .india .pin path { fill: var(--blue); stroke: #fff; stroke-width: 2; } .india .pin circle { fill: #fff; } .india .pin text { text-anchor: start; fill: var(--blue-dark); display: block; pointer-events: auto; } .india .pin:hover path, .india .pin:focus-visible path { fill: var(--blue-dark); } .india .legend { right: 54px !important; }
-.india .legend { left: auto; right: 12px; bottom: auto; top: 12px; }
-@media (max-width: 820px) { .stage.india { height: 540px; } .india svg { top: 112px; height: calc(100% - 118px); } .india .dead { stroke-width: 1.9px; } .india text { display: none; } .india text.on { display: block; font-size: 38px; stroke-width: 9px; } }
+.livebox.far .cam, .livebox.far .note { display: none; } .livebox.far { width: 250px; }
+.osm a { color: inherit; }
+@media (max-width: 820px) { #stage { height: 56vh; } #stage .osm { top: auto; bottom: 0; right: 0; left: auto; font-size: 9.5px; padding: 0 4px; } }
