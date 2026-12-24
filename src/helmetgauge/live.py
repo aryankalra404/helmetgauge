@@ -69,6 +69,12 @@ def file_moments(path: Path):
 ONE = threading.Lock()  # the models look at one road at a time: a new one waits until the old one has let go
 
 
+def still_there(k, p: dict) -> dict:
+    """The answer to draw. Something that has not moved for two seconds is often a parked bike, so doubt it as the count does."""
+    f = facts(k)
+    return p | dict(ridden=passing(p["ridden"], f)) if f["still_long"] else p
+
+
 class Live:
     def __init__(self, source: str, eye=None, name: str = "live", keep: bool = False):
         self.source, self.eye, self.name, self.keep = source, eye, name, keep  # keep: hold a picture of each, so the count can be saved
@@ -114,7 +120,7 @@ class Live:
             seen = [k for k in T.live if k.times[-1] == t]
             self._judge([k for k in seen if k.looks and says.get(k.id, (0,))[0] < max((n for n in LOOK_AGAIN if n <= len(k.looks)), default=0)], says)
             self._count(done)
-            self._show(im, [Vehicle(k.boxes[-1], k.confs[-1], says[k.id][1] if k.id in says else None) for k in seen])
+            self._show(im, [Vehicle(k.boxes[-1], k.confs[-1], still_there(k, says[k.id][1]) if k.id in says else None) for k in seen])
             if looks is not None:
                 looks.append(time.time())
                 if len(looks) >= 8:

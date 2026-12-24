@@ -313,23 +313,49 @@ def moments(path: Path, rate: float = RATE):
 
 
 class Camera:
-    """How far the whole picture has shifted since the start, from the still parts of the scene."""
+    """How far the whole picture has shifted since the start. Points all over the picture each say how far they moved, and the
+    largest group that agrees wins. So bright cars on a dark road cannot pass for a moving camera."""
 
-    W = 320
+    W, CELL = 640, 40
 
     def __init__(self):
-        self.last, self.at = None, np.zeros(2)
-
-    def __call__(self, im: Image.Image) -> tuple[float, float]:
         import cv2
 
+        self.last, self.at, self.even = None, np.zeros(2), cv2.createCLAHE(4, (8, 8))  # evens out the light, for the dark parts
+
+    def _points(self) -> np.ndarray:
+        import cv2
+
+        (h, w), c, out = self.last.shape, self.CELL, []
+        for y in range(0, h - c + 1, c):
+            for x in range(0, w - c + 1, c):
+                q = cv2.goodFeaturesToTrack(self.last[y:y + c, x:x + c], 2, .05, 8)
+                if q is not None:
+                    out += [(a + x, b + y) for a, b in q[:, 0]]
+        return np.float32(out).reshape(-1, 1, 2)
+
+    def _shift(self, now: np.ndarray) -> np.ndarray:
+        import cv2
+
+        p, look = self._points(), dict(winSize=(21, 21), maxLevel=3)
+        if len(p) < 20:
+            return np.zeros(2)
+        q, ok, _ = cv2.calcOpticalFlowPyrLK(self.last, now, p, None, **look)
+        back, ok2, _ = cv2.calcOpticalFlowPyrLK(now, self.last, q, None, **look)  # a point must also find its way back
+        good = (ok[:, 0] & ok2[:, 0]).astype(bool) & (np.linalg.norm((back - p)[:, 0], axis=1) < 1)
+        d = (q - p)[good, 0]
+        if len(d) < 20:
+            return np.zeros(2)
+        agree = np.linalg.norm(d[:, None] - d[None], axis=2) < 1
+        return np.median(d[agree[agree.sum(1).argmax()]], axis=0)
+
+    def __call__(self, im: Image.Image) -> tuple[float, float]:
         s = im.width / self.W
-        g = np.float32(im.convert("L").resize((self.W, max(8, round(im.height / s))), Image.BILINEAR))
-        if self.last is not None:
-            win = cv2.createHanningWindow(g.shape[::-1], cv2.CV_32F)
-            (dx, dy), sure = cv2.phaseCorrelate(self.last, g, win)
-            if sure > .08 and np.hypot(dx, dy) > .3:  # smaller shifts are noise and would add up
-                self.at = self.at + np.array([dx, dy]) * s
+        g = self.even.apply(np.asarray(im.convert("L").resize((self.W, max(self.CELL, round(im.height / s))), Image.BILINEAR)))
+        if self.last is not None and self.last.shape == g.shape:
+            d = self._shift(g)
+            if np.hypot(*d) > .3:  # smaller shifts are noise and would add up
+                self.at = self.at + d * s
         self.last = g
         return float(self.at[0]), float(self.at[1])
 
