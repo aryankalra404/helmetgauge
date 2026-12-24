@@ -44,7 +44,7 @@ async function mapStyle() {
   const cut = o.layers.findIndex(l => l.type === "symbol"), over = online ? o.layers.slice(0, cut).filter(l => l.type !== "background") : [], names1 = online ? o.layers.slice(cut) : [];
   if (!online) { o.sources = {}; o.glyphs = location.origin + "/{fontstack}-{range}.pbf"; delete o.sprite; }
   STREETS = S.on_map ? await api("streets") : null; const m = savedStreets(), words = [];
-  const base = [{ id: "sea", type: "background", paint: { "background-color": "#c6cbd4" } }, { id: "land", type: "fill", source: "land", paint: { "fill-color": "#f2f3f0" } }]; o.sources.land = src(g.land);
+  const base = [{ id: "sea", type: "background", paint: { "background-color": ["interpolate", ["linear"], ["zoom"], 8, "#c6cbd4", 9, "#f2f3f0"] } }, { id: "land", type: "fill", source: "land", paint: { "fill-color": "#f2f3f0" } }]; o.sources.land = src(g.land);
   if (m) {
     o.sources.ground = src(m.ground); o.sources.roads = src(m.roads); o.sources.rnames = src(m.names); o.sources.areas = src(m.areas);
     const wide = (a, b, c) => ["interpolate", ["exponential", 1.4], ["zoom"], 10, a, 13.5, b, 18, c], road = (id, k, col, w, z) => ({ id, type: "line", source: "roads", minzoom: z, filter: ["==", "k", k], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": col, "line-width": w } });

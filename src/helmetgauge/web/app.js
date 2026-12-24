@@ -4,7 +4,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const pc = x => Math.round(x * 100) + "%", pts = x => { const v = Math.abs(Math.round(x * 100)); return v + (v === 1 ? " point" : " points"); };
 const day = d => new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const num = x => Math.round(x).toLocaleString("en-IN");
-const view = { look: "dots", role: "all", from: null, to: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
+const view = { role: "all", from: null, to: null, open: null, drive: 0, drives: 2, survey: null, start: {}, last: null, passenger: "", need: { rate: 60, change: 10 } };
 let S = null;
 
 async function api(path, body) {
@@ -40,7 +40,7 @@ const roundUp = n => { const k = 10 ** Math.floor(Math.log10(Math.max(n, 1))); r
 const size = (n, top) => 4 + 10 * Math.sqrt(Math.max(n, 0) / top);
 const topBare = () => roundUp(Math.max(...S.places.flatMap(p => p.surveys.map(x => bare(p, x))), 1)); /* the same for every month, so dots can be compared */
 /* the same circle, drawn as people: one small dot for every few riders without a helmet each hour, spread around the place. Not where each rider was. */
-const each = top => [1, 2, 5, 10, 20, 50, 100].find(k => top / k <= 160) ?? 200, dotty = ranks => !ranks && view.look === "dots";
+const each = top => [1, 2, 5, 10, 20, 50, 100].find(k => top / k <= 160) ?? 200, dotty = ranks => !ranks;
 function crowd(n, top) {
   const k = Math.round(n / each(top)), m = innerWidth < 600 ? .62 : 1, r = m * (4.6 * Math.sqrt(k) + 3); let d = "";
   for (let i = 0; i < k; i++) { const a = i * 2.39996 + Math.sin(i * 12.9898) * .5, q = m * (4.6 * Math.sqrt(i + .5) + Math.sin(i * 78.233) * 1.3); d += `<circle class="dot" cx="${(q * Math.cos(a)).toFixed(1)}" cy="${(q * Math.sin(a)).toFixed(1)}" r="${m < 1 ? 1.8 : 2.6}"/>`; }
@@ -123,7 +123,7 @@ function find() {
   const now = P.find(p => p.id === view.open), soon = W.length ? `<div class="box"><h3>Not counted yet</h3><div class="todo">${W.map(p => `<button data-open="${esc(p.id)}" aria-pressed="${p.id === view.open}"><span>${esc(p.name)}</span>${p.deaths ? `<span class="soft">${p.deaths} killed</span>` : ""}</button>`).join("")}</div></div>` : "";
   if (!all.length) return mapStage(false) + `<section class="panel"><h1>Places to count</h1>${levels("city")}${soon}${uncounted(W.find(p => p.id === view.open))}${foot()}</section>`;
   return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>${levels("city")}
-    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${onMap() ? pick("look", view.look, [["dots", "Dots on the map"], ["circles", "Circles"]]) : ""}${all.length ? `<div class="dates"><label>From<input type="date" id="from" value="${view.from ?? all[0]}"></label><label>To<input type="date" id="to" value="${view.to ?? all[all.length - 1]}"></label></div>${M.length > 1 && M.length < 5 ? pick("month", view.from ? view.from.slice(0, 7) + view.to.slice(0, 7) : "", [["", "All dates"], ...M.map(m => [m + m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])]) : view.from ? `<button class="link" data-month="">All dates</button>` : ""}` : ""}</div>
+    <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${all.length ? `<div class="dates"><label>From<input type="date" id="from" value="${view.from ?? all[0]}"></label><label>To<input type="date" id="to" value="${view.to ?? all[all.length - 1]}"></label></div>${M.length > 1 && M.length < 5 ? pick("month", view.from ? view.from.slice(0, 7) + view.to.slice(0, 7) : "", [["", "All dates"], ...M.map(m => [m + m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])]) : view.from ? `<button class="link" data-month="">All dates</button>` : ""}` : ""}</div>
     <div class="box"><h3>Wearing a helmet</h3>${P.length ? "" : `<p>No counts on these dates.</p>`}${none.length && P.length ? `<p class="note">No count on these dates: ${esc(none.map(p => p.name).join(", "))}.</p>` : ""}${!P.length ? "" : chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
     ${now ? detail(now, P[0].id === view.open) + soon : soon + (W.length && view.open ? uncounted(W.find(p => p.id === view.open)) : "")}${onMap() ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
@@ -375,7 +375,6 @@ document.addEventListener("click", async e => {
     const far = d.level === "india"; if (MAP && mapBox.isConnected && (far || spots().length)) return far ? homeIndia(true) : home(true);
     view.far = far; view.roam = false; return draw();
   }
-  if (d.look) { view.look = d.look; draw(); }
   if (d.role) { view.role = d.role; draw(); }
   if (d.drive) { view.drive = +d.drive; draw(); }
   if (d.do === "print") print();
