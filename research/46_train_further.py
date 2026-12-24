@@ -22,7 +22,7 @@ def doubted(M, low):
     print("guesses the teacher doubts:", n, flush=True); return M
 def fresh():
     """Round 10: riders of new Bengaluru photos (85, training part) read by eye."""
-    C = {r["who"]: r for r in json.load(open("data/cover_labels2.json"))}; return [r | dict(label=C[r["who"]]["driver"].replace("?", "U") + C[r["who"]]["behind"], cover=C[r["who"]]["cover"]) for r in json.load(open("local/crops/new.json")) if r["who"] in C and r["side"] == "train"]
+    C = {r["who"]: r for r in json.load(open("data/cover_labels2.json"))}; return [r | dict(group="n/" + r["group"], label=C[r["who"]]["driver"].replace("?", "U") + C[r["who"]]["behind"], cover=C[r["who"]]["cover"]) for r in json.load(open("local/crops/new.json")) if r["who"] in C and r["side"] == "train"]
 def used_up():
     """The pictures of round 9, which may be learned from once that test is over."""
     V = {r["who"]: r for f in ("val", "jodhpur_1112") for r in json.load(open(f"local/capr/{f}.json"))}
