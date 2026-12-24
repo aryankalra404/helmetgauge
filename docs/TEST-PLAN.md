@@ -342,3 +342,29 @@ Run once, `data/test9_results.json`. Old = the model in the app (`final2`), new 
 - **The old model did better here than in the look after round 8** (26 of 33 against 28 of 45). These pictures are clearer: a head a person could not read was left out. With 33 people the 95% range is about 62% to 89%, so the two agree.
 - **R2 and R3 are fresh numbers for the model in the app, but not a new headline.** They are single pictures by day with clear heads, and the Bengaluru cameras belong to the network it learned from.
 - As written before, a missed mark means no switch. This was the one try. `data/caps_choice.json` has how the copy was chosen.
+
+# Round 10: second and last try at caps, scarves and turbans. Written 24 Dec before any of its photos were opened
+
+**Why again:** after round 9 we looked at what went wrong. Scarves were mostly right; turbans, prayer caps and peaked caps were not, even on big, clear riders. And the cause was found: about 25,000 training
+pictures carry labels guessed by an earlier model of ours. On covered heads read by eye those guesses were right only 51 of 80 times. The model was being taught that a cap is a helmet, and 193 right answers could not outweigh that.
+
+**What changes:** a bigger general picture model (SigLIP 2 so400m) is taught with the heads read by eye, and corrects those guesses. The app's model is then taught again with the corrected labels and with new riders.
+The pictures of round 9 are used up and now count as practice.
+
+**Fresh pictures:** all UVH-26 photos with a two-wheeler at least 150 pixels high that no round and no training has used: 5,632 photos. A fixed rule splits them before they are opened: the test gets all from UVH-26-Val and a
+quarter of the rest (2,191 photos, 2,891 two-wheelers), training gets the others. Test riders that look the same as a training picture are taken out.
+
+**Who is in the test:** as in round 9. Covered heads are put forward by the general model with text only (no teaching by us), ordinary riders are drawn at random, both are read by eye with no model answers, and unclear heads are left out.
+At least 40 covered heads are needed, or the test does not count.
+
+**The new model replaces the old one only if all four hold:**
+
+| | Mark |
+|---|---|
+| S1 Covered heads seen as "no helmet" | at least 85%, at least 6 points better than the old model, and more fixed than broken by more than luck (one-sided sign test below 5%) |
+| S2 Ordinary riders, balanced | not more than 2 points below the old model |
+| S3 Ordinary riders, helmets right | not more than 2 points below the old model |
+| S4 The pictures of rounds 6, 7 and 8 again, balanced | not more than 2 points below the old model in any of the three |
+
+The third part of S1 is there because this is a second try, and two tries make a lucky pass easier. There is no third try before the entry closes.
+These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
