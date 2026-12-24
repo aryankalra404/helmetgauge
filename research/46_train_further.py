@@ -3,6 +3,7 @@ With --base base it starts again from the bigger public model. --guesses adds th
 usage: 46_train_further.py NAME [--without Yangon,Naypyitaw,Pathein,round5] [--steps 600]   (what is named in --without is never shown to it)"""
 import argparse, importlib, json, math, os, random, time, zlib
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+from PIL import ImageFilter
 from torch.utils.data import DataLoader, WeightedRandomSampler
 T = importlib.import_module("27_train_rider_model")
 
