@@ -1,0 +1,81 @@
+{
+ "table": {
+  "final2": {
+   "models": 1,
+   "covered": 54.3,
+   "covered_driver": 43.8,
+   "bare": 94.3,
+   "helmets": 98.0,
+   "earlier": 100.0
+  },
+  "tw_1_k25": {
+   "models": 1,
+   "covered": 70.1,
+   "covered_driver": 60.4,
+   "bare": 95.5,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "tw_1_k0": {
+   "models": 1,
+   "covered": 72.0,
+   "covered_driver": 63.5,
+   "bare": 94.7,
+   "helmets": 96.9,
+   "earlier": 100.0
+  },
+  "hi_1": {
+   "models": 1,
+   "covered": 71.3,
+   "covered_driver": 63.5,
+   "bare": 95.5,
+   "helmets": 96.3,
+   "earlier": 99.9
+  },
+  "hd_1": {
+   "models": 1,
+   "covered": 70.1,
+   "covered_driver": 61.5,
+   "bare": 95.9,
+   "helmets": 95.0,
+   "earlier": 99.9
+  },
+  "tw_1_k25+hd_1": {
+   "models": 2,
+   "covered": 72.0,
+   "covered_driver": 63.5,
+   "bare": 96.3,
+   "helmets": 96.2,
+   "earlier": 100.0
+  },
+  "tw_1_k0+hd_1": {
+   "models": 2,
+   "covered": 72.6,
+   "covered_driver": 63.5,
+   "bare": 96.3,
+   "helmets": 96.3,
+   "earlier": 100.0
+  },
+  "hi_1+hd_1": {
+   "models": 2,
+   "covered": 72.6,
+   "covered_driver": 65.6,
+   "bare": 96.3,
+   "helmets": 96.5,
+   "earlier": 100.0
+  },
+  "tw_1_k25+hi_1": {
+   "models": 2,
+   "covered": 70.7,
+   "covered_driver": 62.5,
+   "bare": 95.5,
+   "helmets": 97.1,
+   "earlier": 100.0
+  }
+ },
+ "best": "tw_1_k25+hi_1",
+ "heads": {
+  "covered": 164,
+  "helmets": 684
+ }
+}

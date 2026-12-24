@@ -1,0 +1,130 @@
+{
+ "old": [
+  "final2",
+  {
+   "helmet": [
+    72,
+    72
+   ],
+   "none": [
+    136,
+    158
+   ],
+   "bare": [
+    113,
+    118
+   ],
+   "covered": [
+    23,
+    40
+   ],
+   "balanced": 93.0
+  }
+ ],
+ "new": [
+  "tw_new",
+  {
+   "helmet": [
+    72,
+    72
+   ],
+   "none": [
+    147,
+    158
+   ],
+   "bare": [
+    114,
+    118
+   ],
+   "covered": [
+    33,
+    40
+   ],
+   "balanced": 96.5
+  }
+ ],
+ "fixed": 12,
+ "broken": 1,
+ "parts": {
+  "first": {
+   "final2": {
+    "helmet": [
+     54,
+     54
+    ],
+    "none": [
+     108,
+     128
+    ],
+    "bare": [
+     88,
+     93
+    ],
+    "covered": [
+     20,
+     35
+    ],
+    "balanced": 92.2
+   },
+   "tw_new": {
+    "helmet": [
+     54,
+     54
+    ],
+    "none": [
+     118,
+     128
+    ],
+    "bare": [
+     90,
+     93
+    ],
+    "covered": [
+     28,
+     35
+    ],
+    "balanced": 96.1
+   }
+  },
+  "second": {
+   "final2": {
+    "helmet": [
+     18,
+     18
+    ],
+    "none": [
+     28,
+     30
+    ],
+    "bare": [
+     25,
+     25
+    ],
+    "covered": [
+     3,
+     5
+    ],
+    "balanced": 96.7
+   },
+   "tw_new": {
+    "helmet": [
+     18,
+     18
+    ],
+    "none": [
+     29,
+     30
+    ],
+    "bare": [
+     24,
+     25
+    ],
+    "covered": [
+     5,
+     5
+    ],
+    "balanced": 98.3
+   }
+  }
+ }
+}

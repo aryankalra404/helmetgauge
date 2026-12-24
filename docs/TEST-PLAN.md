@@ -387,6 +387,10 @@ The choosing rule stays the same and covers the second and third set together. O
 **24 Dec, 20:05, test still closed:** the best of the second and third sets gets 70.1% of the practice covered heads right (old model 54.3%), with helmets 0.8 points lower (`data/caps_choice3.json`). That is better, but well short of 85%, so the locked test was not run on it.
 A fourth set is trained (`research/97`): the same recipe with bigger pictures, and with a closer look at the heads only. `research/98` chooses, alone or two together, with the same practice pictures and a rule written before they had finished. The marks do not change.
 
+**24 Dec, 21:20, before the locked test is opened:** the fourth set did not help. Its rule picks two models together at 70.7% of the practice covered heads, against 70.1% for the best single one (`data/caps_choice4.json`). Two models take twice the time for half a point, so the single one (`tw_new`) is the final candidate.
+No more copies will be made before the entry closes, so the locked test is run now, once, on `final2` (in the app) and `tw_new`. On practice it is below the 85% of S1, so a fail there is expected and will be reported as a fail. The marks do not change.
+Round 11 was run a few minutes earlier with the same two models, and its result was known when this was written.
+
 # Round 11: sharp, clear daytime pictures. Written 24 Dec before any of its riders were seen
 
 **Why:** the Bengaluru and Delhi photos have faces blurred by their makers. A normal road camera is sharp. The model must work there too.
