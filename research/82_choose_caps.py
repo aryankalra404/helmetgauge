@@ -26,6 +26,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "mix": mix(sys.argv[2], sys.argv[3], float(sys.argv[4]), sys.argv[5]); print("wrote", sys.argv[5]); sys.exit()
     old, names = sys.argv[2], sys.argv[3:]; J = lambda f: json.load(open(f"local/crops/{f}.json")); C = F46.covers()
     A = [m for f in ("more", "more3", "night_guess") for m in J(f) if m["who"] in C and F46.kept_out(m["group"])]
+    for m in J("capj"):  # Jodhpur, whole minutes kept out
+        if F46.kept_out(m["group"]): l = (m["label"].rstrip("?") + "U")[:2].replace("U", "?"); C[m["who"]] = dict(driver=l[0], behind=l[1], cover=m["cover"]); A.append(m)
     E = [r for f in ("police", "clips", "rainy") for r in J(f) if set(r["label"]) & set("NH") and len(r["label"]) <= 2 and (f != "police" or zlib.crc32(r["who"].encode()) % 3 == 0)]
     la = [(i, q, c[q], q in c["cover"]) for i, m in enumerate(A) for c in [C[m["who"]]] for q in ("driver", "behind") if c[q] != "?"]; le = [(i, q, l) for i, r in enumerate(E) for q, l in zip(("driver", "behind"), r["label"]) if l in "NH"]
     print("kept out:", sum(t[3] for t in la), "covered,", sum(t[2] == "N" and not t[3] for t in la), "bare,", sum(t[2] == "H" for t in la), "helmets; earlier pictures:", len(le), "heads", flush=True); T = {}
