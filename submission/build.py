@@ -57,7 +57,7 @@ def conditions():
 
 ok = lambda v: abs(v["off"]) <= 7
 cell = lambda s, good: [s, bool(good)]
-facts = dict(marks=[["Riders found", "85 in 100*", cell(f'{s6["all"]["found"]:.0f}', s6["all"]["found"] >= 85), cell(f'{s7["all"]["found"]:.0f}', s7["night"]["found"] >= 75 and s7["rain"]["found"] >= 80 and s7["rural"]["found"] >= 85), cell(f'{s8["all"]["found"]:.0f}', s8["all"]["found"] >= 85)],
+facts = dict(india=f'{load("test7_by_country.json")["India"]["all"]["average"]:.0f}', marks=[["Riders found", "85 in 100*", cell(f'{s6["all"]["found"]:.0f}', s6["all"]["found"] >= 85), cell(f'{s7["all"]["found"]:.0f}', s7["night"]["found"] >= 75 and s7["rain"]["found"] >= 80 and s7["rural"]["found"] >= 85), cell(f'{s8["all"]["found"]:.0f}', s8["all"]["found"] >= 85)],
     ["Judged correctly", "85%", *(cell(f'{v["average"]:.0f}%', v["average"] >= 85) for v in (s6["all"], s7["all"], s8["all"]))],
     ["Rate, AI alone", "7 points", *(cell(f'{abs(v["off"]):.1f} off', ok(v)) for v in (s6["all"], s7["all"], s8["all"]))]],
     alone=f'{abs(r5["everyone"]["error"]):.1f}', checked=f'{r5["after 100 checks"]["middle_error"]:.1f}', rise=f'{r5["new"]["rise_seen"]:.0f}', false=f'{r5["following the advice"]["false_alarms"]:.0f}',

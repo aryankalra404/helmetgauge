@@ -30,10 +30,10 @@
   #v(1mm)
   #text(19pt, weight: "bold", fill: navy)[HelmetGauge: Counting Helmets Road by Road\ to Guide and Test Helmet Drives]
   #v(.2mm)
-  #text(10.4pt)[Aryan Kalra] #h(2mm) #text(9.4pt, fill: soft)[| #h(2mm) Working software, tested on Indian roads #h(2mm) | #h(2mm) December 2026]
+  #text(10.4pt)[Aryan Kalra] #h(2mm) #text(9.4pt, fill: soft)[| #h(2mm) Working software, tested by day, at night and in rain #h(2mm) | #h(2mm) December 2026]
   #v(1mm)
   #block(width: 100%, fill: rgb("#EEF3F9"), stroke: .5pt + rgb("#B9C8DA"), inset: (x: 4mm, y: 3mm))[#set align(left); #set par(justify: true)
-    #text(font: "Arial", size: 9.6pt, weight: "bold", fill: navy)[SUMMARY.] Every nine minutes, a rider without a helmet dies in India: 59,161 people in 2025 [1]. Police run helmet drives to prevent this, but they have no regular count of how many riders wear a helmet on each road. HelmetGauge gives them that count from an ordinary street video. AI counts the riders, a person checks a small sample to correct the result, and the tool shows which road needs a drive most and whether helmet use rose afterwards. On Indian roads by day, at night, in rain and in villages, it met *8 of the 9 pass marks* we set before testing. On Bengaluru photos, with 100 human checks, its helmet rate was typically *#d.checked points* from the truth. We propose a six-week pilot on ten roads.]
+    #text(font: "Arial", size: 9.6pt, weight: "bold", fill: navy)[SUMMARY.] Every nine minutes, a rider without a helmet dies in India: 59,161 people in 2025 [1]. Police run helmet drives to prevent this, but they have no regular count of how many riders wear a helmet on each road. HelmetGauge gives them that count from an ordinary street video. AI counts the riders, a person checks a small sample to correct the result, and the tool shows which road needs a drive most and whether helmet use rose afterwards. In tests by day, at night, in rain and on village roads, it met *8 of the 9 pass marks* we set beforehand. On Bengaluru photos, with 100 human checks, its helmet rate was typically *#d.checked points* from the truth. We propose a six-week pilot on ten roads.]
   #v(1mm)
   #figure(grid(columns: 2, column-gutter: 3.5mm, box(stroke: .4pt + rgb("#B9C3CF"), image("deck/app_report.png", height: 51.6mm)), image("deck/boxes_report.jpg", height: 51.6mm)),
     caption: [*The problem and the tool.* Left: the India page of our app, with people killed without a helmet in 2025, from police records [1]. One dot is 20 people, spread inside the state. Darker red means that more of the riders killed there had no helmet. Right: HelmetGauge at work on a Bengaluru street photo [6]. It judges the driver and the passenger one by one, and says so when it can't tell. Faces and number plates are blurred.]) <see>
@@ -52,8 +52,11 @@ Police and road safety committees have no regular way to know what share of ride
 
 *When.* 6 pm to 9 pm is the most dangerous time, with 21% of all road accidents [1]. Part of it is after dark, so we tested at night too.
 
+*Who will use it.* The district road safety committee and the traffic police, who decide where the next helmet drive goes.
 
 
+
+#pagebreak()
 = Proposed solution
 HelmetGauge turns a street video into a helmet rate, and the rate into a decision, in four steps (@flow).
 
@@ -82,16 +85,12 @@ Every result comes with a 95% range, so police can see how sure it is. In trial 
 *The models.* A YOLO11 model finds the two-wheelers. A DINOv2 model, trained on 36,542 of them, judges each rider. The tool runs on one laptop and the videos stay on it. It reads no number plates and recognises no faces. It is made for counting, not for fining. A road without a camera can use a phone video or a hand count.
 
 = Novelty
-Helmet detection by AI [4] and correction with a small human sample [5] are published methods. HelmetGauge joins them into one path that ends in a police decision (@today). Three things are new in what police get:
-
-+ *a rate for each road*, for drivers and for passengers, with a range that says how sure it is;
-+ *a ranking* of where the next drive could save most lives;
-+ *a test of the drive itself* against a similar road.
+A camera used for fines looks at one rider at a time. HelmetGauge measures the whole road, and then *tests the helmet drive itself*. In one tool it joins AI helmet detection [4], a correction from a small human sample [5], and a fair before and after comparison (@today).
 
 #figure(table(columns: (1.05fr, 1fr, 1.2fr), stroke: none, inset: (x: 1mm, y: 1.25mm), align: left, rule,
   table.header([*Question*], [*Today*], [*With HelmetGauge*]), table.hline(stroke: .45pt + navy),
   [Which road needs a drive most?], [No regular count for each road], [Roads ranked by lives a drive could save], thin,
-  [How many wear a helmet?], [Number of fines], [A rate with a range], thin,
+  [How many wear a helmet?], [Number of fines], [A rate with a likely range], thin,
   [Did the drive work?], [Hard to measure], [Rose, fell or unclear, against a similar road], rule),
   caption: [What police can know today, and with HelmetGauge.]) <today>
 
@@ -115,16 +114,16 @@ Helmet detection by AI [4] and correction with a small human sample [5] are publ
   ..d.marks.map(r => ([#r.at(0)], [#r.at(1)], mark(r.at(2)), mark(r.at(3)), mark(r.at(4)))).intersperse((thin,)).flatten(), rule),
   caption: [Pass marks set before testing, and results. \*In the second test: 75 at night, 80 in rain, 85 in villages.]) <marks>
 
-#figure(image("_conditions.svg", width: 100%), caption: [Riders judged correctly, by the final models on pictures and video they had never seen. Average is the mean of helmet and no helmet. The night clips had only 12 riders without a helmet, and the village test is small.]) <res>
+#figure(image("_conditions.svg", width: 100%), caption: [Riders judged correctly, by the final models on pictures and video they had never seen. Average is the mean of helmet and no helmet. City and police camera tests are from India. Night, rain and village clips are from India and seven other Asian countries; on the Indian ones alone the average was #d.india%. The night clips had only 12 riders without a helmet, and the village test is small.]) <res>
 
 *Where it is weak.* It was right for only 61% of riders in caps, scarves and turbans, and it found 61 in 100 riders far from the camera. The human check is there to correct these mistakes.
 
 *Who set the right answers.* For the police cameras, the makers of that dataset. For the other tests, they were read from enlarged pictures with an AI assistant before our models ran.
 
 = Feasibility
-*Who runs it.* The district road safety committee owns the results, and one traffic police officer or city staff member runs the counts.
+*Who runs it.* One traffic police officer or city staff member, for the district road safety committee.
 
-*Cost.* One ordinary laptop, a phone or an existing camera, and permission to film. The software is free and open source, with no server and no monthly fee. The main cost is time: we estimate 10.5 hours for one count of ten roads, without travel (5 to film, 1 to start the counts, 3.5 to check, 1 to read the ranking).
+*Cost.* One ordinary laptop, a phone or an existing camera, and permission to film. The software is free and open source, with no server and no monthly fee. If a laptop must be bought, the kind we tested on (Apple M4) costs about ₹1.1 lakh. The main cost is time: we estimate 10.5 hours for one count of ten roads, without travel (5 to film, 1 to start the counts, 3.5 to check, 1 to read the ranking).
 
 #let bar(a, b, c, s, ink: white) = grid.cell(colspan: b, fill: rgb(c), inset: (y: 1.2mm))[#text(fill: ink, s)]
 #figure({set text(8.6pt, font: "Arial"); set par(justify: false, leading: .4em)
@@ -133,9 +132,9 @@ Helmet detection by AI [4] and correction with a small human sample [5] are publ
   bar(1, 1, "#DCE5F0", ink: navy)[Choose ten roads], bar(2, 1, "#1F5FA8")[First count], bar(3, 1, "#C2410C")[Drive on five], bar(4, 2, "#1F5FA8")[Count all ten again], bar(6, 1, "#14294A")[Decide])},
   kind: image, caption: [Pilot plan. Five roads get a drive and five similar roads do not.]) <pilot>
 
-*Pilot.* @pilot shows the plan. It succeeds if every road gets a count, the work takes no longer than we estimate, and the committee uses the ranking for at least one real decision.
+*Pilot.* @pilot shows the plan. It succeeds if every road gets a count, the work takes no longer than we estimate, and the committee uses the ranking for at least one real decision. To start, we need one city or district partner.
 
-*Growth.* A new road needs only filming and checking time, and a new district runs its own copy. The next step is one city or district partner for the pilot.
+*Growth.* A new road needs only filming and checking time, and a new district runs its own copy.
 
 #heading(numbering: none)[References]
 #[#set text(8.6pt); #set par(leading: .45em, justify: false, spacing: .5em); #set enum(numbering: "[1]", spacing: .5em)
