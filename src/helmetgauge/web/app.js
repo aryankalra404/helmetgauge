@@ -208,49 +208,59 @@ function act() {
 
 /* ---------------- Prove */
 const VERDICT = { rose: ["yes", "Helmet use rose"], fell: ["no", "Helmet use fell"], "too small to tell": ["", "Too small to tell"] };
-/* the rise that the drive itself made, against a line at no change */
-function effect(r) {
-  const top = Math.max(20, Math.ceil(Math.max(Math.abs(r.low), Math.abs(r.high)) * 10) * 10), x = v => ((v * 100 / top + 1) * 50).toFixed(2) + "%", s = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
-  const say = r.verdict === "too small to tell" ? "The line crosses “no change”, so the drive may have done nothing. It is too early to say." : `The whole line is ${r.verdict === "rose" ? "above" : "below"} “no change”, so this is very unlikely to be luck.`;
-  return `<div class="box"><h3>Change in helmet use, in points${r.others ? ", after taking off the change elsewhere" : ""}</h3><div class="effect"><i class="zero"></i><i class="err" style="left:${x(r.low)};width:calc(${x(r.high)} - ${x(r.low)})"></i><i class="mark" style="left:${x(r.net)}"></i>${[-1, -.5, 0, .5, 1].map(k => `<span style="left:${(k + 1) * 50}%">${k ? s(top * k) : "No change"}</span>`).join("")}</div><p>${say}</p></div>`;
+/* before and after on a real time line: the road with the drive in blue, roads with no drive in grey */
+function story(d) {
+  const L = [{ name: d.name, b: d.before, a: d.after, own: true }, ...d.other_rates.map((o, i) => ({ name: o.name, b: d.counts[2 + 2 * i].survey, a: d.counts[3 + 2 * i].survey }))];
+  const T = x => new Date(x + "T00:00") / 864e5, all = L.flatMap(l => [T(l.b.date), T(l.a.date)]).concat(T(d.date)), lo = Math.min(...all), hi = Math.max(...all);
+  const x = t => (9 + 67 * (T(t) - lo) / (hi - lo || 1)).toFixed(2) + "%", y = v => 28 + 216 * (1 - v);
+  const ends = L.map(l => ({ l, at: y(l.a.rates.all.rate) })).sort((p, q) => p.at - q.at); ends.forEach((e, i) => { if (i) e.at = Math.max(e.at, ends[i - 1].at + 40); });
+  const over = ends.at(-1).at - 224; if (over > 0) ends.forEach(e => e.at -= over); /* names never sit on each other */
+  const point = (l, c) => { const r = c.rates.all; return `<g data-tip="${esc(`${l.name}, ${day(c.date)}\n${about(r)}`)}"><line class="hit" x1="${x(c.date)}" x2="${x(c.date)}" y1="${y(r.high) - 6}" y2="${y(r.low) + 6}"/><line class="span" x1="${x(c.date)}" x2="${x(c.date)}" y1="${y(r.high)}" y2="${y(r.low)}"/><circle cx="${x(c.date)}" cy="${y(r.rate)}" r="5.5"/></g>`; };
+  return `<figure class="story"><h3>Riders wearing a helmet</h3><div class="key small">${L.map(l => `<span><i class="${l.own ? "own" : "other"}"></i>${esc(l.name)}${l.own ? "" : ", no drive"}</span>`).join("")}</div>
+    <svg role="img" aria-label="${esc(L.map(l => `${l.name}: ${pc(l.b.rates.all.rate)} before, ${pc(l.a.rates.all.rate)} after`).join(". "))}">
+    ${[0, .25, .5, .75, 1].map(v => `<line class="grid" x1="5%" x2="78%" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="4%" y="${y(v) + 4}" text-anchor="end">${pc(v)}</text>`).join("")}
+    <line class="when" x1="${x(d.date)}" x2="${x(d.date)}" y1="20" y2="${y(0)}"/><text class="drive" x="${x(d.date)}" y="12" text-anchor="middle">Helmet drive, ${day(d.date).replace(/ \d+$/, "")}</text>
+    ${[["Before", d.before], ["After", d.after]].map(([w, c]) => `<text class="tick" x="${x(c.date)}" y="264" text-anchor="middle">${w}, ${day(c.date).replace(/ \d+$/, "")}</text>`).join("")}
+    ${L.map((l, i) => `<g class="${l.own ? "own" : "other"}" style="transform:translateX(${i * 9 * (l.b.date < d.before.date ? -1 : 1)}px)"><line class="path" x1="${x(l.b.date)}" y1="${y(l.b.rates.all.rate)}" x2="${x(l.a.date)}" y2="${y(l.a.rates.all.rate)}"/>${point(l, l.b)}${point(l, l.a)}</g>`).reverse().join("")}
+    ${ends.map(({ l, at }) => `<g class="who ${l.own ? "own" : "other"}"><text x="80%" y="${at - 1}"><tspan class="name">${esc(l.name.length > 20 ? l.name.slice(0, 19).trim() + "…" : l.name)}</tspan><tspan x="80%" dy="16">${pc(l.b.rates.all.rate)} to ${pc(l.a.rates.all.rate)}${l.own ? "" : ", no drive"}</tspan></text></g>`).join("")}</svg></figure>`;
 }
+/* one table instead of three boxes: what was counted, and what is left when the change elsewhere is taken off */
 function behind(d) {
-  const L = d.counts.map((c, i) => [c.name, i % 2 ? "After" : "Before", c.survey]);
-  return `<div class="box"><h3>The counts behind this</h3><div class="wide"><table class="full"><thead><tr><th>Place</th><th>Count</th><th>Day</th><th class="r">Two-wheelers</th><th class="r">Checked by a person</th><th class="r">Wearing a helmet</th><th class="r">Likely range</th></tr></thead><tbody>${L.map(([name, w, x]) => { const q = x.rates.all; return `<tr><td>${esc(name)}</td><td>${w}</td><td class="nowrap">${day(x.date)}</td><td class="r">${num(x.vehicles)}</td><td class="r">${x.kind === "hand" ? "By hand" : num(x.checked)}</td><td class="r">${pc(q.rate)}</td><td class="r">${pc(q.low)} to ${pc(q.high)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+  const r = d.result, sign = v => { const n = Math.round(v * 100); return (n < 0 ? "−" : n ? "+" : "") + Math.abs(n); };
+  const cell = x => { const q = x.rates.all; return `<td class="r"><b>${pc(q.rate)}</b><span>${pc(q.low)} to ${pc(q.high)}</span></td>`; }, how = x => x.kind === "hand" ? `${num(x.vehicles)} by hand` : `${num(x.checked)} of ${num(x.vehicles)}`;
+  const rows = []; for (let i = 0; i < d.counts.length; i += 2) { const [b, a] = [d.counts[i].survey, d.counts[i + 1].survey]; rows.push(`<tr><td>${esc(d.counts[i].name)}<span>${i ? "No drive" : "With a drive"}</span></td>${cell(b)}${cell(a)}<td class="r"><b>${sign(+(a.rates.all.rate.toFixed(2)) - +(b.rates.all.rate.toFixed(2)))}</b></td><td class="r wideonly">${how(b)}<span>then ${how(a)}</span></td></tr>`); }
+  return `<table class="tally"><thead><tr><th>Road</th><th class="r">Before</th><th class="r">After</th><th class="r">Change, points</th><th class="r wideonly">Two-wheelers checked</th></tr></thead><tbody>${rows.join("")}</tbody>
+    <tfoot><tr><td colspan="3">${r.others ? r.others > 1 ? "Change beyond the roads with no drive" : "Change beyond the road with no drive" : "Change"}<span>${r.others ? r.others > 1 ? "After taking off their average change" : "One change minus the other" : "No road without a drive to compare with"}</span></td><td class="r"><b>${sign(r.net)}</b><span class="nowrap">${sign(r.low)} to ${sign(r.high)}</span></td><td class="wideonly"></td></tr></tfoot></table>`;
 }
 function proof(d) {
   const r = d.result, head = `<p class="soft">${S.example ? "Example data. " : ""}Drive on ${day(d.date)}</p>`;
   if (!r) return `<h1>${esc(d.name)}: waiting for a ${d.before ? "second" : "first"} count</h1>${head}<p class="lead">Count ${esc(d.name)}${d.others.length ? (d.others.length > 1 ? ", " : " and ") + listed(d.others.map(o => esc(named(o)))) : ""} ${d.before ? "again after the drive" : "before the drive, and again after it"}. Use the same hours and the same day of the week.</p><div class="acts noprint" style="margin:14px 0 16px"><button class="main" data-count="${esc(d.place)}">Count ${esc(d.name)}</button></div>${d.before ? `<div class="box"><h3>Wearing a helmet at ${esc(d.name)}</h3>${chart([rateRow("Before", d.before.rates.all, { cls: "past" })])}</div>` : ""}`;
-  const b = d.before.rates.all, a = d.after.rates.all, sign = x => (x < 0 ? "−" : "+") + Math.abs(Math.round(x * 100));
   const text = r.verdict === "too small to tell"
-    ? `The change could be anything from ${r.low < 0 ? "a fall of " + pts(r.low) : "a rise of " + pts(r.low)} to a rise of ${pts(r.high)}. This count can only notice changes of about ${pts(r.smallest_seen)} or more.${
-      r.needs_check || Math.round(r.smallest_if_all_checked * 100) >= Math.round(r.smallest_seen * 100) ? "" : r.smallest_if_all_checked / r.smallest_seen > .8 ? " More checks will hardly help. Next time, take more pictures or video." : ` Checking every two-wheeler you already have would bring that down to about ${pts(r.smallest_if_all_checked)}.`}`
-    : `The ${r.verdict === "rose" ? "rise" : "fall"} is bigger than chance${r.others ? ", and bigger than the change at the places with no drive" : ""}.`;
-  const ba = (t, x, y) => `<div class="box"><h3>${t}</h3>${chart([rateRow("Before", x, { cls: "past" }), rateRow("After", y)])}</div>`;
-  return `<h1>${esc(d.name)}: ${VERDICT[r.verdict][1].toLowerCase()}</h1>${head}<p class="lead">${text}</p>
+    ? `The real change could be anything from ${r.low < 0 ? "a fall of " + pts(r.low) : "a rise of " + pts(r.low)} to a rise of ${pts(r.high)}. This count can only notice changes of about ${pts(r.smallest_seen)} or more.${
+      r.needs_check || Math.round(r.smallest_if_all_checked * 100) >= Math.round(r.smallest_seen * 100) ? "" : r.smallest_if_all_checked / r.smallest_seen > .8 ? " Next time, take more pictures or video." : ` Checking every two-wheeler you already have would bring that down to about ${pts(r.smallest_if_all_checked)}.`}`
+    : `The ${r.verdict === "rose" ? "rise" : "fall"} is bigger than chance${r.others ? `, and bigger than on ${d.other_rates.length === 1 ? esc(d.other_rates[0].name) + ", where there was no drive" : "the roads with no drive"}` : ""}.${r.verdict === "rose" ? ` If it lasts, expect about ${pc(r.deaths_cut)} fewer rider deaths on this road (likely ${pc(r.deaths_cut_low)} to ${pc(r.deaths_cut_high)}).` : ""}`;
+  return `<h1>${esc(d.name)}: ${VERDICT[r.verdict][1].toLowerCase()}</h1><p class="lead">${text}</p>
     ${r.needs_check ? `<p class="error">One of these counts was never checked by a person. Check it before you share this.</p>` : ""}${d.before.dark !== d.after.dark ? `<p class="error">One count was filmed in the dark and the other by day. Other people ride at night, so this may not be the drive. Count both at the same time of day.</p>` : ""}${r.others ? "" : `<p class="soft">No comparison place was counted, so something else may have caused this.</p>`}
-    <div class="nums"><div><b>${pc(b.rate)} to ${pc(a.rate)}</b><p>Wearing a helmet, before and after</p></div><div><b>${sign(r.net)} points</b><p>${r.others ? "After taking off the change elsewhere. " : ""}Likely ${sign(r.low)} to ${sign(r.high)}</p></div>${r.verdict === "rose" ? `<div><b>−${pc(r.deaths_cut)}</b><p>Rider deaths to expect on this road, if it lasts. Likely ${pc(r.deaths_cut_low)} to ${pc(r.deaths_cut_high)}</p></div>` : ""}</div>
-    <div class="pair">${ba(esc(d.name) + ", with a drive", b, a)}${d.other_rates.map(o => ba(esc(o.name) + ", no drive", o.before, o.after)).join("")}</div>
-    ${effect(r)}${behind(d)}
-    <p class="note">Black line: likely range (95%).${r.verdict === "rose" ? " Deaths: a helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008)." : ""}</p>`;
+    ${story(d)}${behind(d)}
+    <p class="note">${S.example ? "Example data. " : ""}Lines and small numbers show the likely range (95%). Numbers are rounded.${r.verdict === "rose" ? " A helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008)." : ""}</p>`;
 }
 function prove() {
   const D = S.drives, done = D.filter(d => d.result), rose = done.filter(d => d.result.verdict === "rose").length; view.drive = Math.min(view.drive, Math.max(D.length - 1, 0));
   const now = D[view.drive]?.before?.rates.all; if (!view.need.own && now?.people) view.need.rate = Math.min(90, Math.max(10, Math.round(now.rate * 20) * 5)); /* starts from this road's own rate, until somebody moves it */
   return `<section class="stage report">${D.length ? proof(D[view.drive]) : `<div class="empty"><h2>No drives yet</h2><p class="soft">${S.places.some(latest) ? "Add a drive, then count again after it." : "Count a road first. Then hold a drive there and count again."} This page says if helmet use really rose, or if it is too early to tell.</p>${S.places.some(latest) ? `<button class="main" data-do="drive">Add a drive</button>` : `<button class="main" data-do="add">Count a road</button>`}</div>`}</section>
   <section class="panel noprint"><h1>Did the drive work?</h1>
-    ${D.length ? `<div class="box"><h3>${done.length ? `${rose} of ${done.length} ${done.length === 1 ? "drive" : "drives"} clearly raised helmet use` : "Drives"}</h3>
-      ${D.length ? `<div class="list">${D.map((d, i) => `<button data-drive="${i}" aria-pressed="${i === view.drive}"><b>${esc(d.name)}</b><span>${d.result ? VERDICT[d.result.verdict][1] : `Waiting for a ${d.before ? "second" : "first"} count`}</span><span class="soft">${day(d.date)}</span></button>`).join("")}</div>` : ""}
-      <p class="note">A rise only counts when it is bigger than chance, and bigger than at a similar place with no drive.</p><div class="acts"><button data-do="drive">Add a drive</button>${D.length ? `<button class="link" data-drop="${view.drive}">Remove this drive</button>` : ""}</div></div>` : ""}
-    ${!S.places.some(latest) ? "" : `<div class="box grey"><h3>How many riders must I count?</h3><label><span>Wearing a helmet now <output id="o1"></output></span><input type="range" id="n1" min="10" max="90" step="5" value="${view.need.rate}"></label>
-      <label><span>Rise I want to be able to see <output id="o2"></output></span><input type="range" id="n2" min="3" max="25" value="${view.need.change}"></label><div id="needed" aria-live="polite"></div></div>`}${foot()}</section>`;
+    ${D.length ? `<p class="soft">${done.length ? `${rose} of ${done.length} ${done.length === 1 ? "drive" : "drives"} clearly raised helmet use.` : ""} A rise only counts when it is bigger than chance, and bigger than on a road with no drive.</p>
+      <div class="list">${D.map((d, i) => `<button data-drive="${i}" aria-pressed="${i === view.drive}"><b>${esc(d.name)}</b><span>${d.result ? VERDICT[d.result.verdict][1] : `Waiting for a ${d.before ? "second" : "first"} count`}</span><span class="soft">${day(d.date)}</span></button>`).join("")}</div>
+      <div class="acts"><button data-do="drive">Add a drive</button><button class="link" data-drop="${view.drive}">Remove this drive</button></div>` : ""}
+    ${!S.places.some(latest) ? "" : `<div class="ahead"><h2>Plan the next count</h2><label><span>Wearing a helmet now <output id="o1"></output></span><input type="range" id="n1" min="10" max="90" step="5" value="${view.need.rate}"></label>
+      <label><span>Rise I want to notice <output id="o2"></output></span><input type="range" id="n2" min="3" max="25" value="${view.need.change}"></label><div id="needed" aria-live="polite"></div></div>`}${foot()}</section>`;
 }
 async function needed() {
   if (!$("#n1")) return;
   const a = view.need.rate = +$("#n1").value; const b = view.need.change = Math.min(+$("#n2").value, 97 - a);
   $("#o1").textContent = a + "%"; $("#o2").textContent = b + " points";
   const r = await api(`need?rate=${a / 100}&change=${b / 100}`);
-  if ($("#needed")) $("#needed").innerHTML = `<dl class="facts"><dt>Pictures checked by a person</dt><dd>${num(r.checks)}</dd><dt>Riders on video, about</dt><dd>${num(r.film)}</dd><dt>Or counted by hand at the road</dt><dd>${num(r.by_hand)}</dd></dl><p class="note">Do this before, and again after, at the drive place and at one comparison place. It gives an 80% chance to notice a real rise from ${a}% to ${a + b}%. A smaller rise needs many more riders.</p>`;
+  if ($("#needed")) $("#needed").innerHTML = `<p>Check <b>${num(r.checks)}</b> of about ${num(r.film)} riders on video, or count <b>${num(r.by_hand)}</b> by hand.</p><p class="note">Before and again after, on the drive road and on one road with no drive. This gives an 80% chance to notice a real rise.</p>`;
 }
 
 /* ---------------- adding things */
