@@ -1,5 +1,7 @@
 # Pitch facts
 
+**Making slides? Start with [SLIDES](SLIDES.md): everything in slide order.**
+
 Numbers and lines that are safe to use in the slides, report, video and pitch. The counted part is written by
 `research/67_pitch_facts.py`, so run it again after any change. Details are in [RESULTS](RESULTS.md), [DATA](DATA.md) and [EVIDENCE](EVIDENCE.md).
 

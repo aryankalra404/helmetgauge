@@ -12,9 +12,11 @@ try:
             with socket.socket() as s:
                 if not s.connect_ex(("127.0.0.1", port)): break
             time.sleep(.25)
-        b = pw.chromium.launch(channel="chrome", headless=True); p = b.new_page(viewport=dict(width=1240, height=820), device_scale_factor=2)
-        for n in ("find", "check", "act", "prove"):
-            p.goto(f"http://127.0.0.1:{port}/#{n}"); p.reload(); p.wait_for_timeout(900); p.screenshot(path=str(HERE / f"src/shots/{n}.png"))
+        b = pw.chromium.launch(channel="chrome", headless=True); p = b.new_page(viewport=dict(width=1440, height=810), device_scale_factor=2)
+        for n in ("find", "check", "act", "prove", "india"):
+            p.goto(f"http://127.0.0.1:{port}/?{n}#{'find' if n == 'india' else n}"); p.wait_for_timeout(5000)  # the map needs a moment
+            if n == "india": p.click("[data-level=india]"); p.wait_for_timeout(6000)
+            p.screenshot(path=str(HERE / f"src/shots/{n}.png"))
         b.close()
 finally: srv.terminate(); shutil.rmtree(t)
-for n in ("find", "prove"): shutil.copy(HERE / f"src/shots/{n}.png", ROOT / f"docs/pictures/{n}.png")
+for n in ("find", "check", "act", "prove", "india"): shutil.copy(HERE / f"src/shots/{n}.png", ROOT / f"docs/pictures/{n}.png")
