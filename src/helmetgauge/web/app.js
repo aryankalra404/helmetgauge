@@ -98,7 +98,7 @@ addEventListener("afterprint", () => { if (!paper) return; paper = null; cam = v
 function fit() {
   const P = S.places.filter(p => p.spot).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), [W, H] = mapSize();
   const u = Math.max((Math.max(...X) - Math.min(...X)) / Math.max(W - (W < 600 ? 110 : 190), 80), (Math.max(...Y) - Math.min(...Y)) / Math.max(H - (H < 500 ? 90 : 250), 80), .35);
-  cam = { x: (Math.max(...X) + Math.min(...X)) / 2, y: (Math.max(...Y) + Math.min(...Y)) / 2 + (W < 600 && !paper ? -45 : 12) * u, u, home: u }; /* on a phone, leave room for the box at the top */
+  cam = { x: (Math.max(...X) + Math.min(...X)) / 2, y: (Math.max(...Y) + Math.min(...Y)) / 2 + (W < 600 && !paper ? (S.places.some(latest) ? -45 : -20) : 12) * u, u, home: u }; /* on a phone, leave room for the box at the top */
 }
 function look() {
   const [W, H] = mapSize(), g = $("svg", mapBox); if (!W || !H) return;

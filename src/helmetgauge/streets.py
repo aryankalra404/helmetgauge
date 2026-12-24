@@ -7,7 +7,7 @@ import re
 import urllib.parse
 import urllib.request
 
-SERVERS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+SERVERS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter")
 KINDS = dict(motorway=3, trunk=3, primary=3, secondary=2, tertiary=2, unclassified=1, residential=1)  # how wide it is drawn
 SHAPE = 1.25  # the map is this much wider than high
 CREDIT = "Streets: OpenStreetMap contributors, ODbL."
@@ -45,7 +45,7 @@ def fetch(box: list[float]) -> dict:
                 return shape(json.load(f), box)
         except (OSError, ValueError):
             continue
-    raise ValueError("The street map could not be fetched. Check the internet connection and try again. The places are saved.")
+    raise ValueError("The places are saved, but the street map could not be fetched. The free map server may be busy, or there is no internet. Try again in a few minutes.")
 
 
 def shape(found: dict, box: list[float]) -> dict:
