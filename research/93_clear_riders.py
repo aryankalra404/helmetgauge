@@ -3,14 +3,15 @@ Sides, fixed before any rider was looked at: practice = EdgeVision (Gujarat) and
 Riders are proposed by the public finders with a low bar, never by the helmet model. Helmets are read by eye. No helmet rate may be quoted from these pictures: many were found by searching for helmets.
 usage: 93_clear_riders.py propose test|practice [PART PARTS]   -> local/clear/SIDE_PART.json
        93_clear_riders.py sheets test|practice [MOST]          -> local/clear/SIDE_riders.json and SIDE_N.jpg
-       93_clear_riders.py lock                                 -> data/clear_labels.json, before any model answers
+       93_clear_riders.py lock test|test2                      -> data/clear_labels.json, clear_labels2.json, before any model answers
        93_clear_riders.py ask NAME...                          -> practice side only, as often as wanted
        93_clear_riders.py final OLD NEW                        -> test side, once"""
 import glob, hashlib, importlib, json, os, random, re, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageOps
 P = importlib.import_module("65_weather_riders"); W, N = 236, 8
-def side(s): return "test" if s["side"] == "test" or s["author"].startswith("Bhakti") else "practice"
+def side(s): return "test2" if s["side"] == "test" and s["file"] in LATER else "test" if s["side"] == "test" or s["author"].startswith("Bhakti") else "practice"
+LATER = set(json.load(open("data/clear_later.json"))) if os.path.exists("data/clear_later.json") else set()
 def moments(s):
     p = "local/clear/" + s["file"]
     if s["kind"] == "photo": yield 0, ImageOps.exif_transpose(Image.open(p)).convert("RGB"); return
@@ -32,13 +33,13 @@ def ask(name, R):
 if __name__ == "__main__":
     what, name = (sys.argv[1:3] + ["test"])[:2]
     if what == "lock":
-        assert not os.path.exists("data/clear_labels.json"), "already locked"; R = read("test"); json.dump(R, open("data/clear_labels.json", "w"), indent=0); L = [r[q] for r in R for q in ("driver", "behind")]
-        print(len(R), "two-wheelers from", len({r["clip"] for r in R}), "pictures by", len({r["author"] for r in R}), "authors;", {k: L.count(k) for k in ("H", "N", "N*")}, hashlib.sha256(open("data/clear_labels.json", "rb").read()).hexdigest()[:16]); sys.exit()
+        name = sys.argv[2]; out = dict(test="data/clear_labels.json", test2="data/clear_labels2.json")[name]; assert not os.path.exists(out), "already locked"; R = read(name); json.dump(R, open(out, "w"), indent=0); L = [r[q] for r in R for q in ("driver", "behind")]
+        print(len(R), "two-wheelers from", len({r["clip"] for r in R}), "pictures by", len({r["author"] for r in R}), "authors;", {k: L.count(k) for k in ("H", "N", "N*")}, hashlib.sha256(open(out, "rb").read()).hexdigest()[:16]); sys.exit()
     if what == "ask":
         for n in sys.argv[2:]: print(n, ask(n, read("practice"))[0], flush=True)
         sys.exit()
     if what == "final":
-        assert not os.path.exists("data/clear_results.json"), "this test was already run"; R = json.load(open("data/clear_labels.json")); (a, x), (b, y) = (ask(n, R) for n in sys.argv[2:4]); out = dict(old=[sys.argv[2], a], new=[sys.argv[3], b], fixed=sum(q and not p for p, q in zip(x, y)), broken=sum(p and not q for p, q in zip(x, y))); json.dump(out, open("data/clear_results.json", "w"), indent=1); print(json.dumps(out, indent=1)); sys.exit()
+        assert not os.path.exists("data/clear_results.json"), "this test was already run"; A, B = (json.load(open(f"data/clear_labels{k}.json")) for k in ("", 2)); R = A + B; (a, x), (b, y) = (ask(n, R) for n in sys.argv[2:4]); out = dict(old=[sys.argv[2], a], new=[sys.argv[3], b], fixed=sum(q and not p for p, q in zip(x, y)), broken=sum(p and not q for p, q in zip(x, y)), parts={k: {n: ask(n, V)[0] for n in sys.argv[2:4]} for k, V in (("first", A), ("second", B))}); json.dump(out, open("data/clear_results.json", "w"), indent=1); print(json.dumps(out, indent=1)); sys.exit()
     if what == "propose":
         from ultralytics import YOLO; from helmetgauge.vision import _weights, device
         F, J = importlib.import_module("62_train_finder"), importlib.import_module("57_night_photos"); part, parts = (int(v) for v in sys.argv[3:5]) if len(sys.argv) > 3 else (0, 1); R, dev = [], device(); U, C = YOLO(_weights("UVH-26-MV-YOLOv11-S.pt")), YOLO("local/models/yolo11m.pt"); os.makedirs("local/clear/frames", exist_ok=True)

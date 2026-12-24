@@ -404,3 +404,7 @@ At least 40 bare or covered heads and 40 helmets are needed, or it is only a loo
 
 **Locked 24 Dec, before any model answered:** 161 two-wheelers from 112 pictures by 7 authors, `data/clear_labels.json` (sha256 starts `f24c4bc3e00083d2`): 54 helmets, 93 bare heads, 35 covered heads. Most are from DATS_2022.
 On the practice side (102 two-wheelers), the model in the app got 43 of 43 helmets, 54 of 58 bare heads and 15 of 23 covered heads right. So sharp faces are not the problem, covered heads are.
+
+**24 Dec, 17:25, a second part, before any model answered and before its riders were seen:** the search found more openly licensed Commons photos after the first part was locked (`data/clear_later.json`), so the test would no longer rest mostly on one author. They are read the same way and locked as `data/clear_labels2.json`.
+The marks stay the same and use both parts together. The result is also given for each part alone.
+Locked 24 Dec, 17:30, before any model answered: 40 more two-wheelers (`data/clear_labels2.json`, sha256 in the commit). Unclear heads and repeats of the same rider were left out.
