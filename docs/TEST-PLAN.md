@@ -297,7 +297,7 @@ This is an exception to "no model changes after this" above. A copy is trained. 
 
 **Fresh pictures, for the test only:**
 
-- *Bengaluru:* UVH-26-Val photos with two or more two-wheelers at least 150 pixels high that no round and no training has used (1,307 photos).
+- *Bengaluru:* UVH-26-Val photos with two or more two-wheelers at least 150 pixels high that no round and no training has used (1,207 photos; the first count here said 1,307, before the photos of the first study were taken out).
 - *Jodhpur:* the dry-weather drive of IDS-JODHA. The first 60% of the time may be used for training, the last 35% only for the test, the 5% between is left out.
 
 **Who is in it:** (a) *Covered heads:* two-wheelers put forward by a general picture model that knows nothing of our models' answers (SigLIP 2, asked for caps, scarves and turbans),
