@@ -222,3 +222,15 @@ reader could judge and 10 from those it could not.
   human check, which the tool asks for at every place.
 - **A real helmet drive.** The rises in T5 were made by leaving out vehicles from real pictures.
 - **Fines.** The tool misses some riders without helmets. It is for counting, never for fining.
+
+## A look at blurred faces (24 Dec, no pass mark)
+
+Most training photos are from Bengaluru, where the makers blurred the faces. So we asked if the model still works on clear cameras. We gave the current model the clear pictures of rounds 6, 7 and 8 again, then the same pictures with the head area blurred by us (`research/91_blur_check.py`).
+
+| Pictures | Balanced, clear | Balanced, blurred |
+|---|---|---|
+| Round 6, city video | 89.0% | 91.8% |
+| Round 7, night, rain, village clips | 95.9% | 85.9% |
+| Round 8, police cameras at night | 89.3% | 78.3% |
+
+Clear is better in two of three. In the city video, blurring made it catch more bare heads (73 of 82 instead of 64) and miss more helmets (105 of 111 instead of 111). So on clear city video it may miss a few more bare heads because it learned from blurred faces.
