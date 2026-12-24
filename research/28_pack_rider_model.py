@@ -12,7 +12,7 @@ T = importlib.import_module("27_train_rider_model")
 def pack(name, fit, out):
     d = torch.load(f"local/rider/{name}.pt", weights_only=True); from transformers import AutoConfig
     c = AutoConfig.from_pretrained(f"facebook/dinov2-{d['base']}").to_dict(); c = {k: c[k] for k in ("hidden_size", "num_hidden_layers", "num_attention_heads", "mlp_ratio", "image_size", "patch_size", "layerscale_value", "qkv_bias", "layer_norm_eps", "use_swiglu_ffn", "hidden_act")}
-    save_file({k: v.contiguous() for k, v in d["state"].items()}, str(out), metadata=dict(size=str(d["size"]), config=json.dumps(c), fit=json.dumps(np.round(fit, 4).tolist())))
+    save_file({k: v.contiguous() for k, v in d["state"].items()}, str(out), metadata=dict(size=str(d["size"]), low=str(d.get("low", .74)), config=json.dumps(c), fit=json.dumps(np.round(fit, 4).tolist())))
 
 def fit_chances(W):
     """For each question: chance = squash((a + more * log(looks)) * z + b). Found on each source with equal weight."""

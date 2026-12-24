@@ -384,6 +384,9 @@ These photos are by day from the camera network the model learned from, so this 
 **24 Dec, a third set of copies, before any of them was trained:** 314 sharp daytime two-wheelers (102 covered heads, from the practice side of round 11) are added to the lessons (`research/94`, `research/95`). 104 others, by the same photographers but not the same people, join the practice pictures.
 The choosing rule stays the same and covers the second and third set together. Only the one chosen copy meets the locked test, once.
 
+**24 Dec, 20:05, test still closed:** the best of the second and third sets gets 70.1% of the practice covered heads right (old model 54.3%), with helmets 0.8 points lower (`data/caps_choice3.json`). That is better, but well short of 85%, so the locked test was not run on it.
+A fourth set is trained (`research/97`): the same recipe with bigger pictures, and with a closer look at the heads only. `research/98` chooses, alone or two together, with the same practice pictures and a rule written before they had finished. The marks do not change.
+
 # Round 11: sharp, clear daytime pictures. Written 24 Dec before any of its riders were seen
 
 **Why:** the Bengaluru and Delhi photos have faces blurred by their makers. A normal road camera is sharp. The model must work there too.

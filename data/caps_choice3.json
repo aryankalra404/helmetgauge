@@ -1,0 +1,188 @@
+{
+ "table": {
+  "final2": {
+   "name": "final2",
+   "keep": 1,
+   "covered": 54.3,
+   "bare": 94.3,
+   "helmets": 98.0,
+   "earlier": 100.0
+  },
+  "tw_1_k0": {
+   "name": "tw_1",
+   "keep": 0,
+   "covered": 72.0,
+   "bare": 94.7,
+   "helmets": 96.9,
+   "earlier": 100.0
+  },
+  "tw_1_k25": {
+   "name": "tw_1",
+   "keep": 0.25,
+   "covered": 70.1,
+   "bare": 95.5,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "tw_1_k50": {
+   "name": "tw_1",
+   "keep": 0.5,
+   "covered": 66.5,
+   "bare": 95.1,
+   "helmets": 97.8,
+   "earlier": 100.0
+  },
+  "tw_2_k0": {
+   "name": "tw_2",
+   "keep": 0,
+   "covered": 75.0,
+   "bare": 94.7,
+   "helmets": 95.2,
+   "earlier": 100.0
+  },
+  "tw_2_k25": {
+   "name": "tw_2",
+   "keep": 0.25,
+   "covered": 72.6,
+   "bare": 95.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "tw_2_k50": {
+   "name": "tw_2",
+   "keep": 0.5,
+   "covered": 66.5,
+   "bare": 95.1,
+   "helmets": 96.8,
+   "earlier": 100.0
+  },
+  "tw_3_k0": {
+   "name": "tw_3",
+   "keep": 0,
+   "covered": 73.8,
+   "bare": 96.3,
+   "helmets": 95.0,
+   "earlier": 99.8
+  },
+  "tw_3_k25": {
+   "name": "tw_3",
+   "keep": 0.25,
+   "covered": 69.5,
+   "bare": 95.9,
+   "helmets": 96.3,
+   "earlier": 99.9
+  },
+  "tw_3_k50": {
+   "name": "tw_3",
+   "keep": 0.5,
+   "covered": 67.7,
+   "bare": 95.1,
+   "helmets": 97.4,
+   "earlier": 99.9
+  },
+  "el_1_k0": {
+   "name": "el_1",
+   "keep": 0,
+   "covered": 67.1,
+   "bare": 95.5,
+   "helmets": 96.9,
+   "earlier": 100.0
+  },
+  "el_1_k25": {
+   "name": "el_1",
+   "keep": 0.25,
+   "covered": 65.2,
+   "bare": 94.3,
+   "helmets": 97.5,
+   "earlier": 100.0
+  },
+  "el_1_k50": {
+   "name": "el_1",
+   "keep": 0.5,
+   "covered": 63.4,
+   "bare": 94.7,
+   "helmets": 97.7,
+   "earlier": 100.0
+  },
+  "el_2_k0": {
+   "name": "el_2",
+   "keep": 0,
+   "covered": 68.9,
+   "bare": 94.7,
+   "helmets": 96.1,
+   "earlier": 100.0
+  },
+  "el_2_k25": {
+   "name": "el_2",
+   "keep": 0.25,
+   "covered": 66.5,
+   "bare": 94.7,
+   "helmets": 96.6,
+   "earlier": 100.0
+  },
+  "el_2_k50": {
+   "name": "el_2",
+   "keep": 0.5,
+   "covered": 62.2,
+   "bare": 94.3,
+   "helmets": 97.7,
+   "earlier": 100.0
+  },
+  "el_3_k0": {
+   "name": "el_3",
+   "keep": 0,
+   "covered": 71.3,
+   "bare": 95.9,
+   "helmets": 95.0,
+   "earlier": 100.0
+  },
+  "el_3_k25": {
+   "name": "el_3",
+   "keep": 0.25,
+   "covered": 70.1,
+   "bare": 94.7,
+   "helmets": 96.3,
+   "earlier": 100.0
+  },
+  "el_3_k50": {
+   "name": "el_3",
+   "keep": 0.5,
+   "covered": 66.5,
+   "bare": 94.7,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "el_4_k0": {
+   "name": "el_4",
+   "keep": 0,
+   "covered": 72.0,
+   "bare": 95.5,
+   "helmets": 95.6,
+   "earlier": 100.0
+  },
+  "el_4_k25": {
+   "name": "el_4",
+   "keep": 0.25,
+   "covered": 69.5,
+   "bare": 95.5,
+   "helmets": 96.6,
+   "earlier": 100.0
+  },
+  "el_4_k50": {
+   "name": "el_4",
+   "keep": 0.5,
+   "covered": 67.1,
+   "bare": 95.5,
+   "helmets": 96.9,
+   "earlier": 100.0
+  }
+ },
+ "best": {
+  "name": "tw_1",
+  "keep": 0.25,
+  "covered": 70.1,
+  "bare": 95.5,
+  "helmets": 97.2,
+  "earlier": 100.0
+ }
+}

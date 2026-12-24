@@ -17,10 +17,10 @@ GREY = (124, 116, 104)
 WEIGHTS = Path(__file__).with_name("riders.safetensors")
 
 
-def view(im: Image.Image, box, size: int) -> Image.Image:
-    """The upper three quarters of the two-wheeler, with a little room around it, on a square."""
+def view(im: Image.Image, box, size: int, low: float = .74) -> Image.Image:
+    """The upper part of the two-wheeler (down to `low` of its height), with a little room around it, on a square."""
     x, y, w, h = box
-    X = (x - .08 * w, y - .14 * h, x + 1.08 * w, y + .74 * h)
+    X = (x - .08 * w, y - .14 * h, x + 1.08 * w, y + low * h)
     s = size / max(X[2] - X[0], X[3] - X[1])
     q, cx, cy = size / 2 / s, (X[0] + X[2]) / 2, (X[1] + X[3]) / 2
     if s > .8:
@@ -69,7 +69,8 @@ class RiderModel:
         with safe_open(str(path), "pt") as f:
             meta = f.metadata()
             state = {k: f.get_tensor(k).float() for k in f.keys()}
-        self.size, self.fit, self.dev = int(meta["size"]), np.array(json.loads(meta["fit"])), device()
+        self.size, self.low = int(meta["size"]), float(meta.get("low", .74))
+        self.fit, self.dev = np.array(json.loads(meta["fit"])), device()
         self.net = network(json.loads(meta["config"]))
         self.net.load_state_dict(state)
         self.net.to(self.dev).eval()
@@ -80,7 +81,7 @@ class RiderModel:
 
         out = []
         for k in range(0, len(looks), 32):
-            x = np.stack([np.asarray(view(im, b, self.size), np.float32) for im, b in looks[k:k + 32]]).transpose(0, 3, 1, 2) / 255
+            x = np.stack([np.asarray(view(im, b, self.size, self.low), np.float32) for im, b in looks[k:k + 32]]).transpose(0, 3, 1, 2) / 255
             with torch.no_grad():
                 x = torch.from_numpy(x).to(self.dev)
                 out.append(((self.net(x) + self.net(x.flip(3))) / 2).float().cpu().numpy())
