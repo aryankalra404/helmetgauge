@@ -72,7 +72,7 @@ A person checks a small sample at each place, and that corrects the computer's c
 | Round 4 | 238 new Myanmar clips | 4 of 5 marks met |
 | Round 5 | 240 new Bengaluru photos | 7 of 8 marks met. Single riders judged right: 91.3%. After 100 checks the rate was typically 2.2 points off |
 | Round 6, several Indian cities | 154 two-wheelers in short clips from fixed cameras | 2 of 3 marks met. Found 86 in 100, single people judged right 91%, rate +7.2 points off (mark 7) |
-| Round 7, night, rain, village roads | 168 two-wheelers in 44 clips | 3 of 3 marks met. Found at night 90, in rain 93, on village roads 96 in 100. Single people judged right 94%, rate -1.2 points off |
+| Round 7, night, rain, village roads | 168 two-wheelers in 44 clips, 18 from India and 26 from seven other Asian countries | 3 of 3 marks met. Found at night 90, in rain 93, on village roads 96 in 100. Single people judged right 94%, rate -1.2 points off |
 | Round 7b, clear night, rain and village photos | 120 two-wheelers | no mark set. Found 92 in 100, helmets right 97%, only 9 bare heads |
 | Round 7c, real rain drive, Jodhpur | 29 two-wheelers | no mark set. 14 of 17 bare heads and 17 of 17 helmets right |
 | Round 8, police cameras at night, Kerala | 341 photos, 490 heads | 3 of 3 marks met. Found 98 in 100, single people judged right 89%, rate -2.3 points off |
@@ -93,6 +93,7 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 ## Do not say
 
+- "Tested on Indian roads at night, in rain and in villages" for round 7. 26 of its 44 scored clips are from other Asian countries. On the 18 Indian ones alone it judged 96% right (43 two-wheelers), looked at after the test.
 - "Better than other teams" or "works everywhere".
 - A helmet rate for Bengaluru, Ahmedabad or any place seen in a demo clip.
 - A helmet rate for the real Delhi spots. We have not counted there. The crash numbers there are of all road users, not riders.

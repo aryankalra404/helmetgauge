@@ -104,6 +104,8 @@ round ran once on pictures or video the tool had never seen. Every number comes 
 
 The final models, locked before the run, on clips and photos they had never seen. **8 of 9 marks met.**
 
+Round 7 (night, rain, village) has 44 scored clips: 18 from India, 26 from Vietnam and six other Asian countries. Split afterwards (`research/102_round7_by_country.py`, not a mark): single riders judged right 95.6% on the Indian clips (43 two-wheelers), 90.8% on the others (125).
+
 - **Missed: the wearing rate from the computer alone on video from several Indian cities, 7.2 points too high, mark 7.** It got every helmet right there, but took 19 in 100
   bare heads for helmets, so the rate reads too high. A miss is a miss, even by 0.2. It is the reason a person checks a sample at each place.
 - **Night.** On clips it found 90 in 100 riders. Only 12 bare heads could be read there, too few to say much. The Kerala police cameras had 119, and it got
