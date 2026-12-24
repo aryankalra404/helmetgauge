@@ -26,8 +26,8 @@ A before-and-after check of one drive needs four counts: the drive place and one
 |---|---|---|
 | 1 | Load the police list of accident spots (`helmetgauge places list.csv --project folder`, or **Add a list of places** in the app), choose 10, get permission, add three years of rider deaths for each | the places are on the map, marked not counted yet |
 | 2 | First count at each place, same weekday and hour | each has a rate and a range |
-| 3 | The drive at the place on top, none at its partner | dates written down |
-| 4 to 5 | Count both again, same weekday and hour | the app says rose, fell or too small to tell |
+| 3 | The drive at five places, none at five similar ones | dates written down |
+| 4 to 5 | Count all ten again, same weekday and hour | the app says rose, fell or too small to tell |
 | 6 | Committee meets: keep, move or stop the drive | the choice is in the minutes |
 
 **Is the pilot good?** Every place got a count, the checks took the time we guessed or less, and the committee used the

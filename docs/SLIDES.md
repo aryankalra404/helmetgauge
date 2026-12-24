@@ -93,8 +93,8 @@ Picture: `results.png`
 
 - A helmet cuts the risk of dying in a crash by about **42%** (Cochrane review, 2008).
 - If 1 in 10 of the 59,161 had worn one: about **2,500 fewer deaths a year**. This is a sum, not a forecast.
-- **Target for the pilot:** helmet use up 10 points on roads that get a drive, compared with similar roads that do not.
-- What that is worth: going from 60% to 70% means about **6% fewer rider deaths** on that road, if traffic stays the same. Also a sum, not a forecast.
+- **Target for the pilot:** helmet use up 15 points on five roads that get a drive, next to five similar roads that do not. That is the size our tests show the app can see. It needs about 420 riders checked for each group of roads in each count, so 100 on each of five roads is enough. A 10-point rise needs about 1,000.
+- What that is worth: going from 60% to 75% means about **8% fewer rider deaths** on that road, if traffic stays the same. Also a sum, not a forecast.
 - **How we measure it:** the app itself, with a count before and after on both roads.
 
 ## 8. Feasibility and adoption
@@ -102,7 +102,7 @@ Picture: `results.png`
 - **Who:** the district road safety committee owns it. One officer or city staff member runs it. A college group can film and check.
 - **Cost:** free, open software. One ordinary laptop and a phone on a stand, or a camera already on the road. No server, no monthly fee.
 - **Time:** about 10.5 hours a month for ten roads, plus travel. This is our estimate, to be measured in the pilot.
-- **Pilot, 6 weeks:** week 1 choose 10 roads. Week 2 count. Week 3 drive. Weeks 4 and 5 count again. Week 6 the committee decides.
+- **Pilot, 6 weeks:** week 1 choose 10 roads. Week 2 count. Week 3 drive on five of them, none on five similar ones. Weeks 4 and 5 count again. Week 6 the committee decides.
 - No police force has agreed yet. A pilot partner is what we ask for.
 
 ## 9. Scalability

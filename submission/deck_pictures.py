@@ -47,8 +47,9 @@ def tile(im, vs, crop, name, size=(920, 1080)):
 
 def pictures():
     look = Image.open(ROOT / "docs/pictures/look.jpg").convert("RGB")
-    look.crop((1362, 285, 1721, 706)).resize((920, 1080), Image.LANCZOS).save(OUT / "day.jpg", quality=90)
-    look.crop((880, 172, 1370, 704)).resize((920, 1000), Image.LANCZOS).save(OUT / "street.jpg", quality=90)
+    Image.open(M / "s260096_marked.png").convert("RGB").crop((566, 0, 1478, 1080)).resize((1368, 1620), Image.LANCZOS).save(OUT / "cover.jpg", quality=92)
+    im, vs = frame("s971001"); v = min(vs, key=lambda q: abs(q["box"][0] - 1050) + abs(q["box"][1] - 680)); hide(im, v); tile(im, [v], (1012, 625, 1353, 1025), "day")
+    frame("s79827")[0].crop((540, 580, 1000, 1080)).resize((920, 1000), Image.LANCZOS).save(OUT / "street.jpg", quality=90)
     look.crop((620, 172, 1690, 642)).resize((1926, 846), Image.LANCZOS).save(OUT / "boxes.jpg", quality=92)
     im, vs = frame("night_0"); hide(im, vs[0]); tile(im, vs[:1], (840, 640, 1215, 1080), "night")
     im, vs = frame("rain_2"); hide(im, vs[0], [(.49, .06), (.66, .1)], (.72, .5, 1, .9)); tile(im, vs[:1], (1250, 390, 1838, 1080), "rain")
@@ -60,8 +61,8 @@ def india(b):
     I = json.load(open(ROOT / "src/helmetgauge/web/india.json")); W, H = I["size"]
     colour = lambda s: next(c for t, c in ((.8, "#8f1414"), (.6, "#d9361f"), (.4, "#ef8a26"), (0, "#e0b23a")) if round((s["drivers"] + s["passengers"]) / max(s["riders"], 1), 2) >= t)
     dots = lambda f, r: "".join(f'<circle cx="{L[i]}" cy="{L[i + 1]}" r="{r}" fill="{f(s)}"/>' for s in I["states"] for L in s["dots"] for i in range(0, len(L), 2))
-    for name, body in (("india_light", f'<path d="{I["outline"]}" fill="#e9edf3"/><path d="{I["borders"]}" fill="none" stroke="#fff" stroke-width="1.6"/>' + dots(colour, 3.1)),
-                       ("india_dark", f'<path d="{I["outline"]}" fill="#1d3763"/>' + dots(lambda s: "#ff5a3c", 2.9))):
+    body = f'<path d="{I["outline"]}" fill="#e9edf3"/><path d="{I["borders"]}" fill="none" stroke="#fff" stroke-width="1.6"/>' + dots(colour, 3.1)
+    for name in ("india_light",):
         p = b.new_page(viewport=dict(width=W, height=H), device_scale_factor=2)
         p.set_content(f'<style>body{{margin:0}}</style><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">{body}</svg>'); p.screenshot(path=str(OUT / f"{name}.png"), omit_background=True); p.close()
 
