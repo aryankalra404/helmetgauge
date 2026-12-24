@@ -9,7 +9,7 @@
 | Motorcycle Safety Violation Dataset: police cameras in Kozhikode, Kerala, 3,927 photos, 1,105 of them at night | Arun Natarajan and others, NIT Calicut, with the Kozhikode District Police, doi.org/10.6084/m9.figshare.32310867 | CC BY 4.0 | No. Only the list of which photo is used for what |
 | 262 photos and clips of night, rain and village roads by many people | Pexels and others, each with author and page in `data/weather_sources.json` | Pexels License, some CC | No. Only our labels |
 | TrafficCAM: fixed traffic cameras in Indian cities. Kept for a final test only | Deng and others, "TrafficCAM: A Versatile Dataset for Traffic Flow Segmentation", doi.org/10.6084/m9.figshare.25399681 | CC BY 4.0 | No |
-| Two-wheeler finder, YOLOv11-S trained on UVH-26 | huggingface.co/iisc-aim/UVH-26 | Apache 2.0 on its page (made with Ultralytics, AGPL-3.0) | No, downloaded |
+| Starting point of the two-wheeler finder: YOLOv11-S trained on UVH-26 | huggingface.co/iisc-aim/UVH-26 | Apache 2.0 on its page (made with Ultralytics, AGPL-3.0) | Yes, trained further on Delhi night, dusk and rain photos, as `finder.pt` |
 | Ultralytics, runs the finder | github.com/ultralytics/ultralytics | AGPL-3.0 | No, installed |
 | DINOv2-small, the starting point of the rider model | Meta, huggingface.co/facebook/dinov2-small | Apache 2.0 | Yes, trained further, as `riders.safetensors` |
 | Rounds 1 and 2 only: YOLO11 pose, DINOv2-base, CLIP ViT-B/16 | Ultralytics, Meta, OpenAI | AGPL-3.0, Apache 2.0, MIT | No, not used any more |
@@ -40,7 +40,7 @@ Pakokku, Pathein and Yangon (8 places) are only for the final video test. Its la
 
 | Set | Training | Final test only |
 |---|---|---|
-| Delhi, night, dusk and rain | drives that are not in the makers' benchmark; the benchmark's practice half only to choose settings | the benchmark's test half |
+| Delhi, night, dusk and rain | drives that are not in the makers' benchmark; the benchmark's practice half only to choose settings | none: the makers keep the answers of their test half private, so it cannot be scored |
 | Kerala police cameras | one camera and seven other roads, plus 855 daylight photos | every other camera and three roads. Daylight photos of those roads are thrown out too |
 | Jodhpur rain drive | minutes 0 to 4:30 | from minute 5 on |
 | Night, rain and village clips and photos | those marked `train` | those marked `test` |
