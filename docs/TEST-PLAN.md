@@ -380,3 +380,21 @@ The marks and the locked labels do not change, and the test is still run once, o
 **24 Dec, before the second set of copies was trained:** the app's model learned from about 50 Pexels clips. Pexels does not allow automatic collecting for machine learning, so the new copies start from an earlier copy made before those clips and see none of them.
 Practice therefore leaves the Pexels clips out. Heads are also blurred at random in training, because the Bengaluru photos have blurred faces and clear city video does not. Round 7 is made of Pexels clips too; S4 stays as written, although the old model learned from that kind of clip and the new one did not.
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
+
+# Round 11: sharp, clear daytime pictures. Written 24 Dec before any of its riders were seen
+
+**Why:** the Bengaluru and Delhi photos have faces blurred by their makers. A normal road camera is sharp. The model must work there too.
+
+**Pictures:** openly licensed photos and one video from India, found by another session (`local/clear/sources.json`: author, page and licence of each). No Pexels or Pixabay.
+Test side: 182 photos of DATS_2022 (CC BY 4.0) and 23 Wikimedia Commons files by 19 authors. Practice side: EdgeVision and IMVTD (CC BY 4.0). No author is on both sides. The DATS photos were first meant for teaching and were moved to the test before anyone looked at a rider, because the test side was too small.
+
+**Riders:** two-wheelers at least 150 pixels high, put forward by the public finders with a low bar, at most 3 from one picture. Heads are read by eye with no model answers. Unclear heads are left out. The labels are locked before any model answers.
+
+**Models:** the one now in the app and the one chosen in round 10, asked once each.
+
+| | Mark for the model that goes into the app |
+|---|---|
+| C1 Balanced, all clear heads | at least 85% |
+| C2 Against the model now in the app, balanced | not more than 2 points lower |
+
+At least 40 bare or covered heads and 40 helmets are needed, or it is only a look. Many Commons photos were found by searching for helmets, so **no helmet rate** comes from this round, only how often a single rider is judged right.
