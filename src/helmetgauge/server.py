@@ -1,6 +1,7 @@
 """The local web app. Runs on your own computer; nothing is sent anywhere."""
 from __future__ import annotations
 
+import asyncio
 import importlib.util
 import shutil
 import tempfile
@@ -149,6 +150,15 @@ def make_app(project: Project) -> FastAPI:
     async def tally(day: str = Form(...), file: UploadFile = File(...)):
         text = (await file.read(2_000_000)).decode("utf-8", "replace")
         return dict(added=[s["id"] for s in project.import_tally(text, day)])
+
+    @app.post("/api/list")
+    async def place_list(file: UploadFile = File(...)):
+        out = project.import_list((await file.read(2_000_000)).decode("utf-8", "replace"))
+        try:
+            await asyncio.to_thread(project.put_on_map, {})
+        except Exception as e:
+            out["no_map"] = str(e) if isinstance(e, ValueError) else "The places are saved, but the streets could not be fetched. Try Change map later."
+        return out
 
     @app.post("/api/count")
     async def count_files(place: str = Form(...), day: str = Form(...), files: list[UploadFile] = File(...)):

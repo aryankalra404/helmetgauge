@@ -24,6 +24,7 @@ from .stats import Rate, check_weights, compare, plan, riders_needed, wearing_ra
 
 ROLES = ("all", "driver", "passenger")
 LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
+LIST_HEAD = ["place", "spot", "riders_killed", "why"]
 CSV_HEAD = ["place", "minute", "driver_helmet", "driver_none", "passenger_helmet", "passenger_none"]
 
 
@@ -148,7 +149,9 @@ class Project:
         if not flow >= 1:
             raise ValueError("Riders in an hour must be 1 or more.")
         with self.lock:
-            self.place(pid).update(name=name.strip()[:80], flow=float(flow), deaths=_deaths(deaths))
+            p = self.place(pid)
+            p.update(name=name.strip()[:80], flow=float(flow), deaths=_deaths(deaths))
+            p.pop("unknown", None)
             self.save()
 
     def remove_place(self, pid: str) -> None:
@@ -253,13 +256,41 @@ class Project:
             p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
             riders = sum(u["count"]["driver"][0] + u["count"]["passenger"][0] for u in units)
             minutes, every = len({u["frame"] for u in units}), max(u.pop("every") for u in units)  # every: 2 when only every second one was counted
-            p = p or self.add_place(name, round(riders * every / max(minutes, 1) * 60))
+            hour = max(round(riders * every / max(minutes, 1) * 60), 1)
+            p = p or self.add_place(name, hour)
+            if p.pop("unknown", None):
+                p["flow"] = hour
             s = self.add_survey(p["id"], day, "hand", units, minutes)
             if every > 1:
                 s["every"] = every
                 self.save()
             out.append(s)
         return out
+
+    def import_list(self, text: str) -> dict:
+        """Read a CSV of places to count, such as a police list of accident spots. Counts already here are not touched."""
+        rows = list(csv.DictReader(io.StringIO(text.strip().lstrip("\ufeff"))))
+        if not rows or "place" not in rows[0]:
+            raise ValueError("The first line must name the columns: " + ",".join(LIST_HEAD) + ". Only place is needed.")
+        ready = []
+        for k, r in enumerate(rows):
+            name, spot, killed = ((r.get(h) or "").strip() for h in ("place", "spot", "riders_killed"))
+            if not name:
+                raise ValueError(f"Line {k + 2} has no place name.")
+            try:
+                ready.append((name[:80], streets.read_spot(spot) if spot else None, _deaths(int(killed)) if killed else None, (r.get("why") or "").strip()[:300]))
+            except ValueError as e:
+                raise ValueError(f"Line {k + 2}: {e}") from None
+        new = 0
+        with self.lock:
+            for name, spot, killed, why in ready:  # nothing is saved unless every line could be read
+                p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
+                if not p:
+                    p, new = self.add_place(name, 100), new + 1
+                    p["unknown"] = True  # nobody has said how many riders pass here
+                p.update({k: v for k, v in dict(spot=spot, deaths=killed, why=why).items() if v not in (None, "")})
+            self.save()
+        return dict(new=new, known=len(ready) - new)
 
     # ---- the three answers
 

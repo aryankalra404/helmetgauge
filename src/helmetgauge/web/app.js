@@ -96,7 +96,7 @@ const mapSize = () => paper || [mapBox.clientWidth, mapBox.clientHeight];
 addEventListener("beforeprint", () => { if (!mapBox?.isConnected) return; paper = [718, 400]; view.cam = cam; cam = null; look(); });
 addEventListener("afterprint", () => { if (!paper) return; paper = null; cam = view.cam; look(); });
 function fit() {
-  const P = S.places.filter(p => p.spot && latest(p)).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), [W, H] = mapSize();
+  const P = S.places.filter(p => p.spot).map(p => STREETS.at(p.spot)), X = P.map(p => p[0]), Y = P.map(p => p[1]), [W, H] = mapSize();
   const u = Math.max((Math.max(...X) - Math.min(...X)) / Math.max(W - (W < 600 ? 110 : 190), 80), (Math.max(...Y) - Math.min(...Y)) / Math.max(H - (H < 500 ? 90 : 250), 80), .35);
   cam = { x: (Math.max(...X) + Math.min(...X)) / 2, y: (Math.max(...Y) + Math.min(...Y)) / 2 + (W < 600 && !paper ? -45 : 12) * u, u, home: u }; /* on a phone, leave room for the box at the top */
 }
@@ -115,23 +115,25 @@ function zoom(k, dx = 0, dy = 0) { cam.auto = false; if (!k) { cam = null; retur
 const roundUp = n => { const k = 10 ** Math.floor(Math.log10(Math.max(n, 1))); return [1, 2, 4, 6, 8, 10].map(x => x * k).find(x => x >= n * .999); };
 const size = (n, top) => 4 + 10 * Math.sqrt(Math.max(n, 0) / top);
 const topBare = () => roundUp(Math.max(...S.places.flatMap(p => p.surveys.map(x => bare(p, x))), 1)); /* the same for every month, so dots can be compared */
+const waiting = () => S.places.filter(p => !p.surveys.length).sort((a, b) => (b.deaths ?? -1) - (a.deaths ?? -1)); /* places nobody has counted yet */
 /* the stage of Find and Act. The map itself is kept between pages, so it stays where you left it. */
 function mapStage(ranks) {
   if (!STREETS) return `<section class="stage"><div class="empty"><h2>See these places on a map</h2><p class="soft">Say once where each place is. The streets are saved with your project, so the map works without internet.</p><button class="main" data-do="spots">Put them on a map</button></div></section>`;
   const at = ranks ? latest : shown, Q = S.places.filter(at), X = Q.map(at), all = Q.reduce((n, p) => n + p.flow, 0), without = Q.reduce((n, p) => n + bare(p, at(p)), 0);
-  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length} places</b><br>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
+  return `<section class="stage" id="stage" data-ranks="${ranks ? 1 : ""}"><div class="float info"><b>${esc(S.name)}, ${X.length || waiting().length} places</b><br>${X.length ? "" : "Nobody has counted helmets here yet."}<span ${X.length ? "" : "hidden"}>Wearing a helmet: ${all ? pc(1 - without / all) : "–"}<br>Without one, each hour: ${num(without)}<span class="extra"><br>Two-wheelers counted: ${num(X.reduce((n, x) => n + x.vehicles, 0))}<br>Checked by a person: ${num(X.reduce((n, x) => n + x.checked, 0))}</span><br>${ranks || !view.month ? "Latest counts" : `Counts up to ${monthName(view.month)}`}</span>${X.length && waiting().length ? `<br>Not counted yet: ${waiting().length}` : ""}${S.example ? `<br><span class="soft">Example data</span>` : ""}</div>
     <div class="float legend">${mapKey(ranks)}</div></section>`;
 }
 const needs = n => n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : num(n), needText = o => S.by_deaths ? `${needs(o.need)} in 10 years` : `${num(o.need)} an hour`;
 const topNeed = ranks => ranks && S.by_deaths ? roundUp(Math.max(...S.plan.map(o => o.need), .1) * 10) / 10 : topBare();
-const mapKey = ranks => { const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span></div>`; };
+const mapKey = ranks => { const wait = !ranks && waiting().length ? `<span><i class="wait"></i>Not counted yet</span>` : ""; if (wait && !S.places.some(latest)) return `<div class="key">${wait}</div>`; const top = topNeed(ranks), dead = ranks && S.by_deaths; return `${ranks ? `<h3>Colour</h3><div class="key"><span><i style="background:var(--no)"></i>Top ${view.drives} so far</span><span><i class="rest"></i>Can wait</span></div>` : `<h3>Wearing a helmet</h3><div class="key">${LEVELS.map(l => `<span><i class="${l[1]}"></i>${l[2]}</span>`).join("")}</div>`}<h3>${dead ? "Size: deaths helmets could prevent in 10 years" : "Size: riders without a helmet, each hour"}</h3><div class="key sizes">${[.25, .5, 1].map(k => `<span><i style="width:${2 * size(top * k, top)}px;height:${2 * size(top * k, top)}px"></i>${dead ? needs(top * k) : num(top * k)}</span>`).join("")}<span><i class="open"></i>Not checked yet</span>${wait}</div>`; };
 function placeMap() {
   const stage = $("#stage"); if (!stage || !STREETS) return;
   const ranks = !!stage.dataset.ranks, at = ranks ? latest : shown, top = topNeed(ranks);
   $("#spots", mapBox).innerHTML = S.places.filter(p => p.spot && at(p)).map(p => { const x = at(p), [X, Y] = STREETS.at(p.spot), n = bare(p, x), q = x.rates[ranks ? "all" : view.role], o = S.plan.find(o => o.name === p.id), r = size(ranks && S.by_deaths ? o?.need ?? 0 : n, top);
     const value = ranks && o ? needText(o) : q.people ? pc(q.rate) : "–", name = (ranks && o ? o.rank + ". " : "") + p.name;
     return { r, html: `<g class="spot ${ranks ? "" : level(q.rate)} ${raw(x) ? "raw" : ""} ${ranks && o?.advice === "wait" ? "rest" : ""} ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(name + ". " + about(q))}" data-tip="${esc(`${p.name}\n${about(q)}\nAbout ${num(n)} riders without a helmet each hour`)}">
-      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/><circle class="dot" r="${r}"/><g class="to-right"><text x="${r + 5}" y="-1">${esc(name)}</text><text class="val" x="${r + 5}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 5}" y="-1">${esc(name)}</text><text class="val" x="${-r - 5}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("");
+      <circle class="hit" r="${Math.max(r + 6, 16)}"/><circle class="halo" r="${r + 4}"/><circle class="dot" r="${r}"/><g class="to-right"><text x="${r + 5}" y="-1">${esc(name)}</text><text class="val" x="${r + 5}" y="12">${value}</text></g><g class="to-left"><text x="${-r - 5}" y="-1">${esc(name)}</text><text class="val" x="${-r - 5}" y="12">${value}</text></g></g>` }; }).sort((a, b) => b.r - a.r).map(d => d.html).join("") + (ranks ? "" : waiting().filter(p => p.spot).map(p => { const [X, Y] = STREETS.at(p.spot);
+    return `<g class="spot wait ${view.open === p.id ? "on" : ""}" data-x="${X.toFixed(1)}" data-y="${Y.toFixed(1)}" data-w="${p.name.length}" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)}. Not counted yet" data-tip="${esc(`${p.name}\nNot counted yet${p.why ? "\n" + p.why : ""}`)}"><circle class="hit" r="16"/><circle class="halo" r="11"/><circle class="dot" r="7"/><g class="to-right"><text x="12" y="4">${esc(p.name)}</text></g><g class="to-left"><text x="-12" y="4">${esc(p.name)}</text></g></g>`; }).join(""));
   stage.prepend(mapBox); look(); words(true);
 }
 function askSpots() {
@@ -143,18 +145,24 @@ function askSpots() {
 
 /* ---------------- Find */
 const pick = (name, now, L) => `<div class="seg" role="group">${L.map(([v, t]) => `<button data-${name}="${esc(v)}" aria-pressed="${now === v}">${t}</button>`).join("")}</div>`;
-const foot = () => `<p class="foot">${S.example ? esc(S.note) + "<br>" : ""}It counts. It reads no number plates, names nobody and fines nobody. Everything stays on this computer.</p>`;
+const foot = () => `<p class="foot">${S.note ? esc(S.note) + "<br>" : ""}It counts. It reads no number plates, names nobody and fines nobody. Everything stays on this computer.</p>`;
 const blank = (h, t, b) => `<section class="stage"><div class="empty"><h2>${h}</h2><p class="soft">${t}</p>${b}</div></section><section class="panel"></section>`;
 function find() {
   const M = months(), k = view.role; if (!M.includes(view.month)) view.month = M[M.length - 1] ?? null;
   const P = S.places.filter(shown).sort((a, b) => shown(a).rates[k].rate - shown(b).rates[k].rate);
-  if (!P.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand.", `<ol class="steps"><li><b>Find</b>See where riders go without helmets</li><li><b>Check</b>Correct the computer on a few riders</li><li><b>Act</b>Choose where the next drive goes</li><li><b>Prove</b>Count again and see if it worked</li></ol><button class="main" data-do="add">Add a count</button><p class="soft small">To look around first, run <code>helmetgauge demo</code>. It opens an example city.</p>`);
-  if (!P.some(p => p.id === view.open)) view.open = P[0].id;
+  const W = waiting();
+  if (!P.length && !W.length) return blank("Start with one count", "Add pictures or video from a street camera, or a count made by hand.", `<ol class="steps"><li><b>Find</b>See where riders go without helmets</li><li><b>Check</b>Correct the computer on a few riders</li><li><b>Act</b>Choose where the next drive goes</li><li><b>Prove</b>Count again and see if it worked</li></ol><button class="main" data-do="add">Add a count</button> <button data-do="list">Add a list of places</button><p class="soft small">To look around first, run <code>helmetgauge demo</code>. It opens an example city.</p>`);
+  if (![...P, ...W].some(p => p.id === view.open)) view.open = (P[0] ?? W[0]).id;
+  const now = P.find(p => p.id === view.open), soon = W.length ? `<div class="box"><h3>Not counted yet</h3><div class="todo">${W.map(p => `<button data-open="${esc(p.id)}" aria-pressed="${p.id === view.open}"><span>${esc(p.name)}</span>${p.deaths ? `<span class="soft">${p.deaths} killed</span>` : ""}</button>`).join("")}</div></div>` : "";
+  if (!P.length) return mapStage(false) + `<section class="panel"><h1>Places to count</h1>${soon}${uncounted(W.find(p => p.id === view.open))}${foot()}</section>`;
   return mapStage(false) + `<section class="panel"><h1>Helmet use by place</h1>
     <div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}${M.length > 4 ? `<select id="month" aria-label="Month">${M.map(m => `<option value="${m}" ${m === view.month ? "selected" : ""}>${monthName(m)}</option>`).join("")}</select>` : M.length > 1 ? pick("month", view.month, M.map(m => [m, new Date(m + "-01T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })])) : ""}</div>
     <div class="box"><h3>Wearing a helmet</h3>${chart(P.map(p => rateRow(p.name, shown(p).rates[k], { id: p.id, on: p.id === view.open, cls: level(shown(p).rates[k].rate) + (raw(shown(p)) ? " raw" : "") })))}<p class="note">Black line: likely range (95%). Striped bar: not checked by a person yet.</p></div>
-    ${detail(P.find(p => p.id === view.open), P[0].id === view.open)}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
+    ${now ? detail(now, P[0].id === view.open) + soon : soon + uncounted(W.find(p => p.id === view.open))}${STREETS ? `<div class="box phoneonly">${mapKey()}</div>` : ""}${foot()}</section>`;
 }
+const uncounted = p => `<div class="box" id="place"><h2>${esc(p.name)}</h2>${p.why ? `<p class="soft">${esc(p.why)}</p>` : ""}
+    <p>Nobody has counted helmets here yet. A 30 minute hand count, or a video, gives the first answer.</p>${p.deaths != null ? `<dl class="facts"><dt>Riders killed here in 3 years</dt><dd>${p.deaths}</dd></dl>` : ""}
+    <div class="acts"><button class="main" data-count="${esc(p.id)}">Add a count</button>${STREETS && !p.spot ? `<button data-place="${esc(p.id)}">Put it on the map</button>` : ""}<button class="link" data-edit="${esc(p.id)}">Edit</button></div></div>`;
 function detail(p, lowest) {
   const s = shown(p), q = s.rates;
   return `<div class="box" id="place"><div class="line"><h2>${esc(p.name)}</h2>${lowest ? `<span class="soft">Lowest</span>` : ""}</div>
@@ -277,21 +285,27 @@ async function needed() {
 const killed = d => d.get("deaths") === "" ? null : +d.get("deaths");
 const box = $("#dialog"), close = () => box.close();
 const say = html => { box.innerHTML = html; if (!box.open) box.showModal(); };
-function addCount() {
-  const places = S.places.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+function addList() {
+  say(`<h2>Add a list of places</h2><p style="margin-top:10px">Start from the danger spots you already know, such as the police list of accident spots. They show on the map as not counted yet.</p>
+  <form id="list"><label>List (CSV)<input type="file" name="file" accept=".csv,text/csv" required></label>
+  <p class="soft small">First line: <code>place,spot,riders_killed,why</code>. Only the place name is needed. Spot is a Google Maps link, or two numbers in quotes: "12.9716, 77.5946". Riders killed means on two-wheelers, in the last 3 years.</p>
+  <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Add places</button></div></form>`);
+}
+function addCount(at) {
+  const places = S.places.map(p => `<option value="${esc(p.id)}" ${p.id === at ? "selected" : ""}>${esc(p.name)}</option>`).join("");
   say(`<h2>Add a count</h2><div class="seg" style="margin-top:14px"><button data-tab="cam" aria-pressed="true">Pictures or video</button><button data-tab="hand" aria-pressed="false">Hand count</button></div>
   <form id="cam"><label>Place<select name="place">${places}<option value="+">A new place</option></select></label>
-    <div class="split" data-new hidden><label>Name<input name="name" maxlength="80"></label><label>Riders in an hour<input name="flow" type="number" min="1" placeholder="Your best guess"></label></div>
+    <div class="split"><label data-new hidden>Name<input name="name" maxlength="80"></label><label data-flow hidden>Riders in an hour<input name="flow" type="number" min="1" placeholder="Your best guess"></label></div>
     <label data-new hidden>Riders killed here in the last 3 years, if you know<input name="deaths" type="number" min="0" max="1000" data-free placeholder="From police records"></label>
-    <p class="soft small" data-new hidden>A guess is fine. A video of 5 minutes or more, or a hand count, replaces it with a real number.</p>
+    <p class="soft small" data-flow hidden>A guess is fine. A video of 5 minutes or more, or a hand count, replaces it with a real number.</p>
     <label>Day of the pictures<input type="date" name="day" value="${S.today}" required></label>
     <label>Pictures or video<input type="file" name="files" accept="image/*,video/*" multiple required></label>
     <p class="soft small">${S.can_see ? "They stay on this computer. Expect a few seconds for each picture." : "The camera reader is not installed. Run <b>uv sync --extra vision</b> first. Hand counts work without it."}</p>
     <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main" ${S.can_see ? "" : "disabled"}>Count helmets</button></div></form>
-  <form id="hand" hidden><p>Count at the roadside with the <a href="/tally.html" target="_blank">tally page</a>, then add its file here.</p>
+  <form id="hand" hidden><p>Count at the roadside with the <a href="/tally.html" target="_blank">tally page</a>, then add its file here. <button type="button" class="link" data-do="list">Add a list of places instead</button></p>
     <label>Day of the count<input type="date" name="day" value="${S.today}" required></label><label>Tally file (CSV)<input type="file" name="file" accept=".csv,text/csv" required></label>
     <p class="error" hidden></p><div class="actions"><button type="button" data-do="close">Cancel</button><button class="main">Add hand count</button></div></form>`);
-  const sel = $("select[name=place]", box), flip = () => { const on = sel.value === "+"; $$("[data-new]", box).forEach(e => e.hidden = !on); $$("[data-new] input", box).forEach(e => e.required = on && !("free" in e.dataset)); }; sel.onchange = flip; flip();
+  const sel = $("select[name=place]", box), flip = () => { const on = sel.value === "+"; $$("[data-new]", box).forEach(e => e.hidden = !on); $$("[data-new] input", box).forEach(e => e.required = on && !("free" in e.dataset)); const ask = on || !!S.places.find(p => p.id === sel.value)?.unknown; $$("[data-flow]", box).forEach(e => e.hidden = !ask); $("[name=flow]", box).required = ask; }; sel.onchange = flip; flip();
 }
 function editPlace(id) {
   const p = S.places.find(p => p.id === id);
@@ -319,6 +333,10 @@ box.addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, d = new FormData(f), err = $("[data-err]", f) || $(".error", f); err.hidden = true;
   try {
     if (f.id === "hand") { await api("tally", d); await load(); close(); go("find"); }
+    if (f.id === "list") {
+      const b = $(".main", f); b.disabled = true; b.textContent = "Adding...";
+      try { const r = await api("list", d); STREETS = null; cam = null; await load(); go("find"); if (r.no_map) throw Error(r.no_map); close(); } finally { b.disabled = false; b.textContent = "Add places"; }
+    }
     if (f.id === "watch") {
       if (!d.get("file")?.size) d.delete("file");
       if (!d.get("file") && !d.get("source").trim()) throw Error("Choose a video or a camera.");
@@ -333,6 +351,7 @@ box.addEventListener("submit", async e => {
     if (f.id === "drive") { await api("drives", { place: d.get("place"), date: d.get("date"), others: d.getAll("others") }); await load(); view.drive = S.drives.length - 1; close(); go("prove"); }
     if (f.id === "cam") {
       if (d.get("place") === "+") d.set("place", (await api("places", { name: d.get("name"), flow: +d.get("flow"), deaths: killed(d) })).id);
+      else { const p = S.places.find(p => p.id === d.get("place")); if (p.unknown) await api("places/" + p.id, { name: p.name, flow: +d.get("flow"), deaths: p.deaths ?? null }); }
       d.delete("name"); d.delete("flow"); d.delete("deaths"); await api("count", d); watch();
     }
   } catch (x) { err.textContent = x.message; err.hidden = false; }
@@ -365,6 +384,8 @@ document.addEventListener("click", async e => {
   if (d.drive) { view.drive = +d.drive; draw(); }
   if (d.do === "print") print();
   if (d.do === "add") addCount();
+  if (d.do === "list") addList();
+  if (d.count) addCount(d.count);
   if (d.do === "close") close();
   if (d.do === "drive") addDrive();
   if (d.do === "spots") askSpots();

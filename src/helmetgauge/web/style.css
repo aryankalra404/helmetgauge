@@ -127,3 +127,6 @@ dialog form { display: grid; gap: 12px; margin-top: 12px; } .split { display: gr
 }
 
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .stage:has(> .empty) { height: auto; min-height: 0; overflow: visible; } .stage > .empty { position: static; padding: 44px 20px; } }
+.spot.wait .dot { fill: #fff; stroke: #4c545c; stroke-width: 2; stroke-dasharray: 3 2.2; } .key i.wait { background: #fff; border: 2px dashed #4c545c; }
+.todo { display: grid; } .todo button { display: flex; justify-content: space-between; border: 0; border-radius: 0; padding: 4px 6px; margin: 0 -6px; text-align: left; } .todo button[aria-pressed=true] { background: #e4eef8; font-weight: 700; }
+.facts[hidden], .float span[hidden], .split label[hidden] { display: none; }

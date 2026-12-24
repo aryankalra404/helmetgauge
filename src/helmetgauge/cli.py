@@ -52,6 +52,7 @@ def main(argv: list[str] | None = None) -> None:
         if name == "open":
             p.add_argument("folder", type=Path)
         else:
+            p.add_argument("which", nargs="?", choices=["city", "delhi"], default="city", help="city: made-up places with counts. delhi: real accident spots, not counted yet")
             p.add_argument("--fresh", action="store_true", help="throw away changes made in the example")
         p.add_argument("--port", type=int, default=8017)
         p.add_argument("--no-browser", action="store_true")
@@ -72,19 +73,22 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("csv", type=Path)
     p.add_argument("--project", type=Path, required=True)
     p.add_argument("--date", default=date.today().isoformat())
+    p = s.add_parser("places", help="add a list of places to count, such as a police list of accident spots")
+    p.add_argument("csv", type=Path)
+    p.add_argument("--project", type=Path, required=True)
     p = s.add_parser("need", help="how many riders must be counted to notice a change")
     p.add_argument("--rate", type=float, required=True, help="helmet wearing now, in percent")
     p.add_argument("--change", type=float, required=True, help="change you want to be able to see, in points")
     o = a.parse_args(argv)
 
     if o.do == "demo":
-        folder = Path("helmetgauge-demo")
+        folder = Path("helmetgauge-demo" if o.which == "city" else "helmetgauge-delhi")
         if o.fresh and (folder / "project.json").exists():
-            if not Project(folder).d.get("example"):
-                sys.exit(f"{folder} is not the example project, so it was left alone.")
+            if not Project(folder).d.get("example") if o.which == "city" else Project(folder).d["surveys"]:
+                sys.exit(f"{folder} is not the example project, or holds your own counts, so it was left alone.")
             shutil.rmtree(folder)
         if not (folder / "project.json").exists():
-            shutil.copytree(DEMO, folder, dirs_exist_ok=True)
+            shutil.copytree(DEMO if o.which == "city" else DEMO.with_name("delhi"), folder, dirs_exist_ok=True)
         serve_project(folder, o.port, o.no_browser)
     elif o.do == "open":
         serve_project(o.folder, o.port, o.no_browser)
@@ -128,6 +132,12 @@ def main(argv: list[str] | None = None) -> None:
             sys.exit(f"This file could not be used. {e}")
         for t in new:
             show(j, t, o.project)
+    elif o.do == "places":
+        try:
+            n = Project(o.project).import_list(o.csv.read_text())
+        except (OSError, ValueError) as e:
+            sys.exit(f"This file could not be used. {e}")
+        print(f"{n['new']} new places, {n['known']} already there. See them with: helmetgauge open {o.project}")
     else:
         for c, text in ((False, "without a comparison place"), (True, "with one comparison place")):
             print(f"{need(o.rate / 100, o.change / 100, c)['by_hand']:>6} riders before and again after, at each place, {text}")

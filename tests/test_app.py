@@ -221,3 +221,38 @@ def test_a_count_filmed_in_the_dark_says_so(project, tmp_path):
     project.add_survey(place, "2026-12-02", "camera", u)
     last = next(p for p in project.state()["places"] if p["id"] == place)["surveys"][-2:]
     assert [s["dark"] for s in last] == [True, False]
+
+
+def test_a_list_of_danger_spots_waits_to_be_counted(tmp_path):
+    j = Project(tmp_path)
+    text = 'place,spot,riders_killed,why\nNorth Gate,"20.2577, 85.7867",4,On the 2021 list\nSouth Gate,,,\n'
+    assert j.import_list(text) == dict(new=2, known=0)
+    a, b = j.state()["places"]
+    assert (a["deaths"], a["why"], a["spot"], a["surveys"]) == (4, "On the 2021 list", (20.2577, 85.7867), [])
+    assert b["deaths"] is None and b["unknown"]  # empty is not the same as nobody killed
+    assert j.state()["plan"] == []  # no advice without a count
+    j.import_tally("place,minute,driver_helmet,driver_none,passenger_helmet,passenger_none\nSouth Gate,1,20,20,0,0\n", "2026-12-24")
+    assert j.place("south-gate")["flow"] == 2400 and "unknown" not in j.place("south-gate")
+    assert j.import_list(text) == dict(new=0, known=2) and len(j.surveys("south-gate")) == 1  # the count stays
+
+
+def test_a_bad_list_changes_nothing(tmp_path):
+    j = Project(tmp_path)
+    for bad in ("name\nA\n", "place,riders_killed\nA,1\nB,many\n", "place,spot\nA,somewhere\n"):
+        with pytest.raises(ValueError):
+            j.import_list(bad)
+    assert j.d["places"] == []
+
+
+def test_the_web_app_takes_a_list_even_without_internet(tmp_path, monkeypatch):
+    from helmetgauge import streets
+
+    def offline(box):
+        raise OSError("no internet")
+
+    monkeypatch.setattr(streets, "fetch", offline)
+    c = TestClient(make_app(Project(tmp_path)))
+    r = c.post("/api/list", files=dict(file=("spots.csv", 'place,spot\nNorth Gate,"20.2577, 85.7867"\n'))).json()
+    assert r["new"] == 1 and "saved" in r["no_map"]
+    assert c.get("/api/state").json()["places"][0]["surveys"] == []
+    assert c.post("/api/list", files=dict(file=("spots.csv", "name\nA\n"))).status_code == 400
