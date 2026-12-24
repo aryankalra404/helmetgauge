@@ -325,3 +325,20 @@ If any mark is missed, the app keeps the old model and this is written down as a
 How it was read: small pictures first, then bigger views of everything unclear. A head that stayed unclear is marked "?" and is not scored, so the test is on heads a person can tell.
 Several riders came up in both groups; both readings agreed every time. In Jodhpur a rider stays in view for a while, so each is kept once. Two random draws were taken from Bengaluru (240 and 360) to get enough riders.
 A bare head in a pair is asked of the right seat: driver or passenger.
+
+## Result, 24 Dec 2026: 3 of 4 marks met, so the old model stays
+
+Run once, `data/test9_results.json`. Old = the model in the app (`final2`), new = the copy taught with caps, scarves and turbans (`caps_new`).
+
+| | Old | New | Mark | |
+|---|---|---|---|---|
+| R1 Covered heads seen as "no helmet" (33) | 78.8% (26) | 75.8% (25) | 75% and 10 points better | **missed** |
+| R2 Ordinary riders, balanced | 96.4% | 96.8% | not more than 2 below | met |
+| R3 Ordinary riders, helmets right (244) | 98.4% | 99.2% | not more than 2 below | met |
+| R4 Rounds 6, 7, 8 again, balanced | 89.0 / 95.9 / 89.3 | 91.5 / 94.8 / 87.5 | not more than 2 below in any | met |
+
+- **What this says:** on practice pictures the copy went from 72% to 87% of covered heads. On fresh people it was no better. The practice pictures came from the same cameras and the same drive as its
+  lessons, so they were too easy a check. This is why the test was locked first.
+- **The old model did better here than in the look after round 8** (26 of 33 against 28 of 45). These pictures are clearer: a head a person could not read was left out. With 33 people the 95% range is about 62% to 89%, so the two agree.
+- **R2 and R3 are fresh numbers for the model in the app, but not a new headline.** They are single pictures by day with clear heads, and the Bengaluru cameras belong to the network it learned from.
+- As written before, a missed mark means no switch. This was the one try. `data/caps_choice.json` has how the copy was chosen.
