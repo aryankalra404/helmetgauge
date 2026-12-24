@@ -150,7 +150,7 @@ def show(j: Project, s: dict, folder: Path) -> None:
         if t.people:
             print(f"  {r:<10} {t.rate:.0%} wear a helmet (range {t.low:.0%} to {t.high:.0%}), {t.people} people, {t.method}")
     if in_the_dark(s):
-        print("  Filmed in the dark: many riders are missed, so riders per hour is too low. Count by day if you can.")
+        print("  Filmed at night: far-off riders are easy to miss, so riders per hour may be low.")
     print(f"\nOpen it: helmetgauge open {folder}")
 
 

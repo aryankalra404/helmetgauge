@@ -46,7 +46,7 @@ ranking for at least one real decision.
 | Risk | What we do |
 |---|---|
 | The count is off at a new place | A person checks a sample, and the range grows when they disagree |
-| Filmed in the dark | The app warns, and says when before and after do not match |
+| Filmed in the dark | The app notes it on the saved count, and says when before and after do not match |
 | Somebody wants to fine from it | It keeps no plates or names, and misses too many riders for that. The rules in [PRIVACY](PRIVACY.md) forbid it |
 | The officer moves on | One laptop folder and the README are all there is to hand over |
 | Riders put on a helmet only for the drive | Count again weeks later, at the same hour |

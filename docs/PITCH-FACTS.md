@@ -87,7 +87,7 @@ A person checks a small sample at each place, and that corrects the computer's c
 - The computer alone was 7.6 points too low in round 5 (mark: 5). That is why a person checks a sample.
 - The first study failed its test: 3 of 4 marks met, all were needed.
 - Far-off riders are often missed: 61 in 100 found when small in the picture. Most of the last tests are short clips, not hours of video.
-- Night is still harder than day. On practice photos from moving cars in Delhi, the app now counts 59% of the bigger two-wheelers at night (43% with the old finder), against 79% by day. The app warns when a video is dark.
+- Night is still harder than day. On practice photos from moving cars in Delhi, the app now counts 59% of the bigger two-wheelers at night (43% with the old finder), against 79% by day. The app notes on a saved count that it was filmed at night.
 - It counts, it does not fine. It misses some riders without helmets.
 - Automatic helmet counting is published science. We did not invent it.
 

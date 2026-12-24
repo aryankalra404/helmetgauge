@@ -138,7 +138,7 @@ function detail(p, lowest) {
     <dl class="facts"><dt>Drivers</dt><dd>${q.driver.people ? pc(q.driver.rate) : "None seen"}</dd><dt>Passengers</dt><dd>${q.passenger.people ? pc(q.passenger.rate) : "None seen"}</dd><dt>Riders in an hour${p.measured ? "" : p.unknown ? "" : p.rough ? " (rough, short video)" : " (your guess)"}</dt><dd>${p.unknown ? "Not known" : num(p.flow)}</dd>${p.unknown ? "" : `<dt>Without a helmet in an hour</dt><dd>${num(bare(p, s))}</dd>`}</dl>
     ${p.surveys.length > 1 ? `<h3>Each count</h3>${chart(p.surveys.map(x => rateRow(new Date(x.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }), x.rates[view.role], { cls: level(x.rates[view.role].rate) + (raw(x) ? " raw" : "") })))}` : ""}
     ${latest(p) !== p.surveys[p.surveys.length - 1] ? `<p class="note">The count on ${day(p.surveys[p.surveys.length - 1].date)} saw fewer than 30 people. That is too few, so the one before it is used.</p>` : s.small ? `<p class="note">Fewer than 30 people were counted. Add more pictures or video before you trust this.</p>` : ""}
-    ${s.dark ? `<p class="error">Filmed in the dark. The computer misses many riders at night, so riders per hour is too low. Count by day if you can.</p>` : ""}
+    ${s.dark ? `<p class="note">Filmed at night. Far-off riders are easy to miss, so riders per hour may be low.</p>` : ""}
     
     <div class="acts">${!p.spot ? `<button class="main" data-place="${esc(p.id)}">Put it on the map</button>` : ""}${s.kind === "camera" ? `<button class="${raw(s) ? "main" : ""}" data-check="${esc(s.id)}">${s.checked ? "Check more riders" : "Check riders"}</button>` : ""}<button data-plan="${esc(p.id)}">Plan a drive</button><button class="link" data-edit="${esc(p.id)}">Edit</button></div></div>`;
 }
