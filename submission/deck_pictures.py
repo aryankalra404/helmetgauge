@@ -79,12 +79,12 @@ def app(b):
             with socket.socket() as s:
                 if not s.connect_ex(("127.0.0.1", port)): break
             time.sleep(.25)
-        p = b.new_page(viewport=dict(width=1080, height=660), device_scale_factor=2)
+        p = b.new_page(viewport=dict(width=860, height=761), device_scale_factor=2)
         for n in ("find", "check", "act", "prove"):
             p.goto(f"http://127.0.0.1:{port}/?{n}#{n}"); p.wait_for_timeout(4500)
             p.add_style_tag(content=".info,.key,.legend,.tools{display:none!important}")
             box = p.evaluate("(() => { const e = [...document.querySelectorAll('.stage')].find(e => e.offsetWidth) || document.querySelector('#map'); const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
-            p.screenshot(path=str(OUT / f"app_{n}.png"), clip=dict(x=box[0], y=box[1], width=box[2], height=min(box[3], 660 - box[1]))); print(n, box)
+            p.screenshot(path=str(OUT / f"app_{n}.png"), clip=dict(x=box[0], y=box[1], width=box[2], height=min(box[3], 761 - box[1]))); print(n, box)
         p.close()
     finally: srv.terminate(); shutil.rmtree(t)
 
@@ -92,3 +92,10 @@ def app(b):
 pictures()
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel="chrome", headless=True); india(b); app(b); b.close()
+
+# five equal tiles for the "how it works" slide
+from PIL import Image as _I
+for n, f, (cx, cy, k) in (("find", "frame.jpg", (.62, .5, 1)), ("follow", "look3.jpg", (.5, .5, 1)), ("judge", "rain.jpg", (.5, .5, 1)), ("person", "app_check.png", (.5, .34, .47)), ("map", "app_find.png", (.45, .56, .8))):
+    im = _I.open(f"submission/src/deck/{f}").convert("RGB"); w, h = im.size; r = 210 / 246
+    tw, th = (h * r * k, h * k) if w / h > r else (w * k, w / r * k); x, y = min(max(cx * w - tw / 2, 0), w - tw), min(max(cy * h - th / 2, 0), h - th)
+    im.crop((int(x), int(y), int(x + tw), int(y + th))).resize((840, 984), _I.LANCZOS).save(f"submission/src/deck/step_{n}.jpg", quality=90)
