@@ -93,7 +93,7 @@ const inView = p => { const q = MAP.project(ll(p)); return q.x > 10 && q.y > 10 
 /* keep the places' dots on their spots while the map moves. Far out they would lie on top of each other, so one pin stands for all. */
 function look() {
   if (!MAP) return; const g = $("#spots", mapBox), P = spots(), Q = P.map(p => MAP.project(ll(p))), W = mapBox.clientWidth;
-  const X = Q.map(q => q.x), Y = Q.map(q => q.y), one = P.length > 1 ? Math.hypot(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) < 210 : MAP.getZoom() < 10.5;
+  const X = Q.map(q => q.x), Y = Q.map(q => q.y), one = P.length > 1 ? MAP.getZoom() < 12 && Math.hypot(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) < 210 : MAP.getZoom() < 10.5;
   g.classList.toggle("one", one);
   if (one && P.length) { const c = MAP.project([P.reduce((n, p) => n + p.spot[1], 0) / P.length, P.reduce((n, p) => n + p.spot[0], 0) / P.length]); $(".pin", g)?.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); }
   else $$(".spot", g).forEach(s => { const q = MAP.project([+s.dataset.lng, +s.dataset.lat]); s.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); s.classList.toggle("left", q.x > W - 60 - s.dataset.w * 6.6); });
