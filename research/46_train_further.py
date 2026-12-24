@@ -10,6 +10,17 @@ W = importlib.import_module("55_night_and_rain"); plain = T.view
 
 def kept_out(photo): return zlib.crc32(photo.encode()) % 4 == 0
 
+def covers():
+    """Heads read by eye by 80: who -> its line."""
+    return {r["who"]: r for r in json.load(open("data/cover_labels.json"))}
+def corrected(m, c):
+    """A guessed picture with the heads read by eye put right."""
+    s = list(m["soft"]); s[0] = .97
+    for at, l in ((0, c["driver"]), (1, c["behind"])):
+        if l != "?": s[3 + at], s[5 + at] = float(l == "N"), 1.0
+    if c["behind"] != "?": s[1] = .97
+    return m | dict(soft=s)
+
 class Riders(T.Riders):
     """As before, and pictures with guessed answers: chances instead of yes or no. A question that does not apply (who sits behind, when nobody does) counts less.
     A share of them (weather) is turned into dusk, night or rain on the way."""
@@ -25,7 +36,7 @@ class Riders(T.Riders):
         return x, torch.tensor(q["soft"], dtype=torch.float32), torch.tensor([1, r, r * two, r * rd, r * two * rb, r, r * two], dtype=torch.float32), i
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--rain", type=float, default=0); a.add_argument("--clips", type=float, default=0); a.add_argument("--all", action="store_true", help="also learn from the police photos kept for practice, for the final model"); a.add_argument("--fold", type=int, default=-1, help="keep this half of the clips (0 or 1) out, to see if they help"); a.add_argument("--police", type=float, default=0, help="share of the pictures that come from police cameras"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--weather", type=float, default=0, help="share of the pictures turned into dusk, night or rain"); a.add_argument("--also", default="", help="more guessed photos, e.g. more3"); a.add_argument("--night", type=float, default=5, help="how much more often to show real night photos than other guessed ones"); a.add_argument("--workers", type=int, default=5); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("--without", default=""); a.add_argument("--steps", type=int, default=600); a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--bs", type=int, default=32); a.add_argument("--start", default="final"); a.add_argument("--hard", type=float, default=1, help="how much more often to show riders the round 3 model got wrong, mostly caps and hats"); a.add_argument("--base", default=""); a.add_argument("--size", type=int, default=280); a.add_argument("--guesses", type=float, default=0, help="share of the pictures that come from guessed photos"); a.add_argument("--caps", type=float, default=15, help="how much more often to show the guessed photos that were corrected by eye"); a.add_argument("--rain", type=float, default=0); a.add_argument("--clips", type=float, default=0); a.add_argument("--all", action="store_true", help="also learn from the police photos kept for practice, for the final model"); a.add_argument("--fold", type=int, default=-1, help="keep this half of the clips (0 or 1) out, to see if they help"); a.add_argument("--police", type=float, default=0, help="share of the pictures that come from police cameras"); a.add_argument("--nots", type=float, default=.08, help="share of the pictures that show no motorbike rider: cycles, walkers, carts"); a.add_argument("--weather", type=float, default=0, help="share of the pictures turned into dusk, night or rain"); a.add_argument("--also", default="", help="more guessed photos, e.g. more3"); a.add_argument("--night", type=float, default=5, help="how much more often to show real night photos than other guessed ones"); a.add_argument("--covers", type=float, default=0, help="how much more often to show heads in caps, scarves and turbans read by eye (80), drivers and passengers"); a.add_argument("--hold-covers", action="store_true", help="keep a quarter of those out, to choose with (82)"); a.add_argument("--workers", type=int, default=5); a.add_argument("--stop-after", type=int, default=0); o = a.parse_args()
     random.seed(1); np.random.seed(1); torch.manual_seed(1); dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"; out = [w for w in o.without.split(",") if w]
     A = [r | dict(src=s) for s in ("india", "india2", "myanmar", "myanmar2") for r in json.load(open(f"local/crops/{s}.json"))]
     A = [r for r in A if not any((r.get("part") or "") == w or r["group"].startswith(w) for w in out)]; n, V = {}, {}
@@ -41,6 +52,8 @@ if __name__ == "__main__":
         fixed = json.load(open("data/night_fixes.json"))  # night guesses put right by eye
         M = [m | (dict(label=fixed[m["who"]], soft=T.target(fixed[m["who"]])[0].tolist()) if m["who"] in fixed else {}) for m in M]
         M = [m | dict(soft=m["soft"][:3] + [float(eye[m["who"]] == "N")] + m["soft"][4:5] + [1.0] + m["soft"][6:]) if m["who"] in eye else m for m in M]; g = np.array([o.caps if m["who"] in eye else 3 * o.night if m["who"] in fixed else o.night if m["src"] == "night" else 1.0 for m in M])
+        if o.covers:
+            C = covers(); keep = [i for i, m in enumerate(M) if not (o.hold_covers and m["who"] in C and kept_out(m["group"]))]; M, g = [M[i] for i in keep], g[keep]; g = np.array([(o.covers if C[m["who"]]["cover"] else o.covers / 2) if m["who"] in C else v for m, v in zip(M, g)]); M = [corrected(m, C[m["who"]]) if m["who"] in C else m for m in M]; print("and", sum(m["who"] in C for m in M), "with caps, scarves, turbans and look-alikes read by eye, drivers and passengers", flush=True)
         w = np.concatenate([w / w.sum() * (1 - o.guesses), g / g.sum() * o.guesses]); A += M; print("and", len(M), "guessed,", len(eye), "of them corrected by eye", flush=True)
     if o.nots and os.path.exists("local/crops/not.json"):  # cycles, walkers and carts. A quarter of the photos is kept out, to see if it learned
         M = [r for r in json.load(open("local/crops/not.json")) if not kept_out(r["group"])]; g = np.array([1.0 if "_cycle" in r["file"] else 5.0 for r in M])  # walkers and carts are rarer here than cycles
