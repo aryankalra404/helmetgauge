@@ -88,7 +88,7 @@ function home(slow) {
 }
 function homeIndia(slow) { if (!MAP) return; moved = false; homeIndia.on = true; MAP.fitBounds(HOME_INDIA, { padding: small() ? { top: 96, bottom: 8, left: 8, right: 8 } : { top: 18, bottom: 18, right: 18, left: Math.max(18, Math.min(230, mapBox.clientWidth - 640)) }, animate: !!slow, duration: 2200 }); }
 /* one place, a little left of the camera's picture when there is one */
-function goTo(p, z = 14.6, beside) { if (!MAP || !p?.spot) return; moved = true; MAP.flyTo({ center: ll(p), zoom: z, offset: beside ? small() ? [0, -150] : [-190, 0] : [0, 0], duration: 1600 }); }
+function goTo(p, z = 14.6, beside) { if (!MAP || !p?.spot) return; moved = true; goTo.last = [Date.now(), p, z, beside]; MAP.flyTo({ center: ll(p), zoom: z, offset: beside ? small() ? [0, -150] : [-190, 0] : [0, 0], duration: 1600 }); }
 const inView = p => { const q = MAP.project(ll(p)); return q.x > 10 && q.y > 10 && q.x < mapBox.clientWidth - 10 && q.y < mapBox.clientHeight - 10; };
 /* keep the places' dots on their spots while the map moves. Far out they would lie on top of each other, so one pin stands for all. */
 function look() {
@@ -116,7 +116,7 @@ async function makeMap() {
   MAP.on("style.load", paintIndia); MAP.on("move", look);
   MAP.on("movestart", e => { if (e.originalEvent) moved = true; });
   MAP.on("zoom", () => { if (page() !== "find" || paper || !mapBox.isConnected) return; const f = view.far ? MAP.getZoom() < FAR + .1 : MAP.getZoom() < FAR - .1; if (f !== view.far) { view.far = f; draw(); } });
-  MAP.on("resize", () => { if (!mapBox.isConnected) return; if (!moved && !paper) (view.far && page() === "find" ? homeIndia : home)(); look(); });
+  MAP.on("resize", () => { if (!mapBox.isConnected) return; if (goTo.last && Date.now() - goTo.last[0] < 1600 && !paper) return goTo(...goTo.last.slice(1)); /* a resize stops the flight, so set off again */ if (!moved && !paper) (view.far && page() === "find" ? homeIndia : home)(); look(); });
   let bad = 0; MAP.on("error", async e => { if (e.sourceId === "openmaptiles" && online && ++bad >= 3) { bad = -99; if (!(await reachable())) await restyle(false); bad = 0; } });
   addEventListener("offline", () => restyle(false)); addEventListener("online", async () => { if (await reachable()) restyle(true); });
   MAP.on("click", async e => {

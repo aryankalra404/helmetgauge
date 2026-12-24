@@ -319,3 +319,13 @@ def test_checks_on_a_very_short_video_are_explained_not_hidden(tmp_path):
     assert [p["surveys"][0]["short"] for p in s["places"]] == [True, False]
     says = {o["name"]: o["advice"] for o in s["plan"]}
     assert says["b"] == "say traffic" and says["a"] in ("film longer", "wait", "count more first")
+
+
+def test_the_same_hand_count_is_not_added_twice(tmp_path):
+    j = Project(tmp_path)
+    text = "place,minute,driver_helmet,driver_none,passenger_helmet,passenger_none\nA,1,5,3,1,0\nA,2,4,4,0,2\n"
+    j.import_tally(text, "2026-12-24")
+    with pytest.raises(ValueError, match="already added"):
+        j.import_tally(text, "2026-12-24")
+    j.import_tally(text, "2026-12-25")  # another day is another count
+    assert len(j.d["surveys"]) == 2 and len(j.d["places"]) == 1

@@ -15,6 +15,8 @@ CREDIT = "Streets: OpenStreetMap contributors, ODbL."
 
 def read_spot(text: str) -> tuple[float, float]:
     """'12.9716, 77.5946' or a Google Maps link -> (latitude, longitude)."""
+    if "goo.gl/" in text:
+        raise ValueError("A short Google Maps link does not say where the place is. Open it, then copy the long link from the address bar.")
     m = re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", text) or re.search(r"(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)", text)
     if not m or abs(float(m[1])) > 85 or abs(float(m[2])) > 180:
         raise ValueError("Give the spot as two numbers, such as 12.9716, 77.5946. In Google Maps, right-click the place to copy them.")

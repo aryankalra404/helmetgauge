@@ -69,6 +69,7 @@ def _floor(R: float, people: float) -> float:
     return q * (1 - q) / people
 
 
+MIN_MOMENTS = 5  # with fewer separate moments, the riders are too alike to say how sure the answer is
 MIN_CHECKS = 30  # with fewer, a handful of odd vehicles would move the rate more than the computer is wrong
 COMPUTER_ERROR = .07  # typical error of the computer alone, over the 8 video places and 3 Indian tests (docs/RESULTS.md)
 CLEAR_CASES = .5  # how often a clear case is picked for checking, against an average one
@@ -141,7 +142,7 @@ def wearing_rate(frame, ai, human=None, level: float = .95, computer_error: floa
     T = f[:, 0].sum()
     if T == 0:
         return Rate(float("nan"), 0, 1, float("inf"), 0, n, len(np.unique(frame)), m, "computer only")
-    if m < MIN_CHECKS or H[seen, 0].sum() == 0 or len(np.unique(frame[seen])) < 5:  # too few checks to correct anything
+    if m < MIN_CHECKS or H[seen, 0].sum() == 0 or len(np.unique(frame[seen])) < MIN_MOMENTS:  # too few checks to correct anything
         R = f[:, 1].sum() / T
         v, G = _cluster_var((f[:, 1] - R * f[:, 0]) / T, frame)
         return out(R, (max(v, _floor(R, T)) + computer_error**2) ** .5, G - 1, T, "computer only")

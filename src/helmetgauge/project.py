@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from . import streets
-from .stats import MIN_CHECKS, Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
+from .stats import MIN_MOMENTS, Rate, check_weights, compare, plan, riders_needed, wearing_rate, who_to_check
 
 ROLES = ("all", "driver", "passenger")
 LABEL = re.compile(r"^(-|[HNU]{1,3})$")  # one letter per person, driver first: Helmet, No helmet, Unclear. "-" = nobody
@@ -118,8 +118,8 @@ class Project:
         return self.rate(s).people < MIN_PEOPLE
 
     def short(self, s: dict) -> bool:
-        """Enough riders were checked, but the video is too short for the checks to correct the count."""
-        return self.rate(s).method == "computer only" and self.rate(s).checked >= MIN_CHECKS
+        """Too few separate moments (or pictures) for checks to correct the count, however many riders are checked."""
+        return s["kind"] == "camera" and len({u["frame"] for u in s["units"]}) < MIN_MOMENTS
 
     def unsaid(self, p: dict) -> bool:
         """Nobody has said how many riders pass here, and no video shows it."""
@@ -276,6 +276,10 @@ class Project:
                 raise ValueError(f"Line {k + 2} has no place name.")
             by.setdefault(r["place"].strip(), []).append(dict(
                 id=f"m{k}", frame=str(r["minute"]), every=int(r.get("every") or 1), count=dict(driver=[a + b, b], passenger=[c + d, d])))
+        for name, units in by.items():
+            same = [s for p in self.d["places"] if p["name"].lower() == name.lower() for s in self.surveys(p["id"]) if s["kind"] == "hand" and s["date"] == day]
+            if any([u["count"] for u in s["units"]] == [u["count"] for u in units] for s in same):
+                raise ValueError(f"This count of {name} on that day was already added.")
         out = []
         for name, units in by.items():
             p = next((p for p in self.d["places"] if p["name"].lower() == name.lower()), None)
