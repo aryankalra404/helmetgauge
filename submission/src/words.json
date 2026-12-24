@@ -1,8 +1,0 @@
-{
-"results_words": "Round 2 fixed the passenger count, from 17.7 points off to 1.6. <b>Two marks are still missed.</b> With 150 riders checked instead of 100, a 15-point rise is seen 83% of the time (worked out after the test), so the tool now asks for 150. The labels were read by eye by an AI assistant before any model ran. The author then labelled 50 vehicles without seeing them, and agreed on 45 of the 46 heads both could judge.",
-"limits": "It misses about 15 in 100 single riders without helmets, so it must never be used for fines. Night, rain, villages and other cities are untested. The rises were made from real pictures, not from a real drive.",
-"tests_n": "19",
-"deck_stage": "Tested twice: the count is close, and two marks are still missed",
-"deck_words": "Round 2 fixed passengers. With 150 riders checked instead of 100, a 15-point rise is seen 83% of the time (worked out after the test), so the tool asks for 150. It misses about 15 in 100 single riders without helmets: for counting, never for fines.",
-"second_reader": " Aryan also labelled 50 test vehicles without seeing the first labels, and agreed on 45 of the 46 heads both could judge."
-}
