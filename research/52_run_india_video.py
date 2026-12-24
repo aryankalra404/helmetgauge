@@ -11,9 +11,10 @@ from helmetgauge.vision import Analyser, NO_HELMET_LINE, _iou
 D, FPS, OUT = "local/india_video/TrafficCAM_full/", 12.5, "local/india_video/result.json"  # about 12 to 15 pictures a second by the clock in the picture
 
 def moments(folder):
-    F, nxt = sorted((f for f in os.listdir(folder) if f.endswith(".jpg")), key=lambda f: int(f[5:-4])), 0.0
+    at = lambda f: int(f[5:-4].strip("_"))  # one picture of the set is called frame10_.jpg
+    F, nxt = sorted((f for f in os.listdir(folder) if f.endswith(".jpg")), key=at), 0.0
     for f in F:
-        t = int(f[5:-4]) / 2 / FPS
+        t = at(f) / 2 / FPS
         if t + 1e-6 >= nxt: yield t, Image.open(f"{folder}/{f}").convert("RGB"); nxt += 1 / RATE
 
 def watch(eye, folder):

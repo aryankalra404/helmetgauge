@@ -286,3 +286,6 @@ Rounds 6, 7, 7b, 7c and 8 had not been run, and their pictures had not been used
 
 **Frozen for rounds 6a, 7, 7b, 7c and 8, 24 Dec 2026, 10:25 IST:** `src/helmetgauge/riders.safetensors`, sha256 starts `c862c3dd`, and
 `src/helmetgauge/finder.pt`, sha256 starts `1ddc3404`. All label files match the fingerprints above and no test clip or photo is in the training data. No model changes after this.
+
+**Round 6a needed a second start.** At 10:25 its script stopped at a picture called `frame10_.jpg` (a stray underscore in the dataset), before it scored, saved or showed anything.
+Only the reading of that file name was changed. The models, labels and marks are the same.
