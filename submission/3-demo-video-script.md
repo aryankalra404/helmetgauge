@@ -4,7 +4,7 @@ Length 1:55 (limit 2:00). Silent video: `submission/draft-demo-silent.mp4`. The 
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 to 0:08 | Riders being detected live | Every nine minutes, a rider without a helmet dies in India. Each one was somebody's son or daughter. |
+| 0:00 to 0:08 | Riders being detected live | Every nine minutes, a rider without a helmet dies in India. This is HelmetGauge. It counts helmets from an ordinary street video. |
 | 0:08 to 0:26 | India map, then north Delhi | This is our map. Every dot is twenty people killed without a helmet in 2025. But it only shows the past. The plan is to make it live. Connect cameras at accident spots, like these in north Delhi, and see where helmets are missing the most. |
 | 0:26 to 0:46 | Adding a video, then the big view | Let me show you. I pick a road, and I give it a video. You can also paste a live camera link here. Now watch. It starts counting, right there on the map. And up close, you can see it checking each rider, the driver and the passenger separately. No number plates. No names. |
 | 0:46 to 0:58 | A person checks riders | Of course, AI makes mistakes. So a person checks some riders, without seeing the AI's answer, and the whole count gets corrected. That makes it a number you can trust. |
