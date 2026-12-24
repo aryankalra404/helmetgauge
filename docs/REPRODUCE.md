@@ -51,6 +51,7 @@ The scripts of rounds 3 to 5 used the finder as IISc made it. To repeat those co
 | New Indian test: draw pictures, lock labels, run once, score | `30` to `33` |
 | Example project | `34_demo_predictions.py`, `16_make_demo.py` |
 | Real Delhi accident spots, not counted yet | `96_delhi_places.py` |
+| India page: people killed without a helmet by state | `99_india_map.py` |
 | Does the number of pictures explain T5? | `35_set_size.py` |
 | Copy all numbers into the docs | `19_write_results.py` |
 

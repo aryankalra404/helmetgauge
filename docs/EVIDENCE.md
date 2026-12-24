@@ -34,6 +34,11 @@ year (59,161 × 0.10 × 0.42 = 2,485).
 **Careful with two things.** 59,161 out of 88,070 is about two in three, but both are police records. And the worst hours
 are partly after dark. The tool has now been tested on night clips and night police cameras ([results](RESULTS.md)), but it still works best by day.
 
+## By state
+
+People killed without a helmet in 2025 (Annexure 37 of the same report): Tamil Nadu 8,160, Maharashtra 7,485, Madhya Pradesh 6,793, Uttar Pradesh 5,934, Chhattisgarh 4,406. All 36 states and territories are on the India page of the app, and they add up to 59,161.
+These are police records of deaths. They do not say where helmets are worn least: states with more riders have more deaths.
+
 ## Real accident spots, north Delhi
 
 Used in the real-places project (`uv run helmetgauge demo delhi`). Delhi Traffic Police listed 153 accident spots. Fatal crashes in

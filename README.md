@@ -72,6 +72,9 @@ answers correct the computer. `uv run helmetgauge demo --fresh` starts over.
 ([sources](docs/EVIDENCE.md)). They say *not counted yet*, because we have not counted helmets there. A district starts the same
 way: **Add a list of places** takes its own list as a CSV file.
 
+**See all of India:** the India page shows the people killed without a helmet in 2025, state by state, from the ministry's report
+(59,161 in all). It shows how big the problem is. Which road to act on comes from your own counts.
+
 **Count helmets in your own pictures or video:**
 
 ```bash

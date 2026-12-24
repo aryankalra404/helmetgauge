@@ -96,7 +96,9 @@ A person checks a small sample at each place, and that corrects the computer's c
 
 ## What to say about the map
 
-"The helmet numbers on this example city are made up, to show how the map works. The danger spots on the Delhi map are real, from the police's 2025 list as reported in the news, and are waiting to be counted. In real use, each count from a camera video, or by hand, updates its place on the map."
+**India page (real numbers):** "Each dot is 20 people killed without a helmet in 2025, from the government's own report. 59,161 in one year, most in Tamil Nadu: 8,160." Dots are spread inside each state and are not crash spots. Do not say Tamil Nadu wears helmets least; it means most deaths.
+
+**City map:** "The helmet numbers on this example city are made up, to show how the map works. The danger spots on the Delhi map are real, from the police's 2025 list as reported in the news, and are waiting to be counted. In real use, each count from a camera video, or by hand, updates its place on the map."
 
 - One dot stands for a few riders without a helmet each hour (the key on the map says how many). Dots are spread around the place where they were counted, so a dot is not one rider's exact position.
 - Do not say that many cameras already update the map by themselves. Today it watches one camera or video at a time, and a person saves the count to its place. A real street camera address has not been tried yet.

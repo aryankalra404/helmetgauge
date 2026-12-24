@@ -264,3 +264,15 @@ def test_the_real_delhi_places_carry_no_helmet_numbers():
     j = Project(DEMO.with_name("delhi"))
     assert len(j.d["places"]) == 7 and j.streets_fit() and not j.d.get("example")
     assert j.d["surveys"] == [] and all(p["deaths"] is None and p["why"] for p in j.d["places"])
+
+
+def test_the_india_page_adds_up_to_the_government_total():
+    from pathlib import Path
+
+    import helmetgauge
+
+    d = json.loads((Path(helmetgauge.__file__).parent / "web" / "india.json").read_text())
+    assert len(d["states"]) == 36
+    assert (sum(s["drivers"] for s in d["states"]), sum(s["passengers"] for s in d["states"])) == (43236, 15925)
+    for s in d["states"]:
+        assert [len(a) // 2 for a in s["dots"]] == [round(s[k] / d["each"]) for k in ("drivers", "passengers")]

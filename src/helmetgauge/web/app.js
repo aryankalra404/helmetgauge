@@ -21,7 +21,7 @@ const about = r => `${pc(r.rate)} wear a helmet\nLikely between ${pc(r.low)} and
 /* bars with an axis. The black line on a bar is the likely range. rows: { name, value, low, high, cls, id, tip } */
 function chart(rows, { max = 1, fmt = pc } = {}) {
   const w = v => Math.max(0, Math.min(100, v / max * 100)).toFixed(2) + "%";
-  return `<div class="chart">${rows.map(r => { const T = r.id ? "button" : "div"; return `<${T} class="row ${r.cls || ""}" ${r.id ? `data-open="${esc(r.id)}" aria-pressed="${!!r.on}"` : ""} ${r.tip ? `data-tip="${esc(r.tip)}"` : ""}><span class="name">${esc(r.name)}</span><span class="plot"><i class="fill" style="width:${w(r.value)}"></i>${r.high > r.low ? `<i class="err" style="left:${w(r.low)};width:calc(${w(r.high)} - ${w(r.low)})"></i>` : ""}</span><b>${r.none ? "–" : fmt(r.value)}</b></${T}>`; }).join("")}
+  return `<div class="chart">${rows.map(r => { const T = r.id ? "button" : "div"; return `<${T} class="row ${r.cls || ""}" ${r.id ? `data-${r.key || "open"}="${esc(r.id)}" aria-pressed="${!!r.on}"` : ""} ${r.tip ? `data-tip="${esc(r.tip)}"` : ""}><span class="name">${esc(r.name)}</span><span class="plot"><i class="fill" style="width:${w(r.value)}"></i>${r.high > r.low ? `<i class="err" style="left:${w(r.low)};width:calc(${w(r.high)} - ${w(r.low)})"></i>` : ""}</span><b>${r.none ? "–" : fmt(r.value)}</b></${T}>`; }).join("")}
     <div class="row axis" aria-hidden="true"><span></span><span class="plot">${[0, 1, 2, 3, 4].map(i => `<span style="left:${i * 25}%">${fmt(max * i / 4)}</span>`).join("")}</span><b></b></div></div>`;
 }
 /* four colours, darker = fewer helmets. The same in the bars and on the map. */
@@ -371,7 +371,27 @@ async function watch() {
 }
 
 /* ---------------- wiring */
-const VIEWS = { find, check, act, prove };
+/* ---------------- India: people killed without a helmet, state by state. Real numbers from the ministry's report (research/99). */
+let INDIA = null;
+function india() {
+  if (!INDIA) { fetch("india.json").then(r => r.json()).then(j => { INDIA = j; if (page() === "india") draw(); }); return `<section class="stage"></section><section class="panel"><h1>Killed without a helmet</h1></section>`; }
+  const k = view.role, of = o => k === "driver" ? o.drivers : k === "passenger" ? o.passengers : o.drivers + o.passengers, sum = f => INDIA.states.reduce((n, o) => n + f(o), 0);
+  const L = [...INDIA.states].sort((a, b) => of(b) - of(a)), now = L.find(o => o.name === view.state) ?? L[0], [W, H] = INDIA.size, all = now.drivers + now.passengers, less = Math.round(all * .1 * .42);
+  const dots = o => { let d = ""; for (const [j, a] of o.dots.entries()) if (k === "all" || (k === "driver") === !j) for (let i = 0; i < a.length; i += 2) d += `M${a[i]} ${a[i + 1]}h0`; return d; };
+  const on = o => o.name === now.name ? "on" : "", big = L.filter(o => of(o) >= of(L[0]) / 7 || on(o));
+  return `<section class="stage india"><svg viewBox="-20 -14 ${W + 40} ${H + 28}" role="group" aria-label="Map of India"><path class="land" d="${INDIA.outline}"/>
+      ${INDIA.states.map(o => `<path class="state ${on(o)}" d="${o.path}" data-state="${esc(o.name)}" data-tip="${esc(`${o.name}\n${num(o.drivers + o.passengers)} killed without a helmet\n${num(o.drivers)} drivers, ${num(o.passengers)} passengers`)}"/>`).join("")}
+      <path class="border" d="${INDIA.borders}"/><path class="edge" d="${INDIA.outline}"/><path class="dead" d="${INDIA.states.map(dots).join("")}"/>
+      ${big.map(o => `<text class="${on(o)}" x="${o.at[0]}" y="${o.at[1]}">${esc(o.name)}<tspan x="${o.at[0]}" dy="1.15em">${num(of(o))}</tspan></text>`).join("")}</svg>
+    <div class="float info"><b>India, ${INDIA.year}</b><br>Killed without a helmet: ${num(sum(o => o.drivers + o.passengers))}<br>Drivers: ${num(sum(o => o.drivers))}<br>Passengers: ${num(sum(o => o.passengers))}<br><span class="soft">Government data</span></div>
+    <div class="float legend"><div class="key"><span><i style="width:6px;height:6px"></i><b>One dot: ${INDIA.each} people killed without a helmet</b></span></div><p class="note">Dots are spread inside each state. They are not crash spots.</p></div><span class="osm">${esc(INDIA.credit)}</span></section>
+  <section class="panel"><h1>Killed without a helmet</h1><div class="box grey"><h3>Filters</h3>${pick("role", k, [["all", "Everyone"], ["driver", "Drivers"], ["passenger", "Passengers"]])}</div>
+    <div class="box"><h3>People killed in ${INDIA.year}</h3>${chart((view.states ? L : L.slice(0, 10)).map(o => ({ name: o.name, value: of(o), key: "state", id: o.name, on: o === now, cls: "l2" })), { max: roundUp(of(L[0])), fmt: num })}<button class="link" data-do="states">${view.states ? "Show the top 10" : `Show all ${L.length} states and territories`}</button><p class="note phoneonly">On the map, one dot is ${INDIA.each} people killed without a helmet. Dots are spread inside each state. They are not crash spots.</p></div>
+    <div class="box" id="place"><h2>${esc(now.name)}</h2><dl class="facts"><dt>Drivers</dt><dd>${num(now.drivers)}</dd><dt>Passengers</dt><dd>${num(now.passengers)}</dd>${less ? `<dt>Fewer deaths if 1 in 10 of them had worn one</dt><dd>about ${num(less)}</dd>` : ""}</dl>${less ? `<p class="note">A sum, not a forecast: a helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008).</p>` : ""}
+      <p>These numbers say how big the problem is, not which roads to act on. For that, count at your own places.</p><div class="acts"><button class="main" data-do="find">Find the places</button></div></div>
+    <p class="foot">Source: ${esc(INDIA.source)}. Police records. States with more riders have more deaths, so this does not show where helmets are worn least.</p></section>`;
+}
+const VIEWS = { india, find, check, act, prove };
 const page = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "find";
 const go = p => location.hash.slice(1) === p ? draw() : location.hash = p;
 function draw() {
@@ -382,11 +402,14 @@ function draw() {
 }
 addEventListener("hashchange", async () => { await load(); if (page() === "check" && (!C || C.survey.id !== view.survey)) await openCheck(); draw(); scrollTo(0, 0); });
 document.addEventListener("click", async e => {
-  const b = e.target.closest("button,[data-check],[data-open]"); if (!b || mapBox?.dataset.dragged) return; const d = b.dataset;
+  const b = e.target.closest("button,[data-check],[data-open],[data-state]"); if (!b || mapBox?.dataset.dragged) return; const d = b.dataset;
   if (d.zoom !== undefined) return zoom(+d.zoom);
   if (d.open) { const map = b.matches("g"); view.open = d.open; draw(); if (map && innerWidth > 820) $("#place")?.scrollIntoView({ block: "nearest" }); }
   if (d.place) { view.placing = d.place; draw(); mapBox.classList.add("placing"); }
   if (d.month) { view.month = d.month; draw(); }
+  if (d.state) { view.state = d.state; draw(); }
+  if (d.do === "states") { view.states = !view.states; draw(); }
+  if (d.do === "find") go("find");
   if (d.look) { view.look = d.look; draw(); }
   if (d.role) { view.role = d.role; draw(); }
   if (d.drive) { view.drive = +d.drive; draw(); }

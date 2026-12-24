@@ -57,4 +57,7 @@ Second: Pexels video 15328413, a bridge in Ahmedabad, Pexels licence.
 
 The real Delhi project (`src/helmetgauge/delhi/`) uses the same source, fetched 24 Dec 2026.
 
+The India page (`src/helmetgauge/web/india.json`, made by `research/99_india_map.py`): numbers from Annexure 37 of [Road Accidents in India 2025](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%202025.pdf), Ministry of Road Transport and Highways.
+Shapes from [Natural Earth](https://www.naturalearthdata.com) 1:10m (public domain): countries as India draws them (`ne_10m_admin_0_countries_ind`) and states (`ne_10m_admin_1_states_provinces`). Fetched 24 Dec 2026.
+
 Streets, street and area names, parks and water around the made-up places: OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), fetched 23 Dec 2026 through the Overpass API and kept in `src/helmetgauge/demo/streets.json`. For your own project the app fetches the streets once, when you say where the places are. Only the edges of the area are sent.

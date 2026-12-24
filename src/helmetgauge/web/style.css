@@ -131,3 +131,11 @@ dialog form { display: grid; gap: 12px; margin-top: 12px; } .split { display: gr
 .spot.wait .dot { fill: #fff; stroke: #4c545c; stroke-width: 2; stroke-dasharray: 3 2.2; } .key i.wait { background: #fff; border: 2px dashed #4c545c; }
 .todo { display: grid; } .todo button { display: flex; justify-content: space-between; border: 0; border-radius: 0; padding: 4px 6px; margin: 0 -6px; text-align: left; } .todo button[aria-pressed=true] { background: #e4eef8; font-weight: 700; }
 .facts[hidden], .float span[hidden], .split label[hidden] { display: none; }
+
+/* India */
+.india { background: #e3e7ec; } .india svg { position: absolute; inset: 0; width: 100%; height: 100%; } .india path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.india .land { fill: #fafafa; } .india .state { fill: transparent; cursor: pointer; } .india .state:hover { fill: #e9edf2; } .india .state.on { fill: #dbe7f3; } .india .border { fill: none; stroke: #c3c8ce; stroke-width: 1; pointer-events: none; } .india .edge { fill: none; stroke: #858c94; stroke-width: 1.2; pointer-events: none; }
+.india .dead { fill: none; stroke: var(--no); stroke-width: 3.6px; stroke-linecap: round; pointer-events: none; }
+.india text { font-size: 19px; font-weight: 700; text-anchor: middle; fill: #1c1f22; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; } .india tspan { font-weight: 400; }
+.facts { column-gap: 12px; }
+@media (max-width: 820px) { .stage.india { height: 540px; } .india svg { top: 112px; height: calc(100% - 118px); } .india .dead { stroke-width: 1.9px; } .india text { display: none; } .india text.on { display: block; font-size: 38px; stroke-width: 9px; } }
