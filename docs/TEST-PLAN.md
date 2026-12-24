@@ -289,3 +289,28 @@ Rounds 6, 7, 7b, 7c and 8 had not been run, and their pictures had not been used
 
 **Round 6a needed a second start.** At 10:25 its script stopped at a picture called `frame10_.jpg` (a stray underscore in the dataset), before it scored, saved or showed anything.
 Only the reading of that file name was changed. The models, labels and marks are the same.
+
+# Round 9: caps, scarves and turbans, one try at a better model. Written 24 Dec before any of its photos were opened
+
+**Why:** the last tests showed one clear weakness. The model took 17 of 45 caps, scarves and turbans for helmets. The earlier cap labels were of drivers only, so it was never taught passengers in scarves.
+This is an exception to "no model changes after this" above. A copy is trained. The results of rounds 6 to 8 stay as they are and belong to the model that was tested.
+
+**Fresh pictures, for the test only:**
+
+- *Bengaluru:* UVH-26-Val photos with two or more two-wheelers at least 150 pixels high that no round and no training has used (1,307 photos).
+- *Jodhpur:* the dry-weather drive of IDS-JODHA. The first 60% of the time may be used for training, the last 35% only for the test, the 5% between is left out.
+
+**Who is in it:** (a) *Covered heads:* two-wheelers put forward by a general picture model that knows nothing of our models' answers (SigLIP 2, asked for caps, scarves and turbans),
+then read by eye with no model answers in view. (b) *Ordinary riders:* two-wheelers drawn at random from the same pictures, read the same way. Both models then answer once for the same people.
+
+**The new model replaces the old one only if all four hold:**
+
+| | Mark |
+|---|---|
+| R1 Covered heads seen as "no helmet" | at least 75%, and at least 10 points better than the old model |
+| R2 Ordinary riders, balanced (average of bare heads right and helmets right) | not more than 2 points below the old model |
+| R3 Ordinary riders, helmets right | not more than 2 points below the old model |
+| R4 The pictures of rounds 6, 7 and 8 again | balanced score not more than 2 points below the old model in any of the three |
+
+R4 is only a check that nothing broke. Those pictures have been used once, so the new model's numbers on them are not test scores.
+If any mark is missed, the app keeps the old model and this is written down as a try that did not work.
