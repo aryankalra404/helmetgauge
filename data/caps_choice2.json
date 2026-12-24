@@ -1,0 +1,116 @@
+{
+ "table": {
+  "final2": {
+   "name": "final2",
+   "keep": 1,
+   "covered": 60.3,
+   "bare": 95.8,
+   "helmets": 97.7,
+   "earlier": 100.0
+  },
+  "ten_1_k0": {
+   "name": "ten_1",
+   "keep": 0,
+   "covered": 78.5,
+   "bare": 95.8,
+   "helmets": 95.4,
+   "earlier": 100.0
+  },
+  "ten_1_k25": {
+   "name": "ten_1",
+   "keep": 0.25,
+   "covered": 74.4,
+   "bare": 95.8,
+   "helmets": 96.8,
+   "earlier": 100.0
+  },
+  "ten_1_k50": {
+   "name": "ten_1",
+   "keep": 0.5,
+   "covered": 67.8,
+   "bare": 95.8,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "ten_2_k0": {
+   "name": "ten_2",
+   "keep": 0,
+   "covered": 69.4,
+   "bare": 95.2,
+   "helmets": 96.8,
+   "earlier": 100.0
+  },
+  "ten_2_k25": {
+   "name": "ten_2",
+   "keep": 0.25,
+   "covered": 67.8,
+   "bare": 95.8,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "ten_2_k50": {
+   "name": "ten_2",
+   "keep": 0.5,
+   "covered": 65.3,
+   "bare": 95.8,
+   "helmets": 97.2,
+   "earlier": 100.0
+  },
+  "ten_3_k0": {
+   "name": "ten_3",
+   "keep": 0,
+   "covered": 67.8,
+   "bare": 95.8,
+   "helmets": 96.6,
+   "earlier": 99.8
+  },
+  "ten_3_k25": {
+   "name": "ten_3",
+   "keep": 0.25,
+   "covered": 65.3,
+   "bare": 95.2,
+   "helmets": 97.5,
+   "earlier": 100.0
+  },
+  "ten_3_k50": {
+   "name": "ten_3",
+   "keep": 0.5,
+   "covered": 63.6,
+   "bare": 95.8,
+   "helmets": 97.7,
+   "earlier": 100.0
+  },
+  "ten_4_k0": {
+   "name": "ten_4",
+   "keep": 0,
+   "covered": 67.8,
+   "bare": 94.6,
+   "helmets": 96.4,
+   "earlier": 100.0
+  },
+  "ten_4_k25": {
+   "name": "ten_4",
+   "keep": 0.25,
+   "covered": 66.9,
+   "bare": 94.6,
+   "helmets": 97.3,
+   "earlier": 100.0
+  },
+  "ten_4_k50": {
+   "name": "ten_4",
+   "keep": 0.5,
+   "covered": 62.8,
+   "bare": 94.6,
+   "helmets": 97.2,
+   "earlier": 100.0
+  }
+ },
+ "best": {
+  "name": "ten_1",
+  "keep": 0.25,
+  "covered": 74.4,
+  "bare": 95.8,
+  "helmets": 96.8,
+  "earlier": 100.0
+ }
+}

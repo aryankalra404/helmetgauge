@@ -372,4 +372,8 @@ In the first 720, 82 heads the first reader was unsure about were answered by a 
 The third part of S1 is there because this is a second try, and two tries make a lucky pass easier. There is no third try before the entry closes.
 
 **Locked 24 Dec, before any model answered:** 45 covered heads and 151 heads of ordinary riders in `data/test10_labels.json` (sha256 starts `b90925adef79ee77`).
+
+**24 Dec, 15:40, test still closed:** the first copies were not good enough on practice pictures (covered heads 60.3% with the old model, 74.4% with the best copy, `data/caps_choice2.json`), so the locked test was not run on them.
+Longer training did worse, so the copies need more different people, not more steps. More training riders are read by eye and clear daytime pictures may be added, then a copy is chosen on practice pictures again.
+The marks and the locked labels do not change, and the test is still run once, on one new model.
 These photos are by day from the camera network the model learned from, so this test says if caps got better, not how the tool does in a new city.
