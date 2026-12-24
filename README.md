@@ -1,6 +1,6 @@
 # HelmetGauge
 
-**Police count helmet fines. HelmetGauge counts helmets:** where riders go without them, where the next drive should go,
+**Every helmet counts. HelmetGauge helps police see helmet use on each road:** where riders go without them, where the next drive should go,
 and whether it worked.
 
 ![The Find screen, with the example project](docs/pictures/find.png)

@@ -1,7 +1,7 @@
 # The idea
 
-Police count helmet fines. Few places count how many people actually wear helmets.
-So a helmet drive ends, the fines are added up, and it is hard to say if it worked.
+Every helmet counts. Police work hard on helmet safety, and a helmet count for each road would show them where a drive helps most.
+It would also show if the drive worked, which is hard to tell from fines alone.
 
 HelmetGauge uses cameras a city already has, plus a small human check:
 

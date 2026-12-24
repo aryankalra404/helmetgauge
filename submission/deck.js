@@ -15,8 +15,8 @@ pres.defineSlideMaster({ title: "Dark", background: { color: NAVY }, slideNumber
   ph("lead", "body", { x: .6, y: 1.17, w: 12.13, h: .42, fontSize: 16, color: PALE, align: "left", valign: "top" }),
   ph("source", "body", { x: .6, y: 6.86, w: 11.4, h: .42, fontSize: 10, color: PALE, align: "left", valign: "bottom" })] });
 pres.defineSlideMaster({ title: "Cover", background: { color: NAVY }, objects: [
-  ph("title", "title", { x: .6, y: 1.4, w: 6.2, h: 1.5, fontSize: 34, bold: true, color: WHITE, align: "left", valign: "top" }),
-  ph("lead", "body", { x: .6, y: 3.05, w: 5.9, h: 1.2, fontSize: 18, color: WHITE, align: "left", valign: "top" }),
+  ph("title", "title", { x: .6, y: 1.75, w: 6.2, h: 1.9, fontSize: 54, bold: true, color: WHITE, align: "left", valign: "top" }),
+  ph("lead", "body", { x: .6, y: 3.9, w: 5.8, h: 1.3, fontSize: 20, color: WHITE, align: "left", valign: "top" }),
   ph("source", "body", { x: .6, y: 6.86, w: 6.0, h: .42, fontSize: 10, color: PALE, align: "left", valign: "bottom" })] });
 
 const text = (s, t, x, y, w, h, o = {}) => s.addText(t, { isTextBox: true, margin: 0, x, y, w, h, fontSize: 14, color: INK, align: "left", valign: "top", ...o });
@@ -30,19 +30,18 @@ const slide = (masterName, sectionTitle, title, lead, source, notes) => { const 
   for (const title of ["Why", "What", "Proof", "Next"]) pres.addSection({ title });
   let s;
 
-  // 1. Cover and novelty in one line
-  s = slide("Cover", "Why", "Police count helmet fines.\nWe count helmets.", "HelmetGauge finds the roads where riders go without helmets, shows where the next helmet drive should go, and proves whether it worked.",
-    "Fines: State Transport Authority, in OrissaPOST / PTI, 3 Sep 2026. Rate: our search, 24 Dec 2026. Photo: UVH-26, IISc (CC BY 4.0), with our model\u2019s own answers.",
-    "Odisha gave 33,061 helmet fines in one day. That tells us how many riders were caught. It does not tell us how many riders wear a helmet, or on which roads they do not. HelmetGauge counts that.\n\nThe photo is a real Bengaluru road. The boxes and answers are from our model.");
+  // 1. Cover
+  s = slide("Cover", "Why", "Every helmet counts.", "HelmetGauge shows police which roads need a helmet drive most, and if the drive worked.",
+    "Photo: UVH-26, IISc (CC BY 4.0), with our model\u2019s own answers.",
+    "Every helmet counts, in two ways: each one can save a life, and our tool counts them. HelmetGauge helps traffic police see which roads have the most riders without a helmet, send the next helmet drive there, and check if it worked.\n\nThe photo is a real Bengaluru road. The boxes and answers are from our model.");
   text(s, [{ text: "HelmetGauge", options: { bold: true, color: WHITE } }, { text: "   Road Safety Hackathon 2027. Theme 2, two-wheeler safety", options: { color: PALE } }], .6, .55, 6.2, .3, { fontSize: 13 });
   picture(s, "cover.jpg", 7.0, 0, 6.333, 7.5, "A busy Bengaluru road. The model has put a box on each rider, marked helmet or no helmet");
-  text(s, "33,061", .6, 4.65, 3.0, .85, { fontSize: 40, bold: true, color: WHITE }); text(s, "helmet fines in Odisha in one day, 2 Sep 2026", .6, 5.5, 2.9, .6, { color: WHITE });
-  text(s, "Unknown", 3.75, 4.65, 3.0, .85, { fontSize: 40, bold: true, color: C.accent3 }); text(s, "how many riders there wear a helmet: no published count found", 3.75, 5.5, 2.9, .6, { color: WHITE });
+  text(s, "Built for traffic police and road safety committees", .6, 5.6, 5.9, .4, { fontSize: 16, bold: true, color: C.accent3 });
 
   // 2. Novelty: what police gain
-  s = slide("Content", "Why", "From counting fines to knowing where to act", "What is new: police see which road to go to, and if helmet use is getting better.", "Built on published research: Siebert and Lin 2020; prediction-powered inference.",
-    "Today police stop riders and count fines. That tells us how many were caught. It does not say which road is worst or if more people wear helmets now. More fines can simply mean more checking. With a helmet count, police know where to look, how many riders wear a helmet, if it is improving month by month, and if a drive worked. All of it is in one tool.\n\nIf a judge asks about earlier work: computer helmet counting exists in research, for example Siebert and Lin 2020. Our new part is joining the count, the human check, the choice of road and the proof, so police can act on it.");
-  s.addTable([[cell("What police need to know", { fontSize: 16, bold: true, color: GREY }), cell("Today", { fontSize: 16, bold: true, color: GREY }), cell("With HelmetGauge", { fontSize: 16, bold: true, color: BLUE })], ...[["Where to look?", "No helmet count for each road", "A map of the roads with the most riders without a helmet"], ["How many wear one?", "Only the number of fines", "The helmet rate on each road, for drivers and passengers"], ["Is it improving?", "More fines may just mean more checking", "Count again and watch the rate rise or fall"], ["Did the drive work?", "Hard to say", "Rose, fell or too small to tell, next to a similar road with no drive"]].map(([a, b, c]) => [cell(a, { fontSize: 20, bold: true, color: NAVY }), cell(b, { color: GREY }), cell(c, { bold: true })])], { x: .6, y: 1.9, w: 12.13, colW: [3.13, 3.6, 5.4], rowH: [.5, 1, 1, 1, 1], margin: [0, .2, 0, 0] });
+  s = slide("Content", "Why", "Helping police know where to act", "What is new: one tool that shows where to go, how many wear helmets, and if it is getting better.", "Built on published research: Siebert and Lin 2020; prediction-powered inference.",
+    "Police are already working hard on this. In Odisha they gave 33,061 helmet fines in one day, 2 Sep 2026 (State Transport Authority, in OrissaPOST and PTI). HelmetGauge helps that work go to the right road. It shows where to look, how many riders wear a helmet, if it is improving month by month, and if a drive worked. We found no published helmet-wearing rate for Odisha, so this is a real gap we can fill.\n\nIf a judge asks about earlier work: computer helmet counting exists in research, for example Siebert and Lin 2020. Our new part is joining the count, the human check, the choice of road and the proof, so police can act on it.");
+  s.addTable([[cell("What police need to know", { fontSize: 16, bold: true, color: GREY }), cell("Today", { fontSize: 16, bold: true, color: GREY }), cell("With HelmetGauge", { fontSize: 16, bold: true, color: BLUE })], ...[["Where to look?", "No helmet count for each road", "A map of the roads with the most riders without a helmet"], ["How many wear one?", "The number of fines given", "The helmet rate on each road, for drivers and passengers"], ["Is it improving?", "Hard to see from fines alone", "Count again and watch the rate rise or fall"], ["Did the drive work?", "Hard to measure", "Rose, fell or too small to tell, next to a similar road with no drive"]].map(([a, b, c]) => [cell(a, { fontSize: 20, bold: true, color: NAVY }), cell(b, { color: GREY }), cell(c, { bold: true })])], { x: .6, y: 1.9, w: 12.13, colW: [3.13, 3.6, 5.4], rowH: [.5, 1, 1, 1, 1], margin: [0, .2, 0, 0] });
 
   // 3. Problem
   s = slide("Content", "Why", "59,161 people were killed without a helmet in 2025", "India, one year. Two-wheeler drivers and their passengers.", "Road Accidents in India 2025, Ministry of Road Transport and Highways (table 3.3, annexures 29(c) and 37, pages 104 to 107 and 144). Police records. Map: Natural Earth.",
