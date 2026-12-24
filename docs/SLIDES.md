@@ -19,6 +19,8 @@ Pictures are in `docs/pictures/`. Write "Example data" under every app picture e
 
 ## 1. Novelty
 
+**Every 9 minutes, a rider without a helmet dies in India.** (59,161 in 2025, one every 8.9 minutes on average, from police records.)
+
 **Every helmet counts.** HelmetGauge shows police which roads need a helmet drive most, and if the drive worked.
 
 | Today | HelmetGauge |
