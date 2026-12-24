@@ -123,7 +123,7 @@ async function makeMap() {
     if (view.placing) {
       if (MAP.getZoom() < 12) return MAP.flyTo({ center: e.lngLat, zoom: Math.max(MAP.getZoom() + 3, 9.5), duration: 900 });
       const id = view.placing; view.placing = null; mapBox.classList.remove("placing");
-      try { await api("map", { spots: { [id]: `${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}` } }); await load(); } catch (x) { alert(x.message); } view.open = id; return draw();
+      try { await api("map", { spots: { [id]: `${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}` } }); await load(); } catch (x) { alert(x.message); } view.open = id; draw(); if (LIVE?.place === id) goTo(S.places.find(here), 14.6, true); return;
     }
     if (page() !== "find" || !view.far) return; const f = MAP.queryRenderedFeatures(e.point, { layers: ["states"] })[0]; if (f) { view.state = f.properties.name; draw(); }
   });

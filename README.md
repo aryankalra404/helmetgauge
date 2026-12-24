@@ -94,7 +94,7 @@ two-wheeler, counts it once, and measures the riders per hour itself.
 uv run helmetgauge live road.mp4       # or 0 for the built-in camera, or rtsp://... for a street camera
 ```
 
-Or press **Watch a road** inside the app. It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred.
+Or press **Count a road** inside the app and choose *Watch it live*. It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred.
 In the app, say which place the camera is at and the map shows it live: a new dot for each rider without a helmet. Then save the count and check some riders, and the map uses the corrected number. The command above saves nothing.
 On a laptop (Apple M4) it kept up with a busy street at normal speed. A street camera address has not been tried yet.
 
