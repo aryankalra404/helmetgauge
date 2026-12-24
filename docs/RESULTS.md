@@ -115,6 +115,8 @@ The final models, locked before the run, on clips and photos they had never seen
 - **Far-off riders.** Of two-wheelers 110 to 140 pixels high it found 61 in 100. Put the camera close to the road.
 - **Caps, scarves and turbans are the clearest weakness.** After the tests, every bare head on a rider the tool had found was sorted by eye, without seeing its
   answers (`research/76_caps_look.py`). Bare hair: 93% right. Cap, scarf or turban: 62% right. Some people appear twice, so read it as a rough number.
+  We then tried to fix it once (round 9). A copy was taught with 193 more pictures of covered heads and compared with the app's model on fresh, locked pictures from Bengaluru and Jodhpur.
+  The copy got 25 of 33 covered heads right, the app's model 26 of 33 (79%). So the copy was not used. On clear pictures it is about 4 in 5, over harder ones about 3 in 5.
 - **One restart.** Round 6 stopped at a badly named picture before it scored anything, and was started again with only that fixed
   ([test plan](TEST-PLAN.md)).
 - **How new were they?** Round 6 has cameras in Bengaluru and around Delhi, and the tool learned from other photos of those cities. For round 8, a few training

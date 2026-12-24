@@ -191,7 +191,8 @@ in almost exactly the right order of helmet wearing.
 - It misses about 12 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
   counting, never for fines.**
 - **Caps, scarves and turbans.** Looked at after the last tests: it saw "no helmet" on 176 of 190 people with bare hair (93%), but on only
-  28 of 45 people with a cap, scarf or turban (62%). The rest it took for helmets.
+  28 of 45 people with a cap, scarf or turban (62%). The rest it took for helmets. On fresh, clear pictures it was 26 of 33 (79%). A copy taught to fix this
+  got 25 of 33, so we did not use it.
 - **Video from several Indian cities, computer alone: 7.2 points too high, mark 7, so missed.** It took 19 in 100 bare heads for helmets there.
 - **Night, rain and village roads** work for riders that are close enough. At night it found 90 in 100, in rain 93, on village roads 96. Of
   smaller, far-off riders it found 61 in 100. Only 12 bare heads could be read in the night clips. The police cameras had 119, and it got 84% right.

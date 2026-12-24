@@ -12,7 +12,8 @@ Numbers and lines that are safe to use in the slides, report, video and pitch. T
 - "On real police cameras at night in Kerala it judged 89% of single people right."
 - "By day in Bengaluru it judged 91% right, and after a person checks 100 vehicles the helmet rate is about 2 points off." (round 5, the model before the final one)
 - "The mark it missed: on video from several Indian cities the computer alone was 7.2 points off, and our mark was 7. That is why a person checks a small sample."
-- "Its weak spot is caps, scarves and turbans: 62% right, against 93% for bare hair."
+- "Its weak spot is caps, scarves and turbans: 62% right, against 93% for bare hair." (on fresh, clear pictures 26 of 33, or 79%)
+- "We tried to fix it. The new copy looked better on practice pictures, 72% to 87%, but not on fresh people, so we did not use it. We only switch when a locked test says so."
 
 "Judged right" is always the average of bare heads right and helmets right.
 
@@ -73,6 +74,7 @@ A person checks a small sample at each place, and that corrects the computer's c
 | Round 7c, real rain drive, Jodhpur | 29 two-wheelers | no mark set. 14 of 17 bare heads and 17 of 17 helmets right |
 | Round 8, police cameras at night, Kerala | 341 photos, 490 heads | 3 of 3 marks met. Found 98 in 100, single people judged right 89%, rate -2.3 points off |
 | Caps, scarves, turbans (looked at after the tests) | 45 people | 62% seen as no helmet, against 93% of people with bare hair |
+| Round 9, one try at caps, scarves and turbans | 33 covered heads, fresh | 26 right with the app's model, 25 with the copy taught for it, so the copy was not used |
 <!-- counted: end -->
 
 ## Say this honestly
