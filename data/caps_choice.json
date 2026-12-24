@@ -1,0 +1,92 @@
+{
+ "table": {
+  "final2": {
+   "name": "final2",
+   "keep": 1,
+   "covered": 72.3,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "caps_1_k0": {
+   "name": "caps_1",
+   "keep": 0,
+   "covered": 87.2,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "caps_1_k25": {
+   "name": "caps_1",
+   "keep": 0.25,
+   "covered": 85.1,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "caps_1_k50": {
+   "name": "caps_1",
+   "keep": 0.5,
+   "covered": 78.7,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "caps_2_k0": {
+   "name": "caps_2",
+   "keep": 0,
+   "covered": 85.1,
+   "bare": 97.1,
+   "helmets": 94.9,
+   "earlier": 99.8
+  },
+  "caps_2_k25": {
+   "name": "caps_2",
+   "keep": 0.25,
+   "covered": 85.1,
+   "bare": 97.1,
+   "helmets": 94.9,
+   "earlier": 99.8
+  },
+  "caps_2_k50": {
+   "name": "caps_2",
+   "keep": 0.5,
+   "covered": 83.0,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 100.0
+  },
+  "caps_3_k0": {
+   "name": "caps_3",
+   "keep": 0,
+   "covered": 78.7,
+   "bare": 97.1,
+   "helmets": 96.9,
+   "earlier": 99.8
+  },
+  "caps_3_k25": {
+   "name": "caps_3",
+   "keep": 0.25,
+   "covered": 78.7,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 99.8
+  },
+  "caps_3_k50": {
+   "name": "caps_3",
+   "keep": 0.5,
+   "covered": 76.6,
+   "bare": 97.1,
+   "helmets": 95.9,
+   "earlier": 99.8
+  }
+ },
+ "best": {
+  "name": "caps_1",
+  "keep": 0,
+  "covered": 87.2,
+  "bare": 97.1,
+  "helmets": 95.9,
+  "earlier": 100.0
+ }
+}
