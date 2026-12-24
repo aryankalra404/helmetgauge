@@ -9,6 +9,7 @@
 | Motorcycle Safety Violation Dataset: police cameras in Kozhikode, Kerala, 3,927 photos, 1,105 of them at night | Arun Natarajan and others, NIT Calicut, with the Kozhikode District Police, doi.org/10.6084/m9.figshare.32310867 | CC BY 4.0 | No. Only the list of which photo is used for what |
 | 262 photos and clips of night, rain and village roads by many people | Pexels and others, each with author and page in `data/weather_sources.json` | Pexels License, some CC | No. Only our labels |
 | TrafficCAM: fixed traffic cameras in Indian cities. Kept for a final test only | Deng and others, "TrafficCAM: A Versatile Dataset for Traffic Flow Segmentation", doi.org/10.6084/m9.figshare.25399681 | CC BY 4.0 | No |
+| Clear daytime photos from India for the last test (round 11): DATS_2022 and Wikimedia Commons. Practice only: EdgeVision and IMVTD | Each photo with its author, licence and page in `data/clear_sources.json` | CC BY, CC BY-SA, CC0 or public domain, as listed there | No. Only our labels |
 | Starting point of the two-wheeler finder: YOLOv11-S trained on UVH-26 | huggingface.co/iisc-aim/UVH-26 | Apache 2.0 on its page (made with Ultralytics, AGPL-3.0) | Yes, trained further on Delhi night, dusk and rain photos, as `finder.pt` |
 | Ultralytics, runs the finder | github.com/ultralytics/ultralytics | AGPL-3.0 | No, installed |
 | DINOv2-small, the starting point of the rider model | Meta, huggingface.co/facebook/dinov2-small | Apache 2.0 | Yes, trained further, as `riders.safetensors` |
