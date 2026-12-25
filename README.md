@@ -229,8 +229,8 @@ The script behind every other number is in [`docs/REPRODUCE.md`](docs/REPRODUCE.
 
 ## 7. Demo and pitch links
 
-- **Demo video** (2 minutes): *link to be added*
-- **Pitch deck:** *link to be added*
+- **Demo video** (2 minutes): [watch on Google Drive](https://drive.google.com/file/d/16Vj_8OrWWcxDvxiiz4EKGp_5rfzqtsY1/view?usp=sharing)
+- **Pitch deck** (PDF): [open on Google Drive](https://drive.google.com/file/d/1L1dqs_iTh7Svy26PFUrbcr672Ye-HE1O/view?usp=sharing)
 
 ## 8. Team
 
