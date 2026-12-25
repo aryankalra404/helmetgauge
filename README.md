@@ -1,222 +1,238 @@
 # HelmetGauge
 
-**Every helmet counts. HelmetGauge helps police see helmet use on each road:** where riders go without them, where the next drive should go,
-and whether it worked.
+**Every nine minutes, someone without a helmet dies on an Indian road. HelmetGauge shows police which road needs a helmet drive first, and whether the last drive worked.**
 
 ![The Find screen, with the example project](docs/pictures/find.png)
 
-Entry for the Road Safety Hackathon 2027, IIT Madras.
+Entry for the Road Safety Hackathon 2027, IIT Madras. **Working software, tested on real Indian traffic by day, at night, in rain and on village roads.**
+
+| Want to | Go to |
+|---|---|
+| See it run in about a minute | [4. Setup and run](#4-setup-and-run) |
+| See how well it works, and where it fails | [6. Results](#6-results) |
+| Watch it | [7. Demo and pitch links](#7-demo-and-pitch-links) |
 
 ## 1. Theme and problem
 
-**Theme 2, two-wheeler safety.** In 2025, 59,161 people killed on Indian roads were not wearing a helmet: 43,236 drivers
-and 15,925 passengers ([sources](docs/EVIDENCE.md)). Police know how many fines they gave. They rarely know how many
-people wear helmets at each place, so they cannot tell where a drive is needed or whether it worked.
+**Theme 2: Protecting Two-Wheeler Riders and Pedestrians.** It protects two-wheeler drivers and their passengers.
+
+In 2025, **59,161 people killed on Indian roads were not wearing a helmet**: 43,236 drivers and 15,925 passengers. Police
+know how many fines they gave. They rarely know how many riders wear a helmet on each road, so they cannot tell where a
+drive is needed most, or whether the last one worked.
+
+Odisha shows the gap. The state gave 33,061 helmet fines in one day in September 2026. We searched and found no published
+helmet-wearing rate for the state for 2025 or 2026. Every source is in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
 ## 2. Solution overview
 
-For a district road safety committee or traffic police, on one laptop:
+**Who uses it:** a district road safety committee or the traffic police, on one ordinary laptop.
 
-- **Find** the helmet-wearing rate at each place, for drivers and passengers, with an error range.
-- **Act:** see where the next drive should go, and which similar place to leave alone for comparison. Add how many riders
-  were killed at each place in three years, and it ranks by **the deaths that helmets could prevent**.
-- **Prove:** count again. The answer is *rose*, *fell* or *too small to tell*.
+- **Find** the helmet-wearing rate on each road, for drivers and passengers, with an error range.
+- **Act.** See which road should get the next drive, and which similar road to leave alone for comparison. Add the riders
+  killed at each place in three years, and it ranks roads by **the deaths that helmets could prevent**.
+- **Prove.** Count again after the drive. The answer is *rose*, *fell* or *too small to tell*.
 
-It reads no number plates, names nobody and fines nobody. **It misses some riders without helmets, so never use it for
-fines.**
+It reads no number plates, names nobody and fines nobody. **It misses some riders without helmets, so never use it for fines.**
 
-Who runs it after a pilot, and what it takes: [`docs/RUNNING-IT.md`](docs/RUNNING-IT.md). Privacy and limits: [`docs/PRIVACY.md`](docs/PRIVACY.md).
+**What is new.** Computers have counted helmets before (Siebert and Lin, 2020), and we do not claim that part. New is
+joining four things in one free tool: the computer's count, a small human check that corrects it, the choice of the next
+road, and an honest before-and-after answer that says "too small to tell" when it is.
+
+| | Today | With HelmetGauge |
+|---|---|---|
+| What is known | Fines given | Share of riders wearing a helmet, road by road |
+| Where the next drive goes | Often experience, or places with many fines | Where helmets could prevent the most deaths |
+| Did it work? | More or fewer fines | Rose, fell or too small to tell, against a road with no drive |
+
+**Road safety impact**
+
+- A helmet cuts a rider's risk of dying in a crash by about 42% (Cochrane review, 2008).
+- If 1 in 10 of those 59,161 people had worn one, about **2,500 would have lived** (59,161 × 10% × 42%). This shows the size of the
+  problem. It is not a forecast.
+- **Pilot target:** raise helmet use by 15 points on five roads with a drive, against five similar roads without one. Going from
+  60% to 75% would cut rider deaths on a road by about 8%, if traffic stays the same.
+- **How it is measured:** the same roads, weekday and hour, counted before and after.
+
+**Cost and pilot.** The software is free. There is no server and no monthly fee, and it can use a phone or a camera the city
+already has. If a laptop must be bought, the kind we tested on costs about ₹1.1 lakh. We estimate 10.5 hours of people's time to count
+ten roads once, plus travel. The six-week pilot, who runs it afterwards and how it grows to more districts are in
+[`docs/RUNNING-IT.md`](docs/RUNNING-IT.md). Privacy rules are in [`docs/PRIVACY.md`](docs/PRIVACY.md).
 
 ## 3. How it works
 
 ```
-video or pictures -> two-wheelers, each followed and counted once -> driver and passenger -> chance of "no helmet" -> count
-                                                                                    |
-              a person labels a small sample, without seeing the answer  -> correction -> rate and range
-                                                                                                  |
-                                                                       plan the drive  <-  rank  -+-> before and after
+video or pictures -> find two-wheelers -> follow each, count it once -> driver and passenger: helmet or not?
+                                                                                      |
+          a person checks a small sample, without seeing the computer's answer -> correct the count
+                                                                                      |
+                                before and after a drive  <-  rank the roads  <-  rate and error range
 ```
 
-1. A two-wheeler finder (YOLO11, trained by IISc on Indian traffic, then by us on night, dusk and rain photos) looks 8 times a second. Each two-wheeler is followed
-   through the video, also behind a bus for a moment, so it is counted once. That also gives riders per hour.
-2. One small model, trained for this project, takes up to five good looks at each two-wheeler and gives chances: is it
-   ridden, by how many, who has no helmet.
-3. A person labels a sample picked by chance, with riders and unsure cases picked more often. The sums allow for that. The tool
-   finds the computer's average mistake there and takes it out of the full count. Statisticians call this double sampling, or prediction-powered inference.
-4. Riders in one picture are alike, so the error range treats each picture, not each rider, as one piece of evidence.
-5. Places are ranked by riders without helmets per hour, or by deaths helmets could prevent (riders killed there, traffic,
-   helmet rate, and the 42% lower risk of dying with a helmet). The doubt is included. Before and after are compared with a
-   place that had no drive.
+1. **Find and follow.** A two-wheeler finder (YOLO11, trained by IISc on Indian traffic, then by us on night, dusk and rain photos) looks 8
+   times a second. Each two-wheeler is followed, even behind a bus for a moment, so it is counted once.
+2. **Judge.** One small model, trained for this project, takes up to five good looks at each two-wheeler. It says if it is
+   ridden, by how many, and who has no helmet.
+3. **Correct.** A person labels a sample picked by chance, with riders and unsure cases picked more often. The sums allow for that. The
+   computer's average mistake there is taken out of the full count. Statisticians call this double sampling, or prediction-powered inference.
+4. **Be honest about doubt.** Riders in one picture are alike, so the error range treats each picture, not each rider, as one
+   piece of evidence.
+5. **Rank and compare.** Roads are ranked by riders without helmets per hour, or by the deaths helmets could prevent. Before
+   and after are compared with a road that had no drive.
 
-The sums are in [`stats.py`](src/helmetgauge/stats.py), following in [`track.py`](src/helmetgauge/track.py), the rider
-model in [`riders.py`](src/helmetgauge/riders.py).
+Code: sums in [`stats.py`](src/helmetgauge/stats.py), following in [`track.py`](src/helmetgauge/track.py), rider model in
+[`riders.py`](src/helmetgauge/riders.py), the app in [`server.py`](src/helmetgauge/server.py) and [`web/`](src/helmetgauge/web).
 
 ## 4. Setup and run
 
-**Easiest:** download this folder and double-click `start-mac.command` (Mac) or `start-windows.bat` (Windows, not tried
-on a real Windows computer yet). It asks before it installs anything, then opens the example in your browser.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), a free tool that also fetches Python if it is missing. Run
+everything from this folder.
 
-**By typing:** you need [uv](https://docs.astral.sh/uv/) and Python 3.11 to 3.13 (uv can fetch it).
-
-**Try the example (about a minute, no camera models needed):**
+**Step 1. Open the example** (about a minute, small download):
 
 ```bash
 uv sync
 uv run helmetgauge demo
 ```
 
-Your browser opens with six example places. Open **Check** and label 30 riders at Station Road to watch your
-answers correct the computer. `uv run helmetgauge demo --fresh` starts over.
+Your browser opens with six example places. Open **Check** and label 30 riders at Station Road to watch your answers correct the
+computer. Stop with Ctrl+C. `uv run helmetgauge demo --fresh` starts over.
 
-**See real places:** `uv run helmetgauge demo delhi` opens seven accident spots that Delhi Traffic Police listed for 2025
-([sources](docs/EVIDENCE.md)). They say *not counted yet*, because we have not counted helmets there. A district starts the same
-way: **Add a list of places** takes its own list as a CSV file.
-
-**See all of India:** zoom out on the Find page, or press All India. It is one map, down to any street. Without internet it uses the streets saved for your places. It shows the people killed without a helmet in 2025, state by state, from the ministry's report
-(59,161 in all). It shows how big the problem is. Which road to act on comes from your own counts.
-
-**Count helmets in your own pictures or video:**
+**Step 2. Count helmets in a real video** (adds the camera part, about 3 GB, once):
 
 ```bash
 uv sync --extra vision
-uv run helmetgauge count my_pictures/ --project my-town --place "Main Gate" --flow 600
+uv run helmetgauge count examples/sample-road.mp4 --project my-town --place "Sample road"
 uv run helmetgauge open my-town
-uv run helmetgauge look one_picture.jpg      # draws what the computer sees, saved as look.jpg
 ```
 
-Both models are in this folder (19 MB and 45 MB), so counting works without internet after setup. `--flow` is your guess of riders per hour. You can also add
-pictures inside the app. In a video from a fixed camera it follows each
-two-wheeler, counts it once, and measures the riders per hour itself.
+The clip is 14 seconds of a real Bengaluru road. The tool counts about 11 two-wheelers, and the range is very wide because nobody has
+checked them yet. Put your own video or a folder of pictures in place of the clip. Both models are included, so counting works
+without internet after setup.
 
-**Watch a road live:**
+**Step 3. Watch it live**, with a box on each rider and number plates blurred:
 
 ```bash
-uv run helmetgauge live road.mp4       # or 0 for the built-in camera, or rtsp://... for a street camera
+uv run helmetgauge live examples/sample-road.mp4
 ```
 
-Or press **Count a road** inside the app and choose *Watch it live*. It draws a box on each rider and keeps a running count, the same way as `count` does. Number plates are blurred.
-In the app, say which place the camera is at and the map shows it live: a new dot for each rider without a helmet. Then save the count and check some riders, and the map uses the corrected number. The command above saves nothing.
-On a laptop (Apple M4) it kept up with a busy street at normal speed. A street camera address has not been tried yet.
+Use `0` for the built-in camera, or an `rtsp://` address for a street camera. In the app, **Count a road** does the same and adds dots to
+the map as riders pass. On an Apple M4 laptop it kept up with a busy street. We have not tried a real street camera address yet.
 
-**No camera?** Open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then:
+**Step 4. Run the tests:**
 
 ```bash
-uv run helmetgauge tally my_count.csv --project my-town
-uv run helmetgauge need --rate 60 --change 10
+uv run pytest
 ```
 
-The last line says how many riders to count to notice a 10-point change.
+All of them run after step 2. After step 1 alone, those that need the camera part are skipped.
 
-**Tests:** `uv run pytest`. **Redo the numbers:** see [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+<details>
+<summary><b>More: no typing, real Delhi accident spots, all of India, counting by hand, common problems</b></summary>
 
-*Mac with the folder in iCloud (Desktop or Documents):* if Python says a module is missing right after `uv sync`, iCloud
-is moving hidden files. Keep the environment elsewhere: `export UV_PROJECT_ENVIRONMENT=~/.venvs/helmetgauge`.
+- **No typing:** double-click `start-mac.command` (Mac) or `start-windows.bat` (Windows, not tried on a real Windows computer yet). It asks before
+  it installs anything.
+- **Real places:** `uv run helmetgauge demo delhi` opens seven accident spots that Delhi Traffic Police listed for 2025. They say *not
+  counted yet*, because we have not counted helmets there. A district loads its own list the same way, with **Add a list of places**.
+- **All of India:** zoom out on the Find page to see the people killed without a helmet in 2025, state by state, from the ministry's report.
+- **One picture:** `uv run helmetgauge look one_picture.jpg` draws what the computer sees and saves it as `look.jpg`.
+- **No camera:** open [`tools/tally.html`](tools/tally.html) on a phone, count by the road, then run
+  `uv run helmetgauge tally my_count.csv --project my-town`.
+- **How many riders are enough?** `uv run helmetgauge need --rate 60 --change 10` says how many to count to notice a 10-point change.
+- **Mac with this folder in iCloud** (Desktop or Documents): if Python says a module is missing right after `uv sync`, keep the environment
+  elsewhere with `export UV_PROJECT_ENVIRONMENT=~/.venvs/helmetgauge`, then run `uv sync` again.
+
+</details>
 
 ## 5. Data or components
 
-| What | Licence |
-|---|---|
-| [UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) traffic pictures, Bengaluru, daytime, IISc | CC BY 4.0 |
-| Starting point of the two-wheeler finder: YOLOv11-S trained on UVH-26, IISc | Apache 2.0 on its page |
-| [Indian Road Dataset](https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset), Delhi night, dusk and rain photos, ThirdEye Labs | CC BY 4.0 |
-| [Police camera photos](https://doi.org/10.6084/m9.figshare.32310867), Kozhikode, Arun Natarajan and others, NIT Calicut | CC BY 4.0 |
-| [HELMET](https://osf.io/4pwj8) labelled traffic video, Myanmar, Lin and others 2020 | CC BY 4.0 |
-| Night, rain and village clips from [Pexels](https://www.pexels.com), about 50 to teach the rider model and others to test it. Every author and page is in `data/weather_sources.json` | Pexels License. The clips are not in this folder |
-| For tests: [TrafficCAM](https://doi.org/10.6084/m9.figshare.25399681) (Indian city cameras), [IDS-JODHA](https://zenodo.org/records/17258045) (Jodhpur, rain; a part was used for teaching), and clear daytime photos listed in `data/clear_sources.json` | CC BY 4.0, and as listed |
-| DINOv2-small, Meta: the starting point of the rider model | Apache 2.0 |
-| Ultralytics, runs the finder | AGPL-3.0 |
-| Helmet labels in `data/`, made for this project | CC BY 4.0 |
+| What | Used for | Licence |
+|---|---|---|
+| [UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26), Bengaluru traffic pictures by day, IISc | Teaching, tests, example | CC BY 4.0 |
+| YOLOv11-S trained on UVH-26, IISc | Starting point of the finder | Apache 2.0 on its page |
+| [Indian Road Dataset](https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset), Delhi at night, dusk and in rain, ThirdEye Labs | Teaching | CC BY 4.0 |
+| [Police camera photos](https://doi.org/10.6084/m9.figshare.32310867), Kozhikode, Arun Natarajan and others, NIT Calicut | Teaching, tests | CC BY 4.0 |
+| [HELMET](https://osf.io/4pwj8), labelled traffic video, Myanmar, Lin and others 2020 | Teaching, tests | CC BY 4.0 |
+| [IDS-JODHA](https://zenodo.org/records/17258045), a rain drive in Jodhpur | Teaching, tests | CC BY 4.0 |
+| [TrafficCAM](https://doi.org/10.6084/m9.figshare.25399681), Indian city cameras | Tests | CC BY 4.0 |
+| Night, rain and village clips from [Pexels](https://www.pexels.com), every author in `data/weather_sources.json` | Teaching, tests | Pexels License, clips not included |
+| Clear daytime photos, every author in `data/clear_sources.json` | Tests | As listed there |
+| [Sample clip](examples/CREDIT.md), Dr. Rajkumar Road, Bengaluru, by Gpkp, Wikimedia Commons | Trying the tool | CC BY-SA 4.0 |
+| Helmet labels in `data/`, made for this project | Teaching, tests | CC BY 4.0 |
+| DINOv2-small, Meta | Starting point of the rider model | Apache 2.0 |
+| [Ultralytics](https://github.com/ultralytics/ultralytics) | Runs the finder | AGPL-3.0 |
+| [MapLibre GL JS](https://maplibre.org), [OpenFreeMap](https://openfreemap.org), [OpenStreetMap](https://www.openstreetmap.org/copyright), [Natural Earth](https://www.naturalearthdata.com), Noto Sans | The map | BSD 3-Clause, free tiles, ODbL, public domain, OFL 1.1 |
 
-Details in [`docs/DATA.md`](docs/DATA.md). The code is AGPL-3.0-or-later. The example project uses real pictures, but its
-places, dates, traffic and deaths are made up.
+No model was tested on a picture it had learned from. How each set was split is in [`docs/DATA.md`](docs/DATA.md). Our code is AGPL-3.0-or-later.
+**The example project uses real pictures, but its places, dates, traffic and deaths are made up.**
 
 ## 6. Results
 
+**In short:** in the last three tests the tool met **8 of the 9 marks we had written down first**. The computer alone can be several
+points off, so a person checks a small sample. After 100 checks, the typical error was 2.2 points.
+
 <!-- results -->
-**The last tests, final models: several Indian cities, night, rain, village roads**
+**Finding and judging riders, final models**
 
-| Test | Pass mark | Round 6, video from fixed cameras in Indian cities, 154 two-wheelers | Round 7, night, rain and village clips, 168 two-wheelers | Round 8, police cameras at night in Kerala, 341 photos |
+| Condition | Where | Size of the test | Riders found | People judged right* |
 |---|---|---|---|---|
-| Riders found | 85 in 100 (round 7: night 75, rain 80, village 85) | 86.4, **met** | night 89.9, rain 93.0, village 95.5, **met** | 98.2, **met** |
-| Single people judged right (balanced) | 85% or more | 90.6%, **met** | 94.4%, **met** | 88.6%, **met** |
-| Its 95% range | | 85 to 95 | 90 to 98 | 85 to 92 |
-| Bare heads right, helmets right | no mark set | 81.2%, 100.0% | 91.7%, 97.0% | 84.0%, 93.1% |
-| Wearing rate, computer alone | within 7 points | +7.2 points, **missed** | -1.2 points, **met** | -2.3 points, **met** |
+| City video | Fixed cameras, several Indian cities | 154 two-wheelers | 86 in 100 | 91% |
+| Night, police cameras | Kerala | 341 photos | 98 in 100 | 89% |
+| Night, clips | India and other Asian countries | 109 two-wheelers | 90 in 100 | 94% |
+| Rain, clips | India and other Asian countries | 43 two-wheelers | 93 in 100 | 92% |
+| Village roads, clips | India and other Asian countries | 22 two-wheelers | 96 in 100 | 97% |
 
-**Seeing a rise, after changing which vehicles a person checks**
+*\*The average of bare heads judged right and helmets judged right.*
 
-| Test | Pass mark | Round 4, Myanmar, 238 new clips | Round 5, India, 240 new pictures |
-|---|---|---|---|
-| A 15-point rise is seen, 100 checks | 80% or more | 73.0%, **missed** | 90.3%, **met** |
-| The same, with as many checks and riders as the app advises | 80% or more | not tested | 89.7%, **met** |
-| Nothing changed: false alarms | 7.5% or less | 6.4%, **met** | 6.2%, **met** |
-| The range holds the truth | 92.5% or more | 94.8%, **met** | 94.7%, **met** |
-| Typical error, against the older way of picking | 5% smaller or better | 10% smaller, **met** | 9% smaller, **met** |
-| Earlier clips against later ones: the range holds the real change | 90% or more | 99.5% or more in each of 7 places, **met** | no times in this data |
-| Wearing rate, computer alone | within 5 points | +6.6 points (no mark set) | -7.6 points, **missed** |
-| Single riders judged right (balanced) | 85% or more | 79.4% (no mark set) | 91.3%, **met** |
-| 100 vehicles checked: middle error | 3 points or less | not tested | 2.2 points, **met** |
+**Measuring a road and seeing a change, 240 new Bengaluru pictures by day (round 5)**
 
-**India, traffic pictures from Bengaluru**
-
-| | Test | Pass mark | Round 1, 160 pictures | Round 2, 240 new pictures | Round 3, 120 new pictures, new model |
-|---|---|---|---|---|---|
-| T1 | Wearing rate, computer alone | within 5 points | +0.3 points, **met** | +1.1 points, **met** | -4.6 points, **met** |
-| T2 | Single riders judged right (balanced) | 85% or more | 75.2%, **missed** | 84.9%, **missed** | 92.8%, **met** |
-| T3 | 100 vehicles checked: middle error, and how often the range holds the truth | 3 points or less, 90% or more | 2.45 points, 99.5%, **met** | 2.55 points, 98.2%, **met** | 3.27 points, 99.1%, **missed** |
-| T4 | Nothing changed: false alarms | 7.5% or less | 5.7%, **met** | 4.5%, **met** | 7.0%, **met** |
-| T5 | A real 15-point rise is seen | 80% or more | 73.2%, **missed** | 74.6%, **missed** | 54.4%, **missed** |
-| T6 | Passenger rate, computer alone | within 10 points | +17.7 points (no mark set) | +1.6 points, **met** | -1.4 points, **met** |
-
-**Myanmar, roadside video, 8 places in 5 towns the tool had never seen**
-
-| | Test | Pass mark | Round 3, 772 motorbikes |
-|---|---|---|---|
-| V1 | Two-wheelers counted once | within 10% | -3.0%, **met** |
-| V2 | Wearing rate, all places, computer alone | within 5 points | +8.2 points, **missed** |
-| V3 | Wearing rate of each place, computer alone, middle error | 5 points or less | 5.7 points, **missed** |
-| V4 | After up to 100 checks: middle error, and how often the range holds the truth | 4 points or less, 90% or more | 2.1 points, 98% or more, **met** |
-| V5 | Single riders judged right (balanced) | 85% or more | 82.2%, **missed** |
-| V6 | The two places with the lowest wearing are in the tool's lowest three | both | both, **met** |
+| Question | Pass mark | Result |
+|---|---|---|
+| How far off is the helmet rate after a person checks 100 vehicles? | 3 points or less | 2.2 points, **met** |
+| How far off is the computer alone? | 5 points or less | 7.6 points, **missed** |
+| How often does it see a real 15-point rise? | 80% or more | 90%, **met** |
+| How often does it claim a change when there is none? | 7.5% or less | 6.2%, **met** |
 <!-- /results -->
 
-**Conditions:** real traffic, new to the tool, each round run once, pass marks written first
-([test plan](docs/TEST-PLAN.md)). The Indian labels were read by eye by an AI assistant before any model ran. The author labelled 50 of the
-round 2 vehicles without seeing them, and agreed on 45 of the 46 heads both could judge. The Myanmar labels come with that dataset.
+**Test conditions.** Real traffic, new to the tool. Each round was run once, with the [pass marks](docs/TEST-PLAN.md) written first. An AI
+assistant read the labels of the Indian pictures and clips by eye before any model ran, except the Kerala police cameras, whose labels come
+with the dataset, as do the Myanmar ones. As a check, the author labelled 50 vehicles of an early round without seeing its answers, and they agreed on 45 of the 46
+heads both could judge.
 
-**What this shows:** the last tests used cameras and clips the tool had never seen: several Indian cities, night, rain, village roads and police
-cameras. It found 86 to 98 in 100 of the riders and judged 89% to 94% of single people right (the average of bare heads found and helmets
-right), and met 8 of 9 marks. On new Indian pictures the tool saw a 15-point rise 90% of the time with 100 human checks, and gave a false alarm 5% of
-the time. It judged 91% to 93% of single Indian riders right (the average of bare heads found and helmets right). It put 8 new places
-in almost exactly the right order of helmet wearing.
+### Where it fails
 
-**Where it fails:**
-
-- **Alone, it can be 5 to 8 points off:** too low in India, too high in Myanmar (14 points in the worst place). That is why the human
-  check is part of the tool. After 100 checks the middle error in India was 2.2 points.
-- **Where few people wear helmets, a rise is harder to see.** The 90% above is from pictures where 80% already wore one. Thinned to 68%,
-  it was 61%. The mixed Myanmar test gave 73% and missed its mark. The app says how many checks and riders you need for your place. When it
-  cannot tell, it says so.
-- It misses about 12 in 100 single riders without helmets in Indian pictures, and 27 in 100 in the Myanmar video. **Use it for
-  counting, never for fines.**
-- **Caps, scarves and turbans.** Looked at after the last tests: it saw "no helmet" on 176 of 190 people with bare hair (93%), but on only
-  28 of 45 people with a cap, scarf or turban (62%). The rest it took for helmets. On three fresh sets it was 72 of 118, about 6 in 10. We taught two copies to fix this.
-  Both missed the marks we wrote first, so we did not use them. On clear daytime photos by new authors it got helmets 72 of 72 and bare hair 113 of 118.
-- **Video from several Indian cities, computer alone: 7.2 points too high, mark 7, so missed.** It took 19 in 100 bare heads for helmets there.
-- **Night, rain and village roads** work for riders that are close enough. At night it found 90 in 100, in rain 93, on village roads 96. Of
-  smaller, far-off riders it found 61 in 100. Only 12 bare heads could be read in the night clips. The police cameras had 119, and it got 84% right.
-- The rises were made from real pictures, not from a real drive.
+- **The one mark missed in the last tests:** on video from several Indian cities, the computer alone read the helmet rate 7.2 points too high. The mark
+  was 7. It took 19 in 100 bare heads for helmets there.
+- **The computer alone is not enough.** It was 7.6 points too low in Bengaluru and up to 14 too high at one place in Myanmar. That is why the human check is part of
+  the tool.
+- **Caps, scarves and turbans.** It saw "no helmet" on 93% of people with bare hair, but only on 62% of those with a cap, scarf or turban
+  (28 of 45). We taught two new copies to fix this. Both missed our marks, so we did not use them.
+- **Small samples in hard conditions.** Only 18 of the 44 night, rain and village clips are from India. The rest are from seven other Asian
+  countries. The night clips had just 12 bare heads, and the village clips just 22 two-wheelers.
+- **Far-off riders.** It found only 61 in 100 of the smaller ones.
+- **Where few people wear helmets, a rise is harder to see.** The 90% in the table is from pictures where 80% wore one. Thinned to 68%, it was 61%. In
+  Myanmar it was 73% and missed the mark. The app says how many checks a place needs.
+- **Not tested yet:** a real helmet drive. The rises were made from real daytime pictures, with the rider model from before the final one.
 
 ![What the computer sees: a box on each two-wheeler, helmet or no helmet, driver and passenger, or "can't tell"](docs/pictures/look.jpg)
 
-*Made with `helmetgauge look`. Picture: UVH-26, IISc, CC BY 4.0.* More in [`docs/RESULTS.md`](docs/RESULTS.md).
+*Made with `helmetgauge look`. Picture: UVH-26, IISc, CC BY 4.0.*
+
+**All 11 rounds**, with every mark met or missed: [`docs/RESULTS.md`](docs/RESULTS.md). To score two of them again from the saved labels and answers,
+without any pictures or models:
+
+```bash
+uv run python research/33_score_fresh_india_test.py
+PYTHONPATH=research uv run python research/42_score_india_rise.py
+```
+
+The script behind every other number is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ## 7. Demo and pitch links
 
-- Demo video: *link to be added*
-- Pitch deck: *link to be added* (also in [`submission/`](submission))
+- **Demo video** (2 minutes): *link to be added*
+- **Pitch deck:** *link to be added*
 
 ## 8. Team
 
-**Aryan Kalra**: idea, choices and direction. The code, the first reading of the labels and the drafts were
-made with an AI assistant (Claude).
+**Aryan Kalra**: idea, choices and direction, and the second reading of the labels. The code, the first reading of the labels and the drafts were made
+with an AI assistant (Claude).

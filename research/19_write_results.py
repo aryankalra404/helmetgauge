@@ -1,4 +1,4 @@
-"""Copy the numbers of all test rounds from data/ into docs/RESULTS.md and README.md, so nobody retypes them.
+"""Copy the numbers of all test rounds from data/ into docs/RESULTS.md, and a short table into README.md, so nobody retypes them.
 The text between <!-- results --> and <!-- /results --> is replaced."""
 import json, re
 A, B, I = (json.load(open(f"data/test{k}_results.json")) for k in (2, 3, 4)); V = json.load(open("data/video_test_results.json"))
@@ -61,7 +61,23 @@ kinds = "| Round 7, by kind | Two-wheelers | Found | Bare heads right | Helmets 
 g = lambda k: f'{cl[k]["right"]} of {cl[k]["people"]} ({100 * cl[k]["right"] / cl[k]["people"]:.0f}%)'
 capt = "| Looked at after the tests, all five rounds together | Seen as \"no helmet\" |\n|---|---|\n" + "\n".join(f"| {n} | {g(k)} |" for n, k in (("Bare hair", "hair"), ("Any cap, scarf or turban", "any head cover"), ("of these: cap", "cap"), ("of these: scarf", "scarf"), ("of these: turban", "turban"), ("Cannot tell what is on the head", "?")))
 main = last + "\n\n" + rise + "\n\n" + main + "\n\n" + video; full = main.replace(last, last + "\n\n" + kinds + "\n\n" + capt) + "\n\n**Worked out after round 5, so not a test: a 15-point rise from different starting rates**\n\n" + start + "\n\n" + place + "\n\n" + who("Round 3, India", I) + "\n\n" + who("Round 2, India", B)
+row = lambda n, w, size, q: f'| {n} | {w} | {size} | {q["found"]:.0f} in 100 | {q["average"]:.0f}% |'
+short = "**Finding and judging riders, final models**\n\n| Condition | Where | Size of the test | Riders found | People judged right* |\n|---|---|---|---|---|\n" + "\n".join((
+    row("City video", "Fixed cameras, several Indian cities", f'{a6["two_wheelers"]:.0f} two-wheelers', a6), row("Night, police cameras", "Kerala", f'{a8["photos"]} photos', a8),
+    row("Night, clips", "India and other Asian countries", f'{L7["night"]["two_wheelers"]:.0f} two-wheelers', L7["night"]), row("Rain, clips", "India and other Asian countries", f'{L7["rain"]["two_wheelers"]:.0f} two-wheelers', L7["rain"]),
+    row("Village roads, clips", "India and other Asian countries", f'{L7["rural"]["two_wheelers"]:.0f} two-wheelers', L7["rural"]))) + f"""
+
+*\\*The average of bare heads judged right and helmets judged right.*
+
+**Measuring a road and seeing a change, 240 new Bengaluru pictures by day (round 5)**
+
+| Question | Pass mark | Result |
+|---|---|---|
+| How far off is the helmet rate after a person checks 100 vehicles? | 3 points or less | {m5(f'{N["after 100 checks"]["middle_error"]:.1f} points', N["after 100 checks"]["middle_error"] <= 3)} |
+| How far off is the computer alone? | 5 points or less | {m5(f'{abs(N["everyone"]["error"]):.1f} points', abs(N["everyone"]["error"]) <= 5)} |
+| How often does it see a real 15-point rise? | 80% or more | {m5(f'{n5["rise_seen"]:.0f}%', n5["rise_seen"] >= 80)} |
+| How often does it claim a change when there is none? | 7.5% or less | {m5(f'{max(n5["false_alarms"], f5["false_alarms"]):.1f}%', max(n5["false_alarms"], f5["false_alarms"]) <= 7.5)} |"""
 for f in ("README.md", "docs/RESULTS.md"):
-    s = open(f).read(); t = main if f == "README.md" else full
+    s = open(f).read(); t = short if f == "README.md" else full
     n = re.sub(r"<!-- results -->.*?<!-- /results -->", lambda _: f"<!-- results -->\n{t}\n<!-- /results -->", s, flags=re.S); assert "<!-- /results -->" in s, f; open(f, "w").write(n)
 print(full)

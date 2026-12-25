@@ -1,6 +1,6 @@
 # Redo the numbers
 
-Everything heavy goes to `local/`, which is not in the repo. Run from the repo folder after
+Everything heavy goes to `local/`, which is not in the repo. The `git worktree` steps below need the git history, which is not in the ZIP. The author can share it. Run from the repo folder after
 `uv sync --extra vision --extra train`, with `PYTHONPATH=research uv run python research/NAME.py`.
 
 ## Rounds 4 and 5: seeing a rise
