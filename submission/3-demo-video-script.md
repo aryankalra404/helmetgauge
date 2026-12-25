@@ -10,7 +10,7 @@ Length 1:58 (limit 2:00). Silent video: `submission/draft-demo-silent.mp4`. The 
 | 0:51 to 1:03 | A person checks riders | Of course, AI makes mistakes. So a person checks some riders, without seeing the AI's answer, and the whole count gets corrected. That makes it a number you can trust. |
 | 1:03 to 1:09 | Roads ranked on the map | Then it shows police where a helmet drive could save the most lives. |
 | 1:09 to 1:25 | Did the drive work? | Then, the big question: did it work? In this example, helmet use rose from 51 to 84 percent, far more than on a road with no drive. But here, the change is too small to tell. And it says so. |
-| 1:25 to 1:40 | Night, rain, village road | We tested it at night, in rain, and on village roads too. Across all our tests, it judged 89 to 97 percent of riders right. Caps and scarves can still fool it, so a person always checks. |
+| 1:25 to 1:40 | Night, rain, village road | We tested it at night, in rain, and on village roads too. In our last three tests, it judged 89 to 97 percent of riders right. Caps and scarves can still fool it, so a person always checks. |
 | 1:40 to 1:58 | India map, then the name | In one year, fifty-nine thousand people died this way. If just one in ten had worn a helmet, about 2,500 of them could still be alive. Give us ten roads and six weeks, and we'll find out what works. HelmetGauge. Every helmet counts. |
 
 **Recording:** speak as if you are telling one person, not reading. Stop for a moment after "dies in India", "did it work?" and "still be alive". Quiet room, slow voice.
