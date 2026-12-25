@@ -1,7 +1,11 @@
 import numpy as np
+import pytest
 
 from helmetgauge.riders import count_of, together
 from helmetgauge.track import Tracker, facts, passing
+
+pytest.importorskip("scipy")
+pytest.importorskip("cv2")
 
 
 def run(paths, seconds, miss=0.0, camera=lambda t: (0, 0), seed=0):
