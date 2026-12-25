@@ -49,7 +49,7 @@ Pakokku, Pathein and Yangon (8 places) are only for the final video test. Its la
 Labels of the Kerala heads were made by its authors. The others were read by eye by an AI assistant, or guessed by the model and then checked in part.
 
 **Demo clips.** Only to show the tool working. No helmet rate is quoted from them, and the model never trained on them.
-Main one: Dr. Rajkumar Road, Bengaluru (2025), by Gpkp on Wikimedia Commons, CC BY-SA 4.0, filmed from above like a street camera.
+Main one: Dr. Rajkumar Road, Bengaluru (2025), by Gpkp on Wikimedia Commons, CC BY-SA 4.0, filmed from above like a street camera. 14 seconds of it are in `examples/`, to try the tool.
 Second: Pexels video 15328413, a bridge in Ahmedabad, Pexels licence.
 
 **What UVH-26 cannot show:** night, rain, villages, other cities, or real places and dates. The sets above fill the first three. Dates and real drives are still missing.
